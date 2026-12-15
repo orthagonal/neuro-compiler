@@ -16,7 +16,9 @@ void ncc_e17z_output(I N,const unsigned char*act,const I*nodes,const I*ref,const
 #include "integer_fold.h"
 void ncc_e17z_assert_seed(I N,I T,const unsigned char*act,const I*nodes,const I*arity,const I*first,const I*next,const I*terms,const I*decl,const I*lit,const I*opcode,const I*imm,I*as,I*anc,I*info,const I*ty,const I*en){
  I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i;const I*a=nodes+9*b*N;I k=a[9*i],p=ncc_dev_e17z_cl(a[9*i+4],N),c=imax(first[o],0),r=imax(next[b*N+c],0),tok=ncc_dev_e17z_cl(a[9*i+1],T),op=terms[b*(T+1)+tok];const I*l=lit+7*(b*T+tok);as[o]=act[o]&&k==49&&(a[9*i+4]==0||a[9*p]==15);anc[o]=act[o]&&a[9*i+4]>=0&&k!=49?p:i;I*z=info+7*o;I t=0,v=0;
- if(act[o]){if(k==26&&l[2]){t=l[3];v=l[4];}else if(k==8&&l[5]){t=6;v=l[6];}else if(k==14&&en[6*o+3]){t=6;v=en[6*o+4];}else if(k==36&&decl[11*o+2]&&opcode[o]==3&&imm[o]>0){t=9;v=imm[o];}}
+ if(act[o]){if(k==26&&l[2]){t=l[3];v=l[4];}else if(k==8&&l[5]){t=6;v=l[6];}else if(k==14&&en[6*o+3]){t=6;v=en[6*o+4];}/* Both sizeof(type) and sizeof(expr) are already certified by
+ * expression lowering. The latter has no type-declarator flag. */
+ else if(k==36&&opcode[o]==3&&ty[o]==9&&imm[o]>0){t=9;v=imm[o];}}
  z[0]=ncc_dev_const_int(t)?t:0;z[1]=act[o]&&k==30&&arity[o]==1;z[2]=!act[o]?0:k==2&&arity[o]==2&&ncc_dev_const_binop(op)?1:k==37&&arity[o]==1&&ncc_dev_const_unop(op)?2:k==4&&arity[o]==1&&ncc_dev_const_int(ty[o])?3:0;z[3]=z[2]==3?ty[o]:op;z[4]=c;z[5]=r;z[6]=z[0]?ncc_dev_const_norm(t,(NCCIntBits)v):0;
 }
 void ncc_e17z_assert_within(I N,const unsigned char*act,const I*nodes,const I*as,const I*anc,const I*info,I*within,I*seed){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i,j=anc[o],k=b*N+j;within[o]=act[o]&&act[k]&&nodes[9*k]==49&&j!=i&&as[k];seed[3*o]=info[7*o];seed[3*o+1]=info[7*o+6];seed[3*o+2]=0;}
@@ -50,6 +52,14 @@ void ncc_e17z_enum_array_bounds(I N,I M,I T,const I*ac,const I*nodes,const I*cst
    if(l[7*p+1])extent=l[7*p];
    else if(t[p]==516){I j=binding[b*T+p];if(j<0||j>=ac[b]||j>=N||a[9*j]!=43||!en[6*(b*N+j)+1])return;extent=en[6*(b*N+j)+2];changed=1;}
    used=3;
+  }
+  /* sizeof of a scope-resolved complete scalar typedef, before layout.
+   * The initial type pass resolves aliases using the target ABI. */
+  else if(pos+5<hi&&t[p]==561&&t[p+1]==485&&t[p+2]==516&&t[p+3]==486&&t[p+4]==521){
+   I j=binding[b*T+p+2];if(j<0||j>=ac[b]||j>=N||a[9*j]!=50)return;
+   const I *q=types+9*(b*N+j);I base=q[4],depth=q[5];if(q[0]!=1||depth<0)return;
+   extent=depth>0?8:(base==2||base==3)?1:(base==4||base==5)?2:(base==6||base==7||base==10)?4:(base==8||base==9||base==11)?8:0;
+   used=6;changed=1;
   }
   else if(pos+4<hi&&t[pos+2]==487&&t[pos+4]==521&&l[7*p+2]&&l[7*(p+2)+2]&&l[7*p+3]==6&&l[7*(p+2)+3]==6){
    I a=l[7*p+4],v=l[7*(p+2)+4];if(a<=0||v<=0||a>2147483647LL/v)return;

@@ -190,8 +190,8 @@
       "old_path": "selfhost/r20_native/native_e17aa/ptx/ptx/switches.ptx",
       "new_path": "selfhost/assets/ptx_cubin/native_e17aa/ptx/switches.ptx",
       "kind": "asset",
-      "size": 419204,
-      "sha256": "23cc5e3def102ee75062d5b405b2742d58b48cac874f68fd58308e47aefe9cdc"
+      "size": 36450,
+      "sha256": "e84de956dbf7215a317f696f10ea365c3a4858560612c9753f3c25d70c16c8c6"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/ptx/ptx/seed.ptx",
@@ -204,8 +204,8 @@
       "old_path": "selfhost/r20_native/native_e17ab/ptx/ptx/size.ptx",
       "new_path": "selfhost/assets/ptx_cubin/native_e17ab/ptx/size.ptx",
       "kind": "asset",
-      "size": 20850,
-      "sha256": "fc487d28c6b3a8e8c8d9ed17ba7bdf36dc2336c64e1346b88fd8d897b7fadc8b"
+      "size": 22404,
+      "sha256": "ed85a953e25b3d569acbbce866697a199afac676034dc03ecb656118ba468438"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/ptx/ptx/step.ptx",
@@ -225,8 +225,8 @@
       "old_path": "selfhost/r20_native/native_e17ad/ptx/ptx/masks.ptx",
       "new_path": "selfhost/assets/ptx_cubin/native_e17ad/ptx/masks.ptx",
       "kind": "asset",
-      "size": 117753,
-      "sha256": "109c15c541723da1c93cf7049cf0a2b705e0f329a1eaf642536b124c3ffb92c0"
+      "size": 118263,
+      "sha256": "ae550fdeb1f8950737d90ea8a638dfbe81a0f95878d96a04f4a9cfa8cc923ff5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ad/ptx/ptx/prepare.ptx",
@@ -274,8 +274,8 @@
       "old_path": "selfhost/r20_native/native_e17af/ptx/ptx/control.ptx",
       "new_path": "selfhost/assets/ptx_cubin/native_e17af/ptx/control.ptx",
       "kind": "asset",
-      "size": 65180,
-      "sha256": "e34742a65bf02c43548477bb930de2ffd9cbbbaa02eb06f002c1f84a581686e1"
+      "size": 59761,
+      "sha256": "2274f5611c5309ce099325dc48bfb08d5e986a67c32da89ed6c1df6885a4c698"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ag/ptx/ptx/mutation.ptx",
@@ -386,8 +386,8 @@
       "old_path": "selfhost/r20_native/native_e17b/ptx/ptx/signatures.ptx",
       "new_path": "selfhost/assets/ptx_cubin/native_e17b/ptx/signatures.ptx",
       "kind": "asset",
-      "size": 36533,
-      "sha256": "f4697e8a0a02eea6652048058e5eb0e7686c8d755910fa18717ad8c548acd6ed"
+      "size": 33825,
+      "sha256": "771aa28b4b43538bdd81394d3d9cccf928dcec80763e6c536be5a1f36da62d4b"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/ptx/ptx/kernels.ptx",
@@ -659,8 +659,8 @@
       "old_path": "selfhost/r20_native/native_e17e/ptx/ptx/pointers.ptx",
       "new_path": "selfhost/assets/ptx_cubin/native_e17e/ptx/pointers.ptx",
       "kind": "asset",
-      "size": 568561,
-      "sha256": "0d062e2cfd56b776f75dc650b335fe0a760a919472a3d7d02a0d603231483a39"
+      "size": 34244,
+      "sha256": "c4656d1a50d0d98c6259ef7f02a710986c9596634d2e063c37e047ecfad12f26"
     },
     {
       "old_path": "selfhost/r20_native/native_e17i/ptx/ptx/blocks.ptx",
@@ -820,8 +820,8 @@
       "old_path": "selfhost/r20_native/native_e17w/ptx/ptx/designator.ptx",
       "new_path": "selfhost/assets/ptx_cubin/native_e17w/ptx/designator.ptx",
       "kind": "asset",
-      "size": 110449,
-      "sha256": "f6eb7d9766b95d5ad86ecdd33b0fc57ec834a6be308057c2068a8547e21ef1a4"
+      "size": 15190,
+      "sha256": "fdfc6753588e8c3c7d5fbe195ea25054cd9035c5160616e718fdfaba443062a4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17w/ptx/ptx/fp.ptx",
@@ -848,8 +848,8 @@
       "old_path": "selfhost/r20_native/native_e17z/ptx/ptx/constants.ptx",
       "new_path": "selfhost/assets/ptx_cubin/native_e17z/ptx/constants.ptx",
       "kind": "asset",
-      "size": 77529,
-      "sha256": "cf0bd1f37e8e09162b66023ffb8d5b2e320b063b36ead4fecce2e0270b0cbae9"
+      "size": 78965,
+      "sha256": "7ea8a7b467c477adec6c0cfe1e66cfd588c6bd71a5060c129901d00e35ffad2c"
     },
     {
       "old_path": "selfhost/r20_native/native_e2/ptx/ptx/encode.ptx",
@@ -2878,8 +2878,8 @@
       "old_path": "selfhost/r20_native/native_e17ax/runtime.c",
       "new_path": "selfhost/compiler/backend/x86_64/native_e17ax/runtime.c",
       "kind": "production",
-      "size": 3356,
-      "sha256": "975b78f12e27592bc04713fa7466c0ec7c67e1b125f21e082006c6435cf5453f"
+      "size": 3775,
+      "sha256": "57c43e29e784aef6fb1793a7b658a2d52a4f9bf26450a17440c22b170cbe79af"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/unwind.c",
@@ -2907,7 +2907,7 @@
       "new_path": "selfhost/compiler/cli/native_e17aw/frozen.h",
       "kind": "production",
       "size": 58921,
-      "sha256": "3ea549cd3b9256d2c7e0ec69e96b0064e361c8d7d9995ea788532ed27cea0473"
+      "sha256": "f734c7f8bc7a2d46bd625c037eab0f450e152382edee1930870cfadb14b1bdff"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/gate.c",
@@ -2920,15 +2920,15 @@
       "old_path": "selfhost/r20_native/native_e17aw/plan_trace.h",
       "new_path": "selfhost/compiler/cli/native_e17aw/plan_trace.h",
       "kind": "production",
-      "size": 4370,
-      "sha256": "c1a0109bb99410036fdff5d7b307f60e8722ff43fd88200e895a4e49ad72a772"
+      "size": 5219,
+      "sha256": "b9ec0a20aa8c18ddbac3d0899ab7bcab5dcba3d6eab1881413ef344b75882b28"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/preview.c",
       "new_path": "selfhost/compiler/cli/native_e17aw/preview.c",
       "kind": "production",
-      "size": 65194,
-      "sha256": "0afc5647b6ba1167e7939722eb6a700f9d5b53f0df8988cd2e0c843d346ba1af"
+      "size": 64810,
+      "sha256": "15bea56b0e035ee3b80c1d8ea432d79881d4ec41193cc8614fcd1ecc0d15372d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/ssa_trace.h",
@@ -3151,8 +3151,8 @@
       "old_path": "selfhost/r20_native/native_e15/pipeline_e15.c",
       "new_path": "selfhost/compiler/middleend/native_e15/pipeline_e15.c",
       "kind": "production",
-      "size": 59195,
-      "sha256": "7ec987b199dc429035cc438b8109b8e8246bbf43758f16cae83ff04e2ee63246"
+      "size": 62147,
+      "sha256": "4445390c2a3141fbd80a52135659d0a0d86915ce8371a2cf294abfe214f3992b"
     },
     {
       "old_path": "selfhost/r20_native/native_e15/runtime.c",
@@ -3186,8 +3186,8 @@
       "old_path": "selfhost/r20_native/native_e16/runtime.c",
       "new_path": "selfhost/compiler/middleend/native_e16/runtime.c",
       "kind": "production",
-      "size": 17000,
-      "sha256": "dd38c08cae9e13608db2ab33d045ddcf8d44dda4b268528c688d6c527ca0e741"
+      "size": 16967,
+      "sha256": "2ca09487cb72f229d70b5ba501f61a63f7135e06511e417016c2a59d466abe49"
     },
     {
       "old_path": "selfhost/r20_native/native_e16/runtime.h",
@@ -3235,8 +3235,8 @@
       "old_path": "selfhost/r20_native/native_e17aa/switches.c",
       "new_path": "selfhost/compiler/middleend/native_e17aa/switches.c",
       "kind": "production",
-      "size": 5143,
-      "sha256": "d9205efb78796a83b62c081fa29234137fbccc9fe8136bb4b41ccef99bd3d13e"
+      "size": 6019,
+      "sha256": "c9018c1708542a8223c8fa14f96ce23aa33c194560183cbb5e326e5271588b12"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/analysis.h",
@@ -3249,8 +3249,8 @@
       "old_path": "selfhost/r20_native/native_e17ab/runtime.c",
       "new_path": "selfhost/compiler/middleend/native_e17ab/runtime.c",
       "kind": "production",
-      "size": 6207,
-      "sha256": "51ee0340cf21e58779fa5a2c0ccb73df344b8e7b7c76a5671c7c9d13cef74b7b"
+      "size": 6239,
+      "sha256": "e0215472b9594b4612575c2c28533509bb567feacceed0f08457bed42c826918"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/seed.c",
@@ -3263,8 +3263,8 @@
       "old_path": "selfhost/r20_native/native_e17ab/size.c",
       "new_path": "selfhost/compiler/middleend/native_e17ab/size.c",
       "kind": "production",
-      "size": 2395,
-      "sha256": "cef2c545482f1ad8044c08481b33e4972bedb7eead7da16297b1bc8318e16ddc"
+      "size": 3304,
+      "sha256": "65af7dc6c7efa367bca74a6d2ae58a05e050e2badb8378f51129d99e9728897a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/step.c",
@@ -3298,8 +3298,8 @@
       "old_path": "selfhost/r20_native/native_e17ad/masks.c",
       "new_path": "selfhost/compiler/middleend/native_e17ad/masks.c",
       "kind": "production",
-      "size": 13420,
-      "sha256": "eee794da70902db9767397e4cf0936ffd7be086faf865d5e4f104745aa734c4e"
+      "size": 14089,
+      "sha256": "4839989164131c82d548227e6ff3dd2c94617920de37bb3d7cd2813e4168fb72"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ad/plan.h",
@@ -3585,8 +3585,8 @@
       "old_path": "selfhost/r20_native/native_e17b/signatures.c",
       "new_path": "selfhost/compiler/middleend/native_e17b/signatures.c",
       "kind": "production",
-      "size": 4932,
-      "sha256": "001975b998c9c657421ddc362c88460707adec096e6bd89a761e9f34b888a880"
+      "size": 5277,
+      "sha256": "5de58b1049f723d84ec9ff60753837bb94f7bf2a2bfe3a88dd3be0bb0b5ec77a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bb/frozen.h",
@@ -3984,8 +3984,8 @@
       "old_path": "selfhost/r20_native/native_e17e/pointers.c",
       "new_path": "selfhost/compiler/middleend/native_e17e/pointers.c",
       "kind": "production",
-      "size": 3843,
-      "sha256": "7a96ed93c9cc20d39173fe8c2ca1770940537f97bb3be00b47354b09c7b68544"
+      "size": 3859,
+      "sha256": "022479466979a7d6987afd2135892b111d8b76f0bccbfa80ff84f1c2f705aeed"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/runtime.c",
@@ -4082,8 +4082,8 @@
       "old_path": "selfhost/r20_native/native_e17w/designator.c",
       "new_path": "selfhost/compiler/middleend/native_e17w/designator.c",
       "kind": "production",
-      "size": 2521,
-      "sha256": "af11a15e1230cfaac3489ecc0b31df1ea69e737b263d94203df14f926d26a1b5"
+      "size": 2712,
+      "sha256": "19b8e16eef92104b026fd83a0dec19842b94eef00f0a6cb3b0d9a2fe9953c22c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17w/fp.c",
@@ -4152,8 +4152,8 @@
       "old_path": "selfhost/r20_native/native_e17z/constants.c",
       "new_path": "selfhost/compiler/middleend/native_e17z/constants.c",
       "kind": "production",
-      "size": 8409,
-      "sha256": "389953b110a344940be4f161fd1b96f1346aa062b52d405b1276f7cde68b2a11"
+      "size": 9061,
+      "sha256": "6f98a1e146bbe78b9c5ad247cd977bb5f52174c1b54c320426acd098cf7d6058"
     },
     {
       "old_path": "selfhost/r20_native/native_e17z/constants.h",
@@ -4558,8 +4558,8 @@
       "old_path": "selfhost/r20_native/native_e17af/control.c",
       "new_path": "selfhost/legacy/e17_history/native_e17af/control.c",
       "kind": "legacy",
-      "size": 7959,
-      "sha256": "268f1fef35d58f6735c13d583cb172bd1af2a2c827f2d21044d7291d8a95aaf0"
+      "size": 8652,
+      "sha256": "0ebb647be315faa493109122585db89c25bf08f3a968d52e91a0be28a307bb14"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ag/mutation.c",
@@ -4775,8 +4775,8 @@
       "old_path": "selfhost/r20_native/native_e2/pipeline.h",
       "new_path": "selfhost/legacy/e17_history/native_e2/pipeline.h",
       "kind": "legacy",
-      "size": 3967,
-      "sha256": "009bb1c46f47277a3be67774f03f48b73bbe1565d2969e1276517555bdf5a530"
+      "size": 4079,
+      "sha256": "ec1a0d6ec2c1cef026bd48e87db626395908b24eef82bbf44be2d2fd154b33cf"
     },
     {
       "old_path": "selfhost/r20_native/native_e2/primitives.c",
@@ -5048,8 +5048,8 @@
       "old_path": "selfhost/r20_native/native_production/catalog.inc",
       "new_path": "selfhost/legacy/e17_history/native_production/catalog.inc",
       "kind": "legacy",
-      "size": 1322,
-      "sha256": "a90ad85568d74c609391c25362c930cd849404f478b35b15d761da2c54987b08"
+      "size": 1411,
+      "sha256": "a0c4b780ba9eb35a34594142581bd68cfe50cad05f928918ab759541d49012d6"
     },
     {
       "old_path": "selfhost/r20_native/native_production/cli.inc",
@@ -5062,8 +5062,8 @@
       "old_path": "selfhost/r20_native/native_production/driver.inc",
       "new_path": "selfhost/legacy/e17_history/native_production/driver.inc",
       "kind": "legacy",
-      "size": 8488,
-      "sha256": "7f2fae78c03de7a9130dc1ab8b12f8b522e1dea93f7f4d76a4a65717a8b12f63"
+      "size": 9419,
+      "sha256": "b7973f1541aab64b01549d6fd3f3bdcdd9b90bbf4026ab131e4c70cc40d2435c"
     },
     {
       "old_path": "selfhost/r20_native/native_production/sizing.c",

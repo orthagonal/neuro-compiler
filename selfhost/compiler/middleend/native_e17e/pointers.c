@@ -16,7 +16,7 @@ void ncc_e17e_pointer_step(I N,const I*info,const I*zero,const I*ty,const I*memb
  if(k==12&&ar==3&&(ncc_dev_e17e_scalar(l)||pl||fl)&&(condp||condo))n=condp?r:h;
  if(k==2&&ar==2&&(op==483||op==574)&&(ncc_dev_e17e_scalar(l)||l>=16)&&(ncc_dev_e17e_scalar(r)||r>=16))n=6;
  if((k==2||k==9)&&ar==2&&(op==507||k==9)&&(ncc_dev_e17e_conv(r,l,zero[y])>=0||(l>=16&&l==r)||(k==9&&(op==491||op==495)&&pl&&ir)))n=l;
- if(k==4&&ar==1&&d[8]&&(ncc_dev_e17e_explicit(l,t,zero[x])>=0||(ncc_dev_e17e_scalar(l)&&t==0)||(l>=16&&t==l)))n=t;
+ if(k==4&&ar==1&&d[8]&&(ncc_dev_e17e_explicit(l,t,zero[x])>=0||(t==0&&(l==0||ncc_dev_e17e_scalar(l)||pl||fl))||(l>=16&&t==l)))n=t;
  if(k==37&&ar==1&&op==478&&(ncc_dev_e17e_scalar(l)||l>=16))n=6;
  if(k==37&&ar==1&&(op==490||op==494)&&(ncc_dev_e17e_scalar(l)||pl))n=l;
  I pt=l>=16777216?l-16777216:l>=1048576?1048576-l:l-16;

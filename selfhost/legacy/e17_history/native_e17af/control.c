@@ -12,19 +12,27 @@ void ncc_e17af_seed(I N,const I*ac,const I*nodes,const I*next,I*prev,I*last,I*q)
 void ncc_e17af_flags(I N,const I*ac,const I*nodes,const I*decl,const I*info,const I*sw,const I*labels,const I*loop,I*cf){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i,k=nodes[9*o],ar=info[14*o+3],own=k==3?sw[18*o+16]:loop[o],f=decl[11*o+9],lk=nodes[9*(b*N+own)],v=0;const I*l=labels+5*o;I t=l[2]>=0?b*N+l[2]:b*N;int label=l[0]&&ar==1&&!l[3],go=l[1]&&ar==0&&l[2]>=0&&labels[5*t]&&!labels[5*t+3]&&info[14*t+3]==1; if(i<ac[b]&&f>=0){if(sw[18*o])v|=BIT(SW);if(sw[18*o+2])v|=BIT(SL);if(sw[18*o+3])v|=BIT(SC);if(label)v|=BIT(LABEL);if(go)v|=BIT(GOTO);if((k==3||k==13)&&(ncc_dev_e17af_loop(lk)||(k==3&&lk==35)))v|=BIT(EXIT);}cf[o]=v;}
 void ncc_e17af_gate(I N,I T,const I*ac,const I*tc,const I*terms,const I*counts,const I*nodes,const I*decl,const I*next,const I*types,const I*term,const I*flags,const I*sw,const I*loop,const U*expr_status,const U*static_status,const I*cover,const I*vcover,U*status){I b=batch_id(),i=lane_id();if(!i&&(!counts[6*b+1]||(expr_status[b]&~2u)||static_status[b]))ncc_ptx_atomic_or_u32(status+b,16u);if(i<N&&i<ac[b]){I o=b*N+i,fl=flags[o],p=nodes[9*o+4],n=next[o];if(HAS(fl,0)&&types[9*o+1]!=0&&!term[b*N+imax(decl[11*o+7],0)])ncc_ptx_atomic_or_u32(status+b,32u);if(term[o]&&p>=0&&nodes[9*(b*N+p)]==11&&n>=0&&!HAS(flags[b*N+n],LABEL)&&!HAS(flags[b*N+n],SL))ncc_ptx_atomic_or_u32(status+b,32u);if(HAS(fl,EXIT)){I owner=nodes[9*o]==3?sw[18*o+16]:loop[o],of=flags[b*N+owner];if(!(HAS(of,33)||HAS(of,34)||HAS(of,35)||(nodes[9*o]==3&&HAS(of,SW))))ncc_ptx_atomic_or_u32(status+b,32u);}}if(i<T&&i<tc[b]){I op=terms[b*(T+1)+i];if((op==498&&vcover[b*(T+1)+i]<=0)||((op==548||op==562)&&cover[b*(T+1)+i]<=0))ncc_ptx_atomic_or_u32(status+b,64u);}}
 static void ncc_dev_e17af_set(I*p,I*key,I*count,I op,I ty,I a,I c,I imm,I r,int live){int old=p[0]>=0;if(old!=live)ncc_dev_e17c_add(count,live?1:-1);if(live){ncc_dev_e17c_slot(p,op,ty,a,c,imm,-1);p[6]=-1;*key=r;}else{ncc_dev_e17c_slot(p,-1,-1,-1,-1,0,-1);p[6]=-1;*key=r;}}
-void ncc_e17af_slots(I N,I E,const I*info,const I*nodes,const I*dfs,const I*flags,const I*term,const I*prev,const I*last,const I*kids,const I*sw,const I*expr,const I*value,I*slots,I*keys,I*counts,const I*decl,const I*types){I b=batch_id(),i=lane_id();if(i>=N)return;I base=b*N,o=base+i,fl=flags[o],x=base+info[14*o+4],y=base+info[14*o+5],c2=base+info[14*o+6],c4=base+kids[2*o+1],stride=8*N+32,sent=(2*N+2)*stride,slot=i*11,enter=dfs[2*o],leave=dfs[2*o+1];I*p=slots+7*(b*E+slot),*key=keys+b*E+slot,*count=counts+6*b+3;const I*w=sw+18*o;I so=base+w[1],cx=base+info[14*so+4],dispatch=dfs[2*cx+1]*stride+17+5*w[10],prev0=prev[o],parent=base+imax(nodes[9*o+4],0);int was=prev0>=0&&term[base+imax(prev0,0)];
+void ncc_e17af_slots(I N,I E,const I*info,const I*nodes,const I*dfs,const I*flags,const I*term,const I*prev,const I*last,const I*kids,const I*sw,const I*expr,const I*value,I*slots,I*keys,I*counts,const I*decl,const I*types,const I*nr){I b=batch_id(),i=lane_id();if(i>=N)return;I base=b*N,o=base+i,fl=flags[o],x=base+info[14*o+4],y=base+info[14*o+5],c2=base+info[14*o+6],c4=base+kids[2*o+1],stride=8*N+32,sent=(2*N+2)*stride,slot=i*11,enter=dfs[2*o],leave=dfs[2*o+1];I*p=slots+7*(b*E+slot),*key=keys+b*E+slot,*count=counts+6*b+3;const I*w=sw+18*o;I so=base+w[1],cx=base+info[14*so+4],dispatch=dfs[2*cx+1]*stride+17+5*w[10],prev0=prev[o],parent=base+imax(nodes[9*o+4],0);int was=prev0>=0&&term[base+imax(prev0,0)];
 #define SET(j,m,op,t,a,c,im,r) ncc_dev_e17af_set(p+7*(j),key+(j),count,op,t,a,c,im,(r)+((m)?0:sent),m)
  /* A falling-through void definition returns without a value. Do not add a second terminator to a body that already terminates. */
  if(HAS(fl,0)&&types[9*o+1]==0&&decl[11*o+7]>=0&&decl[11*o+7]<N&&!term[base+decl[11*o+7]])SET(2,1,42,0,-1,-1,0,leave*stride+2);
  if(HAS(fl,32)){if(term[y])SET(2,0,40,0,-1,-1,0,dfs[2*y+1]*stride+20);if(info[14*o+3]==3&&term[c2])SET(3,0,40,0,-1,-1,0,leave*stride);}
  if(HAS(fl,33)&&term[y])SET(3,0,40,0,-1,-1,0,leave*stride);
+ /* The switch dispatch has already terminated its block. Do not add
+  * the ordinary lexical loop-entry jump there. The loop condition
+  * remains a valid target for the existing loop backedge. */
+ if(HAS(fl,33)&&w[6]==-1)SET(0,0,40,0,-1,-1,0,enter*stride);
  if(HAS(fl,34)&&term[x])SET(1,0,40,0,-1,-1,0,dfs[2*x+1]*stride+20);
  if(HAS(fl,35)&&term[c4])SET(3,0,40,0,-1,-1,0,dfs[2*c4+1]*stride+20);
  if(HAS(fl,SW)){I ct=w[8];int cast=expr[8*x+1]!=ct,fall=!term[base+imax(last[y],0)];SET(0,cast,34,ct,value[x],-1,0,dfs[2*x+1]*stride+16);SET(1,1,40,0,-1,-1,0,dfs[2*x+1]*stride+17+5*w[12]);SET(2,fall,40,0,-1,-1,0,leave*stride);}
  if(HAS(fl,SC)){I ct=sw[18*so+8],cv=expr[8*cx+1]!=ct?(so-base)*11:value[cx];SET(0,1,3,ct,-1,-1,w[7],dispatch);SET(1,1,20,6,cv,slot,0,dispatch+1);SET(2,1,33,6,slot+1,-1,0,dispatch+2);SET(3,1,41,0,slot+2,-1,0,dispatch+3);}
- if(HAS(fl,SL)){int jump=w[6]!=i||(prev0>=0&&!was);SET(4,jump,40,0,-1,-1,0,enter*stride);}
+ if(HAS(fl,SL)){I pp=nodes[9*parent+4];int loop_entry=prev0<0&&nodes[9*parent]==11&&pp>=0&&pp<N&&nodes[9*(base+pp)]==39&&sw[18*(base+pp)+6]==-1;int jump=w[6]!=i||(prev0>=0&&!was)||loop_entry;SET(4,jump,40,0,-1,-1,0,enter*stride);}
  if(HAS(fl,LABEL)){int jump=!(nodes[9*parent]==11&&was);SET(0,jump,40,0,-1,-1,0,enter*stride);}
  if(HAS(fl,GOTO)||HAS(fl,EXIT))SET(0,1,40,0,-1,-1,0,leave*stride);
+ /* The call and its memory effect remain. Emit the existing B3 unreachable
+    terminator after the call, with no successor. If an invalid callee
+    returns, the existing backend emits UD2 rather than falling through. */
+ if(nr[o]&&HAS(fl,37))SET(3,1,82,0,-1,-1,0,leave*stride+3);
 #undef SET
 }
 static I ncc_dev_e17af_rank(I base,I i,const I*flags,const I*dfs,const I*info){I o=base+i,f=flags[o];return HAS(f,32)||HAS(f,SW)||HAS(f,61)||HAS(f,62)?2*dfs[2*(base+info[14*o+4])+1]+1:HAS(f,35)?2*dfs[2*(base+info[14*o+5])+1]+1:2*dfs[2*o];}

@@ -4,7 +4,7 @@
 typedef long long E2I;
 /* Device addresses are opaque to the launcher; only capacity metadata is host visible.
  * All callbacks return zero on success. Launches/copies must share one ordered stream. */
-typedef struct {void *user;int (*alloc)(void*,void**,size_t);int (*release)(void*,void*);int (*copy)(void*,void*,const void*,size_t);int (*launch)(void*,const char*,unsigned,unsigned,void**);int (*sync)(void*);int cooperative;int chain_ssa;} E2Runtime;
+typedef struct {void *user;int (*alloc)(void*,void**,size_t);int (*release)(void*,void*);int (*copy)(void*,void*,const void*,size_t);int (*launch)(void*,const char*,unsigned,unsigned,void**);int (*sync)(void*);int cooperative;int chain_ssa; /* Optional synchronized read of scalar allocation bounds only. */ int (*read_capacity)(void*,E2I*,const E2I*);} E2Runtime;
 typedef struct {E2I B,C,E,K,F,G,P,O;const E2I *counts,*rows,*args,*targets,*mem,*call,*order,*edges,*blocks,*phi;const unsigned char *live;const unsigned *producer;} E2SSA;
 typedef struct {E2I B,C,O,V,K,F,P,R,W;
  E2I *headers,*operands,*abi,*count,*block_offsets,*row_order,*row_offsets;

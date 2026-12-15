@@ -53,7 +53,7 @@ static int prod_prepare(IO*x,const char*path,int win,void*base,E3Grammar g,E4For
  /* Grow the parser window and, if needed, the output row capacity when the GPU reports partition rejection.
   * Semantic errors are not retried or replaced with a different compiler. */
  for(;;){E5Options*o=&i->options;o->rows=rows;o->window=W;o->target=W/2;o->local_rows=8*W+1;o->chart=256*(W+1);o->edges=64*W;o->epochs=(int)(2*W+128);
-  rc=e17ad_front_plan(x->rt,i,pow,prepared);if(rc){fprintf(stderr,"GPU frontend/Plan launch failed (%d) at parser window %lld\n",rc,(long long)W);return rc;}
+  rc=pt_front_plan(x,i,pow,prepared);if(rc){fprintf(stderr,"GPU frontend/Plan launch failed (%d) at parser window %lld\n",rc,(long long)W);return rc;}
   E2I part=0;if(prod_read_scalar(x,&part,prepared->front.partition.status,8))return 1;
   if(part==1)break;
   if(W>=maxW&&rows>=maxRows){fprintf(stderr,"GPU parser rejected the translation unit (window %lld, status %lld)\n",(long long)W,(long long)part);return 1;}
@@ -62,7 +62,11 @@ static int prod_prepare(IO*x,const char*path,int win,void*base,E3Grammar g,E4For
  }
  E2Plan*p=&prepared->plan.plan;E2I q[6]={0},b[3]={0};unsigned status=0;
  if(prod_read_scalar(x,&status,prepared->plan.status,4)||prod_read_scalar(x,q,p->counts,sizeof q))return 1;
- if(status||q[5]!=1||q[0]<1||q[0]>p->K||q[1]<1||q[1]>p->F||q[2]<1||q[2]>p->V||q[3]<1||q[3]>p->E||q[4]<0||q[4]>p->G){fprintf(stderr,"GPU semantic Plan rejected source (status=0x%x)\n",status);prod_trace_plan(x,i,prepared);return 1;}
+ if(status||q[5]!=1||q[0]<1||q[0]>p->K||q[1]<1||q[1]>p->F||q[2]<1||q[2]>p->V||q[3]<1||q[3]>p->E||q[4]<0||q[4]>p->G){fprintf(stderr,"GPU semantic Plan rejected source (status=0x%x)\n",status);
+  if(status&256u){const unsigned*up[]={prepared->front.meta.status,prepared->front.token.status,prepared->front.ast.status,prepared->front.structure.status,prepared->analysis.layout.status,prepared->analysis.sig.status};const char*names[]={"lexical metadata","tokenizer","AST","structure","layout","signature"};for(int j=0;j<6;j++){unsigned v=0;if(up[j]&&!prod_read_scalar(x,&v,up[j],4)&&v)fprintf(stderr,"  upstream %s status=0x%x\n",names[j],v);}}
+  if(status&8u)fprintf(stderr,"  semantic eligibility/call/initializer validation rejected at least one lane\n");
+  if(status&512u)fprintf(stderr,"  CFG block termination validation rejected at least one block\n");
+  prod_trace_plan(x,i,prepared);return 1;}
  if(q[0]>4096||q[1]>4096||q[2]>1000000||q[3]>1000000||q[4]>1000000){fprintf(stderr,"GPU Plan exceeds current backend capacity contract\n");return 1;}
   E2I*dev=upload(x,b,sizeof b);if(!dev)return 1;const E2I*blocks=p->blocks,*vp=p->vp,*edges=p->edges;void*args[]={q,q+1,q+2,q+4,&blocks,&vp,&edges,&dev};
  rc=x->rt->launch(x->rt->user,"ncc_prod_sizing",(unsigned)prod_max(q[0],q[4]),1,args);if(rc||prod_read_scalar(x,b,dev,sizeof b)||b[2]||b[0]<1||b[0]>1000000-q[3]||b[1]<0||b[1]>1000000){fprintf(stderr,"GPU SSA capacity computation failed\n");return 1;}
@@ -70,6 +74,10 @@ static int prod_prepare(IO*x,const char*path,int win,void*base,E3Grammar g,E4For
   * P is a proven upper bound (all incoming edges, including non-phi edges).
   * Keep allocation headroom for subsequent learned lowering. */
  E2I C=b[0]+q[3],O=prod_max(256,4*C),M=prod_max(512,8*C),S=prod_max(256,4*C),TXT=15*M,OBJ=prod_max(65536,2*TXT+128*(q[1]+prepared->front.ast.N+S)+4096);
+ /* COFF has a smaller output-buffer contract than ELF. This caps only
+  * allocation headroom; the device layout still rejects an object that
+  * does not fit. Do not cap the logical object size or emitted bytes. */
+ if(win&&OBJ>32000000){fprintf(stderr,"Win64 object allocation bound: %lld -> 32000000 bytes\n",(long long)OBJ);OBJ=32000000;}
  if(O>1000000||M>2000000||TXT>32000000||OBJ>64000000||q[0]*((3*C+31)/32)>32000000){fprintf(stderr,"automatic lowering capacities exceed current runtime bounds\n");return 1;}
  *c=(E17DCapacity){q[0],q[1],q[2],q[3],prod_max(1,q[4]),b[0],prod_max(1,b[1]),O,S,M,TXT,OBJ,64};
  printf("Automatic GPU Plan: tokens=%lld functions=%lld blocks=%lld values=%lld events=%lld edges=%lld local_cells=%lld phi_capacity=%lld parser_window=%lld\n",T,q[1],q[0],q[2],q[3],q[4],b[0],c->P,W);

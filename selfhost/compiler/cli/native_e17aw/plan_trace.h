@@ -6,9 +6,9 @@ static int pt_copy(void*u,void*d,const void*s,size_t n){PlanTrace*t=u;return t->
 static int pt_sync(void*u){PlanTrace*t=u;return t->base->sync(t->base->user);}
 static size_t pt_size(PlanTrace*t,const void*p){uintptr_t v=(uintptr_t)p;for(size_t i=0;i<t->used;i++){uintptr_t b=(uintptr_t)t->a[i].p;if(v>=b&&v-b<t->a[i].bytes)return t->a[i].bytes-(size_t)(v-b);}return 0;}
 static const struct {const char*name,*sig;int status;} pt_kernels[]={
- {"ncc_e17v_aux","888RRRRRRRRRRRRRRRRRRRRWWWWW",27},
+ {"ncc_e17v_aux","888RRRRRRRRRRRRRRRRRRRRWWWWW88RRRRRR",27},
  {"ncc_e17q_storage_join","88RRRRRRWW",9},
- {"ncc_e17q_designator","8RRW",3},
+ {"ncc_e17q_designator","8RRW88RRRRRRRRRW",3},
  {"ncc_e17q_cast_slot","88RRRRWWWW",9},
  {"ncc_e17q_agg_check","8RRRRRRRRWWW",11},
  {"ncc_e17ae_design_slots","88RRRRRWWWW",10},
@@ -23,6 +23,7 @@ static const struct {const char*name,*sig;int status;} pt_kernels[]={
  {"ncc_e17ad_plan_masks","8RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRWWWWWWWWRR",51},
  {"ncc_e17af_gate","88RRRRRRRRRRRRRRRRW",18},
  {"ncc_e17af_edges","88RRRRWRRW",9},
+ {"ncc_e17b_sig_output","8RRRRRRRRRWW",11},
 };
 static int pt_write(FILE*f,const void*p,size_t n){return fwrite(p,1,n,f)!=n;}
 /* Format: magic, lanes/batch/argcount, then per argument kind, uint64 size,
@@ -42,11 +43,18 @@ static int pt_dump(PlanTrace*t,const char*name,const char*sig,unsigned lanes,uns
 static int pt_launch(void*u,const char*name,unsigned lanes,unsigned batch,void**args){PlanTrace*t=u;size_t i=0;for(;i<LEN(pt_kernels);i++)if(!strcmp(name,pt_kernels[i].name))break;
  if(i==LEN(pt_kernels)||batch!=1)return t->base->launch(t->base->user,name,lanes,batch,args);
  unsigned before=0,after=0;const void*status=NULL;memcpy(&status,args[pt_kernels[i].status],sizeof status);
- if(pt_size(t,status)<sizeof before||e16_cuda_download(t->io->cuda,&before,status,sizeof before)){t->failed=1;return t->base->launch(t->base->user,name,lanes,batch,args);}
+ if(pt_size(t,status)<sizeof before||t->base->sync(t->base->user)||e16_cuda_download(t->io->cuda,&before,status,sizeof before)){t->failed=1;return t->base->launch(t->base->user,name,lanes,batch,args);}
  int rc=t->base->launch(t->base->user,name,lanes,batch,args);if(rc)return rc;
- if(e16_cuda_download(t->io->cuda,&after,status,sizeof after)){t->failed=1;return rc;}
+ if(t->base->sync(t->base->user)||e16_cuda_download(t->io->cuda,&after,status,sizeof after)){t->failed=1;return rc;}
  fprintf(stderr,"Plan trace %s status 0x%x -> 0x%x\n",name,before,after);
- int key=(!strcmp(name,"ncc_e17ad_plan_masks")&&(after&8))||(!strcmp(name,"ncc_e17ae_emit")&&(after&128))||(!strcmp(name,"ncc_e17af_edges")&&(after&512));
+ int key=(!strcmp(name,"ncc_e17ad_plan_masks")&&(after&8))||(!strcmp(name,"ncc_e17ae_emit")&&(after&128))||(!strcmp(name,"ncc_e17af_edges")&&(after&512))||(!strcmp(name,"ncc_e17b_sig_output")&&after);
  if((after&~before)||key)if(pt_dump(t,name,pt_kernels[i].sig,lanes,batch,args))t->failed=1;
  return rc;
+}
+
+static int pt_front_plan(IO*x,const E17Input*i,const E2I*pow,E17ADCompilation*p){
+ const char*dir=getenv("NCC_PLAN_TRACE_DIR");if(!dir||!*dir)return e17ad_front_plan(x->rt,i,pow,p);
+ PlanTrace*t=calloc(1,sizeof *t);if(!t){fprintf(stderr,"Plan trace allocation unavailable; compiling normally\n");return e17ad_front_plan(x->rt,i,pow,p);}
+ t->base=x->rt;t->io=x;t->dir=dir;E2Runtime proxy=*x->rt;proxy.user=t;proxy.alloc=pt_alloc;proxy.release=pt_release;proxy.copy=pt_copy;proxy.launch=pt_launch;proxy.sync=pt_sync;proxy.read_capacity=NULL;
+ int rc=e17ad_front_plan(&proxy,i,pow,p);fprintf(stderr,"Plan trace capture %s\n",t->failed?"incomplete":"complete");free(t);return rc;
 }

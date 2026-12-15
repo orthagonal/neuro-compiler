@@ -181,7 +181,8 @@ static int catalog(IO*x,const unsigned char*src,size_t n,int win,E17BIPreprocess
  for(int j=0;j<x->headers;j++){const char*name=x->header_name[j];size_t z=strlen(name),sz=0;if(!z||z>=NAME)goto done;for(int k=0;k<j;k++)if(!strcmp(name,x->header_name[k]))goto done;memcpy(names+(j+1)*NAME,name,z);data[j+1]=readfile(x->header_path[j],MAX,&sz);if(!data[j+1])goto done;len[j+1]=(E2I)sz;if(sz>stride)stride=sz;if(total>MAX-sz)goto done;total+=sz;}
  /* Allow repeated includes within a bounded flat workspace. Expansion is
   * device-side and fails closed if this conservative bound is exhausted. */
- E2I flat=(E2I)(total+4096);if(flat<2048)flat=2048;if(flat>MAX)goto done;
+ /* Reserve macro expansion bytes in PP_BYTES (currently 1 MiB). */
+ E2I flat=(E2I)total*4+4096;if(flat<2048)flat=2048;if(flat>MAX-65536)flat=MAX-65536;
  raw=calloc((size_t)files,stride);if(!raw)goto done;for(E2I j=0;j<files;j++)memcpy(raw+(size_t)j*stride,data[j],(size_t)len[j]);
  void*d=upload(x,raw,(size_t)files*stride),*l=upload(x,len,(size_t)files*sizeof(E2I)),*nm=upload(x,names,(size_t)files*NAME);if(d&&l&&nm)rc=e17bk_preprocess(x->rt,d,l,nm,files,(E2I)stride,flat,x->source_cap?x->source_cap:512,win,out);
  done:for(int j=1;j<files;j++)free(data[j]);free(raw);return rc;}
@@ -280,6 +281,7 @@ static void explain_rejection(IO *io,const E17AUSource *unit,unsigned status){
 static int profile_phase(IO*x,const char*name,double*start){if(!x->profile)return 0;int rc=x->rt->sync(x->rt->user);double now=wall_seconds();printf("profile phase=%s seconds=%.6f\n",name,now-*start);*start=now;return rc;}
 static void profile_stats(IO*x){if(!x->profile||!x->cuda)return;E16Stats s;if(!e16_cuda_stats(x->cuda,&s,1))printf("profile counters launches=%llu allocations=%llu allocated_bytes=%llu releases=%llu syncs=%llu lookup_probes=%llu cache_misses=%llu h2d_calls=%llu h2d_bytes=%llu d2h_calls=%llu d2h_bytes=%llu d2d_calls=%llu d2d_bytes=%llu driver_allocations=%llu driver_releases=%llu pool_hits=%llu pool_cached_bytes=%llu graph_captures=%llu graph_replays=%llu graph_kernel_replays=%llu\n",s.launches,s.allocations,s.allocated_bytes,s.releases,s.syncs,s.lookup_probes,s.cache_misses,s.h2d_calls,s.h2d_bytes,s.d2h_calls,s.d2h_bytes,s.d2d_calls,s.d2d_bytes,s.driver_allocations,s.driver_releases,s.pool_hits,s.pool_cached_bytes,s.graph_captures,s.graph_replays,s.graph_kernel_replays);}
 int e17ca_lower_source(const E2Runtime*,const E17AUSource*,const E6Assets*,const E15Assets*,const E17AWJob*,E2Compilation*,const E17BBSchedule*);
+#include "plan_trace.h"
 #include "legacy/e17_history/native_production/driver.inc"
 static int compile(IO*x,int count,char**args,int packed,long tiles,int win,int sched,int defuse,int apply,const char*pe_entry,const char*pe_out){
  if(count<1||count>8||(x->batch_lanes&&count>x->batch_lanes)||count+x->links>8||(!pe_entry&&(x->links||x->imports))||(!win&&x->imports))return 1;int rc=1,rejected=0;E17BBSchedule schedules[8]={{0}};E17AVBatch*batch=NULL;E17AWObjects*objects=NULL;E2Compilation windows[8]={{0}};E2Object image={0};E17BIPreprocess pp[8]={{0}};
@@ -437,7 +439,6 @@ static int persistent_compile(IO*x,const char*override,int win,long tiles,const 
 }
 /* Explicit analysis-only qualification; inspect device status after the
  * entire Plan pass. Never used by production compilation. */
-#include "plan_trace.h"
 static int plan_only(IO*x,const char*override,const char*path){
  int rc=1;size_t n=0;unsigned char*src=NULL,*zero=NULL;E17ADCompilation c={0};
  if(x->raw||x->links||x->imports||!x->large||!x->token_cap||!x->parser_window||!x->cst_cap)return 2;
@@ -454,7 +455,7 @@ static int plan_only(IO*x,const char*override,const char*path){
  E17Input i={1,N,T,ASSET_K,ASSET_Q,ASSET_L,dl,TAB(lex),TAB(meta),TAB(prec),ds,di,0,g,f,o};
  #undef TAB
  const char*trace_dir=getenv("NCC_PLAN_TRACE_DIR");PlanTrace*trace=NULL;E2Runtime proxy;const E2Runtime*pr=x->rt;
- if(trace_dir&&*trace_dir){trace=calloc(1,sizeof *trace);if(!trace){rc=1;goto done;}trace->base=x->rt;trace->io=x;trace->dir=trace_dir;proxy=*x->rt;proxy.user=trace;proxy.alloc=pt_alloc;proxy.release=pt_release;proxy.copy=pt_copy;proxy.launch=pt_launch;proxy.sync=pt_sync;pr=&proxy;}
+ if(trace_dir&&*trace_dir){trace=calloc(1,sizeof *trace);if(!trace){rc=1;goto done;}trace->base=x->rt;trace->io=x;trace->dir=trace_dir;proxy=*x->rt;proxy.user=trace;proxy.alloc=pt_alloc;proxy.release=pt_release;proxy.copy=pt_copy;proxy.launch=pt_launch;proxy.sync=pt_sync;proxy.read_capacity=NULL;pr=&proxy;}
  rc=e17ad_front_plan(pr,&i,pow,&c);if(trace){fprintf(stderr,"Plan trace capture %s\n",trace->failed?"incomplete":"complete");free(trace);}if(rc){fprintf(stderr,"Plan diagnostic launch failed %d\n",rc);goto done;}
  E2I partition=0,counts[6]={0},ct[3]={0};unsigned words[9]={0};
  const E2I *cp[]={c.front.lex.count,c.front.partition.count,c.front.ast.count};

@@ -11,15 +11,25 @@
 #include "compiler/middleend/native_e17bb/runtime.h"
 #include "compiler/middleend/native_e17ar/adapters.h"
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 static int diagnostic_stage(const E2Runtime *rt,const char *name){const char *v=getenv("NCC_DIAGNOSTIC_STAGES");if(!v||strcmp(v,"1"))return 0;fprintf(stderr,"stage: %s begin\n",name);fflush(stderr);int rc=rt->sync(rt->user);fprintf(stderr,"stage: %s prior work synchronized rc=%d\n",name,rc);fflush(stderr);return rc;}
 typedef E2I I;typedef unsigned U;
+/* Physical rows have already been counted by device recipes and exclusive
+ * scans. Read ONLY their two scalar allocation totals. The GPU still owns
+ * validity, placement, register homes, edge moves and all instructions. */
+static int physical_capacity(const E2Runtime*rt,I bound,const I*body_end,const I*edge_end,I*out){
+ I b=0,e=0;int rc=rt->read_capacity(rt->user,&b,body_end);if(rc)return rc;
+ rc=rt->read_capacity(rt->user,&e,edge_end);if(rc)return rc;
+ if(bound<1||b<0||e<0||b>bound||e>bound-b)return 1;
+ *out=b+e?b+e:1;return 0;
+}
 #define PTR(T,n) ((T*)reserve(rt,r,(size_t)(n),sizeof(T)))
-static void *reserve(const E2Runtime *rt,E2Result *r,size_t n,size_t s){void *p=0;if(r->error)return 0;if(!n)n=1;if(n>SIZE_MAX/s||r->allocation_count>=128||n*s>SIZE_MAX-r->allocated){r->error=1;return 0;}int rc=rt->alloc(rt->user,&p,n*s);if(rc||!p){r->error=rc?rc:1;return 0;}r->allocated+=n*s;r->allocations[r->allocation_count++]=p;return p;}
-static void launch(const E2Runtime *rt,E2Result *r,const char *name,I n,I b,void **a){if(r->error||!n)return;if(n<0||n>INT_MAX||b<1||b>65535){r->error=1;return;}r->error=rt->launch(rt->user,name,(unsigned)n,(unsigned)b,a);r->launches++;}
+static void *reserve(const E2Runtime *rt,E2Result *r,size_t n,size_t s){void *p=0;if(r->error)return 0;if(!n)n=1;if(n>SIZE_MAX/s||r->allocation_count>=128||n*s>SIZE_MAX-r->allocated){r->error=1;return 0;}int rc=rt->alloc(rt->user,&p,n*s);if(rc||!p){fprintf(stderr,"backend allocation failed: bytes=%zu retained=%zu rc=%d\n",n*s,r->allocated,rc);r->error=rc?rc:1;return 0;}r->allocated+=n*s;r->allocations[r->allocation_count++]=p;return p;}
+static void launch(const E2Runtime *rt,E2Result *r,const char *name,I n,I b,void **a){if(r->error||!n)return;if(n<0||n>INT_MAX||b<1||b>65535){r->error=1;return;}r->error=rt->launch(rt->user,name,(unsigned)n,(unsigned)b,a);r->launches++;if(r->error)fprintf(stderr,"backend kernel launch failed: %s lanes=%lld batch=%lld rc=%d\n",name,n,b,r->error);}
 /* Arguments are scalar capacity metadata and opaque device addresses only. */
 #define RUN(name,n,b,...) do {void *aa[]={__VA_ARGS__};launch(rt,r,#name,n,b,aa);} while(0)
 static void copy(const E2Runtime *rt,E2Result *r,void *d,const void *s,size_t n){if(!r->error&&n)r->error=rt->copy(rt->user,d,s,n);}
@@ -38,12 +48,25 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
  r->B=B;r->C=C;r->O=O;r->K=K;r->F=F;r->P=P;r->V=V;r->W=W;r->R=R;
  const I *counts=s->counts,*rows=s->rows,*args=s->args,*targets=s->targets,*mem=s->mem,*call=s->call,*order=s->order,*edges=s->edges,*blocks=s->blocks,*phi=s->phi;const unsigned char *live=s->live;const U *producer=s->producer;
  I *rank=PTR(I,B*C),*keys=PTR(I,B*L),*length=PTR(I,B*C),*param=PTR(I,B*F*32),*sorted=PTR(I,B*L),*perm=PTR(I,B*L),*tmp=PTR(I,B*L),*ptmp=PTR(I,B*L),*gather=PTR(I,B*L),*scanout=PTR(I,B*L),*scanbuf=PTR(I,B*L);
- I *headers=r->headers=PTR(I,B*O*16),*operands=r->operands=PTR(I,B*O*14),*abi=r->abi=PTR(I,B*C*32),*total=r->count=PTR(I,B),*blockoff=r->block_offsets=PTR(I,B*(K+1)),*roworder=r->row_order=PTR(I,B*C),*rowoff=r->row_offsets=PTR(I,B*(C+1));U *ms=r->mir_status=PTR(U,B),*errors=PTR(U,B);
+ I *headers=NULL,*operands=NULL,*abi=r->abi=PTR(I,B*C*32),*total=r->count=PTR(I,B),*blockoff=r->block_offsets=PTR(I,B*(K+1)),*roworder=r->row_order=PTR(I,B*C),*rowoff=r->row_offsets=PTR(I,B*(C+1));U *ms=r->mir_status=PTR(U,B),*errors=PTR(U,B);
  fill_u(rt,r,B,1,0,ms);fill_u(rt,r,B,1,0,errors);fill(rt,r,B,C,-1,rank);fill(rt,r,B,F*32,0,param);fill(rt,r,B,C*32,-1,abi);
  RUN(ncc_e2_mir_rank_events,E,B,&C,&E,&counts,&order,&producer,&rank,&ms);
  RUN(ncc_e2_mir_plan_rows,C,B,&C,&E,&K,&F,&counts,&rows,&args,&live,&targets,&call,&rank,&producer,&keys,&length,&param,&ms);
  sort(rt,r,B,C,keys,sorted,perm,tmp,ptmp);copy(rt,r,roworder,perm,(size_t)B*C*8);
  RUN(ncc_e2_gather,C,B,&C,&length,&perm,&gather);exclusive(rt,r,B,C,gather,rowoff,scanout,scanbuf);
+ /* Exact initial MIR row count is already produced by the device scan.
+  * Use only scalar capacity metadata. Keep the original allocation contract
+  * for small, batched and non-Win64 paths. Never truncate a learned pass. */
+ E2SSA sized=*s;
+ if(win64&&B==1&&O>65535&&rt->read_capacity&&!r->error){
+  I actual=0,upper=O;int rc=rt->read_capacity(rt->user,&actual,rowoff+C);
+  if(rc||actual<0||actual>upper){fprintf(stderr,"initial MIR capacity rejected rc=%d actual=%lld upper=%lld\n",rc,actual,upper);r->error=rc?rc:1;}
+  else{O=actual?actual:1;sized.O=O;s=&sized;r->O=O;
+   if(getenv("NCC_DIAGNOSTIC_STAGES"))fprintf(stderr,"initial MIR capacity: %lld -> %lld rows\n",upper,O);
+  }
+ }
+ if(!r->error&&schedule&&O>65535/B){fprintf(stderr,"R11 MIR candidate capacity exceeds current launch limit: O=%lld B=%lld\n",O,B);r->error=1;}
+ headers=r->headers=PTR(I,B*O*16);operands=r->operands=PTR(I,B*O*14);
  RUN(ncc_e2_block_offsets,K+1,B,&C,&K,&sorted,&rowoff,&blockoff);
  RUN(ncc_e2_mir_expand_rows,C,B,&C,&E,&F,&O,&counts,&rows,&args,&live,&targets,&mem,&call,&perm,&rowoff,&param,&producer,&headers,&operands,&abi,&ms,&errors);
  RUN(ncc_e2_mir_finalize,B,1,&B,&C,&O,&rowoff,&producer,&ms,&errors,&total);
@@ -100,16 +123,28 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
  RUN(ncc_e2_ra_valid,B,1,&B,&producer,&ms,&status,&valid);
  /* Count / scan / write physical MIR. All phi snapshots and commits are
   * ordered by the original edge/task keys. No CPU access to selected homes. */
- I GG=G?G:1,T=2*P+GG,H=8*O+104*C+4*P+GG; r->Gphys=GG;r->H=H;
- if(B*H>8947848||B*T>32000000){r->error=1;}
+ I GG=G?G:1,T=2*P+GG,H=8*O+104*C+4*P+GG; r->Gphys=GG;
+ /* Keep the existing capacity contract for other runtime adapters and batched
+  * paths. Win64 production uses one translation unit and exact scalar bounds. */
+ int compact_physical=win64&&B==1&&rt->read_capacity!=NULL;
+ if((!compact_physical&&B*H>8947848)||B*T>32000000){r->error=1;}
  I *edge_routes=r->edge_routes=PTR(I,B*GG*2),*edgekeys=PTR(I,B*GG),*sortededges=PTR(I,B*GG),*edgeperm=PTR(I,B*GG),*edge_active=r->edge_active=PTR(I,B*GG),*edgeoff=PTR(I,B*(GG+1));
  I LL=T>GG?T:GG;if(O>LL)LL=O;I *rwtmp=PTR(I,B*LL),*rwptmp=PTR(I,B*LL),*rwscan=PTR(I,B*LL),*rwscanbuf=PTR(I,B*LL),*rwlen=PTR(I,B*T),*taskkeys=PTR(I,B*T),*sortedtasks=PTR(I,B*T),*taskperm=PTR(I,B*T),*taskoff=PTR(I,B*(T+1)),*bodylen=PTR(I,B*O),*bodyoff=PTR(I,B*(O+1));
- I *ph=r->phys_headers=PTR(I,B*H*16),*pa=r->phys_operands=PTR(I,B*H*14),*pn=r->phys_count=PTR(I,B),*pb=r->phys_blocks=PTR(I,B*(K+GG+1)),*pf=r->phys_functions=PTR(I,B*(K+GG));unsigned char *pv=r->phys_valid=PTR(unsigned char,B),*active=r->active_blocks=PTR(unsigned char,B*(K+GG));I *bscratch=PTR(I,B*O*30),*escratch=PTR(I,B*T*16),*estate=PTR(I,B*T);
+ I *ph=PTR(I,compact_physical?16:B*H*16),*pa=PTR(I,compact_physical?14:B*H*14),*pn=r->phys_count=PTR(I,B),*pb=r->phys_blocks=PTR(I,B*(K+GG+1)),*pf=r->phys_functions=PTR(I,B*(K+GG));unsigned char *pv=r->phys_valid=PTR(unsigned char,B),*active=r->active_blocks=PTR(unsigned char,B*(K+GG));I *bscratch=PTR(I,B*O*30),*escratch=PTR(I,B*T*16),*estate=PTR(I,B*T);
  fill(rt,r,B,GG*2,-1,edge_routes);if(G)copy(rt,r,edge_routes,edges,(size_t)B*G*2*8);fill(rt,r,B,GG,0,edge_active);fill_u(rt,r,B,1,0,errors);
  RUN(ncc_e2_rw_edge_keys,GG,B,&GG,&K,&rcount,&edge_routes,&valid,&edgekeys);sort(rt,r,B,GG,edgekeys,sortededges,edgeperm,rwtmp,rwptmp);
  RUN(ncc_e2_rw_edge_plan,T,B,&C,&V,&K,&GG,&P,&T,&phi,&rows,&rcount,&mask,&home,&sortededges,&edgeperm,&valid,&taskkeys,&rwlen,&edge_active,&errors);RUN(ncc_e2_rw_edge_jumps,GG,B,&GG,&P,&T,&edge_active,&taskkeys,&rwlen);
  sort(rt,r,B,T,taskkeys,sortedtasks,taskperm,rwtmp,rwptmp);RUN(ncc_e2_gather,T,B,&T,&rwlen,&taskperm,&rwtmp);exclusive(rt,r,B,T,rwtmp,taskoff,rwscan,rwscanbuf);RUN(ncc_e2_edge_offsets,GG+1,B,&GG,&P,&T,&sortedtasks,&taskoff,&edgeoff);
- for(int emit=0;emit<2;emit++){RUN(ncc_e2_rw_body_pass,O,B,&C,&O,&V,&K,&GG,&R,&H,&total,&headers,&operands,&home,&bank,&width,&record,&rows,&args,&abi,&sortededges,&edgeperm,&edgeoff,&valid,&bodyoff,&bodylen,&ph,&pa,&errors,&emit,&bscratch);if(!emit)exclusive(rt,r,B,O,bodylen,bodyoff,rwscan,rwscanbuf);}
+ for(int emit=0;emit<2;emit++){
+  if(emit&&compact_physical&&!r->error){
+   I bound=H;int rc=physical_capacity(rt,bound,bodyoff+O,taskoff+T,&H);
+   if(rc||H>8947848){fprintf(stderr,"physical MIR allocation bounds rejected rc=%d rows=%lld bound=%lld\n",rc,H,bound);r->error=rc?rc:1;}
+   else {ph=PTR(I,H*16);pa=PTR(I,H*14);if(!r->error&&getenv("NCC_DIAGNOSTIC_STAGES"))fprintf(stderr,"physical MIR capacity: %lld -> %lld rows\n",bound,H);}
+  }
+  RUN(ncc_e2_rw_body_pass,O,B,&C,&O,&V,&K,&GG,&R,&H,&total,&headers,&operands,&home,&bank,&width,&record,&rows,&args,&abi,&sortededges,&edgeperm,&edgeoff,&valid,&bodyoff,&bodylen,&ph,&pa,&errors,&emit,&bscratch);
+  if(!emit)exclusive(rt,r,B,O,bodylen,bodyoff,rwscan,rwscanbuf);
+ }
+ r->H=H;r->phys_headers=ph;r->phys_operands=pa;
  RUN(ncc_e2_rw_edge_emit,T,B,&C,&V,&K,&GG,&P,&R,&T,&O,&H,&taskperm,&taskoff,&bodyoff,&phi,&rows,&edge_routes,&blocks,&home,&bank,&width,&record,&sortedtasks,&valid,&ph,&pa,&errors,&escratch,&estate);
  RUN(ncc_e2_rw_finish,(K>GG?K:GG)+1,B,&B,&O,&H,&K,&GG,&T,&bodyoff,&taskoff,&blockoff,&edgeoff,&edge_routes,&blocks,&valid,&errors,&pn,&pv,&pb,&pf,&status);RUN(ncc_e2_active_blocks,K+GG,B,&K,&GG,&rcount,&edge_active,&active);
  if(asset&&asset->recovery&&asset->recovery->g2_ranker&&!r->error)r->error=e17bo_g2c(rt,s,r,asset->recovery->g2_ranker);
@@ -319,15 +354,15 @@ int e15_compile_plan_packed(const E2Runtime*rt,const E2Runtime*region,const E2Ru
 /* Win64 scalar route retains the original E6 and E15 neural passes. The
  * Win64 regional splicing is opt-in and restricted to certified register-only regions. */
 static int ba_lower_ready(const E2Runtime*rt,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E2Compilation*c,const E17BBSchedule*schedule,E11Candidates*cand,E12Inline*work,int tile,I tiles,const E17APPacket*original){
- int rc=0;BAUnwind uw={0};E10Splice compact={0};
+ const char*stage="R13";int rc=0;BAUnwind uw={0};E10Splice compact={0};
  if(a->recovery&&a->recovery->r13){rc=e17bw_r13_report(rt,&c->final,a->recovery->r13,a->recovery->r13_used);if(rc)goto fail;}
- if(cfg){rc=e15_cfg_run(rt,&c->final,cfg,history);if(rc)goto fail;}
- if(a->recovery){rc=e17bo_g2a(rt,&c->final);if(rc)goto fail;}
- E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;
+ stage="CFG";if((rc=diagnostic_stage(rt,stage)))goto fail;if(cfg){rc=e15_cfg_run(rt,&c->final,cfg,history);if(rc)goto fail;}
+ stage="G2";if((rc=diagnostic_stage(rt,stage)))goto fail;if(a->recovery){rc=e17bo_g2a(rt,&c->final);if(rc)goto fail;}
+ stage="SSA rewrite";if((rc=diagnostic_stage(rt,stage)))goto fail;E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;
  rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
- if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){rc=e17bp_live(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);if(rc)goto fail;}
+ stage="K5 live";if((rc=diagnostic_stage(rt,stage)))goto fail;if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){rc=e17bp_live(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);if(rc)goto fail;}
 
- E17BBSchedule guarded={0};
+ stage="regional candidate preparation";if((rc=diagnostic_stage(rt,stage)))goto fail;E17BBSchedule guarded={0};
  /* Large fixed/whole-region transaction bundles use a different MIR contract;
   * abstain until their overlap proof is recovered. Small scalar candidates
   * protect all SSA identities against def-use and address rewrites. */
@@ -335,19 +370,22 @@ static int ba_lower_ready(const E2Runtime*rt,const E2SymbolInput*in,I n,I m,I te
   rc=e11_discover(rt,s,cand);if(!rc)rc=e12_prepare_tiles_target(rt,rt,rt,3*s->C,cand,tile,tiles,work,a->recovery->k5,1);if(rc)goto fail;
   E2Result*r=&c->final.storage;I C=s->C,Q=3*C,cap=cand->C,*guard=PTR(I,C);fill(rt,r,1,C,0,guard);RUN(ncc_bn_protect,Q,1,&C,&Q,&cap,&cand->reason,&cand->count,&cand->ids,&work->length,&guard);if(r->error){rc=r->error;goto fail;}guarded=*schedule;guarded.region_guard=guard;guarded.identity_guard=1;schedule=&guarded;
  }else{cand=NULL;work=NULL;}
- rc=e6_run_internal(rt,s,8,&c->allocated,a,1,schedule,original);if(rc)goto fail;c->completed=2;
- rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;
+ stage="ISEL/register allocation";if((rc=diagnostic_stage(rt,stage)))goto fail;rc=e6_run_internal(rt,s,8,&c->allocated,a,1,schedule,original);if(rc)goto fail;c->completed=2;
+ /* The exact physical capacity is also the bound for subsequent symbol and
+  * machine scans. G2 can only remove rows; it cannot grow this allocation. */
+ if(s->B==1&&rt->read_capacity)n=c->allocated.H;
+ stage="symbols";if((rc=diagnostic_stage(rt,stage)))goto fail;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;
  E2MachineSymbols sym={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};
- rc=machine_run_mode(rt,s,&c->allocated,&sym,n,m,text,16,&c->machine,&uw,a,NULL,cand,work);if(rc)goto fail;c->completed=4;
+ stage="machine emission/unwind";if((rc=diagnostic_stage(rt,stage)))goto fail;rc=machine_run_mode(rt,s,&c->allocated,&sym,n,m,text,16,&c->machine,&uw,a,NULL,cand,work);if(rc)goto fail;c->completed=4;
  E2Machine*ma=&c->machine;E2Symbols*sy=&c->symbols;E2Result*r=&ma->storage;
- if(a->recovery){rc=e10_whole_win64_k5(rt,s,ma,uw.bytes,uw.stride,&compact,a->recovery->k5);if(rc)goto fail;if(a->recovery->whole_used){rc=rt->copy(rt->user,a->recovery->whole_used,compact.used,(size_t)s->F*4);if(rc)goto fail;}ma=&compact.machine;}I B=s->B,F=s->F,S=sy->S,L=sy->L,N=sy->N,G=sy->G,R=sy->NR,M=ma->M,D=sy->D;
- I *ts=PTR(I,B),*ds=PTR(I,B),*nf=PTR(I,B),*nt=PTR(I,B),*nd=PTR(I,B),*len=PTR(I,B*S),*dr=PTR(I,B*R*2);U*st=PTR(U,B);unsigned char*v=PTR(unsigned char,B);
+ stage="whole-region rewrite";if((rc=diagnostic_stage(rt,stage)))goto fail;if(a->recovery){rc=e10_whole_win64_k5(rt,s,ma,uw.bytes,uw.stride,&compact,a->recovery->k5);if(rc)goto fail;if(a->recovery->whole_used){rc=rt->copy(rt->user,a->recovery->whole_used,compact.used,(size_t)s->F*4);if(rc)goto fail;}ma=&compact.machine;}I B=s->B,F=s->F,S=sy->S,L=sy->L,N=sy->N,G=sy->G,R=sy->NR,M=ma->M,D=sy->D;
+ stage="COFF view";if((rc=diagnostic_stage(rt,stage)))goto fail;I *ts=PTR(I,B),*ds=PTR(I,B),*nf=PTR(I,B),*nt=PTR(I,B),*nd=PTR(I,B),*len=PTR(I,B*S),*dr=PTR(I,B*R*2);U*st=PTR(U,B);unsigned char*v=PTR(unsigned char,B);
  const I*datarel=in->datarel;const U*producer=s->producer;
  RUN(ncc_ba_coff_view,S>R?S:R,B,&F,&S,&L,&N,&G,&R,&M,&D,&sy->counts,&ma->fn_offsets,&sy->stringprefix,&ma->rel_prefix,&sy->head,&sy->names,&sy->map,&datarel,&producer,&c->allocated.mir_status,&c->allocated.ra_status,&ma->status,&sy->status,&ma->valid,&sy->valid,&uw.valid,&ts,&ds,&nf,&nt,&nd,&len,&dr,&st,&v);
  if(r->error){rc=r->error;goto fail;}
  E17AXInput x={B,F,S,L,M,R,ma->TEXT,D,ts,ds,sy->alignment,nf,ma->fn_offsets,ma->fn_size,len,sy->meta,sy->head,sy->map,ma->relocations,dr,nt,nd,ma->text,sy->data,uw.bytes,sy->names,v,st,uw.stride};
- rc=e17ax_coff_run(rt,&x,obj,&c->object);if(compact.n){int e=e10_splice_release(rt,&compact);if(!rc)rc=e;}if(rc)goto fail;c->completed=5;return 0;
- fail:if(compact.n)e10_splice_release(rt,&compact);e2_compile_release(rt,c);return rc;
+ stage="COFF writer";if((rc=diagnostic_stage(rt,stage)))goto fail;rc=e17ax_coff_run(rt,&x,obj,&c->object);if(compact.n){int e=e10_splice_release(rt,&compact);if(!rc)rc=e;}if(rc)goto fail;c->completed=5;return 0;
+ fail:fprintf(stderr,"Win64 backend failed at %s (rc=%d)\n",stage,rc);if(compact.n)e10_splice_release(rt,&compact);e2_compile_release(rt,c);return rc;
 }
 
 /* Borrowed finalized SSA -> independent backend result. All tensors read by
