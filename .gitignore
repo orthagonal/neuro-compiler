@@ -7,3 +7,5 @@ cmake-build*/
 *.lib
 *.exp
 *.dll
+/build_cuda
+/build_migrated

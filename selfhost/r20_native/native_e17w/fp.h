@@ -1,9 +1,0 @@
-#ifndef NCC_E17W_FP_H
-#define NCC_E17W_FP_H
-#include "../native_e4/types.h"
-#include "../native_e17b/layout.h"
-typedef struct {E2Result storage;E2I *types,*refs,*table,*qualifiers,*variadic,*keys,*count,*complete;} E17WFP;
-int e17w_fp(const E2Runtime*,const E3StructureInput*,const E3Structure*,const E4Types*,E17WFP*);
-int e17w_fp_release(const E2Runtime*,E17WFP*);
-int e17w_designators(const E2Runtime*,const E3StructureInput*,const E17WFP*,const E17BSignatures*,E2Result*,E2I**);
-#endif

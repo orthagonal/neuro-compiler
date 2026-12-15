@@ -1,0 +1,3 @@
+static const char*const bd_modules[]={"assets/ptx_cubin/native_e17bc/ptx/kernels.ptx","assets/ptx_cubin/native_e17bd/ptx/kernels.ptx","assets/ptx_cubin/native_e17bf/ptx/guard.ptx"};
+static const char*const bd_sha[]={"27aab78dbc48dbcf740c6f01da464a27d396420f245011430f6917d9a74e8d4c","808e4dab8355ff3619a6d327f3413b0148e0c5ef00a5b70c288c7653c3f43d0c","8e4b3e287f7dd59acb731baf22bcfa7606f8b94c4b94c3700ea0a88428d74771"};
+static const char*const bd_entries[]={"ncc_bc_normalize","ncc_bc_clear","ncc_bc_options","ncc_bc_extra","ncc_bc_bind","ncc_bd_defs","ncc_bd_prepare","ncc_bd_clear","ncc_bd_choose","ncc_bd_compact","ncc_bd_commit","ncc_bd_finish","ncc_bf_region_guard","ncc_bf_defuse_guard"};

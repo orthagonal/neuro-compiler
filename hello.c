@@ -1,1 +1,5 @@
-int main(void) { return 17; }
+#include <stdio.h>
+int main(void) {
+  printf("Hello, World!\n");
+  return 17;
+}

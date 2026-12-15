@@ -2,7 +2,11 @@
 
 Exported from the local source tree, not reconstructed from old overlays.
 
-- `selfhost/r20_native/native_*`: C17 runtime and kernel sources, GPU PTX/cubins, runtime inference weights and learned lookup tables.
+- `selfhost/compiler`: canonical C17 frontend, middleend, optimizer, backend and CLI sources.
+- `selfhost/runtime`: host/GPU runtime support.
+- `selfhost/assets`: PTX/cubins, frozen weights, learned transformation banks and manifests.
+- `selfhost/legacy/e17_history`: historical modules retained during migration.
+- `selfhost/path-mapping.json`: machine-readable old-to-new path mapping with sizes and SHA-256 values.
 - `selfhost/`: shared compiler schemas and IDs.
 - `build.ps1`: Windows x64 Developer PowerShell build and integrity / GPU queue checks.
 - `EXPORT_MANIFEST.json`: SHA-256 and sizes of copied files; records any export-only manifest cleanup.
@@ -21,11 +25,11 @@ If necessary specify `-CudaRoot 'C:\Program Files\NVIDIA GPU Computing Toolkit\C
 
 ## Use
 
-Run from the asset directory (the current compiler resolves modules relative to its working directory):
+Run from `selfhost` (the compiler resolves runtime assets relative to this directory):
 
 ```powershell
-Set-Location .\selfhost\r20_native
-$cc = '..\..\build\neurocc.exe'
+Set-Location .\selfhost
+$cc = '..\build\neurocc.exe'
 & $cc --help
 & $cc --recover-k5-live -c C:\path\input.i -o C:\path\output.obj
 ```

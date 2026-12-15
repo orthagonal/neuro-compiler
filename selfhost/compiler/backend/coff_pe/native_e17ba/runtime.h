@@ -1,0 +1,10 @@
+#ifndef NCC_E17BA_RUNTIME_H
+#define NCC_E17BA_RUNTIME_H
+#include "compiler/cli/native_e17aw/backend.h"
+#include "compiler/middleend/native_e17bb/runtime.h"
+/* Restricted original common LP64/LLP64 scalar source target. The result
+ * owns ordinary E2Compilation buffers, but its object is AMD64 COFF. */
+int e17ba_lower_source(const E2Runtime*,const E17AUSource*,const E6Assets*,const E15Assets*,E2I*history,E2Compilation*);
+int e17bb_lower_source(const E2Runtime*,const E17AUSource*,const E6Assets*,const E15Assets*,E2I*,E2Compilation*,const E17BBSchedule*);
+int e17bb_lower_elf(const E2Runtime*,const E17AUSource*,const E6Assets*,const E15Assets*,const E17AWJob*,E2Compilation*,const E17BBSchedule*);
+#endif
