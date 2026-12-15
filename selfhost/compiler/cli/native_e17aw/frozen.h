@@ -1062,7 +1062,7 @@ static const AkFile ak_files[]={
     {"assets/ptx_cubin/native_e17bo/ptx/phi.ptx","5838d85e6b4464f571f6c21dc74d88064d4cd9a1d71a66a958d8e2b16d54b2d7"},
     {"assets/ptx_cubin/native_e17bo/ptx/copies.ptx","440d145e51f3d4ce9eee516d3a0c5073ef530148b52f72821b4754992821f26d"},
 
-    {"assets/ptx_cubin/native_e10/ptx/bridge.ptx","f253789c68c076db867a2cb30a774a9bb52b947b755cfdf5324b94dd499c6553"},
+    {"assets/ptx_cubin/native_e10/ptx/bridge.ptx","4317ed840ee62187389829160303bb549690a4375eb6b2d65502f8214e484ea0"},
     {"assets/ptx_cubin/native_e10/ptx/splice.ptx","58460ebcd429afae0cf67f6c2d5c3031b7803d3e052c47c1662400a9f4bcad24"},
     {"assets/ptx_cubin/native_e11/ptx/region.ptx","609e79741ebd25c8ab4ce378c19688d614c92c681e1b366908199a91e75830a3"},
     {"assets/ptx_cubin/native_e12/ptx/inline.ptx","cc2ec7e58561f4d295ab8be19f55b5e7b7e0e3e606374153507bd4de674cc73d"},

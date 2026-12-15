@@ -1,0 +1,8 @@
+test_capture (test_extractor.Test.test_capture) ... ok
+test_equivalence_and_negative (test_extractor.Test.test_equivalence_and_negative) ... ok
+test_unsupported (test_extractor.Test.test_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.872s
+
+OK

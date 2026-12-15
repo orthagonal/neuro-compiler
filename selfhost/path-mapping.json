@@ -120,8 +120,8 @@
       "old_path": "selfhost/r20_native/native_e10/ptx/ptx/bridge.ptx",
       "new_path": "selfhost/assets/ptx_cubin/native_e10/ptx/bridge.ptx",
       "kind": "asset",
-      "size": 29932,
-      "sha256": "f253789c68c076db867a2cb30a774a9bb52b947b755cfdf5324b94dd499c6553"
+      "size": 32374,
+      "sha256": "4317ed840ee62187389829160303bb549690a4375eb6b2d65502f8214e484ea0"
     },
     {
       "old_path": "selfhost/r20_native/native_e10/ptx/ptx/splice.ptx",
@@ -2907,7 +2907,7 @@
       "new_path": "selfhost/compiler/cli/native_e17aw/frozen.h",
       "kind": "production",
       "size": 58921,
-      "sha256": "f734c7f8bc7a2d46bd625c037eab0f450e152382edee1930870cfadb14b1bdff"
+      "sha256": "1ebf960bf2599e56fed7f7be1bded9532745865958c155755e01fb8bdd5d23ba"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/gate.c",
@@ -2927,8 +2927,8 @@
       "old_path": "selfhost/r20_native/native_e17aw/preview.c",
       "new_path": "selfhost/compiler/cli/native_e17aw/preview.c",
       "kind": "production",
-      "size": 64810,
-      "sha256": "15bea56b0e035ee3b80c1d8ea432d79881d4ec41193cc8614fcd1ecc0d15372d"
+      "size": 67714,
+      "sha256": "13e9fe14ba91ce6c8a4d70b493297acff99530fc422be9ee46398fd4902f4217"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/ssa_trace.h",
@@ -2997,8 +2997,8 @@
       "old_path": "selfhost/r20_native/native_e10/bridge.c",
       "new_path": "selfhost/compiler/middleend/native_e10/bridge.c",
       "kind": "production",
-      "size": 4978,
-      "sha256": "0695a268c8a2af99283bad80d8fc0904bd269b24d931f77e211919e7fcc4c274"
+      "size": 5657,
+      "sha256": "e2c4263c8734f1440a4fda7415e9f2dfa7d00bb11fcd1a558a8240761810ad7e"
     },
     {
       "old_path": "selfhost/r20_native/native_e10/runtime.h",

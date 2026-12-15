@@ -1,5 +1,5 @@
 #include "legacy/e17_history/native_e2/device.h"
-#include "../../b3/ops.h"
+#include "b3/ops.h"
 /* Original E10 projection, extended only to bit-preserving integer casts and
  * forward, unconditional straight-line CFGs. No new learned transformations. */
 void ncc_e10_clear(I n,unsigned char*out){I j=lane_id();if(j<n)out[j]=0;}
@@ -7,6 +7,18 @@ static int ncc_dev_e10_width(I ty){return ty==6||ty==7?32:ty==8||ty==9?64:0;}
 static int ncc_dev_e10_arity(I op){if(op==OP_arg||op==OP_const||op==OP_br)return 0;if(op==OP_neg||op==OP_not||op==OP_ret||op==OP_cast)return 1;if(op==OP_add||op==OP_sub||op==OP_mul||op==OP_and||op==OP_or||op==OP_xor||op==OP_shl||op==OP_lshr)return 2;return -1;}
 static int ncc_dev_e10_take(const I*r,const unsigned char*live,I j){return r[7*j]==OP_arg||(live[j]&&r[7*j]!=OP_mem_start);}
 static I ncc_dev_e10_constant(const I*r,const I*a,I j,int w){if(j<0||ncc_dev_e10_width(r[7*j+1])!=w)return -1;if(r[7*j]==OP_const)return j;if(r[7*j]==OP_cast){I x=a[32*j];if(x>=0&&x<j&&r[7*x]==OP_const&&ncc_dev_e10_width(r[7*x+1])==w)return x;}return -1;}
+/* Admission certificate only: preserve the SUB node in the graph so the
+ * existing R19 constant-folder/selector decides the resulting code. This
+ * covers bounded complementary shift counts (e.g. 32-13), not variable
+ * shifts, arbitrary signed arithmetic, or a new optimization transform. */
+static int ncc_dev_e10_shift_count(const I*r,const I*a,I j,int w){
+ I z=ncc_dev_e10_constant(r,a,j,w);if(z>=0)return r[z*7+5]>=0&&r[z*7+5]<w;
+ if(j<0||r[7*j]!=OP_sub||ncc_dev_e10_width(r[7*j+1])!=w)return 0;
+ I x=a[32*j],y=a[32*j+1];if(x<0||y<0||x>=j||y>=j)return 0;
+ x=ncc_dev_e10_constant(r,a,x,w);y=ncc_dev_e10_constant(r,a,y,w);
+ if(x<0||y<0)return 0;I u=r[7*x+5],v=r[7*y+5];
+ return u>=0&&u<=w&&v>=0&&v<=u&&u-v<w;
+}
 /* One independent lane per source row. Rank is stable by SSA event row ID. */
 void ncc_e10_rank(I B,I S,I F,const I*counts,const I*rows,const unsigned char*live,const U*producer,I*rank){I q=lane_id();if(q>=B*S)return;I b=q/S,j=q%S,n=counts[b*8],f=rows[q*7+3];rank[q]=-1;if(producer[b]||n<0||n>S||j>=n||f<0||f>=F)return;const I*r=rows+b*S*7;const unsigned char*l=live+b*S;if(!ncc_dev_e10_take(r,l,j))return;I k=0;for(I i=0;i<j;i++)if(r[i*7+3]==f&&ncc_dev_e10_take(r,l,i))k++;rank[q]=k;}
 /* Admit <=2 homogeneous-width integer arguments, one return, no memory,
@@ -32,7 +44,7 @@ void ncc_e10_meta(I B,I S,I F,I K,I E,int C,const I*counts,const I*rows,const I*
   if(op==OP_arg){if(block!=first||idx<0||idx>1||(am&(1<<idx)))return;am|=1<<idx;}
   for(int k=0;k<32;k++){I x=a[j*32+k];if(k<ar){if(x<0||x>=j||rk[x]<0||r[x*7+3]!=f||r[x*7]==OP_ret||r[x*7]==OP_br||!ncc_dev_e10_width(r[x*7+1]))return;}else if(x!=-1)return;}
   if(op==OP_cast){I x=a[j*32];if(ncc_dev_e10_constant(r,a,j,w)!=x)return;}
-  if(op==OP_shl||op==OP_lshr){I z=ncc_dev_e10_constant(r,a,a[j*32+1],w);if(z<0||r[z*7+5]<0||r[z*7+5]>=w)return;}
+  if((op==OP_shl||op==OP_lshr)&&!ncc_dev_e10_shift_count(r,a,a[j*32+1],w))return;
  }
  if(rets!=1||retpos!=size-1||size<2||size>C||!w||am==2||block!=last||!terminated)return;
  eligible[q]=1;count[q]=(int)size;width[q]=w;

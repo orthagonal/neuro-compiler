@@ -1,0 +1,16 @@
+{
+  "bank_candidates": 8,
+  "failures": [],
+  "native_training_rows": 0,
+  "observations": 8,
+  "source_count": 1,
+  "stats": {
+    "gcc_compiled": 1,
+    "gcc_proved": 1,
+    "gcc_unsupported": 73,
+    "llvm_compiled": 1,
+    "llvm_proved": 7,
+    "llvm_unclosed": 0,
+    "llvm_unsupported": 68
+  }
+}

@@ -278,6 +278,30 @@ static void explain_rejection(IO *io,const E17AUSource *unit,unsigned status){
  }
 }
 #include "ssa_trace.h"
+/* Optional post-compilation research capture. Never supplies compilation input. */
+static int xxtrace_blob(IO*x,const char*dir,int unit,const char*name,const void*src,size_t n){
+ char path[4096];int k=snprintf(path,sizeof path,"%s/unit%d_%s",dir,unit,name);if(k<0||(size_t)k>=sizeof path||n>128u*1024u*1024u||(!src&&n))return 1;
+ unsigned char *buf=malloc(n?n:1);if(!buf)return 1;int rc=n?e16_cuda_download(x->cuda,buf,src,n):0;
+ if(!rc){FILE*f=fopen(path,"wb");if(!f)rc=1;else{if(fwrite(buf,1,n,f)!=n)rc=1;if(fclose(f))rc=1;if(rc)remove(path);}}free(buf);return rc;
+}
+static int xxtrace_ssa(IO*x,const char*dir,int unit,const char*prefix,const E2SSA*s){
+ if(!s||s->B!=1||s->C<1||s->C>1000000||s->E<0||s->E>s->C||s->K<1||s->K>4096||s->P<0||s->P>1000000)return 1;
+ E2I ct[8];if(e16_cuda_download(x->cuda,ct,s->counts,sizeof ct)||ct[0]<0||ct[0]>s->C)return 1;size_t n=(size_t)ct[0];char key[100];int rc=0;
+ #define XXS(name,ptr,bytes) do{snprintf(key,sizeof key,"%s_%s",prefix,name);rc|=xxtrace_blob(x,dir,unit,key,ptr,bytes);}while(0)
+ XXS("counts.i64",s->counts,64);XXS("rows.i64",s->rows,n*7*8);XXS("args.i64",s->args,n*32*8);XXS("live.u8",s->live,n);XXS("mem.i64",s->mem,n*8);XXS("call.i64",s->call,n*8);XXS("targets.i64",s->targets,n*2*8);XXS("blocks.i64",s->blocks,(size_t)s->K*4*8);XXS("order.i64",s->order,(size_t)s->E*8);XXS("phi.i64",s->phi,(size_t)s->P*3*8);
+ #undef XXS
+ return rc;
+}
+static void xxtrace_compilation(IO*x,int unit,const E2FinalSSA*before,const E2Compilation*c){
+ const char*dir=getenv("NCC_XXHASH_TRACE_DIR");if(!dir||!*dir)return;int rc=0;const E2Result*r=&c->allocated;E2I m=0,p=0;
+ if(r->B!=1||r->V<1||r->V>3000000||e16_cuda_download(x->cuda,&m,r->count,8)||e16_cuda_download(x->cuda,&p,r->phys_count,8)||m<0||m>r->O||p<0||p>r->H){fprintf(stderr,"xxhash diagnostic: invalid counts\n");return;}
+ rc|=xxtrace_ssa(x,dir,unit,"before",before?&before->ssa:NULL);rc|=xxtrace_ssa(x,dir,unit,"after",&c->final.ssa);
+ #define XXM(name,ptr,bytes) rc|=xxtrace_blob(x,dir,unit,name,ptr,bytes)
+ XXM("mir_headers.i64",r->headers,(size_t)m*16*8);XXM("mir_operands.i64",r->operands,(size_t)m*14*8);XXM("homes.i64",r->home,(size_t)r->V*8);XXM("owners.i64",r->owner,(size_t)r->V*8);XXM("width.i64",r->width,(size_t)r->V*8);XXM("bank.i64",r->bank,(size_t)r->V*8);XXM("begin.i64",r->begin,(size_t)r->V*8);XXM("end.i64",r->end,(size_t)r->V*8);XXM("frame.i64",r->frame,(size_t)r->F*8);XXM("saved.i64",r->saved,(size_t)r->F*8);XXM("physical_headers.i64",r->phys_headers,(size_t)p*16*8);XXM("physical_operands.i64",r->phys_operands,(size_t)p*14*8);XXM("machine_fn_size.i64",c->machine.fn_size,(size_t)r->F*8);XXM("machine_fn_offsets.i64",c->machine.fn_offsets,(size_t)(r->F+1)*8);
+ #undef XXM
+ fprintf(stderr,"xxhash diagnostic: %s; MIR=%lld physical=%lld V=%lld F=%lld\n",rc?"incomplete":"complete",m,p,r->V,r->F);
+}
+
 static int profile_phase(IO*x,const char*name,double*start){if(!x->profile)return 0;int rc=x->rt->sync(x->rt->user);double now=wall_seconds();printf("profile phase=%s seconds=%.6f\n",name,now-*start);*start=now;return rc;}
 static void profile_stats(IO*x){if(!x->profile||!x->cuda)return;E16Stats s;if(!e16_cuda_stats(x->cuda,&s,1))printf("profile counters launches=%llu allocations=%llu allocated_bytes=%llu releases=%llu syncs=%llu lookup_probes=%llu cache_misses=%llu h2d_calls=%llu h2d_bytes=%llu d2h_calls=%llu d2h_bytes=%llu d2d_calls=%llu d2d_bytes=%llu driver_allocations=%llu driver_releases=%llu pool_hits=%llu pool_cached_bytes=%llu graph_captures=%llu graph_replays=%llu graph_kernel_replays=%llu\n",s.launches,s.allocations,s.allocated_bytes,s.releases,s.syncs,s.lookup_probes,s.cache_misses,s.h2d_calls,s.h2d_bytes,s.d2h_calls,s.d2h_bytes,s.d2d_calls,s.d2d_bytes,s.driver_allocations,s.driver_releases,s.pool_hits,s.pool_cached_bytes,s.graph_captures,s.graph_replays,s.graph_kernel_replays);}
 int e17ca_lower_source(const E2Runtime*,const E17AUSource*,const E6Assets*,const E15Assets*,const E17AWJob*,E2Compilation*,const E17BBSchedule*);
@@ -398,6 +422,7 @@ void*base=asset(x,"assets/transformation_banks/native_e17d/assets/frontend.i64",
    if(x->exclusive)remove(args[3*j+1]);
    goto done;
   }
+  xxtrace_compilation(x,j,e17au_source_final(e17av_batch_source(batch,j)),cc);
   E2I *hist=NULL;if(!x->diagnostic_no_cfg){hist=malloc((size_t)caps[j].F*cfg.rounds*8);if(!hist)goto done;if(e16_cuda_download(x->cuda,hist,jobs[j].history,(size_t)caps[j].F*cfg.rounds*8)){free(hist);goto done;}}
   if(x->recover){E2I v[14],r6s[2]={0};if(e16_cuda_download(x->cuda,v,ps[j],112)||e16_cuda_download(x->cuda,r6s,rs[j],16)){free(hist);goto done;}printf("Recovered unit %d R6 legacy eligible=%lld combined changed=%lld; E7 stats:",j,r6s[0],r6s[1]);for(int k=0;k<14;k++)printf(" %lld",v[k]);printf("\n");}
   if(x->optimizer_report){E2I Q=3*(caps[j].LC+caps[j].E),*chosen=malloc((size_t)Q*8);unsigned*used=calloc((size_t)caps[j].F,4);if(!chosen||!used){free(chosen);free(used);free(hist);goto done;}

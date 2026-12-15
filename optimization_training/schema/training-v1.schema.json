@@ -1,0 +1,679 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:neurocompiler:optimization-training:v1",
+  "title": "NeuroCompiler teacher optimization observation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "provenance",
+    "stage",
+    "family",
+    "before",
+    "after",
+    "alignment",
+    "verification",
+    "objective",
+    "labels",
+    "bank"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "record_id": {
+      "$ref": "#/$defs/hash"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "project",
+        "translation_unit",
+        "source_sha256",
+        "preprocessed_sha256",
+        "teacher",
+        "compiler_version",
+        "target",
+        "flags",
+        "symbol",
+        "pass",
+        "before_evidence",
+        "after_evidence"
+      ],
+      "properties": {
+        "project": {
+          "type": "string"
+        },
+        "translation_unit": {
+          "type": "string"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "preprocessed_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "teacher": {
+          "enum": [
+            "gcc",
+            "llvm",
+            "msvc"
+          ]
+        },
+        "compiler_version": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "pass": {
+          "type": "string"
+        },
+        "before_evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "after_evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    },
+    "stage": {
+      "enum": [
+        "ssa",
+        "memory",
+        "cfg",
+        "isel",
+        "regalloc",
+        "frame",
+        "machine",
+        "interprocedural"
+      ]
+    },
+    "family": {
+      "enum": [
+        "scalar",
+        "memory",
+        "branch",
+        "immediate",
+        "address",
+        "register",
+        "joint",
+        "inline",
+        "other"
+      ]
+    },
+    "before": {
+      "$ref": "#/$defs/graph"
+    },
+    "after": {
+      "$ref": "#/$defs/graph"
+    },
+    "alignment": {
+      "type": "object",
+      "required": [
+        "scope",
+        "method",
+        "input_pairs",
+        "output_pairs",
+        "native_graph_sha256"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "function",
+            "region"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "input_pairs": {
+          "$ref": "#/$defs/pairs"
+        },
+        "output_pairs": {
+          "$ref": "#/$defs/pairs"
+        },
+        "native_graph_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hash"
+            }
+          ]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "status",
+        "method",
+        "semantic_scope",
+        "proof_sha256",
+        "solver",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "proved",
+            "disproved",
+            "unknown",
+            "unsupported"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "semantic_scope": {
+          "type": "string"
+        },
+        "proof_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hash"
+            }
+          ]
+        },
+        "solver": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "objective": {
+      "type": "object",
+      "required": [
+        "before_ops",
+        "after_ops",
+        "runtime_ns",
+        "machine_bytes",
+        "measurement_scope"
+      ],
+      "properties": {
+        "before_ops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "after_ops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runtime_ns": {
+          "$ref": "#/$defs/measurement"
+        },
+        "machine_bytes": {
+          "$ref": "#/$defs/measurement"
+        },
+        "measurement_scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "required": [
+        "state",
+        "locator",
+        "selector",
+        "split_group"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "teacher_candidate",
+            "quarantined",
+            "native_aligned"
+          ]
+        },
+        "locator": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "graph_sha256",
+                "positive_node_ids",
+                "eligible_node_ids"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "graph_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "positive_node_ids": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "eligible_node_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "selector": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "bank_id",
+                "manifest_sha256",
+                "binding"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "bank_id": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "binding": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "slot",
+                      "node_id"
+                    ],
+                    "properties": {
+                      "slot": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "node_id": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "split_group": {
+          "type": "string"
+        }
+      }
+    },
+    "bank": {
+      "type": "object",
+      "required": [
+        "candidate_sha256",
+        "native_bank_id",
+        "native_manifest_sha256"
+      ],
+      "properties": {
+        "candidate_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "native_bank_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "native_manifest_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hash"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "start_line",
+        "end_line"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "integer",
+            "minimum": 0
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "measurement": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "before",
+            "after",
+            "evidence"
+          ],
+          "properties": {
+            "before": {
+              "type": "number",
+              "minimum": 0
+            },
+            "after": {
+              "type": "number",
+              "minimum": 0
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "graph": {
+      "type": "object",
+      "required": [
+        "encoding",
+        "nodes",
+        "inputs",
+        "outputs",
+        "effects",
+        "blocks",
+        "edges",
+        "constraints"
+      ],
+      "properties": {
+        "encoding": {
+          "type": "string"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "op",
+              "type",
+              "operands",
+              "attrs"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "op": {
+                "type": "string"
+              },
+              "type": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "bits"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string"
+                  },
+                  "bits": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "operands": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "attrs": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "effects": {
+          "type": "array"
+        },
+        "blocks": {
+          "type": "array"
+        },
+        "edges": {
+          "type": "array"
+        },
+        "constraints": {
+          "type": "array"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "labels": {
+            "properties": {
+              "state": {
+                "const": "native_aligned"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "properties": {
+              "status": {
+                "const": "proved"
+              }
+            }
+          },
+          "labels": {
+            "properties": {
+              "locator": {
+                "type": "object"
+              },
+              "selector": {
+                "type": "object"
+              }
+            }
+          },
+          "bank": {
+            "properties": {
+              "native_bank_id": {
+                "type": "integer"
+              },
+              "native_manifest_sha256": {
+                "$ref": "#/$defs/hash"
+              }
+            }
+          },
+          "alignment": {
+            "properties": {
+              "native_graph_sha256": {
+                "$ref": "#/$defs/hash"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "labels": {
+            "properties": {
+              "locator": {
+                "type": "null"
+              },
+              "selector": {
+                "type": "null"
+              }
+            }
+          },
+          "bank": {
+            "properties": {
+              "native_bank_id": {
+                "type": "null"
+              },
+              "native_manifest_sha256": {
+                "type": "null"
+              }
+            }
+          },
+          "alignment": {
+            "properties": {
+              "native_graph_sha256": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "labels": {
+            "properties": {
+              "state": {
+                "const": "teacher_candidate"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "properties": {
+              "status": {
+                "const": "proved"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "labels": {
+            "properties": {
+              "state": {
+                "const": "quarantined"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "disproved",
+                  "unknown",
+                  "unsupported"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

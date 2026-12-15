@@ -1,0 +1,74 @@
+[
+  {
+    "teacher": "llvm",
+    "function": "XXH_swap32",
+    "pass": "EarlyCSEPass",
+    "before_ops": 11,
+    "after_ops": 9,
+    "candidate_sha256": "33b51699e41f4311f78a525bfef8bb4f2c422b996bc1a81ef17e250815c75165",
+    "proof_sha256": "6682d4160c3e3310d1ac6ec3c5e58f44d52ba79731cf7932fa6a90342d479189"
+  },
+  {
+    "teacher": "llvm",
+    "function": "XXH_swap64",
+    "pass": "EarlyCSEPass",
+    "before_ops": 23,
+    "after_ops": 21,
+    "candidate_sha256": "bdaf58ceab50f83d87444cbe36abad14e829801576a4a56df07e14ae9c7761b6",
+    "proof_sha256": "ae4f1ba05b61efe367713e890e52ed192b18b7d257637044a191f7a3d5c1fc2d"
+  },
+  {
+    "teacher": "llvm",
+    "function": "XXH32_round",
+    "pass": "InstCombinePass",
+    "before_ops": 4,
+    "after_ops": 4,
+    "candidate_sha256": "5b110129634f9bb30d44c1510f28e3e060fbe5ca916c38b768714f76bb77e523",
+    "proof_sha256": "c882d53df30eeb1b0009aa7657f800c27d7aa5cf4148cdcc1fbc47efc70c7358"
+  },
+  {
+    "teacher": "llvm",
+    "function": "XXH32_avalanche",
+    "pass": "InstCombinePass",
+    "before_ops": 8,
+    "after_ops": 8,
+    "candidate_sha256": "ab0ec3c2574f4d7d16c4865887d2eb77cea387ba9f9f9a655a06ed8dce62f41d",
+    "proof_sha256": "ec73318aeac5a0dab1deb391fc139e2b200fb0f7d3366d99c9c370c69063f399"
+  },
+  {
+    "teacher": "llvm",
+    "function": "XXH64_round",
+    "pass": "InstCombinePass",
+    "before_ops": 4,
+    "after_ops": 4,
+    "candidate_sha256": "609a4e987f070e918a3650d9ba37e3b1f2dde8067bbf6f510c3c03656ecd8673",
+    "proof_sha256": "fda8ad6bbd455cdc938df4a46b164ed079a53ea447fbd14128b286054c45d12f"
+  },
+  {
+    "teacher": "llvm",
+    "function": "XXH64_avalanche",
+    "pass": "InstCombinePass",
+    "before_ops": 8,
+    "after_ops": 8,
+    "candidate_sha256": "f74921e52e8542f34700e29806af163d735c840ac1674b585a1f3f8e71ac0a0e",
+    "proof_sha256": "cbb273f174ae6fbbb2848b13a0a0917cefe64b9e973eb8ec150e22948468370c"
+  },
+  {
+    "teacher": "llvm",
+    "function": "XXH32_avalanche",
+    "pass": "ReassociatePass",
+    "before_ops": 8,
+    "after_ops": 8,
+    "candidate_sha256": "41514f85a9daa3c8616d7b2e320a46efc0581eca7f765fa5946e3bde5bbb5767",
+    "proof_sha256": "52a92496ec9dc766625a18f57af8d5f983322df49180e3347e3df81f878708ef"
+  },
+  {
+    "teacher": "llvm",
+    "function": "XXH64_avalanche",
+    "pass": "ReassociatePass",
+    "before_ops": 8,
+    "after_ops": 8,
+    "candidate_sha256": "0ecc4b93f30be39d01beb95a551d9d447fb06d7b01750cafda37b16b61972023",
+    "proof_sha256": "e9d6be7c3cc73c6e020bb3224cd7aaf539bf7a6206592d2bdffdcc0022c6b107"
+  }
+]
