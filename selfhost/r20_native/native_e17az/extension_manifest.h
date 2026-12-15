@@ -56,7 +56,7 @@ static const struct {const char *path,*sha;} ext_files[]={
 {"native_e17ay/assets/perm.i64","c1922e1f8b2f01b9ad0048011e836111a94cc263ac2c383a6540dcf4763101fe"},
 {"native_e17ay/assets/shape.u8","43249a7bdedb6188d70e234897323c5c9e6961ff4a0522d6a17a7ee1c8b38009"},
 {"native_e17ay/ptx/features.ptx","c2d78e7c606fcb567eadd8b96a128056d8ab590dbd3dd7b0ef5e801507c38f5d"},
-{"native_e17ba/ptx/kernels.ptx","d6735534a97c770ac278759057e9ba1ba50002396223f616514cd9197e21c233"},
+{"native_e17ba/ptx/kernels.ptx","b6d185100539229b0880f3743b5edeabe6f68e78abbdceea985af84876c47cc7"},
 {"native_e17bb/ptx/kernels.ptx","3e81bfcfd6a2d3842876a20978f568aa808e56c785e53e8ab6855658fbccfc4a"},
 {"native_e17ba/linker/standalone/models/placement_pe.f32","94b82327d06b85928ba31bb0c069b6309fa860225a0dbaff89692645353e1ce3"},
 {"native_e17bc/ptx/kernels.ptx","27aab78dbc48dbcf740c6f01da464a27d396420f245011430f6917d9a74e8d4c"},

@@ -1083,7 +1083,7 @@ static const AkFile ak_files[]={
     {"native_e17d/ptx/slots.ptx","1724357dc695ef75debf974e88d9ad9d4a8e2874f9fdcb9eef6ff3483fbf0ab3"},
     {"native_e17d/ptx/symbols.ptx","b9fa0c1cbc089a745c9b9693d2912848fdfeaa6367603273ce2c5820c17fb6e8"},
     {"native_e2/ptx/encode.ptx","d582a7f7abb9c25afbfcae22c624a8c95c15945b1955f66b67af17b8dd1d9ccb"},
-    {"native_e2/ptx/lower_scalar.ptx","b027abd99f2ee0ff7e94dbceae50cbabbc844a13d045a6e87af3f0100b4f4c1f"},
+    {"native_e2/ptx/lower_scalar.ptx","a4973621c52549bb4bf59e0de9b2d6a72fb79ee91c3a132136cf9bab8952e388"},
     {"native_e2/ptx/mir.ptx","24b620e2fa6cd998b53871bf288c144118ac6e92ac250c8867284505a1a666e2"},
     {"native_e2/ptx/object.ptx","5c73eb5f13bf566f1850fd4c206cbc114f6fb23b389f3ce625440c1efd42642c"},
     {"native_e2/ptx/primitives.ptx","915a674f5f43dfd37627198b1e7dd6721368e7adf55a6ab78833ce7c107031d6"},

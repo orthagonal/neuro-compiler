@@ -288,7 +288,7 @@ $L__BB2_2:
 {
 	.reg .pred 	%p<10>;
 	.reg .b32 	%r<10>;
-	.reg .b64 	%rd<71>;
+	.reg .b64 	%rd<72>;
 
 	ld.param.u64 	%rd11, [ncc_ba_frame_init_param_5];
 	ld.param.u64 	%rd10, [ncc_ba_frame_init_param_0];
@@ -344,7 +344,7 @@ $L__BB3_3:
 	ld.global.u64 	%rd26, [%rd25];
 	add.s64 	%rd27, %rd3, %rd24;
 	ld.global.u64 	%rd9, [%rd27];
-	setp.gt.u64 	%p5, %rd9, 4095;
+	setp.gt.u64 	%p5, %rd9, 65536;
 	and.b64  	%rd28, %rd26, -4290834633;
 	setp.ne.s64 	%p6, %rd28, 0;
 	or.pred  	%p7, %p5, %p6;
@@ -383,21 +383,22 @@ $L__BB3_3:
 	add.s64 	%rd60, %rd48, %rd59;
 	setp.eq.s64 	%p8, %rd47, 0;
 	add.s64 	%rd61, %rd9, 15;
-	and.b64  	%rd62, %rd61, 8176;
+	and.b64  	%rd62, %rd61, 262128;
 	shl.b64 	%rd63, %rd47, 4;
 	add.s64 	%rd64, %rd63, %rd62;
 	selp.b64 	%rd65, %rd9, %rd64, %p8;
 	shl.b64 	%rd66, %rd60, 3;
 	add.s64 	%rd67, %rd66, %rd65;
 	add.s64 	%rd68, %rd67, 15;
-	setp.lt.u64 	%p9, %rd68, 4096;
+	and.b64  	%rd69, %rd68, 9223372036854775792;
+	setp.lt.u64 	%p9, %rd69, 65537;
 	@%p9 bra 	$L__BB3_8;
 $L__BB3_7:
-	shl.b64 	%rd69, %rd5, 2;
-	add.s64 	%rd70, %rd11, %rd69;
+	shl.b64 	%rd70, %rd5, 2;
+	add.s64 	%rd71, %rd11, %rd70;
 	{ // callseq 2, 0
 	.param .b64 param0;
-	st.param.b64 	[param0], %rd70;
+	st.param.b64 	[param0], %rd71;
 	.param .b32 param1;
 	st.param.b32 	[param1], 4194304;
 	.param .b32 retval0;

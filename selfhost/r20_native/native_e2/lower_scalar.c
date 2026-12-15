@@ -1,8 +1,10 @@
 #include "lower_scalar.h"
 static I ncc_dev_e2_l_frame_total(I bytes,I mask){I x=ncc_dev_e2_popcount((unsigned long long)mask>>16),g=ncc_dev_e2_popcount((unsigned long long)mask&65535);return ((x?(bytes+15)/16*16+16*x:bytes)+8*g+15)/16*16;}
-static void ncc_dev_e2_l_prologue(I*wh,I*wa,I*wl,I*ws,U*we,I bytes,I mask){
+static void ncc_dev_e2_l_prologue(I*wh,I*wa,I*wl,I*ws,U*we,I bytes,I mask,int probes){
  I saved=8*ncc_dev_e2_popcount((unsigned long long)mask&65535),reserve=ncc_dev_e2_l_frame_total(bytes,mask)-saved;
  ncc_dev_e2_w_p1(wh,wa,wl,ws,we,X_push,ncc_dev_e2_regd(5,64),0);ncc_dev_e2_w_p2(wh,wa,wl,ws,we,X_mov,ncc_dev_e2_regd(5,64),0,ncc_dev_e2_regd(4,64),0);for(int r=0;r<16;r++)if(mask&(1LL<<r))ncc_dev_e2_w_p1(wh,wa,wl,ws,we,X_push,ncc_dev_e2_regd(r,64),0);
+ /* W3: probe each page before a large Windows stack decrement. R11 is volatile. */
+ if(probes&&reserve>=4096)for(I off=4096;;off+=4096){I d=imin(off,reserve);ncc_dev_e2_w_p2(wh,wa,wl,ws,we,X_mov,ncc_dev_e2_regd(11,64),0,ncc_dev_e2_memd(4,64,-1,1,0),-d);if(d==reserve)break;}
  if(reserve)ncc_dev_e2_w_p2(wh,wa,wl,ws,we,X_sub,ncc_dev_e2_regd(4,64),0,2,reserve);I at=(bytes+15)/16*16;for(int r=22;r<32;r++)if(mask&(1LL<<r)){ncc_dev_e2_w_p2(wh,wa,wl,ws,we,X_movdqu,ncc_dev_e2_memd(4,128,-1,1,0),at,ncc_dev_e2_regd(r,128),0);at+=16;}
 }
 static void ncc_dev_e2_l_epilogue(I*wh,I*wa,I*wl,I*ws,U*we,I bytes,I mask){
@@ -99,7 +101,7 @@ static void ncc_dev_e2_l_recipe(I*wh,I*wa,I*wl,I*ws,U*we,const I*z,const I*a,I b
  ncc_ptx_atomic_or_u32(we,2u);
 }
 void ncc_e2_lower_pass_scalar(I N,I stride,I F,I T,I M,const I*count,const I*h,const I*a,const I*nf,const I*frame,const I*saved,
- const I*refs,const I*symmap,const B*valid,I*keys,I*length,const I*perm,const I*offsets,I*out_h,I*out_a,I*rowmap,I*labels,U*error,const I*entry,const I*firstblock,int emit,I*scratch){
+ const I*refs,const I*symmap,const B*valid,I*keys,I*length,const I*perm,const I*offsets,I*out_h,I*out_a,I*rowmap,I*labels,U*error,const I*entry,const I*firstblock,int emit,I*scratch,int probes){
  I b=batch_id(),t=lane_id();if(t>=T)return;I task=emit?perm[b*T+t]:t;
  if(!emit){keys[b*T+t]=0x7fffffffffffffffLL;length[b*T+t]=0;}
  if(!valid[b])return;if(count[b]<0||count[b]>N){if(!t)ncc_ptx_atomic_or_u32(error+b,1u);return;}
@@ -108,7 +110,7 @@ void ncc_e2_lower_pass_scalar(I N,I stride,I F,I T,I M,const I*count,const I*h,c
  if(saved[b*F+f]&~0xffc0f0c8LL){ncc_ptx_atomic_or_u32(error+b,2u);return;}
  if(frame[b*F+f]<0||frame[b*F+f]>0x7ffff000LL){ncc_ptx_atomic_or_u32(error+b,16u);return;}
  I*wh=emit?out_h+b*M*8:0,*wa=emit?out_a+b*M*21:0,*wl=labels+b*N*4,*ws=scratch+(b*T+t)*5;U*we=error+b;ws[0]=emit?offsets[b*(T+1)+t]:0;ws[1]=0;ws[2]=M;ws[3]=f;ws[4]=task;
- if(pro){ncc_dev_e2_l_prologue(wh,wa,wl,ws,we,frame[b*F+f],saved[b*F+f]);if(entry[b*F+f]<0){ncc_ptx_atomic_or_u32(error+b,1u);return;}if(entry[b*F+f]!=firstblock[b*F+f])ncc_dev_e2_w_branch(wh,wa,wl,ws,we,X_jmp,1,entry[b*F+f]);}
+ if(pro){ncc_dev_e2_l_prologue(wh,wa,wl,ws,we,frame[b*F+f],saved[b*F+f],probes);if(entry[b*F+f]<0){ncc_ptx_atomic_or_u32(error+b,1u);return;}if(entry[b*F+f]!=firstblock[b*F+f])ncc_dev_e2_w_branch(wh,wa,wl,ws,we,X_jmp,1,entry[b*F+f]);}
  else ncc_dev_e2_l_recipe(wh,wa,wl,ws,we,h+(b*stride+task)*16,a+(b*stride+task)*14,frame[b*F+f],saved[b*F+f],refs[b*N+task],F,symmap+b*F);
  if(!emit){keys[b*T+t]=f*(N+1)+(pro?0:task+1);length[b*T+t]=ws[1];}
  else if(!pro)rowmap[b*(N+1)+task]=ws[0];

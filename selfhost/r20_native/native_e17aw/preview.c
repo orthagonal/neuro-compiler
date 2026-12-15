@@ -381,7 +381,7 @@ void*base=asset(x,"native_e17d/assets/frontend.i64",ASSET_BYTES);void*w=asset(x,
    explain_rejection(x,e17av_batch_source(batch,j),st);
    rejected=1;continue;
   }
-  if(win&&!valid){if(size!=0)goto done;const unsigned*stages[]={cc->allocated.mir_status,cc->allocated.ra_status,cc->symbols.status,cc->machine.status,cc->object.status};const char*names[]={"MIR","RA","symbols","machine","COFF"};printf("unit %d rejected: Win64 backend",j);for(size_t k=0;k<LEN(stages);k++){if(e16_cuda_download(x->cuda,&st,stages[k],4))goto done;printf(" %s=0x%x",names[k],st);}printf("\n");rejected=1;continue;}
+  if(win&&!valid){if(size!=0)goto done;prod_trace_ra(x,&cc->allocated);const unsigned*stages[]={cc->allocated.mir_status,cc->allocated.ra_status,cc->symbols.status,cc->machine.status,cc->object.status};const char*names[]={"MIR","RA","symbols","machine","COFF"};printf("unit %d rejected: Win64 backend",j);for(size_t k=0;k<LEN(stages);k++){if(e16_cuda_download(x->cuda,&st,stages[k],4))goto done;printf(" %s=0x%x",names[k],st);}printf("\n");rejected=1;continue;}
   const unsigned*statuses[]={cc->allocated.mir_status,cc->allocated.ra_status,cc->symbols.status,cc->machine.status,cc->object.status};
   for(size_t k=0;k<LEN(statuses);k++){if(e16_cuda_download(x->cuda,&st,statuses[k],4)||st){fprintf(stderr,"unit %d backend status %zu=%u\n",j,k,st);goto done;}}
   if(!valid||size<4||size>caps[j].OBJ)goto done;

@@ -77,8 +77,9 @@ int e2_machine_run(const E2Runtime*rt,const E2SSA*s,const E2Result*src,const E2M
  const I *pc=src->phys_count,*ph=src->phys_headers,*pa=src->phys_operands,*frame=src->frame,*saved=src->saved,*blocks=s->blocks,*counts=s->counts,*physblocks=src->phys_blocks,*refs=sy->references,*fnmap=sy->functions;
  fill_u(rt,r,B,1,0,status);copy(rt,r,valid,src->phys_valid,B);if(sy->valid&&sy->status){const U*ss=sy->status;const unsigned char*sv=sy->valid;RUN(ncc_e2_symbol_valid,B,1,&B,&ss,&sv,&valid,&status);}RUN(ncc_e2_encode_validate,B,1,&B,&N,&pc,&valid,&status);RUN(ncc_e2_machine_counts,B,1,&B,&counts,&nf);fill(rt,r,B,F,K0,entry);fill(rt,r,B,F,N,first);
  RUN(ncc_e2_machine_entry,K0,B,&K0,&F,&counts,&blocks,&valid,&entry);RUN(ncc_e2_machine_first,N,B,&N,&H,&F,&pc,&ph,&valid,&first);RUN(ncc_e2_machine_first_block,F,B,&N,&H,&K0,&F,&first,&ph,&entry,&firstblock);
+ int probes=0;
  for(int emit=0;emit<2;emit++){
-  RUN(ncc_e2_lower_pass_scalar,T,B,&N,&H,&F,&T,&M,&pc,&ph,&pa,&nf,&frame,&saved,&refs,&fnmap,&valid,&keys,&length,&perm,&offs,&h,&a,&rowmap,&labels,&status,&entry,&firstblock,&emit,&scratch);
+  RUN(ncc_e2_lower_pass_scalar,T,B,&N,&H,&F,&T,&M,&pc,&ph,&pa,&nf,&frame,&saved,&refs,&fnmap,&valid,&keys,&length,&perm,&offs,&h,&a,&rowmap,&labels,&status,&entry,&firstblock,&emit,&scratch,&probes);
   if(!emit){sort(rt,r,B,T,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,T,B,&T,&length,&perm,&gather);exclusive(rt,r,B,T,gather,offs,scanout,scanbuf);RUN(ncc_e2_machine_ranges,F+1,B,&N,&T,&F,&sorted,&offs,&ranges,&n);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);fill(rt,r,B,N+1,-1,rowmap);fill(rt,r,B,N*4,-1,labels);}
  }
  RUN(ncc_e2_machine_sentinel,B,1,&B,&N,&pc,&n,&rowmap,&valid);RUN(ncc_e2_machine_blockmap,K,B,&N,&K,&physblocks,&rowmap,&blockmap);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);
