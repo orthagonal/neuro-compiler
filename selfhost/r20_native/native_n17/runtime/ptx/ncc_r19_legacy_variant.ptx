@@ -1,0 +1,64 @@
+.version 7.0
+.target sm_75
+.address_size 64
+
+.visible .entry ncc_r19_legacy_variant(
+    .param .u64 arg0,
+    .param .u32 arg1
+)
+{
+    .reg .pred %p;
+    .reg .b64 %off;
+    .reg .b32 %bits;
+    .reg .b64 %v18;
+    .reg .b32 %v20;
+    .reg .b32 %v23;
+    .reg .b32 %v26;
+    .reg .b32 %v28;
+    .reg .b32 %v30;
+    .reg .b32 %v32;
+    .reg .b32 %v36;
+    .reg .b32 %v37;
+    .reg .b32 %v38;
+    .reg .b32 %v41;
+    .reg .b32 %v42;
+    .reg .b32 %v43;
+    .reg .b64 %v46;
+    .reg .b64 %v47;
+    .reg .b32 %v48;
+    bra B0;
+B0:
+    ld.param.u64 %v18, [arg0];
+    ld.param.u32 %v20, [arg1];
+    mov.u32 %v23, %ctaid.x;
+    mov.u32 %v26, %ntid.x;
+    mul.lo.u32 %v28, %v23, %v26;
+    mov.u32 %v30, %tid.x;
+    add.u32 %v32, %v28, %v30;
+    mov.b32 %v36, %v20;
+    setp.lt.u32 %p, %v32, %v36;
+    selp.u32 %v37, 1, 0, %p;
+    setp.ne.s32 %p, %v37, 0;
+    selp.u32 %v38, 1, 0, %p;
+    setp.ne.s32 %p, %v38, 0;
+    @%p bra E39_0;
+    bra E39_1;
+E39_0:
+    bra B1;
+E39_1:
+    bra B2;
+B1:
+    mov.b32 %v41, 0x00000012;
+    mov.b32 %v42, %v41;
+    rem.u32 %v43, %v32, %v42;
+    cvt.s64.u32 %v46, %v32;
+    mul.lo.s64 %off, %v46, 4;
+    add.u64 %v47, %v18, %off;
+    mov.b32 %v48, %v43;
+    st.s32 [%v47], %v48;
+    bra B3;
+B2:
+    bra B3;
+B3:
+    ret;
+}

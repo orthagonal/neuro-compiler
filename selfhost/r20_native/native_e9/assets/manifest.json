@@ -1,0 +1,9 @@
+{
+  "bank_sha256": "e74a92f8c57bd1631dbff97ea720d68ed1b836f0f4c8c247e97e801c125ff0c5",
+  "bank_count_including_zero": 657,
+  "maximum_tree_rows": 13,
+  "files": {
+    "root_length.i64": "e8b724e82fcaa95b231da7976e5920a3fba42ed88d63035a2949b85b40479f9d",
+    "root_dst.i64": "757777d53d9ae5c20d99abb26c8ba28e3af1970fc892854f7c44523f89717d81"
+  }
+}

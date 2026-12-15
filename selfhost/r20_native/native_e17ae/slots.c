@@ -1,0 +1,3 @@
+/* E37 function designator event: one lane per source node, no host lookup. */
+#include "../native_e17c/plan_common.h"
+void ncc_e17ae_design_slots(I N,I E,const I*flags,const I*expr,const I*reference,const I*sig,const I*dfs,I*slots,I*keys,I*counts,U*status){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i;if(!HAS(flags[o],54))return;I r=reference[3*o+1],s=11*i;if(r<0||r>=N||s>=E||slots[7*(b*E+s)]>=0){ncc_ptx_atomic_or_u32(status+b,128u);return;}I def=sig[10*(b*N+r)+9];I*p=slots+7*(b*E+s);ncc_dev_e17c_slot(p,def>=0?61:65,expr[8*o+1],-1,-1,def>=0?def:r,-1);p[6]=-1;keys[b*E+s]=dfs[2*o+1]*(8*N+32);ncc_dev_e17c_add(counts+6*b+3,1);}

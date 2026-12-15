@@ -1,0 +1,44 @@
+{
+  "K": 750,
+  "L": 511,
+  "M": 460,
+  "R": 12,
+  "weights": {
+    "locator_0.weight": [
+      192,
+      256
+    ],
+    "locator_0.bias": [
+      192
+    ],
+    "locator_2.weight": [
+      1,
+      192
+    ],
+    "locator_2.bias": [
+      1
+    ],
+    "selector_0.weight": [
+      384,
+      256
+    ],
+    "selector_0.bias": [
+      384
+    ],
+    "selector_2.weight": [
+      750,
+      384
+    ],
+    "selector_2.bias": [
+      750
+    ]
+  },
+  "source_hashes": {
+    "bank.json": "42098022f5cfb2059a14e9adfa68f558b02beec5726995726e72cad3307209de",
+    "parameter_bank.json": "5884324f5e0f4e93c2d81a20e87e402c587285c6ac2507909b5c374289151ed3",
+    "cross_bank.json": "4bd2e254609ade5e737984ca3897606e188cec7bbfaa0c3ca9af043586a154f7",
+    "all_models.pt": "eb26e9fc7fd0a14afb06c6e250fbb54c19c774bcf92e71bdc5e446c3c21fbff5",
+    "tensor_lookup.py": "ac7f7c5b382f2ab7316f1c923133cc17b6379b3f80d1e1f01985e98d33121edc",
+    "aggregate_train.py": "69be6ac26cc9543ed679d6f7654aa55143d1efa29ba3b2f855acb31c5b4d33e1"
+  }
+}

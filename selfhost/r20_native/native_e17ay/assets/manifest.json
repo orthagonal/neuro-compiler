@@ -1,0 +1,32 @@
+{
+  "source": "native_e13/reference/general_schedule_bank.json",
+  "source_sha256": "4be71701c6d45af7c334aa9a9e84c853fb7328ac52aa083012dcd8fe63186aa7",
+  "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "slots": 18,
+  "rows": 4,
+  "width": 64,
+  "files": {
+    "counts.i64": "9e35d58e96b96f9e9542dcf124ca7ca89a20149b6e0bef06a59a94c4766bfa72",
+    "length.i64": "a9e7fe632de07e065c8ecc91e1d4f8e1daf50f5c9d299785b4609aa4f31bb859",
+    "perm.i64": "c1922e1f8b2f01b9ad0048011e836111a94cc263ac2c383a6540dcf4763101fe",
+    "shape.u8": "43249a7bdedb6188d70e234897323c5c9e6961ff4a0522d6a17a7ee1c8b38009"
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "table": "headers",
+    "dest": "first",
+    "mask": "first_mask",
+    "fields": [
+      0
+    ],
+    "kind": "copy",
+    "src": "jump"
+  },
+  {
+    "table": "headers",
+    "dest": "first",
+    "mask": "first_mask",
+    "fields": [
+      3
+    ],
+    "kind": "constant",
+    "value": 2
+  },
+  {
+    "table": "headers",
+    "dest": "first",
+    "mask": "first_mask",
+    "fields": [
+      4
+    ],
+    "kind": "role",
+    "src": "label"
+  },
+  {
+    "table": "headers",
+    "dest": "first",
+    "mask": "first_mask",
+    "fields": [
+      5
+    ],
+    "kind": "copy",
+    "src": "jump"
+  },
+  {
+    "table": "operands",
+    "dest": "first",
+    "mask": "first_mask",
+    "kind": "copy",
+    "src": "jump"
+  },
+  {
+    "table": "headers",
+    "dest": "tail",
+    "mask": "tail_mask",
+    "fields": [
+      0
+    ],
+    "kind": "constant",
+    "value": -1
+  },
+  {
+    "table": "labels",
+    "dest": "label_dest",
+    "mask": "label_mask",
+    "kind": "role",
+    "src": "label_value"
+  }
+]

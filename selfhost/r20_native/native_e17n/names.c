@@ -1,0 +1,5 @@
+/* Device-side source names for external function relocation origins. */
+#include "../native_e2/device.h"
+typedef unsigned char B;
+void ncc_e17n_origin_names(I N,I T,I S,I L,const I*sig,const I*desc,const I*lex,const B*src,I*ids,B*names){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i;B*out=names+o*L;ids[o]=-1;out[0]=0;if(!sig[10*o]||!sig[10*o+2])return;I t=desc[4*o+2];if(t<0||t>=T)return;I l=lex[4*(b*T+t)],r=lex[4*(b*T+t)+1];if(l<0||r<=l||r>S||r-l>=L)return;for(I j=l;j<r;j++)out[j-l]=src[b*S+j];out[r-l]=0;ids[o]=i;}
+void ncc_e17n_names(I N,I T,I S,I F,I L,const I*sig,const I*counts,const I*origins,const I*desc,const I*lex,const B*src,B*names,I*bind,I*dc){I b=batch_id(),i=lane_id();if(i<F){B*out=names+(b*F+i)*L;out[0]=0;bind[b*F+i]=1;if(i<counts[b*6+1]){I a=origins[b*F+i];if(a>=0&&a<N){bind[b*F+i]=!sig[10*(b*N+a)+3];I t=desc[(b*N+a)*4+2];if(t>=0&&t<T){I l=lex[(b*T+t)*4],r=lex[(b*T+t)*4+1];if(l>=0&&r>l&&r<=S&&r-l<L){for(I j=l;j<r;j++)out[j-l]=src[b*S+j];out[r-l]=0;}}}}}if(i==0)for(int j=0;j<3;j++)dc[3*b+j]=0;}

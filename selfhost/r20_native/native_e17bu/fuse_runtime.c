@@ -1,0 +1,9 @@
+#include "runtime.h"
+#include <limits.h>
+typedef E2I I;typedef unsigned U;
+int e17bu_fuse(const E2Runtime*t,const E2SSA*s,E2Result*r,const I*good,const I*bind,I*stats){if(!t||!s||!r||!good||!bind||!stats||!t->alloc||!t->release||!t->copy||!t->launch||!t->sync)return 1;I C=s->C,O=r->O,K=s->K;if(s->B!=1||C<1||C>1000000||O<1||O>1000000||K<1||K>4096)return 1;int rc=0,na=0,mode=0;void*owned[16];I zero=0,one=1;U uz=0;
+#define AL(ty,p,N) ty*p=0;do{rc=t->alloc(t->user,(void**)&p,(size_t)(N)*sizeof(*p));if(rc||!p){if(!rc)rc=1;goto done;}owned[na++]=p;}while(0)
+#define RUN(name,N,...) do{void*av[]={__VA_ARGS__};rc=t->launch(t->user,#name,(unsigned)(N),1,av);if(rc)goto done;}while(0)
+#define FILL(p,N) do{I _n=N;RUN(ncc_e2_fill,_n,&_n,&zero,&p);}while(0)
+ AL(I,pos,C);AL(I,num,C);AL(I,uses,C);AL(I,drop,O);AL(I,effect,O);AL(I,keep,O);AL(I,scan,O);AL(I,tmp,O);AL(I,prefix,O+1);AL(I,hh,O*16);AL(I,oo,O*14);AL(U,bad,1);FILL(pos,C);FILL(num,C);FILL(uses,C);FILL(drop,O);FILL(effect,O);RUN(ncc_e2_fill_u,1,&one,&uz,&bad);RUN(ncc_bu_fuse_count,O,&C,&O,&r->count,&r->headers,&r->operands,&good,&pos,&num,&uses,&bad);RUN(ncc_bu_fuse_check,72,&C,&O,&r->count,&r->mir_status,&r->headers,&r->operands,&good,&bind,&pos,&num,&uses,&drop,&effect,&bad);RUN(ncc_bu_fuse_keep,O,&O,&r->count,&good,&bad,&drop,&keep);rc=t->copy(t->user,scan,keep,(size_t)O*8);if(rc)goto done;for(I step=1;step<O;step*=2){RUN(ncc_e2_scan,O,&O,&step,&mode,&scan,&tmp);I*q=scan;scan=tmp;tmp=q;}RUN(ncc_e2_exclusive,O+1,&O,&scan,&prefix);RUN(ncc_bu_fuse_emit,O,&O,&good,&bad,&bind,&effect,&keep,&prefix,&r->headers,&r->operands,&hh,&oo);I N=O>C+1?O:C+1;if(K+1>N)N=K+1;RUN(ncc_bu_fuse_commit,N,&O,&C,&K,&good,&bad,&prefix,&hh,&oo,&r->count,&r->headers,&r->operands,&r->row_offsets,&r->block_offsets,&stats);
+ done:{int e=t->sync(t->user);if(!rc)rc=e;while(na){e=t->release(t->user,owned[--na]);if(!rc)rc=e;}}return rc;}

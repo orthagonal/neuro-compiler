@@ -1,0 +1,19 @@
+/* Frozen K5 and R6 neural inference primitives. Exact weights, FP32 evaluation.
+ * GELU uses erf approximation and exp range reduction, not retraining. */
+#include "../native_e2/device.h"
+static float ncc_dev_e8_exp(float x){if(x<-80.0f)return 0.0f;if(x>80.0f)x=80.0f;I k=(I)(x*1.4426950408889634f+(x>=0?0.5f:-0.5f));float r=x-(float)k*0.6931471805599453f;float p=1.0f+r*(1.0f+r*(0.5f+r*(0.16666666667f+r*(0.041666666667f+r*(0.0083333333333f+r*0.00138888888889f)))));if(k>=0){for(I i=0;i<k;i++)p*=2.0f;}else{for(I i=0;i>k;i--)p*=0.5f;}return p;}
+static float ncc_dev_e8_gelu(float x){float a=x<0?-x*0.7071067811865475f:x*0.7071067811865475f;float t=1.0f/(1.0f+0.3275911f*a);float er=1.0f-(((((1.061405429f*t-1.453152027f)*t+1.421413741f)*t-0.284496736f)*t+0.254829592f)*t)*ncc_dev_e8_exp(-a*a);return x*0.5f*(1.0f+(x<0?-er:er));}
+static float ncc_dev_e8_sqrt(float x){float y=x>1.0f?x:1.0f;for(I i=0;i<24;i++)y=(y+x/y)*0.5f;return y;}
+void ncc_e8_dense(I R,I N,I M,const float*x,const float*w,const float*b,float*y){I row=batch_id(),j=lane_id();if(row>=R||j>=M)return;float v=0.0f;for(I k=0;k<N;k++)v+=x[row*N+k]*w[j*N+k];y[row*M+j]=v+b[j];}
+void ncc_e8_norm(I R,I N,const float*x,const float*w,const float*b,float*y){I row=batch_id(),j=lane_id();if(row>=R||j>=N)return;float s=0.0f,q=0.0f;for(I k=0;k<N;k++)s+=x[row*N+k];s/=(float)N;for(I k=0;k<N;k++){float a=x[row*N+k]-s;q+=a*a;}q/=(float)N;y[row*N+j]=((x[row*N+j]-s)/ncc_dev_e8_sqrt(q+0.00001f))*w[j]+b[j];}
+void ncc_e8_gelu(I R,I N,const float*x,float*y){I row=batch_id(),j=lane_id();if(row<R&&j<N)y[row*N+j]=ncc_dev_e8_gelu(x[row*N+j]);}
+/* Rank only top-K, exact ordering for unequal logits; ties are reported by
+ * the qualification rather than claiming torch's undocumented tie ordering. */
+void ncc_e8_top(I R,I N,I K,const float*x,I*ids){I row=batch_id(),j=lane_id();if(row>=R||j>=N)return;float a=x[row*N+j];I rank=0;for(I k=0;k<N;k++)rank+=x[row*N+k]>a||(x[row*N+k]==a&&k<j);if(rank<K)ids[row*K+rank]=j;}
+void ncc_e8_r6_features(I O,I V,const I*h,const I*o,const I*valid,const I*home,const I*begin,const I*end,float*f,I*mask){I b=batch_id(),z=lane_id();if(z>=O*142)return;I j=z/142,k=z%142,r=b*O+j,op=h[r*16],d=imax(0,imin(V-1,h[r*16+11])),s=imax(0,imin(V-1,o[r*14+3]));I tied=(h[r*16+10]&64)!=0&&valid[r];I a=home[b*V+d],c=home[b*V+s];float v=0.0f;if(tied){if(k<136)v=k==imax(0,imin(135,op));else if(k==136)v=end[b*V+s]==j;else if(k==137)v=a>=0;else if(k==138)v=c>=0;else if(k==139)v=a==c;else if(k==140)v=(float)(end[b*V+d]-j)/(float)O;else v=(float)(j-begin[b*V+s])/(float)O;if(v>1.0f)v=1.0f;if(v<-1.0f)v=-1.0f;}f[b*O*142+z]=v;if(!k)mask[r]=tied;}
+/* R6 locator four-head scaled dot-product attention, same safe mask as torch.
+ * qkv layout is the original Linear(32,96) projection. */
+void ncc_e8_r6_attention(I O,const float*qkv,const I*mask,float*out){I b=batch_id(),z=lane_id();if(z>=O*32)return;I j=z/32,k=z%32,head=k/8,base=b*O;I any=0;for(I i=0;i<O;i++)any=any||mask[base+i];float mx=-3.4e38f;for(I i=0;i<O;i++)if(!any||mask[base+i]){float v=0;for(I l=0;l<8;l++)v+=qkv[(base+j)*96+head*8+l]*qkv[(base+i)*96+32+head*8+l];v*=0.3535533905932738f;if(v>mx)mx=v;}float den=0,num=0;for(I i=0;i<O;i++)if(!any||mask[base+i]){float v=0;for(I l=0;l<8;l++)v+=qkv[(base+j)*96+head*8+l]*qkv[(base+i)*96+32+head*8+l];float e=ncc_dev_e8_exp(v*0.3535533905932738f-mx);den+=e;num+=e*qkv[(base+i)*96+64+k];}out[base*32+z]=num/den;}
+void ncc_e8_r6_concat(I R,const float*x,const float*y,float*z){I r=batch_id(),j=lane_id();if(r<R&&j<64)z[r*64+j]=j<32?x[r*32+j]:y[r*32+j-32];}
+void ncc_e8_r6_selector_input(I R,const float*f,const float*l,float*out){I r=batch_id(),j=lane_id();if(r<R&&j<143)out[r*143+j]=j<142?f[r*142+j]:1.0f/(1.0f+ncc_dev_e8_exp(-l[r]));}
+void ncc_e8_mask_logits(I O,const float*l,const I*mask,float*out){I b=batch_id(),j=lane_id();if(j<O)out[b*O+j]=mask[b*O+j]?l[b*O+j]:-1000000000.0f;}

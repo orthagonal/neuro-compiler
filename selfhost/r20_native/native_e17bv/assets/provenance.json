@@ -1,0 +1,17 @@
+{
+  "source": "original G4B17F eight exact source patterns",
+  "params": 930548,
+  "weights_sha256": "4d7bade67635e9a5088f4b115f3d89a1e71afe5cec738f4ee39aced46d19abab",
+  "bank_sha256": "41e70bcd9abaece0d433346860ecb6276d3baa4edeecd52b94f39d1076f81a83",
+  "certified_lengths": [
+    3,
+    3,
+    3,
+    3,
+    10,
+    10,
+    9,
+    9
+  ],
+  "scope": "offline original affine proof, exact runtime prediction and exact live binding required"
+}

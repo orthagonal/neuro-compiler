@@ -1,0 +1,415 @@
+/* E6 source SHA256 d16bb6458905263a8974ab927b3169b94024142f4219f6ea4d33e3c0c4c5d258; new entry generated, original functions retained. */
+#include "../native_e6/runtime.h"
+#include "../native_e10/runtime.h"
+#include "../native_e12/runtime.h"
+#include "../native_e17bn/runtime.h"
+#include "../native_e17bo/runtime.h"
+#include "../native_e17bs/runtime.h"
+#include "../native_e17ax/abi.h"
+#include "../native_e17ax/coff.h"
+#include "../native_e17ba/runtime.h"
+#include "../native_e17bb/runtime.h"
+#include "../native_e17ar/adapters.h"
+#include <stdint.h>
+#include <string.h>
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+static int diagnostic_stage(const E2Runtime *rt,const char *name){const char *v=getenv("NCC_DIAGNOSTIC_STAGES");if(!v||strcmp(v,"1"))return 0;fprintf(stderr,"stage: %s begin\n",name);fflush(stderr);int rc=rt->sync(rt->user);fprintf(stderr,"stage: %s prior work synchronized rc=%d\n",name,rc);fflush(stderr);return rc;}
+typedef E2I I;typedef unsigned U;
+#define PTR(T,n) ((T*)reserve(rt,r,(size_t)(n),sizeof(T)))
+static void *reserve(const E2Runtime *rt,E2Result *r,size_t n,size_t s){void *p=0;if(r->error)return 0;if(!n)n=1;if(n>SIZE_MAX/s||r->allocation_count>=128||n*s>SIZE_MAX-r->allocated){r->error=1;return 0;}int rc=rt->alloc(rt->user,&p,n*s);if(rc||!p){r->error=rc?rc:1;return 0;}r->allocated+=n*s;r->allocations[r->allocation_count++]=p;return p;}
+static void launch(const E2Runtime *rt,E2Result *r,const char *name,I n,I b,void **a){if(r->error||!n)return;if(n<0||n>INT_MAX||b<1||b>65535){r->error=1;return;}r->error=rt->launch(rt->user,name,(unsigned)n,(unsigned)b,a);r->launches++;}
+/* Arguments are scalar capacity metadata and opaque device addresses only. */
+#define RUN(name,n,b,...) do {void *aa[]={__VA_ARGS__};launch(rt,r,#name,n,b,aa);} while(0)
+static void copy(const E2Runtime *rt,E2Result *r,void *d,const void *s,size_t n){if(!r->error&&n)r->error=rt->copy(rt->user,d,s,n);}
+static void fill(const E2Runtime *rt,E2Result *r,I B,I N,I value,I *out){RUN(ncc_e2_fill,N,B,&N,&value,&out);}
+static void fill_u(const E2Runtime *rt,E2Result *r,I B,I N,U value,U *out){RUN(ncc_e2_fill_u,N,B,&N,&value,&out);}
+static void sort(const E2Runtime *rt,E2Result *r,I B,I N,const I *keys,I *sorted,I *perm,I *scratch,I *pscratch){I *a=sorted,*b=scratch,*p=perm,*q=pscratch;copy(rt,r,a,keys,(size_t)B*N*8);RUN(ncc_e2_iota,N,B,&N,&p);for(I w=1;w<N;w*=2){RUN(ncc_e2_merge,N,B,&N,&w,&a,&p,&b,&q);I *t=a;a=b;b=t;t=p;p=q;q=t;}if(a!=sorted){copy(rt,r,sorted,a,(size_t)B*N*8);copy(rt,r,perm,p,(size_t)B*N*8);}}
+static void scan(const E2Runtime *rt,E2Result *r,I B,I N,int mode,const I *input,I *out,I *scratch){I *a=out,*b=scratch;copy(rt,r,a,input,(size_t)B*N*8);for(I step=1;step<N;step*=2){RUN(ncc_e2_scan,N,B,&N,&step,&mode,&a,&b);I *t=a;a=b;b=t;}if(a!=out)copy(rt,r,out,a,(size_t)B*N*8);}
+static void exclusive(const E2Runtime *rt,E2Result *r,I B,I N,const I *in,I *out,I *tmp,I *scratch){scan(rt,r,B,N,0,in,tmp,scratch);RUN(ncc_e2_exclusive,N+1,B,&N,&tmp,&out);}
+int e2_release(const E2Runtime *rt,E2Result*r){int rc=rt->sync(rt->user);while(r->allocation_count){int x=rt->release(rt->user,r->allocations[--r->allocation_count]);if(!rc)rc=x;}return rc;}
+static const E17APLeaf*ba_leaf(const E17APPacket*,const char*);
+static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result*r,const E6Assets*asset,int win64,const E17BBSchedule*schedule,const E17APPacket*original){
+ if(!rt||!s||!r||!rt->alloc||!rt->release||!rt->copy||!rt->launch||!rt->sync)return 1;
+ memset(r,0,sizeof *r);I B=s->B,C=s->C,E=s->E,K=s->K,F=s->F,G=s->G,P=s->P,O=s->O;
+ if(B<1||B>65535||C<1||C>1000000||E<0||E>C||K<1||K>4096||F<1||F>C||G<0||G>1000000||P<0||P>1000000||O<1||O>4000000||passes<1||passes>8||!s->rows||!s->args||!s->counts||!s->targets||!s->mem||!s->call||!s->live||!s->producer||!s->blocks||(E&&!s->order)||(G&&!s->edges)||(P&&!s->phi))return 1;
+ I V=3*C,W=(V+31)/32,R=V+C+P,L=R>O?R:O;if(K>L)L=K;if(C>L)L=C;if(B*K*W>32000000||B*L>32000000)return 1;
+ r->B=B;r->C=C;r->O=O;r->K=K;r->F=F;r->P=P;r->V=V;r->W=W;r->R=R;
+ const I *counts=s->counts,*rows=s->rows,*args=s->args,*targets=s->targets,*mem=s->mem,*call=s->call,*order=s->order,*edges=s->edges,*blocks=s->blocks,*phi=s->phi;const unsigned char *live=s->live;const U *producer=s->producer;
+ I *rank=PTR(I,B*C),*keys=PTR(I,B*L),*length=PTR(I,B*C),*param=PTR(I,B*F*32),*sorted=PTR(I,B*L),*perm=PTR(I,B*L),*tmp=PTR(I,B*L),*ptmp=PTR(I,B*L),*gather=PTR(I,B*L),*scanout=PTR(I,B*L),*scanbuf=PTR(I,B*L);
+ I *headers=r->headers=PTR(I,B*O*16),*operands=r->operands=PTR(I,B*O*14),*abi=r->abi=PTR(I,B*C*32),*total=r->count=PTR(I,B),*blockoff=r->block_offsets=PTR(I,B*(K+1)),*roworder=r->row_order=PTR(I,B*C),*rowoff=r->row_offsets=PTR(I,B*(C+1));U *ms=r->mir_status=PTR(U,B),*errors=PTR(U,B);
+ fill_u(rt,r,B,1,0,ms);fill_u(rt,r,B,1,0,errors);fill(rt,r,B,C,-1,rank);fill(rt,r,B,F*32,0,param);fill(rt,r,B,C*32,-1,abi);
+ RUN(ncc_e2_mir_rank_events,E,B,&C,&E,&counts,&order,&producer,&rank,&ms);
+ RUN(ncc_e2_mir_plan_rows,C,B,&C,&E,&K,&F,&counts,&rows,&args,&live,&targets,&call,&rank,&producer,&keys,&length,&param,&ms);
+ sort(rt,r,B,C,keys,sorted,perm,tmp,ptmp);copy(rt,r,roworder,perm,(size_t)B*C*8);
+ RUN(ncc_e2_gather,C,B,&C,&length,&perm,&gather);exclusive(rt,r,B,C,gather,rowoff,scanout,scanbuf);
+ RUN(ncc_e2_block_offsets,K+1,B,&C,&K,&sorted,&rowoff,&blockoff);
+ RUN(ncc_e2_mir_expand_rows,C,B,&C,&E,&F,&O,&counts,&rows,&args,&live,&targets,&mem,&call,&perm,&rowoff,&param,&producer,&headers,&operands,&abi,&ms,&errors);
+ RUN(ncc_e2_mir_finalize,B,1,&B,&C,&O,&rowoff,&producer,&ms,&errors,&total);
+ /* Recovered original Win64 fixed-loop and exact whole-region transactions.
+  * A device rejection preserves the existing MIR. No host inspection. */
+ if(win64&&asset&&asset->recovery&&!r->error){const E17BNAssets*ar=asset->recovery;
+  if(ar->fixed_good&&ar->fixed_bind&& !ar->k5_live_stats){I*st=PTR(I,1);if(!r->error)r->error=e17bu_fuse(rt,s,r,ar->fixed_good,ar->fixed_bind,st);}
+  if(ar->whole_region&&ar->rep&&ar->active&&C>=640&&!r->error&& !ar->k5_live_stats){I*st=PTR(I,2);if(!r->error)r->error=e17bv_regions(rt,s,ar->rep,ar->active,r,ar->whole_region,st);}
+ }
+ if(asset&&!r->error){E6MIR m={B,O,K+1,C+1,headers,operands,total,blockoff,rowoff,ms};E2Result scratch;I*edits=0;int rc=e6_mir_run(rt,s,&m,asset->weights,asset->mir_program,asset->mir_drop,asset->lookup,&scratch,&edits);if(!rc)rc=e6_mir_release(rt,&scratch);if(rc)r->error=rc;}
+ if(win64&&!r->error){
+  I*wn=PTR(I,B),*outgoing=PTR(I,B*C);unsigned char*wv=PTR(unsigned char,B);
+  RUN(ncc_ba_ssa_count,1,B,&counts,&wn);
+  if(!r->error){
+   const E17APLeaf *decl=ba_leaf(original,"/metadata/symbols/signature_index/declaration"),*vari=ba_leaf(original,"/metadata/symbols/signature_index/variadic"),*fpv=ba_leaf(original,"/metadata/types/function_pointer_variadic"),*fpc=ba_leaf(original,"/metadata/types/function_pointer_count");
+   if(decl&&vari&&fpv&&fpc&&decl->rank==2&&vari->rank==2&&fpv->rank==2&&fpc->rank==1&&decl->dim[0]==(size_t)B&&vari->dim[0]==(size_t)B&&fpv->dim[0]==(size_t)B&&fpc->dim[0]==(size_t)B&&decl->dim[1]==vari->dim[1]&&decl->dtype==E17AP_BOOL&&vari->dtype==E17AP_BOOL&&fpv->dtype==E17AP_I64&&fpc->dtype==E17AP_I64){E17AXCallMetadata meta={(I)decl->dim[1],(I)fpv->dim[1],decl->data,vari->data,fpv->data,fpc->data};I*flags=PTR(I,B*C);if(!r->error)r->error=e17ax_adapt_mir_extended(rt,B,C,O,wn,rows,args,live,abi,outgoing,total,headers,operands,ms,wv,&meta,flags);}
+   else r->error=e17ax_adapt_mir(rt,B,C,O,wn,rows,args,live,abi,outgoing,total,headers,operands,ms,wv);
+  }
+ }
+ if(schedule&&!r->error)r->error=e17bb_schedule_live(rt,s,r,schedule);
+ /* R19 consumes original SSA identities. E17bf supplies the device-side
+  * function protection mask before allowing R11 deletion in ELF mode. */
+ if(schedule&&schedule->defuse_stats&&!r->error){
+  if(schedule->defuse_apply&&!win64&&!schedule->region_guard)r->error=1;
+  else r->error=e17bd_live_guarded_mode(rt,s,r,&schedule->defuse,schedule->defuse_stats,schedule->defuse_apply,schedule?schedule->region_guard:NULL,schedule->identity_guard);
+ }
+ /* Original learned G3C pass, after R11 and before allocation. Protect
+  * every SSA identity consumed by a previously prepared R19 transaction. */
+ if(asset&&asset->recovery&&asset->recovery->g3c&&!r->error&&(win64||(schedule&&schedule->region_guard&&schedule->identity_guard)))r->error=e17bq_isel(rt,s,r,asset->recovery->g3c,schedule?schedule->region_guard:NULL);
+ if(asset&&asset->recovery&&asset->recovery->address&&!r->error&&(win64||(schedule&&schedule->region_guard&&schedule->identity_guard)))r->error=e17br_address(rt,s,r,asset->recovery->address,schedule?schedule->region_guard:NULL);
+ /* RA counts are copied from the existing device AoS counts. */
+ I *rcount=PTR(I,B*3);RUN(ncc_e2_ra_counts,B,1,&B,&counts,&rcount);
+ I *begin=r->begin=PTR(I,B*V),*end=r->end=PTR(I,B*V),*owner=r->owner=PTR(I,B*V),*bank=r->bank=PTR(I,B*V),*width=r->width=PTR(I,B*V),*block=PTR(I,B*V),*defpos=PTR(I,B*V),*first=PTR(I,B*K),*last=PTR(I,B*K),*objsize=PTR(I,B*C),*objowner=PTR(I,B*C),*degrees=PTR(I,B*K),*cursor=PTR(I,B*K),*ptr=PTR(I,B*(K+1)),*succ=PTR(I,B*(G?G:1));
+ U *status=r->ra_status=PTR(U,B),*use=PTR(U,B*K*W),*defs=PTR(U,B*K*W),*eu=PTR(U,B*K*W),*li=r->live_in=PTR(U,B*K*W),*lo=r->live_out=PTR(U,B*K*W),*alt=PTR(U,B*K*W);
+ fill_u(rt,r,B,1,0,status);fill_u(rt,r,B,1,0,errors);fill(rt,r,B,V,LLONG_MAX,begin);fill(rt,r,B,V,0,end);fill(rt,r,B,V,-1,owner);fill(rt,r,B,V,-1,block);fill(rt,r,B,V,0,bank);fill(rt,r,B,V,0,width);
+ RUN(ncc_e2_first_last,K,B,&K,&blockoff,&first,&last);fill(rt,r,B,C,0,objsize);fill(rt,r,B,C,-1,objowner);fill(rt,r,B,K,0,degrees);fill(rt,r,B,K,0,cursor);fill_u(rt,r,B,K*W,0,use);fill_u(rt,r,B,K*W,0,defs);fill_u(rt,r,B,K*W,0,eu);fill_u(rt,r,B,K*W,0,li);fill_u(rt,r,B,K*W,0,lo);fill_u(rt,r,B,K*W,0,alt);
+ RUN(ncc_e2_ra_definitions,O,B,&O,&V,&K,&F,&total,&headers,&producer,&ms,&status,&begin,&end,&owner,&block,&bank,&width,&first,&last,&objsize,&objowner);copy(rt,r,defpos,begin,(size_t)B*V*8);
+ RUN(ncc_e2_ra_uses,O*32,B,&C,&O,&V,&K,&W,&total,&headers,&operands,&args,&defpos,&block,&producer,&ms,&status,&begin,&end,&use,&defs,&objsize,&objowner,&errors);
+ RUN(ncc_e2_ra_edge_count,G,B,&G,&K,&rcount,&edges,&blocks,&producer,&ms,&status,&degrees,&errors);RUN(ncc_e2_ra_merge,B,1,&B,&status,&errors);
+ exclusive(rt,r,B,K,degrees,ptr,scanout,scanbuf);RUN(ncc_e2_ra_edge_scatter,G,B,&G,&K,&rcount,&edges,&ptr,&cursor,&succ,&producer,&ms,&status);
+ RUN(ncc_e2_ra_phi_uses,P,B,&P,&C,&V,&K,&W,&rcount,&phi,&rows,&live,&defpos,&first,&last,&producer,&ms,&status,&begin,&end,&eu,&errors);RUN(ncc_e2_ra_merge,B,1,&B,&status,&errors);
+ U *old=li,*next=alt;for(I i=0;i<=K;i++){RUN(ncc_e2_ra_live_round,K*W,B,&K,&G,&W,&ptr,&succ,&use,&defs,&eu,&producer,&ms,&status,&old,&next,&lo);if(i==K)RUN(ncc_e2_ra_live_check,K*W,B,&K,&W,&old,&next,&producer,&ms,&status,&errors);U*t=old;old=next;next=t;}
+ if(old!=li)copy(rt,r,li,old,(size_t)B*K*W*4);RUN(ncc_e2_ra_merge,B,1,&B,&status,&errors);RUN(ncc_e2_ra_interval_hulls,V,B,&K,&V,&W,&li,&lo,&first,&last,&owner,&begin,&end);
+ I *calls=PTR(I,B*(O+1)),*home=r->home=PTR(I,B*V),*endkeys=PTR(I,B*V),*candidate=PTR(I,B*V),*cross=PTR(I,B*V),*existing=PTR(I,B*V),*prefix=PTR(I,B*V),*suffix=PTR(I,B*V);
+ RUN(ncc_e2_call_flags,O,B,&O,&total,&headers,&gather);exclusive(rt,r,B,O,gather,calls,scanout,scanbuf);fill(rt,r,B,V,-1,home);
+ for(I i=0;i<passes;i++){RUN(ncc_e2_ra_candidates,V,B,&i,&O,&V,&begin,&end,&owner,&bank,&home,&calls,&producer,&ms,&status,&keys,&endkeys,&candidate,&cross,&existing);sort(rt,r,B,V,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,V,B,&V,&endkeys,&perm,&gather);scan(rt,r,B,V,1,gather,prefix,scanbuf);RUN(ncc_e2_gather,V,B,&V,&existing,&perm,&gather);scan(rt,r,B,V,2,gather,suffix,scanbuf);RUN(ncc_e2_ra_choose,V,B,&O,&V,&perm,&sorted,&prefix,&suffix,&endkeys,&begin,&owner,&candidate,&home);}
+ if(asset&&asset->recovery&&asset->recovery->r6&&!r->error){I *stats=asset->recovery->r6_stats;if(!stats){stats=PTR(I,2);}if(!r->error){fill(rt,r,1,2,0,stats);if(!win64&&F<=8&&!r->error)r->error=e17bn_r6(rt,s,r,asset->recovery->r6,stats);if(!r->error)r->error=e17bw_r6(rt,s,r,asset->recovery->r6,stats,win64);}}
+ if(asset&&asset->recovery&&!r->error)r->error=e17bo_g2b(rt,s,r,win64);
+ if(asset&&asset->recovery&&asset->recovery->g4b12_cost&&!r->error)r->error=e17bo_global_live_target(rt,s,r,asset->recovery->g4b12_cost,win64);
+ I *sizes=PTR(I,B*R),*offset=PTR(I,B*(R+1)),*base=PTR(I,B*F),*objfirst=PTR(I,B*F),*record=r->record=PTR(I,B*R),*frame=r->frame=PTR(I,B*F),*saved=r->saved=PTR(I,B*F),*moves=r->moves=PTR(I,B*P*8);unsigned char *tied=r->tied=PTR(unsigned char,B*O),*mask=r->move_mask=PTR(unsigned char,B*P),*valid=r->valid=PTR(unsigned char,B);
+ RUN(ncc_e2_ra_layout_records,R,B,&C,&V,&P,&F,&R,&owner,&home,&objsize,&objowner,&phi,&rows,&live,&rcount,&keys,&sizes);sort(rt,r,B,R,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,R,B,&R,&sizes,&perm,&gather);exclusive(rt,r,B,R,gather,offset,scanout,scanbuf);fill(rt,r,B,F,0,base);fill(rt,r,B,F,-1,objfirst);fill(rt,r,B,F,0,frame);fill(rt,r,B,F,0,saved);fill(rt,r,B,R,-1,record);
+ RUN(ncc_e2_ra_group_starts,R,B,&C,&V,&R,&F,&sorted,&offset,&base,&objfirst);RUN(ncc_e2_ra_layout_finish,(R>O?R:O),B,&C,&V,&P,&F,&R,&O,&perm,&sorted,&offset,&base,&objfirst,&home,&owner,&headers,&operands,&total,&phi,&rows,&rcount,&producer,&ms,&status,&record,&frame,&saved,&tied,&moves,&mask);
+ if(!win64)RUN(ncc_bs_sysv_frame,F,B,&F,&saved);
+ RUN(ncc_e2_ra_valid,B,1,&B,&producer,&ms,&status,&valid);
+ /* Count / scan / write physical MIR. All phi snapshots and commits are
+  * ordered by the original edge/task keys. No CPU access to selected homes. */
+ I GG=G?G:1,T=2*P+GG,H=8*O+104*C+4*P+GG; r->Gphys=GG;r->H=H;
+ if(B*H>8947848||B*T>32000000){r->error=1;}
+ I *edge_routes=r->edge_routes=PTR(I,B*GG*2),*edgekeys=PTR(I,B*GG),*sortededges=PTR(I,B*GG),*edgeperm=PTR(I,B*GG),*edge_active=r->edge_active=PTR(I,B*GG),*edgeoff=PTR(I,B*(GG+1));
+ I LL=T>GG?T:GG;if(O>LL)LL=O;I *rwtmp=PTR(I,B*LL),*rwptmp=PTR(I,B*LL),*rwscan=PTR(I,B*LL),*rwscanbuf=PTR(I,B*LL),*rwlen=PTR(I,B*T),*taskkeys=PTR(I,B*T),*sortedtasks=PTR(I,B*T),*taskperm=PTR(I,B*T),*taskoff=PTR(I,B*(T+1)),*bodylen=PTR(I,B*O),*bodyoff=PTR(I,B*(O+1));
+ I *ph=r->phys_headers=PTR(I,B*H*16),*pa=r->phys_operands=PTR(I,B*H*14),*pn=r->phys_count=PTR(I,B),*pb=r->phys_blocks=PTR(I,B*(K+GG+1)),*pf=r->phys_functions=PTR(I,B*(K+GG));unsigned char *pv=r->phys_valid=PTR(unsigned char,B),*active=r->active_blocks=PTR(unsigned char,B*(K+GG));I *bscratch=PTR(I,B*O*30),*escratch=PTR(I,B*T*16),*estate=PTR(I,B*T);
+ fill(rt,r,B,GG*2,-1,edge_routes);if(G)copy(rt,r,edge_routes,edges,(size_t)B*G*2*8);fill(rt,r,B,GG,0,edge_active);fill_u(rt,r,B,1,0,errors);
+ RUN(ncc_e2_rw_edge_keys,GG,B,&GG,&K,&rcount,&edge_routes,&valid,&edgekeys);sort(rt,r,B,GG,edgekeys,sortededges,edgeperm,rwtmp,rwptmp);
+ RUN(ncc_e2_rw_edge_plan,T,B,&C,&V,&K,&GG,&P,&T,&phi,&rows,&rcount,&mask,&home,&sortededges,&edgeperm,&valid,&taskkeys,&rwlen,&edge_active,&errors);RUN(ncc_e2_rw_edge_jumps,GG,B,&GG,&P,&T,&edge_active,&taskkeys,&rwlen);
+ sort(rt,r,B,T,taskkeys,sortedtasks,taskperm,rwtmp,rwptmp);RUN(ncc_e2_gather,T,B,&T,&rwlen,&taskperm,&rwtmp);exclusive(rt,r,B,T,rwtmp,taskoff,rwscan,rwscanbuf);RUN(ncc_e2_edge_offsets,GG+1,B,&GG,&P,&T,&sortedtasks,&taskoff,&edgeoff);
+ for(int emit=0;emit<2;emit++){RUN(ncc_e2_rw_body_pass,O,B,&C,&O,&V,&K,&GG,&R,&H,&total,&headers,&operands,&home,&bank,&width,&record,&rows,&args,&abi,&sortededges,&edgeperm,&edgeoff,&valid,&bodyoff,&bodylen,&ph,&pa,&errors,&emit,&bscratch);if(!emit)exclusive(rt,r,B,O,bodylen,bodyoff,rwscan,rwscanbuf);}
+ RUN(ncc_e2_rw_edge_emit,T,B,&C,&V,&K,&GG,&P,&R,&T,&O,&H,&taskperm,&taskoff,&bodyoff,&phi,&rows,&edge_routes,&blocks,&home,&bank,&width,&record,&sortedtasks,&valid,&ph,&pa,&errors,&escratch,&estate);
+ RUN(ncc_e2_rw_finish,(K>GG?K:GG)+1,B,&B,&O,&H,&K,&GG,&T,&bodyoff,&taskoff,&blockoff,&edgeoff,&edge_routes,&blocks,&valid,&errors,&pn,&pv,&pb,&pf,&status);RUN(ncc_e2_active_blocks,K+GG,B,&K,&GG,&rcount,&edge_active,&active);
+ if(asset&&asset->recovery&&asset->recovery->g2_ranker&&!r->error)r->error=e17bo_g2c(rt,s,r,asset->recovery->g2_ranker);
+ if(win64&&!r->error){
+  I *res=PTR(I,B*F),*downs=PTR(I,B*F),*ups=PTR(I,B*F),*ncalls=PTR(I,B*F),*net=PTR(I,B*H),*ns=PTR(I,B*H);U*bad=PTR(U,B);
+  if(!r->error)r->error=e17ax_outgoing(rt,B,F,H,pn,ph,pa,frame,pv,res,downs,ups,ncalls,net,ns,bad);
+  RUN(ncc_ba_frame_init,F,B,&F,&counts,&frame,&saved,&bad,&status);
+  RUN(ncc_ba_frame_finish,1,B,&status,&pv,&pn);
+ }
+ if(r->error){int err=r->error;e2_release(rt,r);return err;}return 0;
+}
+int e2_run(const E2Runtime*rt,const E2SSA*s,int passes,E2Result*r){return e6_run_internal(rt,s,passes,r,0,0,NULL,NULL);}
+int e2_machine_release(const E2Runtime *rt,E2Machine*m){return e2_release(rt,&m->storage);}
+typedef struct {unsigned char*bytes,*valid;I stride;} BAUnwind;
+static int machine_run_mode(const E2Runtime*rt,const E2SSA*s,const E2Result*src,const E2MachineSymbols*sy,I N,I M,I TEXT,int rounds,E2Machine*m,BAUnwind*uw,const E6Assets*asset,I*changed,const E11Candidates*regional,E12Inline*work){
+ if(!rt||!s||!src||!sy||!sy->references||!sy->functions||!m||N<1||N>src->H||M<1||M>2000000||TEXT<1||TEXT>32000000||rounds<1||rounds>128)return 1;
+ memset(m,0,sizeof *m);E2Result*r=&m->storage;I B=src->B,H=src->H,F=src->F,K=src->K+src->Gphys,K0=src->K,T=N+F,L=T>M?T:M;if(F>L)L=F;if(B*L>8000000||B*TEXT>64000000)return 1;m->B=B;m->N=N;m->M=M;m->F=F;m->K=K;m->TEXT=TEXT;
+ I *keys=PTR(I,B*T),*length=PTR(I,B*T),*sorted=PTR(I,B*T),*perm=PTR(I,B*T),*tmp=PTR(I,B*L),*ptmp=PTR(I,B*L),*gather=PTR(I,B*L),*scanout=PTR(I,B*L),*scanbuf=PTR(I,B*L),*offs=PTR(I,B*(T+1));
+ I *h=m->headers=PTR(I,B*M*8),*a=m->operands=PTR(I,B*M*21),*n=m->count=PTR(I,B),*rowmap=PTR(I,B*(N+1)),*labels=PTR(I,B*N*4),*blockmap=PTR(I,B*K),*ranges=PTR(I,B*(F+1)),*entry=PTR(I,B*F),*first=PTR(I,B*F),*firstblock=PTR(I,B*F),*nf=PTR(I,B),*scratch=PTR(I,B*T*5);U*status=m->status=PTR(U,B);unsigned char *valid=m->valid=PTR(unsigned char,B);
+ const I *pc=src->phys_count,*ph=src->phys_headers,*pa=src->phys_operands,*frame=src->frame,*saved=src->saved,*blocks=s->blocks,*counts=s->counts,*physblocks=src->phys_blocks,*refs=sy->references,*fnmap=sy->functions;
+ fill_u(rt,r,B,1,0,status);copy(rt,r,valid,src->phys_valid,B);if(sy->valid&&sy->status){const U*ss=sy->status;const unsigned char*sv=sy->valid;RUN(ncc_e2_symbol_valid,B,1,&B,&ss,&sv,&valid,&status);}RUN(ncc_e2_encode_validate,B,1,&B,&N,&pc,&valid,&status);RUN(ncc_e2_machine_counts,B,1,&B,&counts,&nf);fill(rt,r,B,F,K0,entry);fill(rt,r,B,F,N,first);
+ RUN(ncc_e2_machine_entry,K0,B,&K0,&F,&counts,&blocks,&valid,&entry);RUN(ncc_e2_machine_first,N,B,&N,&H,&F,&pc,&ph,&valid,&first);RUN(ncc_e2_machine_first_block,F,B,&N,&H,&K0,&F,&first,&ph,&entry,&firstblock);
+ for(int emit=0;emit<2;emit++){
+  RUN(ncc_e2_lower_pass_scalar,T,B,&N,&H,&F,&T,&M,&pc,&ph,&pa,&nf,&frame,&saved,&refs,&fnmap,&valid,&keys,&length,&perm,&offs,&h,&a,&rowmap,&labels,&status,&entry,&firstblock,&emit,&scratch);
+  if(!emit){sort(rt,r,B,T,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,T,B,&T,&length,&perm,&gather);exclusive(rt,r,B,T,gather,offs,scanout,scanbuf);RUN(ncc_e2_machine_ranges,F+1,B,&N,&T,&F,&sorted,&offs,&ranges,&n);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);fill(rt,r,B,N+1,-1,rowmap);fill(rt,r,B,N*4,-1,labels);}
+ }
+ RUN(ncc_e2_machine_sentinel,B,1,&B,&N,&pc,&n,&rowmap,&valid);RUN(ncc_e2_machine_blockmap,K,B,&N,&K,&physblocks,&rowmap,&blockmap);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);
+ /* E7 operates on native recipes before layout/relaxation. E2's current
+  * integer-frame lowering has the original RBP-relative slot formula and
+  * numeric instruction IDs on both targets. Preserve all label indices.
+  * E12 skips functions whose recipes were edited to avoid overlapping passes. */
+ if(asset&&asset->recovery&&asset->recovery->epilogue&&!r->error){
+  const E17BNAssets*z=asset->recovery;
+  if(regional&&!changed)changed=PTR(I,F);
+  I *oh=NULL,*oa=NULL;
+  if(changed){oh=PTR(I,B*M*8);oa=PTR(I,B*M*21);copy(rt,r,oh,h,(size_t)B*M*8*8);copy(rt,r,oa,a,(size_t)B*M*21*8);fill(rt,r,B,F,0,changed);}
+  if(!r->error){E7Native nn={B,M,4*N,K,F,h,a,n,labels,blockmap,ranges,valid,status};
+   E7Physical pp={N,ph,pa,pc,frame,saved,src->phys_valid,src->ra_status};E7Post post={0};
+   if(B!=1||N>H||!z->forward||!z->delete_program)r->error=1;
+   else {r->error=e7_post_run(rt,&nn,&pp,rowmap,asset->weights,z->epilogue,z->forward,z->delete_program,18,0,1,&post);if(!r->error&&z->post_stats){const int lens[4]={2,4,7,1};int off=0;for(int k=0;k<4;k++){copy(rt,r,z->post_stats+off,post.stats[k],(size_t)lens[k]*8);off+=lens[k];}}if(!r->error)r->error=e17bs_fold(rt,&nn,&pp);if(post.completed){int e=e7_post_release(rt,&post);if(!r->error)r->error=e;}}
+  }
+  if(changed)RUN(ncc_bn_changed,M,1,&M,&F,&n,&oh,&oa,&h,&a,&valid,&changed);
+ }
+ unsigned char *wide=PTR(unsigned char,B*M*15),*shorter=PTR(unsigned char,B*M*15),*iswide=PTR(unsigned char,B*M);I *ll=PTR(I,B*M),*sl=PTR(I,B*M),*target=PTR(I,B*M),*sym=PTR(I,B*M),*reloc=PTR(I,B*M),*fix=PTR(I,B*M),*flag=PTR(I,B*M),*offset=PTR(I,B*M);int *cursor=PTR(int,B*M);
+ RUN(ncc_e2_encode_rows,M,B,&M,&K,&N,&n,&h,&a,&blockmap,&labels,&valid,&wide,&shorter,&ll,&sl,&target,&sym,&reloc,&fix,&iswide,&flag,&status,&cursor);if(uw&&regional&&work&&!r->error){
+  I S=s->C,Q=3*S;int C=regional->C;
+  if(changed)RUN(ncc_bn_mask_region,Q,1,&Q,&F,&regional->meta,&changed,&work->length);
+  I *rf=PTR(I,S),*rl=PTR(I,S),*targeted=PTR(I,M),*winner=PTR(I,M);unsigned char*body=PTR(unsigned char,Q*(64*C+32));
+  RUN(ncc_e12_init,S>M?S:M,1,&S,&M,&rf,&rl,&targeted,&winner);
+  RUN(ncc_e12_map,M,1,&S,&M,&N,&H,&n,&pc,&h,&ph,&target,&valid,&rf,&rl,&targeted);
+  RUN(ncc_ca_win_propose,Q,1,&S,&M,&N,&H,&F,&C,&n,&pc,&h,&ph,&ll,&sl,&target,&sym,&targeted,&valid,&rf,&rl,&s->rows,&src->home,&src->record,&src->owner,&src->bank,&src->width,&frame,&saved,&regional->op,&regional->count,&regional->ids,&regional->leaf,&regional->reason,&regional->meta,&regional->keep,&work->length,&work->code,&work->proposal,&body);
+  RUN(ncc_e12_vote,Q,1,&Q,&work->proposal,&winner);
+  RUN(ncc_e12_apply,Q,1,&Q,&C,&work->proposal,&winner,&body,&ll,&sl,&wide,&shorter,&work->chosen);
+ }
+ RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);
+ I *inc=scanout;for(int round=0;round<=rounds;round++){
+  RUN(ncc_e2_encode_lengths,M,B,&M,&n,&ll,&sl,&iswide,&valid,&scanout);I *x=scanout,*y=scanbuf;for(I step=1;step<M;step*=2){RUN(ncc_e2_encode_scan,M,B,&M,&step,&n,&h,&x,&y);I *v=x;x=y;y=v;}inc=x;RUN(ncc_e2_encode_offsets,M,B,&M,&n,&ll,&sl,&iswide,&inc,&offset);int final=round==rounds;RUN(ncc_e2_encode_relax,M,B,&M,&n,&h,&ll,&sl,&target,&offset,&valid,&iswide,&status,&final);
+ }
+ RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);I *size=m->fn_size=PTR(I,B*F),*padded=PTR(I,B*F),*base=m->fn_offsets=PTR(I,B*(F+1)),*prefix=m->rel_prefix=PTR(I,B*(M+1)),*rela=m->relocations=PTR(I,B*M*4);unsigned char*text=m->text=PTR(unsigned char,B*TEXT);
+ RUN(ncc_e2_encode_sizes,F,B,&M,&F,&ranges,&inc,&valid,&size,&padded);exclusive(rt,r,B,F,padded,base,scanout,scanbuf);exclusive(rt,r,B,M,flag,prefix,scanout,scanbuf);unsigned char nop=uw?0:0x90;RUN(ncc_e2_fill_bytes,TEXT,B,&TEXT,&nop,&text);
+ RUN(ncc_e2_encode_text,M*15,B,&M,&F,&TEXT,&n,&h,&ll,&sl,&iswide,&wide,&shorter,&target,&offset,&base,&sym,&reloc,&fix,&prefix,&valid,&text,&rela,&status);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);
+ if(uw&&!r->error){
+  uw->stride=asset&&asset->recovery?64:20;uw->bytes=PTR(unsigned char,B*F*uw->stride);uw->valid=PTR(unsigned char,B);U*bad=PTR(U,B);
+  RUN(ncc_ba_mask_nf,1,B,&valid,&nf);
+  RUN(ncc_e2_encode_lengths,M,B,&M,&n,&ll,&sl,&iswide,&valid,&flag);
+  if(!r->error)r->error=uw->stride==64?e17bs_unwind(rt,B,F,M,0,frame,saved,nf,h,a,ranges,offset,flag,n,uw->bytes,bad,uw->valid):e17ax_unwind(rt,B,F,M,0,frame,saved,nf,h,a,ranges,offset,flag,n,uw->bytes,bad,uw->valid);
+ }
+ if(r->error){int err=r->error;e2_release(rt,r);return err;}return 0;
+}
+int e2_machine_run(const E2Runtime*rt,const E2SSA*s,const E2Result*src,const E2MachineSymbols*sy,I N,I M,I TEXT,int rounds,E2Machine*m){return machine_run_mode(rt,s,src,sy,N,M,TEXT,rounds,m,NULL,NULL,NULL,NULL,NULL);}
+int e17bn_machine_run(const E2Runtime*rt,const E2SSA*s,const E2Result*src,const E2MachineSymbols*sy,I N,I M,I TEXT,int rounds,E2Machine*m,const E6Assets*asset,I*changed){return machine_run_mode(rt,s,src,sy,N,M,TEXT,rounds,m,NULL,asset,changed,NULL,NULL);}
+int e2_symbols_release(const E2Runtime*rt,E2Symbols*s){return e2_release(rt,&s->storage);}
+int e2_symbols_run(const E2Runtime*rt,const E2SSA*s,const E2Result*src,const E2SymbolInput*in,I N,E2Symbols*sy){
+ if(!rt||!s||!src||!in||!sy||N<1||N>src->H||in->G<0||in->NR<0||in->AC<0||in->SC<0||in->Q<0||in->L<8||in->L>4096||in->DC<0||in->D<1||in->DC>in->D||in->D>32000000||!in->data_counts||!in->origins||(!in->has_names&&(!in->ast||!in->source||!in->AC||!in->SC))||(in->G&&!in->globals)||(in->NR&&!in->datarel)||(in->DC&&!in->raw_data)||(in->has_names&&(!in->fn_names||!in->fn_bind))||(in->Q&&(!in->origin_ids||!in->origin_names)))return 1;
+ memset(sy,0,sizeof *sy);E2Result*r=&sy->storage;I B=src->B,H=src->H,F=src->F,G=in->G,NR=in->NR,AC=in->AC,SC=in->SC,Q=in->Q,L=in->L,DC=in->DC,D=in->D,S=F+G+N+NR,max=S>G?S:G;if(NR>max)max=NR;if(B*max>8000000||B*S*L>64000000||B*D>64000000)return 1;sy->S=S;sy->N=N;sy->G=G;sy->NR=NR;sy->L=L;sy->D=D;
+ I *counts=sy->counts=PTR(I,B*5),*meta=sy->meta=PTR(I,B*S*8),*len=PTR(I,B*S),*hash=PTR(I,B*S),*sorted=PTR(I,B*max),*perm=PTR(I,B*max),*tmp=PTR(I,B*max),*ptmp=PTR(I,B*max),*work=PTR(I,B*max),*scanout=PTR(I,B*max),*scanbuf=PTR(I,B*max),*infos=PTR(I,B*7),*canon=PTR(I,B*S),*head=sy->head=PTR(I,B*S),*locals=sy->locals=PTR(I,B*(S+1)),*globals=sy->globals=PTR(I,B*(S+1)),*str=sy->stringprefix=PTR(I,B*(S+1)),*namesp=sy->nameprefix=PTR(I,B*(S+1)),*map=sy->map=PTR(I,B*S),*fnmap=sy->fnmap=PTR(I,B*F),*refs=sy->refs=PTR(I,B*N),*align=sy->alignment=PTR(I,B);unsigned char *names=sy->names=PTR(unsigned char,B*S*L),*data=sy->data=PTR(unsigned char,B*D),*valid=sy->valid=PTR(unsigned char,B);U*status=sy->status=PTR(U,B);
+ const I *scount=s->counts,*pc=src->phys_count,*ph=src->phys_headers,*pa=src->phys_operands,*dc=in->data_counts,*g=in->globals,*origins=in->origins,*dr=in->datarel,*fb=in->fn_bind,*ids=in->origin_ids;const unsigned char *ast=in->ast,*source=in->source,*fn=in->fn_names,*on=in->origin_names,*raw=in->raw_data;I hn=in->has_names;unsigned char zero=0;
+ fill_u(rt,r,B,1,0,status);copy(rt,r,valid,src->phys_valid,B);RUN(ncc_e2_encode_validate,B,1,&B,&N,&pc,&valid,&status);RUN(ncc_e2_symbol_counts,B,1,&B,&scount,&dc,&pc,&counts);RUN(ncc_e2_ast_info,B,1,&B,&AC,&ast,&infos,&status);RUN(ncc_e2_fill_bytes,D,B,&D,&zero,&data);
+ RUN(ncc_e2_symbol_candidates,S,B,&N,&H,&F,&G,&NR,&S,&L,&AC,&SC,&Q,&hn,&DC,&counts,&g,&origins,&dr,&ast,&source,&infos,&fn,&fb,&ids,&on,&ph,&pa,&valid,&names,&meta,&len,&hash,&status);RUN(ncc_e2_encode_validate,B,1,&B,&N,&pc,&valid,&status);
+ if(NR){RUN(ncc_e2_symbol_reloc_keys,NR,B,&NR,&counts,&dr,&work);sort(rt,r,B,NR,work,sorted,perm,tmp,ptmp);RUN(ncc_e2_symbol_reloc_check,NR,B,&NR,&counts,&sorted,&valid,&status);}
+ if(G){RUN(ncc_e2_symbol_alignment,G,B,&G,&counts,&g,&work);scan(rt,r,B,G,1,work,scanout,scanbuf);RUN(ncc_e2_symbol_last,B,1,&B,&G,&scanout,&align);}else fill(rt,r,B,1,1,align);
+ sort(rt,r,B,S,hash,sorted,perm,tmp,ptmp);RUN(ncc_e2_symbol_canonical,S,B,&S,&L,&sorted,&perm,&hash,&names,&meta,&len,&valid,&canon,&head,&status);RUN(ncc_e2_encode_validate,B,1,&B,&N,&pc,&valid,&status);
+ for(I mode=0;mode<4;mode++){I*out=mode==0?locals:mode==1?globals:mode==2?str:namesp;RUN(ncc_e2_symbol_weights,S,B,&S,&head,&meta,&len,&mode,&work);exclusive(rt,r,B,S,work,out,scanout,scanbuf);}
+ RUN(ncc_e2_symbol_maps,(S>D?S:D),B,&N,&F,&G,&NR,&S,&L,&AC,&SC,&DC,&D,&counts,&canon,&head,&meta,&locals,&globals,&str,&map,&fnmap,&refs,&raw,&data,&ast,&source,&infos,&valid,&status);RUN(ncc_e2_encode_validate,B,1,&B,&N,&pc,&valid,&status);
+ if(r->error){int e=r->error;e2_release(rt,r);return e;}return 0;
+}
+int e2_object_release(const E2Runtime*rt,E2Object*o){return e2_release(rt,&o->storage);}
+int e2_object_run(const E2Runtime*rt,const E2Machine*m,const E2Symbols*sy,const E2SymbolInput*in,I OBJ,E2Object*o){
+ if(!rt||!m||!sy||!in||!o||OBJ<1||OBJ>64000000||m->N!=sy->N||m->B*OBJ>64000000)return 1;memset(o,0,sizeof *o);E2Result*r=&o->storage;I B=m->B,F=m->F,M=m->M,N=m->N,TEXT=m->TEXT,S=sy->S,G=sy->G,NR=sy->NR,L=sy->L,D=sy->D;o->B=B;o->capacity=OBJ;
+ I*sections=o->sections=PTR(I,B*20),*size=o->count=PTR(I,B);U*status=o->status=PTR(U,B);unsigned char *valid=o->valid=PTR(unsigned char,B),*bytes=o->bytes=PTR(unsigned char,B*OBJ);unsigned char zero=0;
+ const I *base=m->fn_offsets,*fnsize=m->fn_size,*rp=m->rel_prefix,*rela=m->relocations,*counts=sy->counts,*sp=sy->stringprefix,*np=sy->nameprefix,*locals=sy->locals,*globals=sy->globals,*align=sy->alignment,*meta=sy->meta,*head=sy->head,*map=sy->map,*dr=in->datarel;const unsigned char *text=m->text,*data=sy->data,*names=sy->names;const U*ms=m->status,*ss=sy->status;const unsigned char *mv=m->valid,*sv=sy->valid;
+ fill_u(rt,r,B,1,0,status);fill(rt,r,B,20,0,sections);RUN(ncc_e2_object_control,B,1,&B,&ms,&ss,&mv,&sv,&status);RUN(ncc_e2_fill_bytes,OBJ,B,&OBJ,&zero,&bytes);RUN(ncc_e2_object_layout,B,1,&B,&F,&S,&M,&D,&TEXT,&OBJ,&base,&counts,&sp,&np,&locals,&globals,&rp,&align,&mv,&status,&sections,&size,&valid,&status);
+ RUN(ncc_e2_object_headers,9,B,&OBJ,&sections,&locals,&align,&S,&valid,&bytes);I bulk=TEXT>D?TEXT:D;if(bulk<77)bulk=77;RUN(ncc_e2_object_bulk,bulk,B,&OBJ,&TEXT,&D,&sections,&text,&data,&valid,&bytes);I records=S>M?S:M;if(records<NR)records=NR;RUN(ncc_e2_object_records,records,B,&OBJ,&S,&L,&F,&M,&N,&G,&NR,&sections,&meta,&names,&np,&head,&map,&base,&fnsize,&rp,&rela,&counts,&dr,&valid,&bytes);
+ if(r->error){int e=r->error;e2_release(rt,r);return e;}return 0;
+}
+int e2_plan_release(const E2Runtime*rt,E2FinalSSA*s){return e2_release(rt,&s->storage);}
+/* Reuse the already translated E37 graph_closure.py contract. This owner
+ * is sized by physical graph capacities, never by a downloaded device count. */
+typedef struct {I *input,*src,*dst,*gate;E17ARClosure closure;} E15Chain;
+static E15Chain e15_chain_alloc(const E2Runtime*rt,E2Result*r,I N,I Q){
+ E15Chain w={0};w.input=PTR(I,N);w.src=PTR(I,Q);w.dst=PTR(I,Q);w.gate=PTR(I,Q);
+ w.closure.degree=PTR(I,N);w.closure.sole=PTR(I,N);for(int j=0;j<2;j++){w.closure.parent[j]=PTR(I,N);w.closure.seed[j]=PTR(I,N);}w.closure.status=PTR(U,1);return w;
+}
+static void e15_chain(const E2Runtime*rt,E2Result*r,E15Chain*w,I kind,I N,I Q,I G,I P,I D,I DN,
+ const I*counts,const I*edges,const I*pp,const I*phi,const I*dp,const I*ds,const I*dd,const unsigned char*active,U*flags,U*err,int rounds){
+ if(r->error)return;
+ RUN(ncc_e15_chain_seed,N,1,&N,&flags,&err,&w->input);
+ RUN(ncc_e15_chain_edges,Q,1,&kind,&N,&Q,&G,&P,&D,&DN,&counts,&edges,&pp,&phi,&dp,&ds,&dd,&active,&err,&w->src,&w->dst,&w->gate);
+ const I*out=NULL;if(!r->error)r->error=e17ar_chain(rt,N,Q,w->input,w->src,w->dst,w->gate,rounds,&w->closure,&out);
+ U bit=kind==0?4:kind==1?32:256;
+ RUN(ncc_e15_chain_publish,N,1,&N,&bit,&out,&w->closure.status,&flags,&err);
+}
+static int e15_plan_internal(const E2Runtime*rt,const E2Plan*p,int rr,int ur,int lr,E2FinalSSA*s,int packed_deps){
+ if(!rt||!p||!s||!p->counts||!p->blocks||!p->vp||!p->vt||!p->ev||!p->args||!p->targets||!p->mem||!p->order||!p->origins||rr<1||ur<1||lr<1||rr>4096||ur>4096||lr>1000000)return 1;
+ I B=p->B,K=p->K,F=p->F,V=p->V,E=p->E,G=p->G,A=p->A,LC=p->LC,P=p->P,D=p->D,O=p->O;if(B<1||B>65535||K<1||K>4096||F<1||F>1000000||V<1||V>1000000||E<1||E>1000000||G<0||G>1000000||A<1||A>1000000||LC<1||LC>1000000||P<0||P>1000000||D<0||D>33000000||O<1||(G&&!p->edges))return 1;
+ if(rt->chain_ssa&&B!=1)return 1;
+ I C=LC+E,DN=packed_deps?E:33*E,L=DN;if(K>L)L=K;if(G>L)L=G;if(F>L)L=F;if(B*L>33000000||B*C>1000000)return 1;memset(s,0,sizeof *s);E2Result*r=&s->storage;
+ const I *c=p->counts,*blocks=p->blocks,*vp=p->vp,*vt=p->vt,*ev=p->ev,*args=p->args,*targets=p->targets,*mem=p->mem,*edges=p->edges,*order=p->order,*origins=p->origins;
+ I *widths=PTR(I,B*K),*seen=PTR(I,B*E),*lp=s->lp=PTR(I,B*(K+1)),*ep=PTR(I,B*(G+1)),*pp=PTR(I,B*(G+1)),*dp=PTR(I,B*(DN+1));U*err=PTR(U,B);U*reach=PTR(U,B*K),*altreach=PTR(U,B*K),*accepted=PTR(U,B*A);
+ I *tmp=PTR(I,B*L),*ptmp=PTR(I,B*L),*scanout=PTR(I,B*L),*scanbuf=PTR(I,B*L);I max=K;if(F>max)max=F;if(E>max)max=E;if(G>max)max=G;
+ fill_u(rt,r,B,1,0,err);fill(rt,r,B,E,0,seen);fill(rt,r,B,K,0,widths);fill_u(rt,r,B,K,0,reach);fill_u(rt,r,B,A,0,accepted);
+ RUN(ncc_e2_ssa_validate,max,B,&K,&F,&V,&E,&G,&A,&c,&blocks,&vp,&vt,&ev,&args,&targets,&mem,&edges,&order,&seen,&widths,&err);exclusive(rt,r,B,K,widths,lp,scanout,scanbuf);RUN(ncc_e2_ssa_init,K>A?K:A,B,&K,&A,&LC,&E,&c,&blocks,&lp,&reach,&accepted,&err);
+ E15Chain chain={0};if(rt->chain_ssa){I Q=D+P;if(G>Q)Q=G;chain=e15_chain_alloc(rt,r,C>K?C:K,Q);}
+ U *old=reach,*next=altreach;
+ if(rt->chain_ssa)e15_chain(rt,r,&chain,0,K,G,G,P,D,DN,c,edges,NULL,NULL,NULL,NULL,NULL,NULL,reach,err,rr<K?rr:(int)K);
+ else {for(int i=0;i<rr&&i<K;i++){copy(rt,r,next,old,(size_t)B*K*4);RUN(ncc_e2_ssa_reach,G,B,&K,&G,&c,&edges,&old,&next,&err);U*t=old;old=next;next=t;}if(old!=reach)copy(rt,r,reach,old,(size_t)B*K*4);}
+ I *good=PTR(I,B*G),*pred=PTR(I,B*K),*lastpred=PTR(I,B*K),*packed=PTR(I,B*G*2),*pw=PTR(I,B*G);fill(rt,r,B,G,0,good);fill(rt,r,B,G,0,pw);fill(rt,r,B,K,0,pred);fill(rt,r,B,K,-1,lastpred);RUN(ncc_e2_ssa_edges,K>G?K:G,B,&K,&G,&A,&c,&blocks,&edges,&reach,&good,&pred,&lastpred,&accepted,&err);exclusive(rt,r,B,G,good,ep,scanout,scanbuf);RUN(ncc_e2_ssa_edgepack,G,B,&K,&G,&edges,&good,&ep,&lp,&pred,&packed,&pw,&err);exclusive(rt,r,B,G,pw,pp,scanout,scanbuf);
+ I *keys=PTR(I,B*E),*sorted=PTR(I,B*(E>F?E:F)),*perm=PTR(I,B*(E>F?E:F)),*wr=PTR(I,B*E),*prefix=PTR(I,B*E),*last=PTR(I,B*LC),*previous=PTR(I,B*E);fill(rt,r,B,E,LC,keys);fill(rt,r,B,LC,-1,last);RUN(ncc_e2_ssa_keys,E,B,&K,&E,&LC,&c,&lp,&ev,&keys,&last,&err);sort(rt,r,B,E,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_ssa_writer_rank,E,B,&E,&c,&ev,&perm,&wr,&err);scan(rt,r,B,E,1,wr,prefix,scanbuf);RUN(ncc_e2_ssa_last,LC>E?LC:E,B,&E,&K,&LC,&lp,&keys,&perm,&prefix,&last,&previous,&err);
+ I *rows=PTR(I,B*C*7),*rep=s->rep=PTR(I,B*C),*altrep=PTR(I,B*C);RUN(ncc_e2_ssa_rows,C,B,&K,&F,&V,&E,&G,&LC,&c,&blocks,&vp,&vt,&ev,&args,&lp,&pred,&lastpred,&edges,&last,&previous,&rows,&rep,&err);I *a=rep,*b=altrep;for(I step=1;step<=C;step*=2){RUN(ncc_e2_ssa_jump,C,B,&C,&a,&b,&err);I*t=a;a=b;b=t;}if(a!=rep)copy(rt,r,rep,a,(size_t)B*C*8);RUN(ncc_e2_ssa_alias_check,C,B,&C,&rep,&err);
+ I *phi=PTR(I,B*P*3),*oa=PTR(I,B*C*32),*ot=PTR(I,B*C*2),*om=PTR(I,B*C),*oo=PTR(I,B*E),*call=PTR(I,B*C);unsigned char *active=s->active=PTR(unsigned char,B*C),*outlive=PTR(unsigned char,B*C),*outreach=s->reach=PTR(unsigned char,B*K),*outaccepted=s->accepted=PTR(unsigned char,B*A);
+ RUN(ncc_e2_ssa_phi,P?P:1,B,&K,&E,&G,&LC,&P,&edges,&lp,&pp,&last,&rep,&phi,&err);RUN(ncc_e2_ssa_operands,C,B,&K,&E,&LC,&c,&lp,&args,&targets,&mem,&order,&rep,&oa,&ot,&om,&oo,&err);
+ U *flags=PTR(U,B*C),*alt=PTR(U,B*C);fill_u(rt,r,B,C,0,flags);RUN(ncc_e2_ssa_undef_seed,C,B,&C,&K,&E,&c,&lp,&rows,&rep,&flags,&err);int reverse=0;old=flags;next=alt;if(rt->chain_ssa)e15_chain(rt,r,&chain,1,C,P,G,P,D,DN,c,edges,pp,phi,NULL,NULL,NULL,NULL,flags,err,ur<=LC?ur:(int)(LC+1));else for(int i=0;i<ur&&i<=LC&&P;i++){copy(rt,r,next,old,(size_t)B*C*4);RUN(ncc_e2_ssa_phi_closure,P,B,&C,&P,&G,&pp,&phi,&old,&next,&active,&reverse,&err);U*t=old;old=next;next=t;}RUN(ncc_e2_ssa_undef_check,P>E?P:E,B,&C,&P,&G,&K,&E,&A,&c,&lp,&pp,&phi,&ev,&blocks,&reach,&rep,&old,&accepted,&err);
+ I *origin_keys=PTR(I,B*F);RUN(ncc_e2_ssa_origin_keys,F,B,&F,&c,&origins,&origin_keys);sort(rt,r,B,F,origin_keys,sorted,perm,tmp,ptmp);fill_u(rt,r,B,C,0,flags);RUN(ncc_e2_ssa_active,C,B,&C,&K,&E,&F,&A,&c,&lp,&rows,&rep,&blocks,&reach,&accepted,&sorted,&perm,&call,&active,&flags,&err);
+ I *depflags=PTR(I,B*DN),*ds=PTR(I,B*D),*dd=PTR(I,B*D);
+ if(packed_deps){I *masks=PTR(I,B*E);RUN(ncc_e17as_ssa_masks,E,B,&C,&K,&E,&c,&lp,&oa,&om,&active,&masks,&depflags,&err);exclusive(rt,r,B,E,depflags,dp,scanout,scanbuf);RUN(ncc_e17as_ssa_pack,D?D:1,B,&C,&K,&E,&D,&lp,&oa,&om,&masks,&dp,&ds,&dd,&err);}
+ else{fill(rt,r,B,DN,0,depflags);RUN(ncc_e2_ssa_depflags,DN,B,&C,&K,&E,&c,&lp,&oa,&om,&active,&depflags,&err);exclusive(rt,r,B,DN,depflags,dp,scanout,scanbuf);RUN(ncc_e2_ssa_deppack,DN,B,&C,&K,&E,&D,&lp,&oa,&om,&depflags,&dp,&ds,&dd,&err);}
+ reverse=1;old=flags;next=alt;
+ if(rt->chain_ssa)e15_chain(rt,r,&chain,2,C,D+P,G,P,D,DN,c,edges,pp,phi,dp,ds,dd,active,flags,err,lr<C?lr:(int)C);
+ else if(packed_deps&&B==1&&rt->cooperative){
+  U *control=PTR(U,2);
+  fill_u(rt,r,1,2,0,control);
+  for(I left=lr<C?lr:C;left>0&&!r->error;left-=64){
+   I steps=left<64?left:64;
+   RUN(ncc_live_chunk,1,1,&steps,&C,&E,&G,&dp,&pp,&ds,&dd,&phi,&active,
+       &flags,&alt,&control,&err);
+  }
+ }else for(int i=0;i<lr&&i<C;i++){copy(rt,r,next,old,(size_t)B*C*4);if(packed_deps){RUN(ncc_e17as_ssa_closure,D,B,&C,&E,&D,&dp,&ds,&dd,&old,&next,&err);}else{RUN(ncc_e2_ssa_depclosure,D,B,&C,&E,&D,&dp,&ds,&dd,&old,&next,&err);}RUN(ncc_e2_ssa_phi_closure,P,B,&C,&P,&G,&pp,&phi,&old,&next,&active,&reverse,&err);U*t=old;old=next;next=t;}
+ I *counts=PTR(I,B*8);fill(rt,r,B,8,0,counts);max=C;if(P>max)max=P;if(D>max)max=D;if(K>max)max=K;if(A>max)max=A;if(packed_deps){RUN(ncc_e17as_ssa_finish,max,B,&C,&K,&E,&G,&P,&A,&D,&c,&lp,&pp,&ep,&dp,&phi,&rows,&oa,&om,&ds,&dd,&reach,&accepted,&old,&outlive,&outreach,&outaccepted,&counts,&err);}else{RUN(ncc_e2_ssa_finish,max,B,&C,&K,&E,&G,&P,&A,&D,&c,&lp,&pp,&ep,&dp,&phi,&rows,&oa,&om,&ds,&dd,&reach,&accepted,&old,&outlive,&outreach,&outaccepted,&counts,&err);}
+ E2SSA *z=&s->ssa;z->B=B;z->C=C;z->E=E;z->K=K;z->F=F;z->G=G;z->P=P;z->O=O;z->counts=counts;z->rows=rows;z->args=oa;z->targets=ot;z->mem=om;z->call=call;z->order=oo;z->edges=packed;z->blocks=blocks;z->phi=phi;z->live=outlive;z->producer=err;
+ if(r->error){int e=r->error;e2_plan_release(rt,s);return e;}return 0;
+}
+int e2_plan_run(const E2Runtime*rt,const E2Plan*p,int rr,int ur,int lr,E2FinalSSA*s){return e15_plan_internal(rt,p,rr,ur,lr,s,0);}
+int e15_plan_run_packed(const E2Runtime*rt,const E2Plan*p,int rr,int ur,int lr,E2FinalSSA*s){return e15_plan_internal(rt,p,rr,ur,lr,s,1);}
+
+int e2_compile_release(const E2Runtime*rt,E2Compilation*c){int rc=0,x;if(c->completed>=5){x=e2_object_release(rt,&c->object);if(!rc)rc=x;}if(c->completed>=4){x=e2_machine_release(rt,&c->machine);if(!rc)rc=x;}if(c->completed>=3){x=e2_symbols_release(rt,&c->symbols);if(!rc)rc=x;}if(c->completed>=2){x=e2_release(rt,&c->allocated);if(!rc)rc=x;}if(c->completed>=1){x=e2_plan_release(rt,&c->final);if(!rc)rc=x;}c->completed=0;return rc;}
+int e2_compile_plan(const E2Runtime*rt,const E2Plan*p,const E2SymbolInput*in,I n,I m,I text,I obj,E2Compilation*c){if(!c)return 1;memset(c,0,sizeof *c);int rc=e2_plan_run(rt,p,256,128,128,&c->final);if(rc)return rc;c->completed=1;const E2SSA*s=&c->final.ssa;rc=e2_run(rt,s,8,&c->allocated);if(rc)goto fail;c->completed=2;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};rc=e2_machine_run(rt,s,&c->allocated,&sy,n,m,text,16,&c->machine);if(rc)goto fail;c->completed=4;rc=e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;return 0;fail:e2_compile_release(rt,c);return rc;}
+
+/* Same native schedule, with the two literal learned passes at their original boundaries. */
+int e6_compile_plan(const E2Runtime*rt,const E2Plan*p,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,E2Compilation*c){
+ if(!c||!a||!a->ssa_program||!a->mir_program||!a->mir_drop||(!a->lookup&&!a->weights))return 1;memset(c,0,sizeof*c);int rc=e2_plan_run(rt,p,256,128,128,&c->final);if(rc)return rc;c->completed=1;
+ E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
+ rc=e6_run_internal(rt,s,8,&c->allocated,a,0,NULL,NULL);if(rc)goto fail;c->completed=2;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};rc=e2_machine_run(rt,s,&c->allocated,&sy,n,m,text,16,&c->machine);if(rc)goto fail;c->completed=4;rc=e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;return 0;fail:e2_compile_release(rt,c);return rc;
+}
+
+#include "../native_e12/runtime.h"
+#include "runtime.h"
+int e12_compile_plan(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2Plan*p,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,E11Candidates*cand,E12Inline*inline_work,int tile,I tiles,E2Compilation*c){
+ if(!c||!p||p->B!=1||!region||!r19||!cand||!inline_work||!a||!a->ssa_program||!a->mir_program||!a->mir_drop||(!a->lookup&&!a->weights))return 1;memset(c,0,sizeof*c);int rc=e2_plan_run(rt,p,256,128,128,&c->final);if(rc)return rc;c->completed=1;
+ E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
+ rc=e6_run_internal(rt,s,8,&c->allocated,a,0,NULL,NULL);if(rc)goto fail;c->completed=2;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};rc=e11_discover(region,s,cand);if(rc)goto fail;rc=e12_prepare_tiles(rt,region,r19,3*s->C,cand,tile,tiles,inline_work);if(rc)goto fail;rc=e12_machine_run(rt,s,&c->allocated,&sy,n,m,text,16,cand,inline_work,&c->machine);if(rc)goto fail;c->completed=4;rc=e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;return 0;fail:e2_compile_release(rt,c);return rc;
+}
+
+static int e15_lower_ready(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*inline_work,int tile,I tiles,E2Compilation*c,const E17BBSchedule*schedule){
+ int rc=0;
+ if(a->recovery&&a->recovery->r13){rc=e17bw_r13_report(rt,&c->final,a->recovery->r13,a->recovery->r13_used);if(rc)goto fail;}
+ if((rc=diagnostic_stage(rt,"CFG optimization")))goto fail;
+ if(cfg){rc=e15_cfg_run(rt,&c->final,cfg,history);if(rc)goto fail;}
+ if(a->recovery){rc=e17bo_g2a(rt,&c->final);if(rc)goto fail;}
+ if((rc=diagnostic_stage(rt,"SSA rewrite")))goto fail;
+ E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
+ if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){rc=e17bp_live(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);if(rc)goto fail;}
+
+ /* Generate the original R19 candidates before allocation if R11 may
+  * remove MIR values. Both passes remain enabled; only SSA identities consumed by generated R19 regions are
+  * protected from R11 deletion. */
+ E17BBSchedule guarded={0};int prepared=0;
+ if(schedule&&schedule->defuse_stats&&schedule->defuse_apply){
+  rc=e11_discover(region,s,cand);if(rc)goto fail;
+  rc=e12_prepare_tiles_k5(rt,region,r19,3*s->C,cand,tile,tiles,inline_work,a->recovery?a->recovery->k5:NULL);if(rc)goto fail;prepared=1;
+  E2Result*r=&c->final.storage;I F=s->F,Q=3*s->C,*guard=PTR(I,s->C);
+  I C=s->C,cap=cand->C;fill(rt,r,1,C,0,guard);RUN(ncc_bn_protect,Q,1,&C,&Q,&cap,&cand->reason,&cand->count,&cand->ids,&inline_work->length,&guard);
+  if(r->error){rc=r->error;goto fail;}guarded=*schedule;guarded.region_guard=guard;guarded.identity_guard=1;schedule=&guarded;
+ }
+ if((rc=diagnostic_stage(rt,"register allocation")))goto fail;
+ rc=e6_run_internal(rt,s,8,&c->allocated,a,0,schedule,NULL);if(rc)goto fail;c->completed=2;if((rc=diagnostic_stage(rt,"symbols")))goto fail;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};if((rc=diagnostic_stage(rt,"regional discovery and inference")))goto fail;if(!prepared){rc=e11_discover(region,s,cand);if(rc)goto fail;rc=e12_prepare_tiles_k5(rt,region,r19,3*s->C,cand,tile,tiles,inline_work,a->recovery?a->recovery->k5:NULL);if(rc)goto fail;}if((rc=diagnostic_stage(rt,"machine encoding")))goto fail;rc=e12_machine_run_post(rt,s,&c->allocated,&sy,n,m,text,16,cand,inline_work,&c->machine,a);if(rc)goto fail;c->completed=4;if((rc=diagnostic_stage(rt,"ELF emission")))goto fail;rc=(schedule&&schedule->defuse_apply)?e10_whole_object_k5_report(rt,r19,s,&c->machine,&c->symbols,in,obj,&c->object,a->recovery?a->recovery->k5:NULL,a->recovery?a->recovery->whole_used:NULL):e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;if((rc=diagnostic_stage(rt,"object complete")))goto fail;return 0;fail:e2_compile_release(rt,c);return rc;
+}
+
+static int e15_compile_plan_mode(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2Plan*p,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*inline_work,int tile,I tiles,E2Compilation*c,int packed_deps){
+ if(!c||!p||p->B!=1||!region||!r19||!cand||!inline_work||!a||!a->ssa_program||!a->mir_program||!a->mir_drop||(!a->lookup&&!a->weights))return 1;memset(c,0,sizeof*c);int rc=e15_plan_internal(rt,p,256,128,128,&c->final,packed_deps);if(rc)return rc;c->completed=1;
+ return e15_lower_ready(rt,region,r19,in,n,m,text,obj,a,cfg,history,cand,inline_work,tile,tiles,c,NULL);
+}
+
+int e15_compile_plan(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2Plan*p,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*inline_work,int tile,I tiles,E2Compilation*c){return e15_compile_plan_mode(rt,region,r19,p,in,n,m,text,obj,a,cfg,history,cand,inline_work,tile,tiles,c,0);}
+int e15_compile_plan_packed(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2Plan*p,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*inline_work,int tile,I tiles,E2Compilation*c){return e15_compile_plan_mode(rt,region,r19,p,in,n,m,text,obj,a,cfg,history,cand,inline_work,tile,tiles,c,1);}
+
+/* Win64 scalar route retains the original E6 and E15 neural passes. The
+ * Win64 regional splicing is opt-in and restricted to certified register-only regions. */
+static int ba_lower_ready(const E2Runtime*rt,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E2Compilation*c,const E17BBSchedule*schedule,E11Candidates*cand,E12Inline*work,int tile,I tiles,const E17APPacket*original){
+ int rc=0;BAUnwind uw={0};E10Splice compact={0};
+ if(a->recovery&&a->recovery->r13){rc=e17bw_r13_report(rt,&c->final,a->recovery->r13,a->recovery->r13_used);if(rc)goto fail;}
+ if(cfg){rc=e15_cfg_run(rt,&c->final,cfg,history);if(rc)goto fail;}
+ if(a->recovery){rc=e17bo_g2a(rt,&c->final);if(rc)goto fail;}
+ E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;
+ rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
+ if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){rc=e17bp_live(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);if(rc)goto fail;}
+
+ E17BBSchedule guarded={0};
+ /* Large fixed/whole-region transaction bundles use a different MIR contract;
+  * abstain until their overlap proof is recovered. Small scalar candidates
+  * protect all SSA identities against def-use and address rewrites. */
+ if(cand&&work&&a->recovery&&a->recovery->k5&&s->C<640&&schedule){
+  rc=e11_discover(rt,s,cand);if(!rc)rc=e12_prepare_tiles_target(rt,rt,rt,3*s->C,cand,tile,tiles,work,a->recovery->k5,1);if(rc)goto fail;
+  E2Result*r=&c->final.storage;I C=s->C,Q=3*C,cap=cand->C,*guard=PTR(I,C);fill(rt,r,1,C,0,guard);RUN(ncc_bn_protect,Q,1,&C,&Q,&cap,&cand->reason,&cand->count,&cand->ids,&work->length,&guard);if(r->error){rc=r->error;goto fail;}guarded=*schedule;guarded.region_guard=guard;guarded.identity_guard=1;schedule=&guarded;
+ }else{cand=NULL;work=NULL;}
+ rc=e6_run_internal(rt,s,8,&c->allocated,a,1,schedule,original);if(rc)goto fail;c->completed=2;
+ rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;
+ E2MachineSymbols sym={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};
+ rc=machine_run_mode(rt,s,&c->allocated,&sym,n,m,text,16,&c->machine,&uw,a,NULL,cand,work);if(rc)goto fail;c->completed=4;
+ E2Machine*ma=&c->machine;E2Symbols*sy=&c->symbols;E2Result*r=&ma->storage;
+ if(a->recovery){rc=e10_whole_win64_k5(rt,s,ma,uw.bytes,uw.stride,&compact,a->recovery->k5);if(rc)goto fail;if(a->recovery->whole_used){rc=rt->copy(rt->user,a->recovery->whole_used,compact.used,(size_t)s->F*4);if(rc)goto fail;}ma=&compact.machine;}I B=s->B,F=s->F,S=sy->S,L=sy->L,N=sy->N,G=sy->G,R=sy->NR,M=ma->M,D=sy->D;
+ I *ts=PTR(I,B),*ds=PTR(I,B),*nf=PTR(I,B),*nt=PTR(I,B),*nd=PTR(I,B),*len=PTR(I,B*S),*dr=PTR(I,B*R*2);U*st=PTR(U,B);unsigned char*v=PTR(unsigned char,B);
+ const I*datarel=in->datarel;const U*producer=s->producer;
+ RUN(ncc_ba_coff_view,S>R?S:R,B,&F,&S,&L,&N,&G,&R,&M,&D,&sy->counts,&ma->fn_offsets,&sy->stringprefix,&ma->rel_prefix,&sy->head,&sy->names,&sy->map,&datarel,&producer,&c->allocated.mir_status,&c->allocated.ra_status,&ma->status,&sy->status,&ma->valid,&sy->valid,&uw.valid,&ts,&ds,&nf,&nt,&nd,&len,&dr,&st,&v);
+ if(r->error){rc=r->error;goto fail;}
+ E17AXInput x={B,F,S,L,M,R,ma->TEXT,D,ts,ds,sy->alignment,nf,ma->fn_offsets,ma->fn_size,len,sy->meta,sy->head,sy->map,ma->relocations,dr,nt,nd,ma->text,sy->data,uw.bytes,sy->names,v,st,uw.stride};
+ rc=e17ax_coff_run(rt,&x,obj,&c->object);if(compact.n){int e=e10_splice_release(rt,&compact);if(!rc)rc=e;}if(rc)goto fail;c->completed=5;return 0;
+ fail:if(compact.n)e10_splice_release(rt,&compact);e2_compile_release(rt,c);return rc;
+}
+
+/* Borrowed finalized SSA -> independent backend result. All tensors read by
+ * the backend are copied under the complete ResidentSSA status gate. The
+ * packet is immutable, including when CFG/SSA edits are selected. */
+static void *e17aw_clone(const E2Runtime*rt,E2Result*r,const unsigned*status,const void*src,size_t n){
+ if(r->error)return NULL;
+ if(n>(size_t)INT_MAX*8u||(n&&!src)){r->error=1;return NULL;}
+ unsigned char *dst=reserve(rt,r,n,1);if(r->error||!n)return dst;
+ I bytes=(I)n;void*args[]={&bytes,&status,&src,&dst};
+ launch(rt,r,"ncc_e17aw_gate_copy",(bytes+7)/8,1,args);return dst;
+}
+static int lower_final_mode(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2FinalSSA*in,const unsigned*status,const E2SymbolInput*sy,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*work,int tile,I tiles,E2Compilation*c,int win64,const E17BBSchedule*schedule,const E17APPacket*original){
+ if(!c)return 1;memset(c,0,sizeof(*c));
+ if(!rt||!rt->alloc||!rt->release||!rt->copy||!rt->launch||!rt->sync||!region||!r19||!in||!status||!sy||(!win64&&(!cand||!work))||!a||!a->ssa_program||!a->mir_program||!a->mir_drop||(!a->lookup&&!a->weights))return 1;
+ const E2SSA*s=&in->ssa;I C=s->C,K=s->K,E=s->E,G=s->G,P=s->P,F=s->F;
+ if(s->B!=1||C<1||C>1000000||K<1||K>4096||E<0||E>C||G<0||G>1000000||P<0||P>1000000||F<1||F>C)return 1;
+ E2FinalSSA*f=&c->final;E2Result*r=&f->storage;f->ssa=*s;E2SSA*z=&f->ssa;
+ #define CL(field,src,count,width) (field)=e17aw_clone(rt,r,status,(src),(size_t)(count)*(width))
+ CL(z->counts,s->counts,8,8);CL(z->rows,s->rows,C,56);CL(z->args,s->args,C,256);CL(z->targets,s->targets,C,16);CL(z->mem,s->mem,C,8);CL(z->call,s->call,C,8);CL(z->order,s->order,E,8);CL(z->edges,s->edges,G,16);CL(z->blocks,s->blocks,K,32);CL(z->phi,s->phi,P,24);CL(z->live,s->live,C,1);CL(f->active,in->active,C,1);CL(f->reach,in->reach,K,1);
+ E6Assets aa;E17BNAssets ar;
+ if(win64&&a->recovery){aa=*a;ar=*a->recovery;aa.recovery=&ar;a=&aa;ar.active=f->active;
+  if(in->rep){CL(f->rep,in->rep,C,8);ar.rep=f->rep;}
+ }
+ /* The fixed-loop adapter must match the original packet exactly. Clone only
+  * the mutable fields; immutable metadata descriptors are borrowed. */
+ E2SymbolInput symbols=*sy;CL(symbols.data_counts,sy->data_counts,3,8);
+ #undef CL
+ unsigned*prod=PTR(unsigned,1);copy(rt,r,prod,status,sizeof(unsigned));z->producer=prod;
+ if(!r->error&&win64&&a->recovery&&ar.fixed&&original&&f->rep&&C>=11508&&K>=465&&P>=2844&&G>=556&&E>=2819&&F>=7){
+  static const char*const paths[]={"/rows","/args","/live","/metadata/targets","/metadata/mem","/metadata/rep","/metadata/call","/metadata/active","/metadata/phi","/metadata/edges","/metadata/order","/metadata/reach","/metadata/blocks","/metadata/lp","/metadata/origins","/metadata/accepted","/counts/n","/counts/nl","/counts/nb","/counts/ne","/counts/nphi","/counts/nedge","/counts/nu","/counts/nf","/producer_status"};
+  const void*ptrs[]={z->rows,z->args,z->live,z->targets,z->mem,f->rep,z->call,f->active,z->phi,z->edges,z->order,f->reach,z->blocks,NULL,NULL,NULL,z->counts,z->counts+1,z->counts+2,z->counts+3,z->counts+4,z->counts+5,z->counts+6,z->counts+7,prod};
+  size_t sizes[]={C*56,C*256,C,C*16,C*8,C*8,C*8,C,P*24,G*16,E*8,K,K*32,0,0,0,8,8,8,8,8,8,8,8,4};
+  E17APLeaf leaves[25];int ready=1;
+  for(int i=0;i<25;i++){const E17APLeaf*l=NULL;for(size_t j=0;j<original->leaf_count;j++)if(!strcmp(original->leaves[j].path,paths[i])){l=original->leaves+j;break;}if(!l){ready=0;break;}leaves[i]=*l;
+   if(ptrs[i]){size_t bytes=l->dtype==E17AP_I64?8:l->dtype==E17AP_U32?4:1;for(unsigned j=0;j<l->rank;j++){if(!l->dim[j]||bytes>SIZE_MAX/l->dim[j]){ready=0;break;}bytes*=l->dim[j];}if(bytes!=sizes[i]){ready=0;break;}leaves[i].data=(void*)ptrs[i];leaves[i].storage_base=ptrs[i];leaves[i].storage_bytes=bytes;}
+  }
+  if(ready){E17APPacket p=*original;p.leaf_count=25;p.leaves=leaves;I*good=PTR(I,1),*bind=PTR(I,72*6),*pred=PTR(I,2560);if(!r->error)r->error=e17bu_rewrite(rt,&p,ar.fixed,BU_BYTES,good,bind,pred);ar.fixed_good=good;ar.fixed_bind=bind;}
+ }
+ if(r->error){int rc=r->error;e2_plan_release(rt,f);return rc;}
+ c->completed=1;
+ return win64?ba_lower_ready(rt,&symbols,n,m,text,obj,a,cfg,history,c,schedule,cand,work,tile,tiles,original):e15_lower_ready(rt,region,r19,&symbols,n,m,text,obj,a,cfg,history,cand,work,tile,tiles,c,schedule);
+}
+
+int e17aw_lower_final(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2FinalSSA*in,const unsigned*status,const E2SymbolInput*sy,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*work,int tile,I tiles,E2Compilation*c){return lower_final_mode(rt,region,r19,in,status,sy,n,m,text,obj,a,cfg,history,cand,work,tile,tiles,c,0,NULL,NULL);}
+static const E17APLeaf*ba_leaf(const E17APPacket*p,const char*key){if(p)for(size_t j=0;j<p->leaf_count;j++)if(!strcmp(p->leaves[j].path,key))return p->leaves+j;return NULL;}
+static int ca_lower_source(const E2Runtime*rt,const E17AUSource*x,const E6Assets*a,const E15Assets*cfg,I*history,E2Compilation*c,const E17BBSchedule*schedule,const E17AWJob*w){
+ if(!rt||!rt->alloc||!rt->release||!rt->launch||!rt->copy||!rt->sync||!x||!c||!a||(cfg&&!history))return 1;
+ memset(c,0,sizeof(*c));const E17APPacket*p=e17au_source_packet(x);const E17DCapacity*cap=e17au_source_capacity(x);
+ const E17APLeaf *t=ba_leaf(p,"/metadata/symbols/terms"),*n=ba_leaf(p,"/metadata/symbols/token_count"),*sp=ba_leaf(p,"/metadata/symbols/spans"),*src=ba_leaf(p,"/metadata/symbols/source"),*st=ba_leaf(p,"/producer_status");
+ if(!cap||!t||!n||!sp||!src||!st||t->rank!=2||src->rank!=2||t->dim[1]<1||src->dim[1]<1||t->dim[1]>INT_MAX||src->dim[1]>INT_MAX)return 1;
+ I T=t->dim[1],N=src->dim[1];void*status=NULL;int rc=rt->alloc(rt->user,&status,sizeof(unsigned));if(rc||!status)return rc?rc:1;
+ rc=rt->copy(rt->user,status,st->data,sizeof(unsigned));
+ if(!rc){const void *np=n->data,*tp=t->data,*spp=sp->data,*srcp=src->data,*stp=st->data;const E17ADCompilation*src_comp=e17au_source_compilation(x);int long_bytes=src_comp?src_comp->front.types.target_long_bytes:8;void*aa[]={&T,&N,&long_bytes,&np,&tp,&spp,&srcp,&stp,&status};rc=rt->launch(rt->user,"ncc_ba_source_gate",(unsigned)T,1,aa);}
+ if(!rc)rc=lower_final_mode(rt,rt,rt,e17au_source_final(x),status,e17au_source_symbols(x),cap->N,cap->M,cap->TEXT,cap->OBJ,a,cfg,history,w?w->candidates:NULL,w?w->inline_work:NULL,w?w->tile:1,w?w->tiles:1,c,1,schedule,p);
+ int z=rt->sync(rt->user),q=rt->release(rt->user,status);if(!rc&&(z||q)){e2_compile_release(rt,c);rc=z?z:q;}return rc;
+}
+
+int e17bb_lower_source(const E2Runtime*rt,const E17AUSource*x,const E6Assets*a,const E15Assets*cfg,I*history,E2Compilation*c,const E17BBSchedule*schedule){return ca_lower_source(rt,x,a,cfg,history,c,schedule,NULL);}
+int e17ca_lower_source(const E2Runtime*rt,const E17AUSource*x,const E6Assets*a,const E15Assets*cfg,const E17AWJob*w,E2Compilation*c,const E17BBSchedule*schedule){if(!w)return 1;return ca_lower_source(rt,x,a,cfg,w->history,c,schedule,w);}
+int e17ba_lower_source(const E2Runtime*rt,const E17AUSource*x,const E6Assets*a,const E15Assets*cfg,I*history,E2Compilation*c){return e17bb_lower_source(rt,x,a,cfg,history,c,NULL);}
+
+int e17bb_lower_elf(const E2Runtime*rt,const E17AUSource*x,const E6Assets*a,const E15Assets*cfg,const E17AWJob*w,E2Compilation*c,const E17BBSchedule*schedule){
+ if(!x||!w||!schedule)return 1;const E17DCapacity*cap=e17au_source_capacity(x);const E17APLeaf*st=ba_leaf(e17au_source_packet(x),"/producer_status");if(!cap||!st)return 1;
+ return lower_final_mode(rt,rt,rt,e17au_source_final(x),st->data,e17au_source_symbols(x),cap->N,cap->M,cap->TEXT,cap->OBJ,a,cfg,w->history,w->candidates,w->inline_work,w->tile,w->tiles,c,0,schedule,NULL);
+}

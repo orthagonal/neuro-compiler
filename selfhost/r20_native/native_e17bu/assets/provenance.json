@@ -1,0 +1,33 @@
+{
+  "scope": "original fixed source witness only",
+  "fields": [
+    "rows",
+    "args",
+    "live",
+    "metadata/targets",
+    "metadata/mem",
+    "metadata/rep",
+    "metadata/call",
+    "metadata/active",
+    "metadata/phi",
+    "metadata/edges",
+    "metadata/order",
+    "metadata/reach",
+    "metadata/blocks",
+    "metadata/lp",
+    "metadata/origins",
+    "metadata/accepted",
+    "counts/n",
+    "counts/nl",
+    "counts/nb",
+    "counts/ne",
+    "counts/nphi",
+    "counts/nedge",
+    "counts/nu",
+    "counts/nf"
+  ],
+  "params": 73657,
+  "source_sha256": "0a5a3c42dc962632a9e83e151081e73c13d12ac4e17b6fd59d79a8e8a4531ea6",
+  "weights_sha256": "6255eaf27157d87bc0a01840f5c8f4e785da153f5be3e91595d9039861974716",
+  "layout_sha256": "f32770300525fce833f141cc2157bd8bb0b96df5d575066d3a2dd4d207f51550"
+}

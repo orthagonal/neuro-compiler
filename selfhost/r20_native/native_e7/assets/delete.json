@@ -1,0 +1,12 @@
+[
+  {
+    "table": "headers",
+    "dest": "delete",
+    "mask": "mask",
+    "fields": [
+      0
+    ],
+    "kind": "constant",
+    "value": -1
+  }
+]

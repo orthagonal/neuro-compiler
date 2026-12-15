@@ -1,0 +1,18 @@
+if(!strcmp(n,"ncc_bv_hidden"))ncc_bv_hidden((*(void**)a[0]),(*(void**)a[1]));
+else if(!strcmp(n,"ncc_bv_predict"))ncc_bv_predict((*(void**)a[0]),(*(void**)a[1]),(*(void**)a[2]),(*(void**)a[3]));
+else if(!strcmp(n,"ncc_bv_tables"))ncc_bv_tables((*(I*)a[0]),(*(I*)a[1]),(*(I*)a[2]),(*(I*)a[3]),(*(void**)a[4]),(*(void**)a[5]),(*(void**)a[6]),(*(void**)a[7]),(*(void**)a[8]),(*(void**)a[9]),(*(void**)a[10]),(*(void**)a[11]),(*(void**)a[12]),(*(void**)a[13]),(*(void**)a[14]),(*(void**)a[15]),(*(void**)a[16]),(*(void**)a[17]),(*(void**)a[18]),(*(void**)a[19]),(*(void**)a[20]),(*(void**)a[21]),(*(void**)a[22]),(*(void**)a[23]),(*(void**)a[24]));
+else if(!strcmp(n,"ncc_bv_validate_map"))ncc_bv_validate_map((*(I*)a[0]),(*(I*)a[1]),(*(void**)a[2]),(*(void**)a[3]),(*(void**)a[4]),(*(void**)a[5]),(*(void**)a[6]),(*(void**)a[7]));
+else if(!strcmp(n,"ncc_bv_collect"))ncc_bv_collect((*(I*)a[0]),(*(I*)a[1]),(*(void**)a[2]),(*(void**)a[3]),(*(void**)a[4]),(*(void**)a[5]),(*(void**)a[6]),(*(void**)a[7]),(*(void**)a[8]),(*(void**)a[9]),(*(void**)a[10]),(*(void**)a[11]),(*(void**)a[12]),(*(void**)a[13]),(*(void**)a[14]));
+else if(!strcmp(n,"ncc_bv_choose"))ncc_bv_choose((*(I*)a[0]),(*(I*)a[1]),(*(void**)a[2]),(*(void**)a[3]),(*(void**)a[4]),(*(void**)a[5]),(*(void**)a[6]),(*(void**)a[7]),(*(void**)a[8]),(*(void**)a[9]),(*(void**)a[10]));
+else if(!strcmp(n,"ncc_bv_emit"))ncc_bv_emit((*(I*)a[0]),(*(void**)a[1]),(*(void**)a[2]),(*(void**)a[3]),(*(void**)a[4]),(*(void**)a[5]),(*(void**)a[6]),(*(void**)a[7]),(*(void**)a[8]),(*(void**)a[9]));
+else if(!strcmp(n,"ncc_bv_compact"))ncc_bv_compact((*(I*)a[0]),(*(I*)a[1]),(*(I*)a[2]),(*(void**)a[3]),(*(void**)a[4]),(*(void**)a[5]),(*(void**)a[6]),(*(void**)a[7]),(*(void**)a[8]),(*(void**)a[9]),(*(void**)a[10]),(*(void**)a[11]),(*(void**)a[12]),(*(void**)a[13]),(*(void**)a[14]));
+else if(!strcmp(n,"ncc_bv_verify"))ncc_bv_verify((*(I*)a[0]),(*(I*)a[1]),(*(I*)a[2]),(*(I*)a[3]),(*(void**)a[4]),(*(void**)a[5]),(*(void**)a[6]),(*(void**)a[7]),(*(void**)a[8]),(*(void**)a[9]),(*(void**)a[10]),(*(void**)a[11]),(*(void**)a[12]),(*(void**)a[13]),(*(void**)a[14]),(*(void**)a[15]),(*(void**)a[16]));
+else if(!strcmp(n,"ncc_bv_commit"))ncc_bv_commit((*(I*)a[0]),(*(I*)a[1]),(*(I*)a[2]),(*(void**)a[3]),(*(void**)a[4]),(*(void**)a[5]),(*(void**)a[6]),(*(void**)a[7]),(*(void**)a[8]),(*(void**)a[9]),(*(void**)a[10]),(*(void**)a[11]),(*(void**)a[12]),(*(void**)a[13]),(*(void**)a[14]));
+else if(!strcmp(n,"ncc_e2_fill"))ncc_e2_fill((*(I*)a[0]),(*(I*)a[1]),(*(void**)a[2]));
+else if(!strcmp(n,"ncc_e2_fill_u"))ncc_e2_fill_u((*(I*)a[0]),(*(U*)a[1]),(*(void**)a[2]));
+else if(!strcmp(n,"ncc_e2_scan"))ncc_e2_scan((*(I*)a[0]),(*(I*)a[1]),(*(int*)a[2]),(*(void**)a[3]),(*(void**)a[4]));
+else if(!strcmp(n,"ncc_e2_exclusive"))ncc_e2_exclusive((*(I*)a[0]),(*(void**)a[1]),(*(void**)a[2]));
+else if(!strcmp(n,"ncc_e8_dense"))ncc_e8_dense((*(I*)a[0]),(*(I*)a[1]),(*(I*)a[2]),(*(void**)a[3]),(*(void**)a[4]),(*(void**)a[5]),(*(void**)a[6]));
+else if(!strcmp(n,"ncc_e8_norm"))ncc_e8_norm((*(I*)a[0]),(*(I*)a[1]),(*(void**)a[2]),(*(void**)a[3]),(*(void**)a[4]),(*(void**)a[5]));
+else if(!strcmp(n,"ncc_e8_gelu"))ncc_e8_gelu((*(I*)a[0]),(*(I*)a[1]),(*(void**)a[2]),(*(void**)a[3]));
+else return 7;

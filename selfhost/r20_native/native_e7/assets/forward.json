@@ -1,0 +1,9 @@
+[
+  {
+    "table": "operands",
+    "dest": "load_source",
+    "mask": "mask",
+    "kind": "copy",
+    "src": "store_source"
+  }
+]

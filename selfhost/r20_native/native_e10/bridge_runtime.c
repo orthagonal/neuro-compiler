@@ -1,0 +1,9 @@
+#include "runtime.h"
+#include <stdint.h>
+#include <limits.h>
+int e10_pack_ssa(const E2Runtime*rt,const E2SSA*s,E10Input*out,unsigned*eligible){
+ if(!rt||!rt->alloc||!rt->release||!rt->launch||!rt->sync||!s||!out||!eligible||!out->op||!out->width||!out->value||!out->refs||!out->count||!s->counts||!s->rows||!s->args||!s->live||!s->mem||!s->blocks||!s->targets||!s->order||!s->producer)return 1;
+ E2I B=s->B,S=s->C,F=s->F,K=s->K,E=s->E;int C=out->C;if(B<1||B>512||F<1||F>4096||B*F!=out->B||B*F>4096||S<1||S>1000000||K<1||K>1000000||E<1||E>S||C<2||C>128||B*S>INT_MAX)return 1;
+ E2I *rank=0;int *width=0;int rc=rt->alloc(rt->user,(void**)&rank,(size_t)(B*S)*8);if(!rc)rc=rt->alloc(rt->user,(void**)&width,(size_t)(B*F)*4);if(!rc){void*a[]={&B,&S,&F,(void*)&s->counts,(void*)&s->rows,(void*)&s->live,(void*)&s->producer,&rank};rc=rt->launch(rt->user,"ncc_e10_rank",(unsigned)(B*S),1,a);}if(!rc){void*a[]={&B,&S,&F,&K,&E,&C,(void*)&s->counts,(void*)&s->rows,(void*)&s->args,(void*)&s->mem,(void*)&s->blocks,(void*)&s->order,&rank,(void*)&s->producer,&eligible,&out->count,&width,(void*)&s->targets};rc=rt->launch(rt->user,"ncc_e10_meta",(unsigned)(B*F),1,a);}if(!rc){void*a[]={&B,&S,&F,&C,(void*)&s->counts,(void*)&s->rows,(void*)&s->args,&rank,&eligible,&width,&out->op,&out->width,&out->value,&out->refs};rc=rt->launch(rt->user,"ncc_e10_pack",(unsigned)(B*F*C),1,a);}int r=rt->sync(rt->user);if(!rc)rc=r;if(width){r=rt->release(rt->user,width);if(!rc)rc=r;}if(rank){r=rt->release(rt->user,rank);if(!rc)rc=r;}return rc;
+}
+int e10_mask_result(const E2Runtime*rt,int graphs,const unsigned*eligible,E10Result*out){if(!rt||!rt->launch||!eligible||!out||graphs<1||graphs>512)return 1;void*a[]={&graphs,&eligible,&out->length,&out->recipe,&out->kind};return rt->launch(rt->user,"ncc_e10_mask",(unsigned)graphs,1,a);}

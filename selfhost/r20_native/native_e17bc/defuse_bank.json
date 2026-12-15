@@ -1,0 +1,76 @@
+[
+ {
+  "id": 1,
+  "key": [
+   "operand",
+   "gr64"
+  ],
+  "source": [
+   "llvm_lz4_lib_lz4frame",
+   "LZ4F_createCDict_advanced",
+   "e586bc815bb69baf4c7eb7f3b8fbe810ea2273f84fa633e1847417f166c861a7",
+   3,
+   43
+  ]
+ },
+ {
+  "id": 2,
+  "key": [
+   "operand",
+   "gr32"
+  ],
+  "source": [
+   "llvm_lz4_lib_lz4frame",
+   "LZ4F_flush",
+   "828e9b67af8826f0c43b71cb53039e368051494daa55b2f2c3d21aadd2e59414",
+   15,
+   17
+  ]
+ },
+ {
+  "id": 3,
+  "key": [
+   "same_constant",
+   "gr32",
+   "MOV32ri",
+   "MOV32ri"
+  ],
+  "source": [
+   "llvm_xxhash_xxhash",
+   "XXH3_generateSecret",
+   "5bfd868473466dea8ed38e0872995f0c9e77bd171690a1efa32a4d87621acb3d",
+   19,
+   14
+  ]
+ },
+ {
+  "id": 4,
+  "key": [
+   "operand",
+   "gr64_nosp"
+  ],
+  "source": [
+   "llvm_xxhash_xxhash",
+   "XXH3_update",
+   "aac0c75935940473f7fae322b4107ff23c18a77c54cba27d4818ecf65b6768f4",
+   0,
+   1
+  ]
+ },
+ {
+  "id": 5,
+  "key": [
+   "same_constant",
+   "gr64",
+   "MOV64ri32",
+   "MOV64ri32"
+  ],
+  "source": [
+   "llvm_zstd_lib_decompress_zstd_decompress",
+   "ZSTD_readSkippableFrame",
+   "2ca7da360f4d1eb33d3bed649c4ebce88fec8af4442a9fc0e06a44c04114a1ff",
+   15,
+   9
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+/* Literal native metadata lookup tables, and parallel stable spelling interning.
+ * FNV is only a bucket key; every accepted spelling match compares all bytes. */
+#include "../native_e2/device.h"
+typedef unsigned char B;
+static int ncc_dev_e3_equal(const B*s,I n,const B*t,I m){if(n!=m)return 0;for(I j=0;j<n;j++)if(s[j]!=t[j])return 0;return 1;}
+/* Generated fixed vocabulary from original prepare_tables.h and metadata.
+ * Row is [length,feature0,feature1,feature2,feature7,flags,types,partition,19 bytes]. */
+void ncc_e2_meta_seed(I N,I T,I L,const I*count,const B*source,const I*lex,const B*imported,const I*table,I*ids,I*terms,I*features,I*hash,B*flags,B*types,B*partition,U*unsafe,U*status){I b=batch_id(),i=lane_id();if(i>T)return;I q=b*(T+1)+i;ids[q]=0;terms[q]=-1;for(int k=0;k<8;k++)features[q*8+k]=0;for(int k=0;k<13;k++)flags[q*13+k]=0;types[q]=0;partition[q*2]=partition[q*2+1]=0;hash[q]=0x7fffffffffffffffLL;if(count[b]<0||count[b]>T){if(!i)ncc_ptx_atomic_or_u32(status+b,1u);return;}if(i>=count[b])return;const I*r=lex+(b*T+i)*4;I a=r[0],z=r[1];if(a<0||a>=z||z>N){ncc_ptx_atomic_or_u32(status+b,1u);return;}const B*s=source+b*N+a;I m=z-a;I*f=features+q*8;B*g=flags+q*13;ids[q]=r[2];terms[q]=r[3];types[q]=imported[b*T+i]!=0;for(I j=0;j<L;j++){const I*t=table+j*27;if(t[0]!=m)continue;int ok=1;for(I k=0;k<m;k++)if(s[k]!=t[8+k]){ok=0;break;}if(ok){f[0]=t[1];f[1]=t[2];f[2]=t[3];f[7]=t[4];I bits=t[5];for(int k=0;k<12;k++)g[k]=(bits>>k)&1;types[q]|=(B)t[6];partition[q*2]=t[7]&1;partition[q*2+1]=(t[7]>>1)&1;break;}}
+ if(m>=12&&s[0]=='_'&&s[1]=='_'&&s[2]=='c'&&s[3]=='1'&&s[4]=='1'&&s[5]=='_'&&s[6]=='a'&&s[7]=='t'&&s[8]=='o'&&s[9]=='m'&&s[10]=='i'&&s[11]=='c')g[1]=1;
+ if(m>=9&&s[0]=='_'&&s[1]=='_'&&s[2]=='a'&&s[3]=='t'&&s[4]=='o'&&s[5]=='m'&&s[6]=='i'&&s[7]=='c'&&s[8]=='_')g[1]=1;
+ f[3]=g[6];f[4]=m==6&&s[0]=='r'&&s[1]=='e'&&s[2]=='t'&&s[3]=='u'&&s[4]=='r'&&s[5]=='n';f[5]=f[3];I t=r[3];f[6]=t==516||t==518||t==514||t==515||t==517;unsigned long long h=14695981039346656037ULL;for(I k=0;k<m;k++){int c=s[k];h^=(unsigned)c;h*=1099511628211ULL;if(c=='.'||c=='e'||c=='E'||c=='p'||c=='P')g[12]=1;}hash[q]=(I)h;if(g[7]||imported[b*T+i])ncc_ptx_atomic_or_u32(unsafe+b,1u);
+}
+void ncc_e2_meta_heads(I T,const I*hash,I*heads){I b=batch_id(),j=lane_id(),S=T+1;if(j<S)heads[b*S+j]=!j||hash[b*S+j]!=hash[b*S+j-1]?j:0;}
+void ncc_e2_meta_first(I N,I T,const I*count,const B*source,const I*lex,const I*order,const I*heads,I*first,I*unique,const U*status){I b=batch_id(),j=lane_id(),S=T+1;if(j>=S)return;I i=order[b*S+j],q=b*S+i;first[q]=-1;unique[q]=0;if(status[b]||i>=count[b])return;const I*r=lex+(b*T+i)*4;const B*s=source+b*N+r[0];I m=r[1]-r[0],chosen=i;for(I k=heads[b*S+j];k<j;k++){I z=order[b*S+k];if(z>=count[b])continue;const I*v=lex+(b*T+z)*4;if(ncc_dev_e3_equal(s,m,source+b*N+v[0],v[1]-v[0])){chosen=z;break;}}first[q]=chosen;unique[q]=chosen==i;}
+void ncc_e2_meta_spell(I T,const I*count,const I*first,const I*scan,I*spell,const U*status){I b=batch_id(),i=lane_id(),S=T+1;if(i<S){I j=first[b*S+i];spell[b*S+i]=!status[b]&&i<count[b]&&j>=0?scan[b*(S+1)+j]:-1;}}
