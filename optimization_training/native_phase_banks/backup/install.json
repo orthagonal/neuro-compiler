@@ -1,0 +1,34 @@
+{
+  "selfhost/compiler/cli/native_e17aw/preview.c": {
+    "before": "8bfb828d4d6f7aed04906f50e47971ad92c175b0f8a9ceecd66d1415efcc6789",
+    "after": "d4faa935187c1800744e604cd09e2c9166f565f08fd1c6e2278a785efa252365"
+  },
+  "selfhost/compiler/optimizer/native_xr5/launcher.h": {
+    "before": "54c6125a4132fbc6d70220443eb4bc250f02105e1fff33714620ebf09e60fbba",
+    "after": "15f320baef12bb58fbebcb77fef59db61859a6340aa39f17e1eb503346c781af"
+  },
+  "selfhost/path-mapping.json": {
+    "before": "8c6e550f869eb30c9a3a7fae6b0c56f519c208628f7e2e85381a47a05e764570",
+    "after": "4fd9cf6959b060cbc5c5477f4e33418bb87226f21baa46f756692564534a3032"
+  },
+  "selfhost/assets/ptx_cubin/native_r15/scalar.sm75.cubin": {
+    "before": null,
+    "after": "0ed023c743141995c36535d648935aa87cbd27cd306b8099f555e2308c23cbad"
+  },
+  "selfhost/compiler/optimizer/native_xr4/module.h": {
+    "before": "070df31a7747c0a2038d9a0f4c0105660feaf48aefef5de971de6cdb898802ef",
+    "after": "3e4f7f0d284a6e29c30fd74a7daa3a1d0e59f8dce75beb1bb3a88bf0e037c889"
+  },
+  "selfhost/assets/ptx_cubin/native_r15/cfg.sm75.cubin": {
+    "before": null,
+    "after": "cb453474dd2fd47d0785bd12458fdca7418c9f3c0d0669cbc50d987ba7a2a92a"
+  },
+  "selfhost/compiler/optimizer/native_xr5/module.h": {
+    "before": "0f79ba89de0171bf491e4d04295ed28762af31900d9a5a2a6dfdf994460a5038",
+    "after": "2db59e8801588275890260775debe8b2812156d116deb5404c89538a8d6de789"
+  },
+  "selfhost/assets/manifests/native_r15/manifest.json": {
+    "before": null,
+    "after": "4e80338bc2be6c72c8c7de4b412dceed4556356c81a8d03ccdd41c3c61a13542"
+  }
+}

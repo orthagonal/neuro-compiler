@@ -1,0 +1,14 @@
+test_accounting (__main__.Checks.test_accounting) ... ok
+test_branch (__main__.Checks.test_branch) ... ok
+test_checkpoint_replay (__main__.Checks.test_checkpoint_replay) ... ok
+test_features (__main__.Checks.test_features) ... ok
+test_graph_bounds (__main__.Checks.test_graph_bounds) ... ok
+test_operand_order (__main__.Checks.test_operand_order) ... ok
+test_positive_negative_disjoint (__main__.Checks.test_positive_negative_disjoint) ... ok
+test_shared_port (__main__.Checks.test_shared_port) ... ok
+test_width (__main__.Checks.test_width) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.302s
+
+OK

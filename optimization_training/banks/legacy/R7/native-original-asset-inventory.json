@@ -1,0 +1,1129 @@
+{
+  "ssa": [
+    {
+      "path": "selfhost/assets/transformation_banks/native_e6/assets/mir_drop.i64",
+      "sha256": "a1e03200f1f82ad2c1cec8795c271aaecf98f5aa2d151d2229ec5fa0c177cf77",
+      "bytes": 32
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e6/assets/mir_program.i64",
+      "sha256": "4a490216b16885c63bd51f4d518647ab69d566b9445c1f3f2f4c919e2033be1f",
+      "bytes": 1152
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e6/assets/ssa_program.i64",
+      "sha256": "79f48c260a0fc3c320ac5e9ae2a8a5124ae4414f6347c2abae6da7d9cf3037d8",
+      "bytes": 64
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_act.i64",
+      "sha256": "7ae2e1cf17e2bf5c5db0e7c0a2eeae5350a3ed9e0e626d0d1f8e977482e14b48",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_alias.i64",
+      "sha256": "b9b27ef45b5df673e0249d64a9f7fde9acff7c860180f5d411181441e24b364b",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_fixed.i64",
+      "sha256": "6b5651a8bd9f088fc42fa5762d526ee11ad0d284b114bc2c41f1a8db7b44c349",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_index_ids.i64",
+      "sha256": "ef7ebf7abe8a1a14c5c6d548cc371969d67f94c05f5b97203709b98ae8be4596",
+      "bytes": 6232
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_index_keys.i64",
+      "sha256": "a8a1cc90aa1ed4ea58fc6d5bb691a70489a29258423b0bd96f71b07c5eba648e",
+      "bytes": 6232
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_index_weights.i64",
+      "sha256": "d6e112bd9aa4f9e4974e8fb8fa56ecc90b1b2d2bd84cb5d233324f40f7969db8",
+      "bytes": 1024
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_lv.i64",
+      "sha256": "0b95f5e612feb562f1998cc5bc51a6982c159b7cca5a07f4c97377194ab5bd4a",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_newop.i64",
+      "sha256": "0e9b7cfb38ef3a0a3e48bf54911dd09d0ee46f39012e98773adfd908d3fd748a",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_newref.i64",
+      "sha256": "30d34588f8cb76c27facd9af7329cd462f045da8ef9fc17f8efe4d108ea6dd3b",
+      "bytes": 399360
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_nr.i64",
+      "sha256": "af4ae687f1992a1aafdeb2038badda36efd8f60c98917ecf113e54389511b293",
+      "bytes": 399360
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_nu.i64",
+      "sha256": "58683159c23bdd575aa5454ff66aaa934336d1fcc1e1943a7a26d17ff45c7887",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_op.i64",
+      "sha256": "af81386f880830c0bc1aa09ee74744709f72fe44a2cdb0c6a14059e06c7cc78d",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_out.i64",
+      "sha256": "089b5d38c9972652b33bbd73bd4d8f4366c19443f42b0f859ff812b37e1fde3c",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_ref.i64",
+      "sha256": "3e8a5a07a16b17ddbbcb5221b3f3e9e6138521ae0a1e9a14e328783120317c9b",
+      "bytes": 399360
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_val.i64",
+      "sha256": "f92310a065957b32db966d886a0968d7f4757f03c98ae89647a55ca2ee28d428",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_widths.i64",
+      "sha256": "2302300a42e74e98de919af01362c1e48989f85a9f0b051d2618c158eb780743",
+      "bytes": 24960
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/r6_bank.i64",
+      "sha256": "66a10e45fc9e476352ee4060565a7a1b99ffc91a522850381a7d23c1afa20b67",
+      "bytes": 120
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_bucket.i64",
+      "sha256": "976f88c57f4cfa3a0435120eb81c08ea8affd52c175b74458ce669cd43bd67b8",
+      "bytes": 14400
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_kind.i64",
+      "sha256": "235bf3c4978013902fb3ddb41fda01c127088699ebb0c7348c937af26ab1f460",
+      "bytes": 162936
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_literal.i64",
+      "sha256": "bab8eccf085803cd6ec21836d6063a7272e96741c395baf46e0de624ed36bcfa",
+      "bytes": 162936
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_same.i64",
+      "sha256": "6aabf20f95eb90cc2863f622c5ca5bf2a3613e21fc069994f859846dc7cfe73c",
+      "bytes": 162936
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_widths.i64",
+      "sha256": "7c64213d681dd32e197bbc468a50c572e720d6c774be3f6385011de4c1987657",
+      "bytes": 21024
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_act.i64",
+      "sha256": "56deed6ca84bb6e0678a53fbd4aa24e45ab1fa5616ffc4327f6af2dcf7fdc6d2",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_alias.i64",
+      "sha256": "c80f4bd1bd3ed4e4fd919b9920faef316ec56672b879666aff3f80f0322230c1",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_fixed.i64",
+      "sha256": "4441da716dcdaef4b10012579b8e4e2676cc167262b1c22bcf98ba8da681e6b7",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_index_ids.i64",
+      "sha256": "b47f0c52820c3648ac7b81d4c36ceb91586681a784be3f4276837c422bd9d9ed",
+      "bytes": 21648
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_index_keys.i64",
+      "sha256": "eac081a77fb01b6e93ef6c11af0d73d889dde65d16a9186ac6ed9d767bcb4e70",
+      "bytes": 21648
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_index_weights.i64",
+      "sha256": "d6e112bd9aa4f9e4974e8fb8fa56ecc90b1b2d2bd84cb5d233324f40f7969db8",
+      "bytes": 1024
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_lv.i64",
+      "sha256": "3200c22a1a074ac85162b33de2b4e4ad763727c109254601c9d8d216d51e6ace",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_newop.i64",
+      "sha256": "0c9c321c512de8c6d9b54a1a400a4d6f4d54756f98d6c6f9b595404f9eb0e56e",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_newref.i64",
+      "sha256": "403036ee044b3e4d9e3960e5f38f6322db11f92bfae9293b9fe5b025a9f2a2e5",
+      "bytes": 1385984
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_nr.i64",
+      "sha256": "8bbf9f81e85691d5f94b513c1e397603650892973948970e1df39cd231494a53",
+      "bytes": 1385984
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_nu.i64",
+      "sha256": "971ed85c78a59ca3f2bb5003bfbf57f8e0f7de5a67f130f3feb3b28318f56a26",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_op.i64",
+      "sha256": "5b29c6a2ede03d9a7988c5bd541a033c5f1070b17111de725d424fa3bfda4628",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_out.i64",
+      "sha256": "1dd38b154304be9366643421b112eebe1443c229e6496f2d20fbb5aaf34ca4b6",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_ref.i64",
+      "sha256": "1937bb52f1b6bd7a6e74cec97455cb9daef3fa773c19a0379cc35934249e17b3",
+      "bytes": 1385984
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_val.i64",
+      "sha256": "97f62f441cb572567cd0ed24f02e0e5e4153c66a1b66886292f223bacf8b0b42",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_widths.i64",
+      "sha256": "55dca7e015986d99ff58c95ebdb6a24e1399afbc1c8ecc060a7d1b412f89f907",
+      "bytes": 86624
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e9/assets/root_dst.i64",
+      "sha256": "757777d53d9ae5c20d99abb26c8ba28e3af1970fc892854f7c44523f89717d81",
+      "bytes": 504576
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e9/assets/root_length.i64",
+      "sha256": "e8b724e82fcaa95b231da7976e5920a3fba42ed88d63035a2949b85b40479f9d",
+      "bytes": 5256
+    },
+    {
+      "path": "selfhost/assets/weights/native_e6/assets/n18_weights.f32",
+      "sha256": "6b27f9a50c84b728a971d187f678cc819b2ebd0021ece24765f9392cfa91a8ce",
+      "bytes": 5380
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.0.bias.f32",
+      "sha256": "2dcb163f66b9685ae5f5c00f6b2c5651b6f91a07cc14a851d8c2897d6a408c48",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.0.weight.f32",
+      "sha256": "95f16df73858b0a76abac4a41e90ca5649b6bb5d8f0c55b967bd7a7dae66845b",
+      "bytes": 3465984
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.1.bias.f32",
+      "sha256": "8135e80890c6c1f44882b5936ad150a02d46bc74feeeac3bb2b16c8746b12a52",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.1.weight.f32",
+      "sha256": "eba591b0c5acadebca9538c4dda6d511d81dc4c8f87aa0248e312b83ba805f0a",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.3.bias.f32",
+      "sha256": "f9fa8ec4f268479b0d73dd849178ae7b9eb364e1bfdbcbdfbdc60708278b26c1",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.3.weight.f32",
+      "sha256": "5855314a7527338139b85c87f97e853bd315c30664606dd43984ef74ed2c74bb",
+      "bytes": 98304
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.5.bias.f32",
+      "sha256": "0cf1f29bdf9778eda278105c588cb4ed0a857d6d7db2bbe88585b7112feb01cd",
+      "bytes": 3048
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.5.weight.f32",
+      "sha256": "e87d1b1e0515cc0c17b73fb5fd71b364e8f7ede3e0bbbb0dd59b264ca17f1a4c",
+      "bytes": 390144
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.att.in_proj_bias.f32",
+      "sha256": "e226e7cf23f4df6c8c46616b17adca017f7b56db5b48bd432212a37fb1ad5a17",
+      "bytes": 384
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.att.in_proj_weight.f32",
+      "sha256": "60e5c9ec95bc0b216d2cc3c9063eb7f2654e87e021bf72a30c8e459260510a88",
+      "bytes": 12288
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.att.out_proj.bias.f32",
+      "sha256": "433f4362295ab63e53baa96e9de9328156cc81baea8e4a1506055617aeff2fb0",
+      "bytes": 128
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.att.out_proj.weight.f32",
+      "sha256": "03767ffa250c227a56368b362e34c5c5ebd578668d9b0df75ffd8a9d0cf97aed",
+      "bytes": 4096
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.enc.0.bias.f32",
+      "sha256": "0bb4cde8a8ff408f98715b79e813416303dddc26c447ccb8201c74854e458780",
+      "bytes": 192
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.enc.0.weight.f32",
+      "sha256": "cd8fa881b675240f9d0933c9f975a46e87eb2fcc6e5ddd03485dfbf29a67e352",
+      "bytes": 27264
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.enc.2.bias.f32",
+      "sha256": "f8e365a42bcadaa11c07ba4f8db76652dba1c932a98047daf091e1c5ffbb9d47",
+      "bytes": 128
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.enc.2.weight.f32",
+      "sha256": "66b769deddb407553c3e837d671112b958256f098f390e63c0653fdff75dc2b3",
+      "bytes": 6144
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.out.bias.f32",
+      "sha256": "7e0b27559ec2bca206bec6f4ddf668b68a590d3517a66a62fff29e97e21e9c9a",
+      "bytes": 4
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.out.weight.f32",
+      "sha256": "242681a36715622b3891394900b5169c68d7616eed6b501b89d642e909f85071",
+      "bytes": 256
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.0.bias.f32",
+      "sha256": "e313ed2888243251f830a9cdee1fe23218c30ddae3733c7ee345fd37343e5cd8",
+      "bytes": 256
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.0.weight.f32",
+      "sha256": "776f03b20a41cadc903d2489246ab85a7d514be02bb08379369e323641920ed2",
+      "bytes": 36608
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.2.bias.f32",
+      "sha256": "570b484fefeeec2060495f905812705f5b3316653c97f6d35b060f274faaa476",
+      "bytes": 192
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.2.weight.f32",
+      "sha256": "ef5ffafbe7319691af800e45819572be75172f3ac687ca9f4d4b2af00bac3bbf",
+      "bytes": 12288
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.4.bias.f32",
+      "sha256": "cdaa870e1eed8912337ab901eb63ad806bfe2e4ddb70f01c42ed70950aecfafe",
+      "bytes": 60
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.4.weight.f32",
+      "sha256": "b46297d8ba430dcf99a20c96ba984a55dbbf25eb24beed7fa25d1e072d3f4ba8",
+      "bytes": 2880
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.0.bias.f32",
+      "sha256": "e13df3a415a417fdeea8d4ba87ad67f32461303dc3ecb2e621a5237749832e4d",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.0.weight.f32",
+      "sha256": "4c150600f115ea1c86880e1cbce58c17a7271bb4dad6751f616fa71b6dac99c4",
+      "bytes": 1715200
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.1.bias.f32",
+      "sha256": "6b837ded6fc9f6d0972f5838cff02c8e4ed0f3b29875a2e6ee1819b6e1d7f589",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.1.weight.f32",
+      "sha256": "ee7aa1d1272d41beed4a76b4282ac06569c4bb9ad7056a03ae25aac930b02cc5",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.3.bias.f32",
+      "sha256": "7ad55ebb5ef7c2fc289a32acaf15868a3cf7a0c08b63e79927a57f43966e4389",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.3.weight.f32",
+      "sha256": "7df1542157155aab52ddf73f96eb5036ff6f0d4b943000d78bf517ad3d88079d",
+      "bytes": 65536
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.5.bias.f32",
+      "sha256": "5950700ac59696482012a56096dce55af2dd34a0aaa00527c6165e2720a2245a",
+      "bytes": 2572
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.5.weight.f32",
+      "sha256": "da3a4dabed9c725f70f5e15d1b63c675b78e7b8544b0a8de94bc7ecde41577ec",
+      "bytes": 329216
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.0.bias.f32",
+      "sha256": "32ee4628f4e54acd1854e2fb5b6b2b6a0aae0cd559ae10f9111d62d9489b13fd",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.0.weight.f32",
+      "sha256": "847c6f7f3f7faf7952e9ac6d21a1f10dcca30a630d9037610c9aedbfa4da5ef5",
+      "bytes": 3465984
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.1.bias.f32",
+      "sha256": "8f882ce553758b2dc06b903e01b267d7d9784d37b3d4b57ec3d1f9121a3f5b37",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.1.weight.f32",
+      "sha256": "250c151011f26ba4cda3e2b2e9fdfc43dd54d1268b9c3ef245489d37d0959933",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.3.bias.f32",
+      "sha256": "dc5f3ef07286edb2ec5b2208d6a055b41c1284033318739b970332f6c660974e",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.3.weight.f32",
+      "sha256": "44d0add3fbbce9cab2e5d327b38d63a0b4f2315d4105cc6edb2fbaa6f1d37fe7",
+      "bytes": 98304
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.5.bias.f32",
+      "sha256": "261d5f8e3a99f93abad59515eb82147c16dfeffc067321878b648e595766c7f1",
+      "bytes": 10692
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.5.weight.f32",
+      "sha256": "346a521e05f9717bca8704c6b6599230a5ac64e89852f0f12a87301ea66d9a60",
+      "bytes": 1368576
+    }
+  ],
+  "cfg": [
+    {
+      "path": "selfhost/assets/transformation_banks/native_e14/assets/cfg_bank.i64",
+      "sha256": "1c373547f036cbad223be34247b217647f76f889e154689487cc9b2081bd8d4c",
+      "bytes": 128
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/locator_bias0.f32",
+      "sha256": "36b260e199998bb25f3c2d002acdc414a9949b40fe560a347e36e2d900115b5d",
+      "bytes": 384
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/locator_bias1.f32",
+      "sha256": "81a2cceaa8b8f1967e721cb8afc13605b02890773579409dcd5d2568fc81d809",
+      "bytes": 384
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/locator_bias2.f32",
+      "sha256": "26c2bd5f9fdd56fbd15767b26215c547991a1f0f1e5e169c71f3bcdc17f24c33",
+      "bytes": 4
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/locator_weight0.f32",
+      "sha256": "4818cd8e22ca1b30fbeba94e273c42d79b68a6fbb09d0d6e136a645bebd163aa",
+      "bytes": 49152
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/locator_weight1.f32",
+      "sha256": "3e350ab77c6c97fe1f0a4f5d20625e1da092ad588e0b6e26c276f568cdd4d5c9",
+      "bytes": 36864
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/locator_weight2.f32",
+      "sha256": "7b9779e990b86ecc8d3353e247c2029e11aab38d6dc1fca3787ed0906261af08",
+      "bytes": 384
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/selector_bias0.f32",
+      "sha256": "da005b42defa6b9957a21298b2b21f9a9743c25a74e2414b2529baa3623d7c8c",
+      "bytes": 384
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/selector_bias1.f32",
+      "sha256": "0ff9c94acc385b110cc60c1ebd3bceb6ac8b2b590c6c1c538b62b48aeba6c056",
+      "bytes": 384
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/selector_bias2.f32",
+      "sha256": "bba7fd0c3f3d678361bddb85828ac7dcdf7352a1f4b3b5f87bf1d2702a4d3777",
+      "bytes": 16
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/selector_weight0.f32",
+      "sha256": "9c649cad4ba2fdbc9c4f9158624f902feaf2281f6194fdba1d628f526a80510f",
+      "bytes": 49152
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/selector_weight1.f32",
+      "sha256": "5ca6280f0c46c8078a1b27ed1769fba120e173e008defd6358b90cc0a131d9ce",
+      "bytes": 36864
+    },
+    {
+      "path": "selfhost/assets/weights/native_e14/assets/selector_weight2.f32",
+      "sha256": "96135c01097108b216b5e79a4cdec161fcc8f26696b24f18018eba9ea869a2dc",
+      "bytes": 1536
+    }
+  ],
+  "regalloc": [
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bw/assets/alternative.i8",
+      "sha256": "8936aeda1c5d407e37fc232e61fd99eedb310112b6ec38634bb7430a01a59620",
+      "bytes": 14720
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bw/assets/alternative_len.i8",
+      "sha256": "7e338fa4edb8c1c83576ab91973af52342db134d6bb891f2d316c91a7b08ec35",
+      "bytes": 32
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bw/assets/expected.i8",
+      "sha256": "6ad7b204095bf1fc27258c564189d75911947300bd5c5a1819ecec3c2f928336",
+      "bytes": 14720
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bw/assets/expected_len.i8",
+      "sha256": "c8d98a32fd42ff5e00f056749288213fe86c377320461bcc1dad24af0ca11308",
+      "bytes": 32
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bw/assets/kind.i8",
+      "sha256": "7d87ffa22ad5cf43c92c4241252cbaa73a67c2937b25084d5864b482b5b1f243",
+      "bytes": 16352
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bw/assets/length.i8",
+      "sha256": "da3ca23aabdbf2b5ef4920ff5f551477fd67c1740da559c604c12572b12921da",
+      "bytes": 32
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bw/assets/query.i8",
+      "sha256": "0844274d382d672e65fb136331836e765ae80e4e9ce457a79a765e043fdffb4d",
+      "bytes": 16352
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_act.i64",
+      "sha256": "7ae2e1cf17e2bf5c5db0e7c0a2eeae5350a3ed9e0e626d0d1f8e977482e14b48",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_alias.i64",
+      "sha256": "b9b27ef45b5df673e0249d64a9f7fde9acff7c860180f5d411181441e24b364b",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_fixed.i64",
+      "sha256": "6b5651a8bd9f088fc42fa5762d526ee11ad0d284b114bc2c41f1a8db7b44c349",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_index_ids.i64",
+      "sha256": "ef7ebf7abe8a1a14c5c6d548cc371969d67f94c05f5b97203709b98ae8be4596",
+      "bytes": 6232
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_index_keys.i64",
+      "sha256": "a8a1cc90aa1ed4ea58fc6d5bb691a70489a29258423b0bd96f71b07c5eba648e",
+      "bytes": 6232
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_index_weights.i64",
+      "sha256": "d6e112bd9aa4f9e4974e8fb8fa56ecc90b1b2d2bd84cb5d233324f40f7969db8",
+      "bytes": 1024
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_lv.i64",
+      "sha256": "0b95f5e612feb562f1998cc5bc51a6982c159b7cca5a07f4c97377194ab5bd4a",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_newop.i64",
+      "sha256": "0e9b7cfb38ef3a0a3e48bf54911dd09d0ee46f39012e98773adfd908d3fd748a",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_newref.i64",
+      "sha256": "30d34588f8cb76c27facd9af7329cd462f045da8ef9fc17f8efe4d108ea6dd3b",
+      "bytes": 399360
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_nr.i64",
+      "sha256": "af4ae687f1992a1aafdeb2038badda36efd8f60c98917ecf113e54389511b293",
+      "bytes": 399360
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_nu.i64",
+      "sha256": "58683159c23bdd575aa5454ff66aaa934336d1fcc1e1943a7a26d17ff45c7887",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_op.i64",
+      "sha256": "af81386f880830c0bc1aa09ee74744709f72fe44a2cdb0c6a14059e06c7cc78d",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_out.i64",
+      "sha256": "089b5d38c9972652b33bbd73bd4d8f4366c19443f42b0f859ff812b37e1fde3c",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_ref.i64",
+      "sha256": "3e8a5a07a16b17ddbbcb5221b3f3e9e6138521ae0a1e9a14e328783120317c9b",
+      "bytes": 399360
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_val.i64",
+      "sha256": "f92310a065957b32db966d886a0968d7f4757f03c98ae89647a55ca2ee28d428",
+      "bytes": 199680
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/full_widths.i64",
+      "sha256": "2302300a42e74e98de919af01362c1e48989f85a9f0b051d2618c158eb780743",
+      "bytes": 24960
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/r6_bank.i64",
+      "sha256": "66a10e45fc9e476352ee4060565a7a1b99ffc91a522850381a7d23c1afa20b67",
+      "bytes": 120
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_bucket.i64",
+      "sha256": "976f88c57f4cfa3a0435120eb81c08ea8affd52c175b74458ce669cd43bd67b8",
+      "bytes": 14400
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_kind.i64",
+      "sha256": "235bf3c4978013902fb3ddb41fda01c127088699ebb0c7348c937af26ab1f460",
+      "bytes": 162936
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_literal.i64",
+      "sha256": "bab8eccf085803cd6ec21836d6063a7272e96741c395baf46e0de624ed36bcfa",
+      "bytes": 162936
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_same.i64",
+      "sha256": "6aabf20f95eb90cc2863f622c5ca5bf2a3613e21fc069994f859846dc7cfe73c",
+      "bytes": 162936
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/root_widths.i64",
+      "sha256": "7c64213d681dd32e197bbc468a50c572e720d6c774be3f6385011de4c1987657",
+      "bytes": 21024
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_act.i64",
+      "sha256": "56deed6ca84bb6e0678a53fbd4aa24e45ab1fa5616ffc4327f6af2dcf7fdc6d2",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_alias.i64",
+      "sha256": "c80f4bd1bd3ed4e4fd919b9920faef316ec56672b879666aff3f80f0322230c1",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_fixed.i64",
+      "sha256": "4441da716dcdaef4b10012579b8e4e2676cc167262b1c22bcf98ba8da681e6b7",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_index_ids.i64",
+      "sha256": "b47f0c52820c3648ac7b81d4c36ceb91586681a784be3f4276837c422bd9d9ed",
+      "bytes": 21648
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_index_keys.i64",
+      "sha256": "eac081a77fb01b6e93ef6c11af0d73d889dde65d16a9186ac6ed9d767bcb4e70",
+      "bytes": 21648
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_index_weights.i64",
+      "sha256": "d6e112bd9aa4f9e4974e8fb8fa56ecc90b1b2d2bd84cb5d233324f40f7969db8",
+      "bytes": 1024
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_lv.i64",
+      "sha256": "3200c22a1a074ac85162b33de2b4e4ad763727c109254601c9d8d216d51e6ace",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_newop.i64",
+      "sha256": "0c9c321c512de8c6d9b54a1a400a4d6f4d54756f98d6c6f9b595404f9eb0e56e",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_newref.i64",
+      "sha256": "403036ee044b3e4d9e3960e5f38f6322db11f92bfae9293b9fe5b025a9f2a2e5",
+      "bytes": 1385984
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_nr.i64",
+      "sha256": "8bbf9f81e85691d5f94b513c1e397603650892973948970e1df39cd231494a53",
+      "bytes": 1385984
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_nu.i64",
+      "sha256": "971ed85c78a59ca3f2bb5003bfbf57f8e0f7de5a67f130f3feb3b28318f56a26",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_op.i64",
+      "sha256": "5b29c6a2ede03d9a7988c5bd541a033c5f1070b17111de725d424fa3bfda4628",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_out.i64",
+      "sha256": "1dd38b154304be9366643421b112eebe1443c229e6496f2d20fbb5aaf34ca4b6",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_ref.i64",
+      "sha256": "1937bb52f1b6bd7a6e74cec97455cb9daef3fa773c19a0379cc35934249e17b3",
+      "bytes": 1385984
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_val.i64",
+      "sha256": "97f62f441cb572567cd0ed24f02e0e5e4153c66a1b66886292f223bacf8b0b42",
+      "bytes": 692992
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e8/assets/slice_widths.i64",
+      "sha256": "55dca7e015986d99ff58c95ebdb6a24e1399afbc1c8ecc060a7d1b412f89f907",
+      "bytes": 86624
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bw/assets/features.f4",
+      "sha256": "6e9dabd7abb3d0696d1035bbaa1a68e210e9da2f313494c8240a6bf491b9b554",
+      "bytes": 4096
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.0.bias.f32",
+      "sha256": "2dcb163f66b9685ae5f5c00f6b2c5651b6f91a07cc14a851d8c2897d6a408c48",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.0.weight.f32",
+      "sha256": "95f16df73858b0a76abac4a41e90ca5649b6bb5d8f0c55b967bd7a7dae66845b",
+      "bytes": 3465984
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.1.bias.f32",
+      "sha256": "8135e80890c6c1f44882b5936ad150a02d46bc74feeeac3bb2b16c8746b12a52",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.1.weight.f32",
+      "sha256": "eba591b0c5acadebca9538c4dda6d511d81dc4c8f87aa0248e312b83ba805f0a",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.3.bias.f32",
+      "sha256": "f9fa8ec4f268479b0d73dd849178ae7b9eb364e1bfdbcbdfbdc60708278b26c1",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.3.weight.f32",
+      "sha256": "5855314a7527338139b85c87f97e853bd315c30664606dd43984ef74ed2c74bb",
+      "bytes": 98304
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.5.bias.f32",
+      "sha256": "0cf1f29bdf9778eda278105c588cb4ed0a857d6d7db2bbe88585b7112feb01cd",
+      "bytes": 3048
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/full_net.5.weight.f32",
+      "sha256": "e87d1b1e0515cc0c17b73fb5fd71b364e8f7ede3e0bbbb0dd59b264ca17f1a4c",
+      "bytes": 390144
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.att.in_proj_bias.f32",
+      "sha256": "e226e7cf23f4df6c8c46616b17adca017f7b56db5b48bd432212a37fb1ad5a17",
+      "bytes": 384
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.att.in_proj_weight.f32",
+      "sha256": "60e5c9ec95bc0b216d2cc3c9063eb7f2654e87e021bf72a30c8e459260510a88",
+      "bytes": 12288
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.att.out_proj.bias.f32",
+      "sha256": "433f4362295ab63e53baa96e9de9328156cc81baea8e4a1506055617aeff2fb0",
+      "bytes": 128
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.att.out_proj.weight.f32",
+      "sha256": "03767ffa250c227a56368b362e34c5c5ebd578668d9b0df75ffd8a9d0cf97aed",
+      "bytes": 4096
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.enc.0.bias.f32",
+      "sha256": "0bb4cde8a8ff408f98715b79e813416303dddc26c447ccb8201c74854e458780",
+      "bytes": 192
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.enc.0.weight.f32",
+      "sha256": "cd8fa881b675240f9d0933c9f975a46e87eb2fcc6e5ddd03485dfbf29a67e352",
+      "bytes": 27264
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.enc.2.bias.f32",
+      "sha256": "f8e365a42bcadaa11c07ba4f8db76652dba1c932a98047daf091e1c5ffbb9d47",
+      "bytes": 128
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.enc.2.weight.f32",
+      "sha256": "66b769deddb407553c3e837d671112b958256f098f390e63c0653fdff75dc2b3",
+      "bytes": 6144
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.out.bias.f32",
+      "sha256": "7e0b27559ec2bca206bec6f4ddf668b68a590d3517a66a62fff29e97e21e9c9a",
+      "bytes": 4
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_locator.out.weight.f32",
+      "sha256": "242681a36715622b3891394900b5169c68d7616eed6b501b89d642e909f85071",
+      "bytes": 256
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.0.bias.f32",
+      "sha256": "e313ed2888243251f830a9cdee1fe23218c30ddae3733c7ee345fd37343e5cd8",
+      "bytes": 256
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.0.weight.f32",
+      "sha256": "776f03b20a41cadc903d2489246ab85a7d514be02bb08379369e323641920ed2",
+      "bytes": 36608
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.2.bias.f32",
+      "sha256": "570b484fefeeec2060495f905812705f5b3316653c97f6d35b060f274faaa476",
+      "bytes": 192
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.2.weight.f32",
+      "sha256": "ef5ffafbe7319691af800e45819572be75172f3ac687ca9f4d4b2af00bac3bbf",
+      "bytes": 12288
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.4.bias.f32",
+      "sha256": "cdaa870e1eed8912337ab901eb63ad806bfe2e4ddb70f01c42ed70950aecfafe",
+      "bytes": 60
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/r6_selector.net.4.weight.f32",
+      "sha256": "b46297d8ba430dcf99a20c96ba984a55dbbf25eb24beed7fa25d1e072d3f4ba8",
+      "bytes": 2880
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.0.bias.f32",
+      "sha256": "e13df3a415a417fdeea8d4ba87ad67f32461303dc3ecb2e621a5237749832e4d",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.0.weight.f32",
+      "sha256": "4c150600f115ea1c86880e1cbce58c17a7271bb4dad6751f616fa71b6dac99c4",
+      "bytes": 1715200
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.1.bias.f32",
+      "sha256": "6b837ded6fc9f6d0972f5838cff02c8e4ed0f3b29875a2e6ee1819b6e1d7f589",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.1.weight.f32",
+      "sha256": "ee7aa1d1272d41beed4a76b4282ac06569c4bb9ad7056a03ae25aac930b02cc5",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.3.bias.f32",
+      "sha256": "7ad55ebb5ef7c2fc289a32acaf15868a3cf7a0c08b63e79927a57f43966e4389",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.3.weight.f32",
+      "sha256": "7df1542157155aab52ddf73f96eb5036ff6f0d4b943000d78bf517ad3d88079d",
+      "bytes": 65536
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.5.bias.f32",
+      "sha256": "5950700ac59696482012a56096dce55af2dd34a0aaa00527c6165e2720a2245a",
+      "bytes": 2572
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/root_net.5.weight.f32",
+      "sha256": "da3a4dabed9c725f70f5e15d1b63c675b78e7b8544b0a8de94bc7ecde41577ec",
+      "bytes": 329216
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.0.bias.f32",
+      "sha256": "32ee4628f4e54acd1854e2fb5b6b2b6a0aae0cd559ae10f9111d62d9489b13fd",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.0.weight.f32",
+      "sha256": "847c6f7f3f7faf7952e9ac6d21a1f10dcca30a630d9037610c9aedbfa4da5ef5",
+      "bytes": 3465984
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.1.bias.f32",
+      "sha256": "8f882ce553758b2dc06b903e01b267d7d9784d37b3d4b57ec3d1f9121a3f5b37",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.1.weight.f32",
+      "sha256": "250c151011f26ba4cda3e2b2e9fdfc43dd54d1268b9c3ef245489d37d0959933",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.3.bias.f32",
+      "sha256": "dc5f3ef07286edb2ec5b2208d6a055b41c1284033318739b970332f6c660974e",
+      "bytes": 512
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.3.weight.f32",
+      "sha256": "44d0add3fbbce9cab2e5d327b38d63a0b4f2315d4105cc6edb2fbaa6f1d37fe7",
+      "bytes": 98304
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.5.bias.f32",
+      "sha256": "261d5f8e3a99f93abad59515eb82147c16dfeffc067321878b648e595766c7f1",
+      "bytes": 10692
+    },
+    {
+      "path": "selfhost/assets/weights/native_e8/assets/slice_net.5.weight.f32",
+      "sha256": "346a521e05f9717bca8704c6b6599230a5ac64e89852f0f12a87301ea66d9a60",
+      "bytes": 1368576
+    }
+  ],
+  "memory_address": [
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bt/assets/first.i64",
+      "sha256": "0c475df7326dbf788e17c21bdf7c6a54237adb60115e949cd2bef23843d67ca8",
+      "bytes": 72000
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bt/assets/kinds.i64",
+      "sha256": "b459f496690c94f8775c04cc6df16bb77556ca3fb527882e04d2b77a8e7951d9",
+      "bytes": 3066000
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bt/assets/length.i64",
+      "sha256": "7c3d8b7cfb89bdc38505badb38e2e9329107545bcbfee46aacd4b43aff8b1d2d",
+      "bytes": 6000
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bt/assets/outlen.i64",
+      "sha256": "9758445f4ffe7c11e821cccffd9c73e7e439152b79409aad39db332000a1e681",
+      "bytes": 6000
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bt/assets/pattern.i64",
+      "sha256": "21734a9d3fe29c0c51cfb40e13a6976759e2250b1fd1ddb750f48a8b84e3f004",
+      "bytes": 3066000
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bt/assets/roles.i64",
+      "sha256": "72514466edef55041f7fc8d1d3ba2b200e324ea1d67063a49c382b36cf33e431",
+      "bytes": 3066000
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bt/assets/target.i64",
+      "sha256": "e2316d02eb1bdb5389301eec20da9c34832b06eb286d5bc60e474fc6deb4b000",
+      "bytes": 2760000
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bt/assets/target_roles.i64",
+      "sha256": "0a153e53e728448e1737b895292dc75a2e0b25e191699b309cb7648383de2b49",
+      "bytes": 2760000
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bt/assets/locator_0.bias.f32",
+      "sha256": "d3fe28cb558d23ccba442b7ef241ef26b5f5422ccfcc7b7540dfa48c670eaa15",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bt/assets/locator_0.weight.f32",
+      "sha256": "5014c4dc8ab9ecd9695b4ba9819336d800e01c6fe5b5df7343718e028ecb127f",
+      "bytes": 196608
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bt/assets/locator_2.bias.f32",
+      "sha256": "aea48aa914d256ad33f270baddb313c6040bc94a0a5966ceb4c658ac79be7697",
+      "bytes": 4
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bt/assets/locator_2.weight.f32",
+      "sha256": "5b31a304f9105f4c06a154c00510ca1586a7b2dff555a95dbd5f54e5036d895f",
+      "bytes": 768
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bt/assets/selector_0.bias.f32",
+      "sha256": "baae5841e0b3556bfbf6d2fe665d5de1591a17306ef857f2aa02ee873d8187d5",
+      "bytes": 1536
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bt/assets/selector_0.weight.f32",
+      "sha256": "bbc7ffa096267944613fd748f0b3a676f7be9f7c76a055c7ecee8724c1ff7655",
+      "bytes": 393216
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bt/assets/selector_2.bias.f32",
+      "sha256": "a7bcfc7391989fb3539eb3f7d77e170bf91fd5b6920a7889703376b4b0310255",
+      "bytes": 3000
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bt/assets/selector_2.weight.f32",
+      "sha256": "75a2dd00ec5ceb5c2a67309f087e3027101dcdb61c4d0f3b227b529c0bfec0f5",
+      "bytes": 1152000
+    }
+  ],
+  "isel": [
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bq/assets/ids.i64",
+      "sha256": "26201f776ff745b375f685dbc8fcf06d82479738431424b2a0118eb83bdd721a",
+      "bytes": 192
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bq/assets/templates.i64",
+      "sha256": "4d446f1ba2be9e643158c05a58d590eb5ba24948f84a64b0a3b86afc65f5eb18",
+      "bytes": 2880
+    },
+    {
+      "path": "selfhost/assets/weights/native_e17bq/assets/cost.f32",
+      "sha256": "29781b40f9ab6f1fa7327d74c70936f9a2b60c00b4207da297cdb5436163588f",
+      "bytes": 53764
+    }
+  ],
+  "scheduling": [
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17ay/assets/counts.i64",
+      "sha256": "9e35d58e96b96f9e9542dcf124ca7ca89a20149b6e0bef06a59a94c4766bfa72",
+      "bytes": 144
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17ay/assets/length.i64",
+      "sha256": "a9e7fe632de07e065c8ecc91e1d4f8e1daf50f5c9d299785b4609aa4f31bb859",
+      "bytes": 576
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17ay/assets/perm.i64",
+      "sha256": "c1922e1f8b2f01b9ad0048011e836111a94cc263ac2c383a6540dcf4763101fe",
+      "bytes": 576
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17ay/assets/shape.u8",
+      "sha256": "43249a7bdedb6188d70e234897323c5c9e6961ff4a0522d6a17a7ee1c8b38009",
+      "bytes": 4608
+    },
+    {
+      "path": "selfhost/assets/transformation_banks/native_e17bc/defuse_bank.i64",
+      "sha256": "8af0f3d4091ed1e17c0669a66cf87351274326ab220e6808b82d1de50912f1ee",
+      "bytes": 200
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/defuse_locator_b0.f32",
+      "sha256": "630c143604171adcaf95e4a03af40ff6ed34d762bf157914427f11d9f29ea30d",
+      "bytes": 256
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/defuse_locator_b1.f32",
+      "sha256": "cdfbe1d562c62dde9c90347a7558ca3e05811d4099aedfcc7aa4de5299060225",
+      "bytes": 4
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/defuse_locator_w0.f32",
+      "sha256": "daa084f13a822fb5a2a5d8cf2cbeb04bde4eb817a7f30519c9fe722205a073f6",
+      "bytes": 49152
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/defuse_locator_w1.f32",
+      "sha256": "0bb741e5414c56f39e7f2c642c128fd1bec0ec1e087b6b5899fa6b3556dd6b03",
+      "bytes": 256
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/defuse_selector_b0.f32",
+      "sha256": "f4e4e09feff37538a14566f3a498d0d1a58341fe109775bd6d96c31d21c8027e",
+      "bytes": 384
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/defuse_selector_b1.f32",
+      "sha256": "db46c1a3b4a6a7646a7cb668dbe719873f2c69ac26e6c7bb979a9abbd534f8cd",
+      "bytes": 24
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/defuse_selector_w0.f32",
+      "sha256": "1f924cd53ca327d075490ec52a290eb749fa2fcbe0d490b803459da26b988197",
+      "bytes": 73728
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/defuse_selector_w1.f32",
+      "sha256": "e9dc0029428287b168adadfb64b7cc28d3528db27d04327dcb4eade095302705",
+      "bytes": 2304
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/schedule_locator_b0.f32",
+      "sha256": "62fd76152722021a2012f30d5366ed3787924db51a77ad583b0f9d350d80ccd9",
+      "bytes": 256
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/schedule_locator_b1.f32",
+      "sha256": "52f53b5525313a3f5a33db02ab767bf098e8c3fbb4b38e4ba9540496d2df0895",
+      "bytes": 4
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/schedule_locator_w0.f32",
+      "sha256": "034f1768bc6916e74ccf1b364095836bcc2023b8bdd57883dcf478b30f53a8c6",
+      "bytes": 49152
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/schedule_locator_w1.f32",
+      "sha256": "24ecdace65fad4fe3da5f8b5a1a99296af7d5ed9a26636efa44f616a95115af2",
+      "bytes": 256
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/schedule_selector_b0.f32",
+      "sha256": "303e42ae11671f78260c9f331f9d4b9b484953f2cb730a566428fec4d712238a",
+      "bytes": 384
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/schedule_selector_b1.f32",
+      "sha256": "086d2c08cdbab98e74ee6f1d437fe306bc082cb3f1d15dff9f88fbd3c87d5777",
+      "bytes": 72
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/schedule_selector_w0.f32",
+      "sha256": "bd7c15aae8cf7c32806aaaa8c3af3b9b3c11e88092fabd50412c938627e0a2c1",
+      "bytes": 73728
+    },
+    {
+      "path": "selfhost/assets/weights/native_e13/assets/schedule_selector_w1.f32",
+      "sha256": "445df195194edd1496c25d3f60727bc5a43f90bea8440bc2a7e7719508ff7e89",
+      "bytes": 6912
+    }
+  ]
+}

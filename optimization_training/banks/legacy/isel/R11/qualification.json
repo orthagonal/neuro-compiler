@@ -1,0 +1,7 @@
+{
+  "cpu_replay_rows": 5127,
+  "negative_controls": 11,
+  "assembler_exact_encodings": 2760,
+  "machine_execution_comparisons": 24816,
+  "scope": "standalone register rotate bytes, flags dead contract; not whole compiler output"
+}

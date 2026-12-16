@@ -1,0 +1,485 @@
+{
+  "proposals": 25,
+  "mir_plans": 25,
+  "net_modeled_mir_rows": 50,
+  "rejected": {},
+  "negative_controls": 2,
+  "scope": "archived pre-R5 MIR; only shift rows removed in proposed edit, constant producers untouched; no MIR mutation, lowering or executable benchmark",
+  "plans": [
+    {
+      "recipe_id": 10,
+      "root_ssa": 1930,
+      "input_ssa": 1918,
+      "function": 9,
+      "block": 21,
+      "replace_mir": 116,
+      "remove_mir": [
+        110,
+        115
+      ],
+      "retained_destination": 1930,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 13
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2382,
+      "input_ssa": 2365,
+      "function": 14,
+      "block": 58,
+      "replace_mir": 476,
+      "remove_mir": [
+        470,
+        475
+      ],
+      "retained_destination": 2382,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 12,
+      "root_ssa": 2428,
+      "input_ssa": 2416,
+      "function": 14,
+      "block": 64,
+      "replace_mir": 518,
+      "remove_mir": [
+        512,
+        517
+      ],
+      "retained_destination": 2428,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 11
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2543,
+      "input_ssa": 2526,
+      "function": 14,
+      "block": 100,
+      "replace_mir": 666,
+      "remove_mir": [
+        660,
+        665
+      ],
+      "retained_destination": 2543,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2579,
+      "input_ssa": 2562,
+      "function": 14,
+      "block": 103,
+      "replace_mir": 694,
+      "remove_mir": [
+        688,
+        693
+      ],
+      "retained_destination": 2579,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2615,
+      "input_ssa": 2598,
+      "function": 14,
+      "block": 106,
+      "replace_mir": 722,
+      "remove_mir": [
+        716,
+        721
+      ],
+      "retained_destination": 2615,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2655,
+      "input_ssa": 2638,
+      "function": 14,
+      "block": 109,
+      "replace_mir": 751,
+      "remove_mir": [
+        745,
+        750
+      ],
+      "retained_destination": 2655,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2691,
+      "input_ssa": 2674,
+      "function": 14,
+      "block": 112,
+      "replace_mir": 779,
+      "remove_mir": [
+        773,
+        778
+      ],
+      "retained_destination": 2691,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2727,
+      "input_ssa": 2710,
+      "function": 14,
+      "block": 115,
+      "replace_mir": 807,
+      "remove_mir": [
+        801,
+        806
+      ],
+      "retained_destination": 2727,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 12,
+      "root_ssa": 2760,
+      "input_ssa": 2748,
+      "function": 14,
+      "block": 118,
+      "replace_mir": 834,
+      "remove_mir": [
+        828,
+        833
+      ],
+      "retained_destination": 2760,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 11
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2800,
+      "input_ssa": 2783,
+      "function": 14,
+      "block": 121,
+      "replace_mir": 863,
+      "remove_mir": [
+        857,
+        862
+      ],
+      "retained_destination": 2800,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2836,
+      "input_ssa": 2819,
+      "function": 14,
+      "block": 124,
+      "replace_mir": 891,
+      "remove_mir": [
+        885,
+        890
+      ],
+      "retained_destination": 2836,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2872,
+      "input_ssa": 2855,
+      "function": 14,
+      "block": 127,
+      "replace_mir": 919,
+      "remove_mir": [
+        913,
+        918
+      ],
+      "retained_destination": 2872,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 12,
+      "root_ssa": 2905,
+      "input_ssa": 2893,
+      "function": 14,
+      "block": 130,
+      "replace_mir": 946,
+      "remove_mir": [
+        940,
+        945
+      ],
+      "retained_destination": 2905,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 11
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 12,
+      "root_ssa": 2938,
+      "input_ssa": 2926,
+      "function": 14,
+      "block": 133,
+      "replace_mir": 973,
+      "remove_mir": [
+        967,
+        972
+      ],
+      "retained_destination": 2938,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 11
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 2978,
+      "input_ssa": 2961,
+      "function": 14,
+      "block": 136,
+      "replace_mir": 1002,
+      "remove_mir": [
+        996,
+        1001
+      ],
+      "retained_destination": 2978,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 3014,
+      "input_ssa": 2997,
+      "function": 14,
+      "block": 139,
+      "replace_mir": 1030,
+      "remove_mir": [
+        1024,
+        1029
+      ],
+      "retained_destination": 3014,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 11,
+      "root_ssa": 3050,
+      "input_ssa": 3033,
+      "function": 14,
+      "block": 142,
+      "replace_mir": 1058,
+      "remove_mir": [
+        1052,
+        1057
+      ],
+      "retained_destination": 3050,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 17
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 12,
+      "root_ssa": 3084,
+      "input_ssa": 3072,
+      "function": 14,
+      "block": 145,
+      "replace_mir": 1085,
+      "remove_mir": [
+        1079,
+        1084
+      ],
+      "retained_destination": 3084,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 11
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 12,
+      "root_ssa": 3118,
+      "input_ssa": 3106,
+      "function": 14,
+      "block": 148,
+      "replace_mir": 1112,
+      "remove_mir": [
+        1106,
+        1111
+      ],
+      "retained_destination": 3118,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 11
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 12,
+      "root_ssa": 3152,
+      "input_ssa": 3140,
+      "function": 14,
+      "block": 151,
+      "replace_mir": 1139,
+      "remove_mir": [
+        1133,
+        1138
+      ],
+      "retained_destination": 3152,
+      "target": {
+        "op": "rotate_left",
+        "width": 32,
+        "immediate": 11
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 13,
+      "root_ssa": 3897,
+      "input_ssa": 3885,
+      "function": 30,
+      "block": 234,
+      "replace_mir": 1628,
+      "remove_mir": [
+        1622,
+        1627
+      ],
+      "retained_destination": 3897,
+      "target": {
+        "op": "rotate_left",
+        "width": 64,
+        "immediate": 31
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 14,
+      "root_ssa": 4512,
+      "input_ssa": 4500,
+      "function": 36,
+      "block": 280,
+      "replace_mir": 2065,
+      "remove_mir": [
+        2059,
+        2064
+      ],
+      "retained_destination": 4512,
+      "target": {
+        "op": "rotate_left",
+        "width": 64,
+        "immediate": 27
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 15,
+      "root_ssa": 4557,
+      "input_ssa": 4540,
+      "function": 36,
+      "block": 282,
+      "replace_mir": 2096,
+      "remove_mir": [
+        2090,
+        2095
+      ],
+      "retained_destination": 4557,
+      "target": {
+        "op": "rotate_left",
+        "width": 64,
+        "immediate": 23
+      },
+      "net_modeled_mir_rows": 2
+    },
+    {
+      "recipe_id": 16,
+      "root_ssa": 4601,
+      "input_ssa": 4589,
+      "function": 36,
+      "block": 286,
+      "replace_mir": 2134,
+      "remove_mir": [
+        2128,
+        2133
+      ],
+      "retained_destination": 4601,
+      "target": {
+        "op": "rotate_left",
+        "width": 64,
+        "immediate": 11
+      },
+      "net_modeled_mir_rows": 2
+    }
+  ]
+}

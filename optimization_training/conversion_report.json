@@ -1,0 +1,80 @@
+{
+  "isel": {
+    "converted_rows": 103,
+    "deferred_rows": 4,
+    "deferred_table_entries": 4,
+    "frozen_pattern_examples": 162,
+    "frozen_pattern_ids": 24,
+    "negative_rows": 225,
+    "observed_ids": 22,
+    "original_rows": 107,
+    "reasons": {
+      "exact-context snapshot requires typed local edit/ABI/memory/CFG adapter": 4
+    },
+    "sources": {
+      "R10/isel": 73,
+      "R11/rotate": 25,
+      "R7/isel_research": 5
+    }
+  },
+  "mir": {
+    "converted_rows": 1,
+    "deferred_rows": 29,
+    "deferred_table_entries": 35,
+    "frozen_pattern_examples": 17,
+    "frozen_pattern_ids": 17,
+    "negative_rows": 19,
+    "observed_ids": 1,
+    "original_rows": 30,
+    "reasons": {
+      "exact-context snapshot requires typed local edit/ABI/memory/CFG adapter": 29
+    },
+    "sources": {
+      "R10/isel": 1
+    }
+  },
+  "regalloc": {
+    "converted_rows": 21,
+    "deferred_rows": 37,
+    "deferred_table_entries": 50,
+    "frozen_pattern_examples": 0,
+    "frozen_pattern_ids": 0,
+    "negative_rows": 38,
+    "observed_ids": 17,
+    "original_rows": 58,
+    "reasons": {
+      "annotation-only change": 15,
+      "conditional RTL register binding": 4,
+      "exact-context snapshot requires typed local edit/ABI/memory/CFG adapter": 14,
+      "no demonstrated instruction removal or aligned allocation improvement": 4
+    },
+    "sources": {
+      "R10/regalloc": 10,
+      "R7/regalloc_research": 11
+    }
+  },
+  "ssa": {
+    "converted_rows": 531,
+    "deferred_rows": 84,
+    "deferred_table_entries": 855,
+    "frozen_pattern_examples": 16291,
+    "frozen_pattern_ids": 4141,
+    "negative_rows": 16676,
+    "observed_ids": 249,
+    "original_rows": 615,
+    "reasons": {
+      "exact-context snapshot requires typed local edit/ABI/memory/CFG adapter": 48,
+      "multi-block or unparsed SSA snapshot": 4,
+      "no demonstrated source graph reduction": 17,
+      "non-intrinsic call": 15
+    },
+    "sources": {
+      "R10/cfg_native": 6,
+      "R10/ssa": 2,
+      "R10/unclassified": 2,
+      "R7/cfg": 6,
+      "R7/ssa": 489,
+      "R9/xr4": 26
+    }
+  }
+}

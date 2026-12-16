@@ -2927,8 +2927,8 @@
       "old_path": "selfhost/r20_native/native_e17aw/preview.c",
       "new_path": "selfhost/compiler/cli/native_e17aw/preview.c",
       "kind": "production",
-      "size": 69676,
-      "sha256": "8bfb828d4d6f7aed04906f50e47971ad92c175b0f8a9ceecd66d1415efcc6789"
+      "size": 69805,
+      "sha256": "d4faa935187c1800744e604cd09e2c9166f565f08fd1c6e2278a785efa252365"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/ssa_trace.h",

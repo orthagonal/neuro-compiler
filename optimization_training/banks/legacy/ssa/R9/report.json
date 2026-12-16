@@ -1,0 +1,57 @@
+{
+  "appended_ids": 1,
+  "banks": {
+    "ssa_xr4": {
+      "features": [
+        26,
+        3350
+      ],
+      "ids": 8,
+      "rows": 26
+    }
+  },
+  "base_ids": 21,
+  "base_manifest_sha256": "595d98b75c56f2943633e0e9c7b1c5b64aff44371856c90c0328bea91e85588d",
+  "cached_tree_disagreements": 130,
+  "candidate_status": {
+    "mapped": 24,
+    "verified_but_unsupported": 211
+  },
+  "contract": "xr4-two-pure-ops-to-one-v1",
+  "deployment_blockers": [
+    "resize selector output and retrain or qualify new weights",
+    "compile table and update all fixed XR4 class-count constants",
+    "GPU live transaction qualification and benchmark"
+  ],
+  "mapped_teacher_records": 7,
+  "new_ids": [
+    21
+  ],
+  "newly_bound_teacher_records": 1,
+  "old_enabled": 7,
+  "pending_native_adapters": [
+    "cfg beyond existing XR5 recipes",
+    "memory/address",
+    "instruction selection",
+    "register allocation",
+    "instruction scheduling",
+    "loops",
+    "inlining",
+    "frame"
+  ],
+  "production_files_modified": 0,
+  "proof_queries": 239,
+  "scalar_bank_sha256": "5312ddf1a4eb941a1b286c380d5f589fbe90da04108a513b0569365e3585c2e9",
+  "scope": "offline table expansion and positive features; not production deployment",
+  "staged_enabled": 8,
+  "total_ids": 22,
+  "trace_disposition": {
+    "mapped": 12,
+    "native_contract_or_table_extension_required": 300,
+    "scalar_recipe_mapped_pending_deployment": 1,
+    "unpaired": 2172,
+    "verification_required": 1835
+  },
+  "trace_records": 4320,
+  "verified_graphs": 235
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "native-phase-bank-r15",
+  "target": "sm_75",
+  "ssa": "R13 exact FP32 locator/selector; bounded R9 and R5 transactions only",
+  "isel": "R13 exact FP32 pair; diagnostic only",
+  "modules": {
+    "scalar": {
+      "path": "selfhost/assets/ptx_cubin/native_r15/scalar.sm75.cubin",
+      "sha256": "0ed023c743141995c36535d648935aa87cbd27cd306b8099f555e2308c23cbad"
+    },
+    "cfg": {
+      "path": "selfhost/assets/ptx_cubin/native_r15/cfg.sm75.cubin",
+      "sha256": "cb453474dd2fd47d0785bd12458fdca7418c9f3c0d0669cbc50d987ba7a2a92a"
+    }
+  },
+  "gpu_gate": "passed on local device before installation"
+}

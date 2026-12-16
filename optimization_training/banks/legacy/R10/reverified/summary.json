@@ -1,0 +1,266 @@
+{
+  "additional_structural_conditional": 52,
+  "by_family": {
+    "cfg:proved": 3,
+    "cfg:proved_conditional": 10,
+    "cfg:unknown": 233,
+    "frame:proved_conditional": 5,
+    "frame:unknown": 52,
+    "inlining:proved_conditional": 10,
+    "inlining:unknown": 354,
+    "instruction_selection:proved": 6,
+    "instruction_selection:proved_conditional": 4,
+    "instruction_selection:unknown": 161,
+    "interprocedural:proved": 34,
+    "interprocedural:proved_conditional": 8,
+    "interprocedural:unknown": 175,
+    "loop:unknown": 462,
+    "memory:proved": 8,
+    "memory:proved_conditional": 17,
+    "memory:unknown": 128,
+    "other:proved": 55,
+    "other:proved_conditional": 14,
+    "other:unknown": 1739,
+    "register_allocation:proved": 33,
+    "register_allocation:proved_conditional": 9,
+    "register_allocation:unknown": 204,
+    "scalar:proved": 26,
+    "scalar:proved_conditional": 11,
+    "scalar:unknown": 523,
+    "scheduling:proved_conditional": 5,
+    "scheduling:unknown": 31
+  },
+  "cache_hits": 517,
+  "cache_namespace": "f2e8ad82566129884b30ea501291d016e27f525ddacd9c1e4c2718a97a9ebcc4",
+  "counts": {
+    "proved": 165,
+    "proved_conditional": 93,
+    "unknown": 4062
+  },
+  "distinct_proved_snapshots": 258,
+  "distinct_structural_certificates": 52,
+  "evidence_records": 4320,
+  "jobs": 4,
+  "native_bank_additions": 0,
+  "native_training_rows": 0,
+  "paired_observations": 2148,
+  "paired_unknown": 1838,
+  "paired_unknown_reasons": [
+    [
+      "unsupported GIMPLE parameter",
+      272
+    ],
+    [
+      "unexpected RTL text",
+      233
+    ],
+    [
+      "unsupported GIMPLE signature",
+      212
+    ],
+    [
+      "unsupported RTL ABI signature",
+      194
+    ],
+    [
+      "unsupported RTL mode",
+      111
+    ],
+    [
+      "cyclic or missing MIR block",
+      96
+    ],
+    [
+      "unsupported frame/header: Constant Pool:",
+      50
+    ],
+    [
+      "function interface changed",
+      28
+    ],
+    [
+      "unsupported SysV signature",
+      28
+    ],
+    [
+      "unsupported RTL instruction:call_insn",
+      26
+    ],
+    [
+      "unsupported RTL instruction:insn/f",
+      26
+    ],
+    [
+      "unsupported argument attributes",
+      26
+    ],
+    [
+      "representation not supported",
+      24
+    ],
+    [
+      "unsupported MIR instruction:ADJCALLSTACKDOWN64 0, 0, 0, implicit-def dead $rsp, implicit-def dead $eflags, implicit-def ",
+      24
+    ],
+    [
+      "callee body unavailable:free",
+      20
+    ],
+    [
+      "ordered pointer comparison",
+      20
+    ],
+    [
+      "unsupported instruction:zext nneg i32 %19 to i64",
+      20
+    ],
+    [
+      "unsupported instruction:zext nneg i32 %32 to i64",
+      18
+    ],
+    [
+      "unsupported instruction:zext nneg i32 %11 to i64",
+      18
+    ],
+    [
+      "unsupported RTL effect",
+      17
+    ],
+    [
+      "no blocks",
+      17
+    ],
+    [
+      "unsupported terminator",
+      15
+    ],
+    [
+      "local pointer passed to call",
+      12
+    ],
+    [
+      "unsupported MIR instruction:MOV64mi32 %0:gr64, 1, $noreg, 80, $noreg, 0",
+      12
+    ],
+    [
+      "unsupported RTL hard register",
+      10
+    ]
+  ],
+  "proof_requests": 518,
+  "scope": "v5 SMT semantics plus conditional flat-address GEP and eager nonpoison truncation; separate conditional GIMPLE trace bisimulation; no native transactions",
+  "solver": "shared-library:4.13.3.0",
+  "solver_executions": 1,
+  "solver_queries": 254,
+  "solver_unknown": 1,
+  "structural_by_family": {
+    "cfg": 30,
+    "other": 22
+  },
+  "summed_solver_seconds": 5.07,
+  "timeout_ms": 5000,
+  "top_reasons": [
+    [
+      "not a paired transformation",
+      2172
+    ],
+    [
+      "unsupported GIMPLE parameter",
+      293
+    ],
+    [
+      "unsat",
+      258
+    ],
+    [
+      "unsupported GIMPLE signature",
+      233
+    ],
+    [
+      "unexpected RTL text",
+      233
+    ],
+    [
+      "unsupported RTL ABI signature",
+      194
+    ],
+    [
+      "unsupported RTL mode",
+      111
+    ],
+    [
+      "cyclic or missing MIR block",
+      96
+    ],
+    [
+      "unsupported frame/header: Constant Pool:",
+      50
+    ],
+    [
+      "function interface changed",
+      28
+    ],
+    [
+      "unsupported SysV signature",
+      28
+    ],
+    [
+      "unsupported RTL instruction:call_insn",
+      26
+    ],
+    [
+      "unsupported RTL instruction:insn/f",
+      26
+    ],
+    [
+      "unsupported argument attributes",
+      26
+    ],
+    [
+      "representation not supported",
+      24
+    ],
+    [
+      "unsupported MIR instruction:ADJCALLSTACKDOWN64 0, 0, 0, implicit-def dead $rsp, implicit-def dead $eflags, implicit-def ",
+      24
+    ],
+    [
+      "callee body unavailable:free",
+      20
+    ],
+    [
+      "ordered pointer comparison",
+      20
+    ],
+    [
+      "unsupported instruction:zext nneg i32 %19 to i64",
+      20
+    ],
+    [
+      "unsupported instruction:zext nneg i32 %32 to i64",
+      18
+    ],
+    [
+      "unsupported instruction:zext nneg i32 %11 to i64",
+      18
+    ],
+    [
+      "unsupported RTL effect",
+      17
+    ],
+    [
+      "no blocks",
+      17
+    ],
+    [
+      "unsupported terminator",
+      15
+    ],
+    [
+      "untyped GIMPLE destination",
+      12
+    ]
+  ],
+  "unpaired_records": 2172,
+  "wall_seconds": 9.521
+}

@@ -1,0 +1,55 @@
+{
+  "device": "cpu",
+  "epochs": 25,
+  "frozen_pattern_rows": 16291,
+  "full_observed_replay": {
+    "groups": 224,
+    "joint_hits": 224,
+    "locator_false": 0,
+    "locator_hits": 224,
+    "negative": 0,
+    "positive": 224,
+    "seen_class_joint": 224,
+    "seen_class_positive": 224,
+    "selector_hits": 224
+  },
+  "full_replay": {
+    "groups": 32416,
+    "joint_hits": 16206,
+    "locator_false": 0,
+    "locator_hits": 16239,
+    "negative": 16177,
+    "positive": 16239,
+    "seen_class_joint": 16206,
+    "seen_class_positive": 16239,
+    "selector_hits": 16206
+  },
+  "holdout": {
+    "groups": 6462,
+    "joint_hits": 2887,
+    "locator_false": 1,
+    "locator_hits": 3221,
+    "negative": 3240,
+    "positive": 3222,
+    "seen_class_joint": 2887,
+    "seen_class_positive": 3107,
+    "selector_hits": 2887
+  },
+  "holdout_observed": {
+    "groups": 53,
+    "joint_hits": 0,
+    "locator_false": 0,
+    "locator_hits": 52,
+    "negative": 0,
+    "positive": 53,
+    "seen_class_joint": 0,
+    "seen_class_positive": 0,
+    "selector_hits": 0
+  },
+  "observed_rows": 531,
+  "production_ready": false,
+  "seconds": 55.52,
+  "trained_ids": 4390,
+  "training_positive_rows": 16822,
+  "unique_graphs": 32416
+}

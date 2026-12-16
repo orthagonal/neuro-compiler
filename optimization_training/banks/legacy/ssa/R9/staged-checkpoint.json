@@ -1,0 +1,17 @@
+{
+  "base_ids": 21,
+  "total_ids": 22,
+  "initialization": [
+    {
+      "index": 21,
+      "status": "warm_start_exact_recipe",
+      "donor_index": 55
+    }
+  ],
+  "old_tensors_preserved": true,
+  "deployable": false,
+  "qualification_required": true,
+  "base_checkpoint_sha256": "fd7d1ba6e2a6537c378636afa2b5b699ea6b3c07f74b371bee94cf60e1ebb178",
+  "expanded_bank_sha256": "f889c6bd0f7ba05178b4f404b50f98c8800314840cf1c8aa4ad756e1f45d6a7a",
+  "donor_checkpoint_sha256": "edaae11cfe5ad526c5f5f285eef9684c31100f2bc9eec35dbe29407e793ddb67"
+}

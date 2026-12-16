@@ -61,6 +61,8 @@ static int open_cuda(IO*x,const char*override,int win,int sched,int defuse,int p
  int rc=e16_cuda_open(&x->cuda,modules,nm,override,0);if(rc){fprintf(stderr,"CUDA module load failed: %d (no fallback)\n",rc);return rc;}x->rt=e16_cuda_runtime(x->cuda);
  if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_init")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_context")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_propose")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_commit")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_report")))return rc;
  if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_init")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_header")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_rank")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_index")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_edges")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_propose")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_reach")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_validate")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_flags")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_scan")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_clear_output")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_pack")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_commit_rows")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_commit_meta")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_report")))return rc;
+ if((rc=e16_cuda_resolve(x->cuda,"ncc_r15_isel")))return rc;
+ if((rc=e16_cuda_resolve(x->cuda,"ncc_r15_isel_report")))return rc;
  /* NCC_XR5_END */
  /* NCC_XR4_END */
  if(x->chain_ssa&&(rc=e16_cuda_enable_chain_ssa(x->cuda)))return rc;

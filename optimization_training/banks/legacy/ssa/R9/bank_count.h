@@ -1,0 +1,1 @@
+#define XR4_STAGED_BANK_COUNT 22

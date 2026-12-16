@@ -1,0 +1,55 @@
+{
+  "device": "cpu",
+  "epochs": 25,
+  "frozen_pattern_rows": 17,
+  "full_observed_replay": {
+    "groups": 1,
+    "joint_hits": 1,
+    "locator_false": 0,
+    "locator_hits": 1,
+    "negative": 0,
+    "positive": 1,
+    "seen_class_joint": 1,
+    "seen_class_positive": 1,
+    "selector_hits": 1
+  },
+  "full_replay": {
+    "groups": 37,
+    "joint_hits": 18,
+    "locator_false": 0,
+    "locator_hits": 18,
+    "negative": 19,
+    "positive": 18,
+    "seen_class_joint": 18,
+    "seen_class_positive": 18,
+    "selector_hits": 18
+  },
+  "holdout": {
+    "groups": 8,
+    "joint_hits": 0,
+    "locator_false": 0,
+    "locator_hits": 3,
+    "negative": 4,
+    "positive": 4,
+    "seen_class_joint": 0,
+    "seen_class_positive": 0,
+    "selector_hits": 0
+  },
+  "holdout_observed": {
+    "groups": 0,
+    "joint_hits": 0,
+    "locator_false": 0,
+    "locator_hits": 0,
+    "negative": 0,
+    "positive": 0,
+    "seen_class_joint": 0,
+    "seen_class_positive": 0,
+    "selector_hits": 0
+  },
+  "observed_rows": 1,
+  "production_ready": false,
+  "seconds": 0.11,
+  "trained_ids": 18,
+  "training_positive_rows": 18,
+  "unique_graphs": 37
+}

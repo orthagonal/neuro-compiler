@@ -1,0 +1,308 @@
+{
+  "bank_count": 4,
+  "conversion": {
+    "isel": {
+      "converted_rows": 103,
+      "deferred_rows": 4,
+      "deferred_table_entries": 4,
+      "frozen_pattern_examples": 162,
+      "frozen_pattern_ids": 24,
+      "negative_rows": 225,
+      "observed_ids": 22,
+      "original_rows": 107,
+      "reasons": {
+        "exact-context snapshot requires typed local edit/ABI/memory/CFG adapter": 4
+      },
+      "sources": {
+        "R10/isel": 73,
+        "R11/rotate": 25,
+        "R7/isel_research": 5
+      }
+    },
+    "mir": {
+      "converted_rows": 1,
+      "deferred_rows": 29,
+      "deferred_table_entries": 35,
+      "frozen_pattern_examples": 17,
+      "frozen_pattern_ids": 17,
+      "negative_rows": 19,
+      "observed_ids": 1,
+      "original_rows": 30,
+      "reasons": {
+        "exact-context snapshot requires typed local edit/ABI/memory/CFG adapter": 29
+      },
+      "sources": {
+        "R10/isel": 1
+      }
+    },
+    "regalloc": {
+      "converted_rows": 21,
+      "deferred_rows": 37,
+      "deferred_table_entries": 50,
+      "frozen_pattern_examples": 0,
+      "frozen_pattern_ids": 0,
+      "negative_rows": 38,
+      "observed_ids": 17,
+      "original_rows": 58,
+      "reasons": {
+        "annotation-only change": 15,
+        "conditional RTL register binding": 4,
+        "exact-context snapshot requires typed local edit/ABI/memory/CFG adapter": 14,
+        "no demonstrated instruction removal or aligned allocation improvement": 4
+      },
+      "sources": {
+        "R10/regalloc": 10,
+        "R7/regalloc_research": 11
+      }
+    },
+    "ssa": {
+      "converted_rows": 531,
+      "deferred_rows": 84,
+      "deferred_table_entries": 855,
+      "frozen_pattern_examples": 16291,
+      "frozen_pattern_ids": 4141,
+      "negative_rows": 16676,
+      "observed_ids": 249,
+      "original_rows": 615,
+      "reasons": {
+        "exact-context snapshot requires typed local edit/ABI/memory/CFG adapter": 48,
+        "multi-block or unparsed SSA snapshot": 4,
+        "no demonstrated source graph reduction": 17,
+        "non-intrinsic call": 15
+      },
+      "sources": {
+        "R10/cfg_native": 6,
+        "R10/ssa": 2,
+        "R10/unclassified": 2,
+        "R7/cfg": 6,
+        "R7/ssa": 489,
+        "R9/xr4": 26
+      }
+    }
+  },
+  "models": {
+    "isel": {
+      "device": "cpu",
+      "epochs": 25,
+      "frozen_pattern_rows": 162,
+      "full_observed_replay": {
+        "groups": 12,
+        "joint_hits": 12,
+        "locator_false": 0,
+        "locator_hits": 12,
+        "negative": 0,
+        "positive": 12,
+        "seen_class_joint": 12,
+        "seen_class_positive": 12,
+        "selector_hits": 12
+      },
+      "full_replay": {
+        "groups": 300,
+        "joint_hits": 166,
+        "locator_false": 0,
+        "locator_hits": 166,
+        "negative": 134,
+        "positive": 166,
+        "seen_class_joint": 166,
+        "seen_class_positive": 166,
+        "selector_hits": 166
+      },
+      "holdout": {
+        "groups": 59,
+        "joint_hits": 30,
+        "locator_false": 0,
+        "locator_hits": 36,
+        "negative": 23,
+        "positive": 36,
+        "seen_class_joint": 30,
+        "seen_class_positive": 33,
+        "selector_hits": 30
+      },
+      "holdout_observed": {
+        "groups": 3,
+        "joint_hits": 0,
+        "locator_false": 0,
+        "locator_hits": 3,
+        "negative": 0,
+        "positive": 3,
+        "seen_class_joint": 0,
+        "seen_class_positive": 0,
+        "selector_hits": 0
+      },
+      "observed_rows": 103,
+      "production_ready": false,
+      "seconds": 0.83,
+      "trained_ids": 46,
+      "training_positive_rows": 265,
+      "unique_graphs": 300
+    },
+    "mir": {
+      "device": "cpu",
+      "epochs": 25,
+      "frozen_pattern_rows": 17,
+      "full_observed_replay": {
+        "groups": 1,
+        "joint_hits": 1,
+        "locator_false": 0,
+        "locator_hits": 1,
+        "negative": 0,
+        "positive": 1,
+        "seen_class_joint": 1,
+        "seen_class_positive": 1,
+        "selector_hits": 1
+      },
+      "full_replay": {
+        "groups": 37,
+        "joint_hits": 18,
+        "locator_false": 0,
+        "locator_hits": 18,
+        "negative": 19,
+        "positive": 18,
+        "seen_class_joint": 18,
+        "seen_class_positive": 18,
+        "selector_hits": 18
+      },
+      "holdout": {
+        "groups": 8,
+        "joint_hits": 0,
+        "locator_false": 0,
+        "locator_hits": 3,
+        "negative": 4,
+        "positive": 4,
+        "seen_class_joint": 0,
+        "seen_class_positive": 0,
+        "selector_hits": 0
+      },
+      "holdout_observed": {
+        "groups": 0,
+        "joint_hits": 0,
+        "locator_false": 0,
+        "locator_hits": 0,
+        "negative": 0,
+        "positive": 0,
+        "seen_class_joint": 0,
+        "seen_class_positive": 0,
+        "selector_hits": 0
+      },
+      "observed_rows": 1,
+      "production_ready": false,
+      "seconds": 0.11,
+      "trained_ids": 18,
+      "training_positive_rows": 18,
+      "unique_graphs": 37
+    },
+    "regalloc": {
+      "device": "cpu",
+      "epochs": 25,
+      "frozen_pattern_rows": 0,
+      "full_observed_replay": {
+        "groups": 11,
+        "joint_hits": 11,
+        "locator_false": 0,
+        "locator_hits": 11,
+        "negative": 0,
+        "positive": 11,
+        "seen_class_joint": 11,
+        "seen_class_positive": 11,
+        "selector_hits": 11
+      },
+      "full_replay": {
+        "groups": 39,
+        "joint_hits": 11,
+        "locator_false": 4,
+        "locator_hits": 11,
+        "negative": 28,
+        "positive": 11,
+        "seen_class_joint": 11,
+        "seen_class_positive": 11,
+        "selector_hits": 11
+      },
+      "holdout": {
+        "groups": 5,
+        "joint_hits": 0,
+        "locator_false": 1,
+        "locator_hits": 0,
+        "negative": 4,
+        "positive": 1,
+        "seen_class_joint": 0,
+        "seen_class_positive": 0,
+        "selector_hits": 0
+      },
+      "holdout_observed": {
+        "groups": 1,
+        "joint_hits": 0,
+        "locator_false": 0,
+        "locator_hits": 0,
+        "negative": 0,
+        "positive": 1,
+        "seen_class_joint": 0,
+        "seen_class_positive": 0,
+        "selector_hits": 0
+      },
+      "observed_rows": 21,
+      "production_ready": false,
+      "seconds": 0.11,
+      "trained_ids": 17,
+      "training_positive_rows": 21,
+      "unique_graphs": 39
+    },
+    "ssa": {
+      "device": "cpu",
+      "epochs": 25,
+      "frozen_pattern_rows": 16291,
+      "full_observed_replay": {
+        "groups": 224,
+        "joint_hits": 224,
+        "locator_false": 0,
+        "locator_hits": 224,
+        "negative": 0,
+        "positive": 224,
+        "seen_class_joint": 224,
+        "seen_class_positive": 224,
+        "selector_hits": 224
+      },
+      "full_replay": {
+        "groups": 32416,
+        "joint_hits": 16206,
+        "locator_false": 0,
+        "locator_hits": 16239,
+        "negative": 16177,
+        "positive": 16239,
+        "seen_class_joint": 16206,
+        "seen_class_positive": 16239,
+        "selector_hits": 16206
+      },
+      "holdout": {
+        "groups": 6462,
+        "joint_hits": 2887,
+        "locator_false": 1,
+        "locator_hits": 3221,
+        "negative": 3240,
+        "positive": 3222,
+        "seen_class_joint": 2887,
+        "seen_class_positive": 3107,
+        "selector_hits": 2887
+      },
+      "holdout_observed": {
+        "groups": 53,
+        "joint_hits": 0,
+        "locator_false": 0,
+        "locator_hits": 52,
+        "negative": 0,
+        "positive": 53,
+        "seen_class_joint": 0,
+        "seen_class_positive": 0,
+        "selector_hits": 0
+      },
+      "observed_rows": 531,
+      "production_ready": false,
+      "seconds": 55.52,
+      "trained_ids": 4390,
+      "training_positive_rows": 16822,
+      "unique_graphs": 32416
+    }
+  },
+  "network_count": 8,
+  "production_changed": false,
+  "scope": "offline research; original native checkpoints retained; GPU feature packing and executor not wired"
+}

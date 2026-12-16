@@ -1,0 +1,1660 @@
+[
+  {
+    "staging_id": 10,
+    "native_row": 1930,
+    "function_id": 9,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          13
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          19
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "bb355a0abe68563a279958b12f73ac3f42fc4f32ef4856d02d6dbc3b81fd8d03",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 1922,
+        "width": 32,
+        "value": 13,
+        "proof_sha256": "fd441db711269e53c32398ff8c77e104184637c171e84cc0c4d1fd7f27bb6162",
+        "expression": "(_ bv13 32)"
+      },
+      {
+        "row": 1928,
+        "width": 32,
+        "value": 19,
+        "proof_sha256": "b0050dafbe7dc3e2a265fa7bffd4efe3af8a2e15b14184db72500f77b32d2316",
+        "expression": "(bvsub (_ bv32 32) (_ bv13 32))"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        1910
+      ],
+      [
+        "mul",
+        [
+          "v",
+          1912
+        ],
+        [
+          "c",
+          2246822519
+        ]
+      ]
+    ],
+    "source_total_sha256": "a818086fb988182b698994230633d2c108964eb6081a5289da60a63c074273f5"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2382,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2380,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        253
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2361
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 12,
+    "native_row": 2428,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          11
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          21
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "c105b7443a59b6f4f0c355310cd48880f17e8d1976f81d5454f23821ed8824e0",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2420,
+        "width": 32,
+        "value": 11,
+        "proof_sha256": "0eb29867385fb257ec7fa3ae1702db37e1403a5051a6ea2c1997ad150fc9b3aa",
+        "expression": "(_ bv11 32)"
+      },
+      {
+        "row": 2426,
+        "width": 32,
+        "value": 21,
+        "proof_sha256": "0b914fbb65884eddc68dfef2cb339d92e26a4a5d114173b71ff211e39fe902d6",
+        "expression": "(bvsub (_ bv32 32) (_ bv11 32))"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        283
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2414
+        ],
+        [
+          "c",
+          374761393
+        ]
+      ]
+    ],
+    "source_total_sha256": "0c5d0ebb6d734b2beefb99d97236a90eedba2a07f35f635e2dc00d0aae0f9ed8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2543,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2541,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        463
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2522
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2579,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2577,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        478
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2558
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2615,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2613,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        493
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2594
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2655,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2653,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        508
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2634
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2691,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2689,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        523
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2670
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2727,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2725,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        538
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2706
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 12,
+    "native_row": 2760,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          11
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          21
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "c105b7443a59b6f4f0c355310cd48880f17e8d1976f81d5454f23821ed8824e0",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2752,
+        "width": 32,
+        "value": 11,
+        "proof_sha256": "0eb29867385fb257ec7fa3ae1702db37e1403a5051a6ea2c1997ad150fc9b3aa",
+        "expression": "(_ bv11 32)"
+      },
+      {
+        "row": 2758,
+        "width": 32,
+        "value": 21,
+        "proof_sha256": "0b914fbb65884eddc68dfef2cb339d92e26a4a5d114173b71ff211e39fe902d6",
+        "expression": "(bvsub (_ bv32 32) (_ bv11 32))"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        553
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2746
+        ],
+        [
+          "c",
+          374761393
+        ]
+      ]
+    ],
+    "source_total_sha256": "0c5d0ebb6d734b2beefb99d97236a90eedba2a07f35f635e2dc00d0aae0f9ed8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2800,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2798,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        568
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2779
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2836,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2834,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        583
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2815
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2872,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2870,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        598
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2851
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 12,
+    "native_row": 2905,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          11
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          21
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "c105b7443a59b6f4f0c355310cd48880f17e8d1976f81d5454f23821ed8824e0",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2897,
+        "width": 32,
+        "value": 11,
+        "proof_sha256": "0eb29867385fb257ec7fa3ae1702db37e1403a5051a6ea2c1997ad150fc9b3aa",
+        "expression": "(_ bv11 32)"
+      },
+      {
+        "row": 2903,
+        "width": 32,
+        "value": 21,
+        "proof_sha256": "0b914fbb65884eddc68dfef2cb339d92e26a4a5d114173b71ff211e39fe902d6",
+        "expression": "(bvsub (_ bv32 32) (_ bv11 32))"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        613
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2891
+        ],
+        [
+          "c",
+          374761393
+        ]
+      ]
+    ],
+    "source_total_sha256": "0c5d0ebb6d734b2beefb99d97236a90eedba2a07f35f635e2dc00d0aae0f9ed8"
+  },
+  {
+    "staging_id": 12,
+    "native_row": 2938,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          11
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          21
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "c105b7443a59b6f4f0c355310cd48880f17e8d1976f81d5454f23821ed8824e0",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2930,
+        "width": 32,
+        "value": 11,
+        "proof_sha256": "0eb29867385fb257ec7fa3ae1702db37e1403a5051a6ea2c1997ad150fc9b3aa",
+        "expression": "(_ bv11 32)"
+      },
+      {
+        "row": 2936,
+        "width": 32,
+        "value": 21,
+        "proof_sha256": "0b914fbb65884eddc68dfef2cb339d92e26a4a5d114173b71ff211e39fe902d6",
+        "expression": "(bvsub (_ bv32 32) (_ bv11 32))"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        628
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2924
+        ],
+        [
+          "c",
+          374761393
+        ]
+      ]
+    ],
+    "source_total_sha256": "0c5d0ebb6d734b2beefb99d97236a90eedba2a07f35f635e2dc00d0aae0f9ed8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 2978,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 2976,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        643
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2957
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 3014,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 3012,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        658
+      ],
+      [
+        "mul",
+        [
+          "v",
+          2993
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 11,
+    "native_row": 3050,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          17
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          15
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 3048,
+        "width": 32,
+        "value": 15,
+        "proof_sha256": "6b0d1fb70c09bd97ee31e81119f0aead5c738514370bc9108bf5111dfe133078",
+        "expression": "(_ bv15 32)"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        673
+      ],
+      [
+        "mul",
+        [
+          "v",
+          3029
+        ],
+        [
+          "c",
+          3266489917
+        ]
+      ]
+    ],
+    "source_total_sha256": "549741ea87aa1f468dad5d043f9bae3d57272ddd2e782d44d6e0c03139c2acf8"
+  },
+  {
+    "staging_id": 12,
+    "native_row": 3084,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          11
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          21
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "c105b7443a59b6f4f0c355310cd48880f17e8d1976f81d5454f23821ed8824e0",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 3076,
+        "width": 32,
+        "value": 11,
+        "proof_sha256": "0eb29867385fb257ec7fa3ae1702db37e1403a5051a6ea2c1997ad150fc9b3aa",
+        "expression": "(_ bv11 32)"
+      },
+      {
+        "row": 3082,
+        "width": 32,
+        "value": 21,
+        "proof_sha256": "0b914fbb65884eddc68dfef2cb339d92e26a4a5d114173b71ff211e39fe902d6",
+        "expression": "(bvsub (_ bv32 32) (_ bv11 32))"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        688
+      ],
+      [
+        "mul",
+        [
+          "v",
+          3070
+        ],
+        [
+          "c",
+          374761393
+        ]
+      ]
+    ],
+    "source_total_sha256": "0c5d0ebb6d734b2beefb99d97236a90eedba2a07f35f635e2dc00d0aae0f9ed8"
+  },
+  {
+    "staging_id": 12,
+    "native_row": 3118,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          11
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          21
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "c105b7443a59b6f4f0c355310cd48880f17e8d1976f81d5454f23821ed8824e0",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 3110,
+        "width": 32,
+        "value": 11,
+        "proof_sha256": "0eb29867385fb257ec7fa3ae1702db37e1403a5051a6ea2c1997ad150fc9b3aa",
+        "expression": "(_ bv11 32)"
+      },
+      {
+        "row": 3116,
+        "width": 32,
+        "value": 21,
+        "proof_sha256": "0b914fbb65884eddc68dfef2cb339d92e26a4a5d114173b71ff211e39fe902d6",
+        "expression": "(bvsub (_ bv32 32) (_ bv11 32))"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        703
+      ],
+      [
+        "mul",
+        [
+          "v",
+          3104
+        ],
+        [
+          "c",
+          374761393
+        ]
+      ]
+    ],
+    "source_total_sha256": "0c5d0ebb6d734b2beefb99d97236a90eedba2a07f35f635e2dc00d0aae0f9ed8"
+  },
+  {
+    "staging_id": 12,
+    "native_row": 3152,
+    "function_id": 14,
+    "width": 32,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          11
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          21
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "c105b7443a59b6f4f0c355310cd48880f17e8d1976f81d5454f23821ed8824e0",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 3144,
+        "width": 32,
+        "value": 11,
+        "proof_sha256": "0eb29867385fb257ec7fa3ae1702db37e1403a5051a6ea2c1997ad150fc9b3aa",
+        "expression": "(_ bv11 32)"
+      },
+      {
+        "row": 3150,
+        "width": 32,
+        "value": 21,
+        "proof_sha256": "0b914fbb65884eddc68dfef2cb339d92e26a4a5d114173b71ff211e39fe902d6",
+        "expression": "(bvsub (_ bv32 32) (_ bv11 32))"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        718
+      ],
+      [
+        "mul",
+        [
+          "v",
+          3138
+        ],
+        [
+          "c",
+          374761393
+        ]
+      ]
+    ],
+    "source_total_sha256": "0c5d0ebb6d734b2beefb99d97236a90eedba2a07f35f635e2dc00d0aae0f9ed8"
+  },
+  {
+    "staging_id": 13,
+    "native_row": 3897,
+    "function_id": 30,
+    "width": 64,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          31
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          33
+        ]
+      ]
+    ],
+    "input_ports": {
+      "-1": 0
+    },
+    "proof_sha256": "31f49ca7e2be1c841373ae4c56296ef03305b2c2c8253759535d7f3758bab5ee",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 3889,
+        "width": 64,
+        "value": 31,
+        "proof_sha256": "799c4208728e29e969b230b4e09063f4f66f87ae02fc458f8c4301c54a72b50b",
+        "expression": "((_ sign_extend 32) (_ bv31 32))"
+      },
+      {
+        "row": 3895,
+        "width": 64,
+        "value": 33,
+        "proof_sha256": "606e8f17f2b3b48bee32620c9c12a77a36781608cda9a99f2c0f18ec60b232fb",
+        "expression": "((_ sign_extend 32) (bvsub (_ bv64 32) (_ bv31 32)))"
+      }
+    ],
+    "abstracted_subtree": [
+      "add",
+      [
+        "v",
+        3877
+      ],
+      [
+        "mul",
+        [
+          "v",
+          3879
+        ],
+        [
+          "c",
+          14029467366897019727
+        ]
+      ]
+    ],
+    "source_total_sha256": "568a03b87fbc5eed79ebcb5c32741e0a3f978335ce89332ce5abf477482e54e2"
+  },
+  {
+    "staging_id": 14,
+    "native_row": 4512,
+    "function_id": 36,
+    "width": 64,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          27
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          37
+        ]
+      ]
+    ],
+    "input_ports": {
+      "4500": 0
+    },
+    "proof_sha256": "d20b6ef7d04162814fd5fa452a1823620dd63bb6ceb9cb1b6f462e025adb6fa1",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 4504,
+        "width": 64,
+        "value": 27,
+        "proof_sha256": "0d86c52fb2d5561186344df0a13296ee9542c814fccfc0c9da5f4602e3b54f8d",
+        "expression": "((_ sign_extend 32) (_ bv27 32))"
+      },
+      {
+        "row": 4510,
+        "width": 64,
+        "value": 37,
+        "proof_sha256": "5b71a550b5d94bcf460117ac4a993cd5d7fadb1619ad7fcc569fa3a240a3fc87",
+        "expression": "((_ sign_extend 32) (bvsub (_ bv64 32) (_ bv27 32)))"
+      }
+    ],
+    "abstracted_subtree": null,
+    "source_total_sha256": "de1fb8ba99c4fe12d4593e7d26e9d26a4b90b3b24440189a16786b41b707ea86"
+  },
+  {
+    "staging_id": 15,
+    "native_row": 4557,
+    "function_id": 36,
+    "width": 64,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          23
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          41
+        ]
+      ]
+    ],
+    "input_ports": {
+      "4540": 0
+    },
+    "proof_sha256": "0fec5d7a3294ef723846a5eeb5da5688ea597a77f2b0ad36097d20c1c78e10c0",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 4549,
+        "width": 64,
+        "value": 23,
+        "proof_sha256": "9bda486fff79d4374681595bacdbf283d78377b36598a9a51f012aed16a993bb",
+        "expression": "((_ sign_extend 32) (_ bv23 32))"
+      },
+      {
+        "row": 4555,
+        "width": 64,
+        "value": 41,
+        "proof_sha256": "f0eee0a36e2ea65d886e5308a0ba14f5a508bda55e4f223ca8589ae25d7a98c6",
+        "expression": "((_ sign_extend 32) (bvsub (_ bv64 32) (_ bv23 32)))"
+      }
+    ],
+    "abstracted_subtree": null,
+    "source_total_sha256": "4cc24f28b3432d3c94a5a069ff4ea7bafe116427cb698c62c9321fa7b728b507"
+  },
+  {
+    "staging_id": 16,
+    "native_row": 4601,
+    "function_id": 36,
+    "width": 64,
+    "source_tree": [
+      "or",
+      [
+        "shl",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          11
+        ]
+      ],
+      [
+        "lshr",
+        [
+          "v",
+          0
+        ],
+        [
+          "c",
+          53
+        ]
+      ]
+    ],
+    "input_ports": {
+      "4589": 0
+    },
+    "proof_sha256": "664dc5fa0f25cfb0979908da110c06863822f3e726b0ead28aae1eff29cb07fc",
+    "capture_stage": "after",
+    "native_live_binding": false,
+    "constant_witnesses": [
+      {
+        "row": 4593,
+        "width": 64,
+        "value": 11,
+        "proof_sha256": "01b03df4b018dbe6327465095b3fe62cd4ff1edb2a4d7df207e0d1bea66da343",
+        "expression": "((_ sign_extend 32) (_ bv11 32))"
+      },
+      {
+        "row": 4599,
+        "width": 64,
+        "value": 53,
+        "proof_sha256": "afe15a67bc13592d32808005008cedbf74fe13ce09ab0693248d9fb1125d1679",
+        "expression": "((_ sign_extend 32) (bvsub (_ bv64 32) (_ bv11 32)))"
+      }
+    ],
+    "abstracted_subtree": null,
+    "source_total_sha256": "5cc61c09cfbd3406b8062aa6504cb9d736e6a1560575b96ec0bf55cbccb589fa"
+  }
+]

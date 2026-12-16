@@ -1,0 +1,227 @@
+{
+  "base_slots": 18,
+  "deployment": "staged; fixed native count and selector not updated",
+  "entries": [
+    {
+      "id": 0,
+      "original": true,
+      "perm": [],
+      "shape": []
+    },
+    {
+      "id": 1,
+      "original": true,
+      "perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "shape": [
+        "CMP64ri32 %0:#, #, implicit-def $eflags",
+        "%1:# = LEA64r %2:#, #, %2:#, #, $noreg",
+        "%3:# = LEA64r %4:#, #, %1:#, #, $noreg",
+        "%5:# = LEA64r %3:#, #, %6:#, #, $noreg"
+      ]
+    },
+    {
+      "id": 2,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "%0:# = COPY $p0",
+        "%1:# = COPY $p1"
+      ]
+    },
+    {
+      "id": 3,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "TEST32rr %0:#, %0:#, implicit-def $eflags",
+        "%1:# = COPY %2:#"
+      ]
+    },
+    {
+      "id": 4,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "TEST64rr %0:#, %0:#, implicit-def $eflags",
+        "%1:# = COPY %2:#"
+      ]
+    },
+    {
+      "id": 5,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "CMP64ri32 %0:#, #, implicit-def $eflags",
+        "%1:# = COPY %2:#"
+      ]
+    },
+    {
+      "id": 6,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "$p0 = COPY %0.sub_8bit:#",
+        "%1:# = COPY %2:#"
+      ]
+    },
+    {
+      "id": 7,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "CMP32ri %0.sub_32bit:#, #, implicit-def $eflags",
+        "%1:# = MOV64ri32 #"
+      ]
+    },
+    {
+      "id": 8,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "CMP64rr %0:#, %1:#, implicit-def $eflags",
+        "%2:# = MOV64ri32 #"
+      ]
+    },
+    {
+      "id": 9,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "CMP64ri32 %0:#, #, implicit-def $eflags",
+        "%1:# = MOV64ri32 #"
+      ]
+    },
+    {
+      "id": 10,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "$p0 = COPY %0:#",
+        "%1:# = COPY %2:#"
+      ]
+    },
+    {
+      "id": 11,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "CMP64rr %0:#, %1:#, implicit-def $eflags",
+        "%2:# = COPY %0:#"
+      ]
+    },
+    {
+      "id": 12,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "CMP32rr %0.sub_32bit:#, %1:#, implicit-def $eflags",
+        "%2:# = COPY %3:#"
+      ]
+    },
+    {
+      "id": 13,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "$p0 = COPY %0.sub_8bit:#",
+        "%1:# = MOV32ri #"
+      ]
+    },
+    {
+      "id": 14,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "%0:# = SUB64rr %0:#(tied-def #), %1:#, implicit-def $eflags",
+        "%2:# = COPY %3:#"
+      ]
+    },
+    {
+      "id": 15,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "TEST32rr %0:#, %0:#, implicit-def $eflags",
+        "%1:# = MOV64ri32 #"
+      ]
+    },
+    {
+      "id": 16,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "TEST64rr %0:#, %0:#, implicit-def $eflags",
+        "%1:# = MOV64ri32 #"
+      ]
+    },
+    {
+      "id": 17,
+      "original": true,
+      "perm": [
+        1,
+        0
+      ],
+      "shape": [
+        "CMP64rr %0:#, %1:#, implicit-def $eflags",
+        "%2:# = COPY %3:#"
+      ]
+    }
+  ],
+  "files": {
+    "counts.i64": "9e35d58e96b96f9e9542dcf124ca7ca89a20149b6e0bef06a59a94c4766bfa72",
+    "length.i64": "a9e7fe632de07e065c8ecc91e1d4f8e1daf50f5c9d299785b4609aa4f31bb859",
+    "perm.i64": "c1922e1f8b2f01b9ad0048011e836111a94cc263ac2c383a6540dcf4763101fe",
+    "shape.u8": "43249a7bdedb6188d70e234897323c5c9e6961ff4a0522d6a17a7ee1c8b38009"
+  },
+  "slots": 18
+}

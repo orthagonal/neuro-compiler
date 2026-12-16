@@ -1,0 +1,3785 @@
+{
+  "contract": "SSA-to-target-MIR selection graph: operands, widths, target constraints",
+  "entries": [
+    {
+      "canonical_native_selector": false,
+      "id": 0,
+      "key": "51f49d55f7a93e05eb1c3fb36bbd99996b5b09c88567441cd3b1ed5d2306917f",
+      "origin": {
+        "local_id": 0,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "54a457fac580bb4e59ed723945af829bc7d2ed8f3486cc8e664b5495ef859baa",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            [
+              "note",
+              "5",
+              "0",
+              "11",
+              "2",
+              null,
+              "NOTE_INSN_BASIC_BLOCK"
+            ],
+            [
+              "insn",
+              "11",
+              "5",
+              "2",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "101"
+                ],
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3298:1",
+              "-1",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "2",
+              "11",
+              "12",
+              "2",
+              "NOTE_INSN_DELETED"
+            ],
+            [
+              "insn",
+              "12",
+              "2",
+              "3",
+              "2",
+              [
+                "set",
+                [
+                  "reg:SI",
+                  "102"
+                ],
+                [
+                  "reg:SI",
+                  "4",
+                  "si",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3298:1",
+              "-1",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:SI",
+                  "4",
+                  "si",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "3",
+              "12",
+              "4",
+              "2",
+              "NOTE_INSN_DELETED"
+            ],
+            [
+              "note",
+              "4",
+              "3",
+              "7",
+              "2",
+              "NOTE_INSN_FUNCTION_BEG"
+            ],
+            [
+              "insn",
+              "7",
+              "4",
+              "8",
+              "2",
+              [
+                "set",
+                [
+                  "reg:SI",
+                  "98",
+                  null
+                ],
+                [
+                  "bswap:SI",
+                  [
+                    "reg:SI",
+                    "102"
+                  ]
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3300:39",
+              "discrim",
+              "1",
+              "1289",
+              "{*bswapsi2}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:SI",
+                  "102"
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "8",
+              "7",
+              "0",
+              "2",
+              [
+                "set",
+                [
+                  "mem:SI",
+                  [
+                    "reg:DI",
+                    "101"
+                  ],
+                  null
+                ],
+                [
+                  "reg:SI",
+                  "98",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":2402:12",
+              "85",
+              "{*movsi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "101"
+                ],
+                [
+                  "expr_list:REG_DEAD",
+                  [
+                    "reg:SI",
+                    "98",
+                    null
+                  ],
+                  [
+                    "nil"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "encoding": "typed-snapshot-staging-v1",
+          "guards": [
+            "exact typed source and ABI/context match",
+            "reprove instantiated source/target and nonempty source domain",
+            "native live legality and transaction adapter required"
+          ],
+          "kind": "changed",
+          "proof_contract": {
+            "features": [
+              "gcc14_single_block_rtl"
+            ],
+            "scope": "conditional_cross_teacher_abi",
+            "status": "proved_conditional"
+          },
+          "source": [
+            [
+              "note",
+              "5",
+              "0",
+              "2",
+              "2",
+              null,
+              "NOTE_INSN_BASIC_BLOCK"
+            ],
+            [
+              "insn",
+              "2",
+              "5",
+              "3",
+              "2",
+              [
+                "set",
+                [
+                  "reg/v/f:DI",
+                  "99",
+                  null
+                ],
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3298:1",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "3",
+              "2",
+              "4",
+              "2",
+              [
+                "set",
+                [
+                  "reg/v:SI",
+                  "100",
+                  null
+                ],
+                [
+                  "reg:SI",
+                  "4",
+                  "si",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3298:1",
+              "85",
+              "{*movsi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:SI",
+                  "4",
+                  "si",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "4",
+              "3",
+              "7",
+              "2",
+              "NOTE_INSN_FUNCTION_BEG"
+            ],
+            [
+              "insn",
+              "7",
+              "4",
+              "8",
+              "2",
+              [
+                "set",
+                [
+                  "reg:SI",
+                  "98",
+                  null
+                ],
+                [
+                  "bswap:SI",
+                  [
+                    "reg/v:SI",
+                    "100",
+                    null
+                  ]
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3300:39",
+              "discrim",
+              "1",
+              "1289",
+              "{*bswapsi2}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg/v:SI",
+                  "100",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "8",
+              "7",
+              "0",
+              "2",
+              [
+                "set",
+                [
+                  "mem:SI",
+                  [
+                    "reg/v/f:DI",
+                    "99",
+                    null
+                  ],
+                  null
+                ],
+                [
+                  "reg:SI",
+                  "98",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":2402:12",
+              "85",
+              "{*movsi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg/v/f:DI",
+                  "99",
+                  null
+                ],
+                [
+                  "expr_list:REG_DEAD",
+                  [
+                    "reg:SI",
+                    "98",
+                    null
+                  ],
+                  [
+                    "nil"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "stage": "rtl",
+          "target": "x86_64-linux-gnu"
+        },
+        "staging_id": 0
+      },
+      "payload_sha256": "69e98ce635fde78e5dd6b735ee67c85854066c52bff9b4661e950c5905a56fbf",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 1,
+      "key": "aaab95f376f52d6bf05971fec6f3c8daafea58b80ecd030fc235a3bfc9bc3fc0",
+      "origin": {
+        "local_id": 1,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "0b05f9c0414378759a4f2860ec2e926785984ab8a7aba42bcb8f0a6ca40b9635",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            [
+              "note",
+              "4",
+              "0",
+              "14",
+              "2",
+              null,
+              "NOTE_INSN_BASIC_BLOCK"
+            ],
+            [
+              "insn",
+              "14",
+              "4",
+              "2",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "103"
+                ],
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3305:1",
+              "-1",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "2",
+              "14",
+              "3",
+              "2",
+              "NOTE_INSN_DELETED"
+            ],
+            [
+              "note",
+              "3",
+              "2",
+              "6",
+              "2",
+              "NOTE_INSN_FUNCTION_BEG"
+            ],
+            [
+              "insn",
+              "6",
+              "3",
+              "7",
+              "2",
+              [
+                "set",
+                [
+                  "reg:SI",
+                  "101",
+                  null
+                ],
+                [
+                  "mem:SI",
+                  [
+                    "reg:DI",
+                    "103"
+                  ],
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":2869:64",
+              "discrim",
+              "1",
+              "85",
+              "{*movsi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "103"
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "7",
+              "6",
+              "11",
+              "2",
+              [
+                "set",
+                [
+                  "reg:SI",
+                  "99",
+                  null
+                ],
+                [
+                  "bswap:SI",
+                  [
+                    "reg:SI",
+                    "101",
+                    null
+                  ]
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":2869:64",
+              "discrim",
+              "1",
+              "1289",
+              "{*bswapsi2}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:SI",
+                  "101",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "11",
+              "7",
+              "12",
+              "2",
+              [
+                "set",
+                [
+                  "reg/i:SI",
+                  "0",
+                  "ax"
+                ],
+                [
+                  "reg:SI",
+                  "99",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3307:1",
+              "85",
+              "{*movsi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:SI",
+                  "99",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "12",
+              "11",
+              "0",
+              "2",
+              [
+                "use",
+                [
+                  "reg/i:SI",
+                  "0",
+                  "ax"
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3307:1",
+              "-1",
+              [
+                "nil"
+              ]
+            ]
+          ],
+          "encoding": "typed-snapshot-staging-v1",
+          "guards": [
+            "exact typed source and ABI/context match",
+            "reprove instantiated source/target and nonempty source domain",
+            "native live legality and transaction adapter required"
+          ],
+          "kind": "changed",
+          "proof_contract": {
+            "features": [
+              "gcc14_single_block_rtl"
+            ],
+            "scope": "conditional_cross_teacher_abi",
+            "status": "proved_conditional"
+          },
+          "source": [
+            [
+              "note",
+              "4",
+              "0",
+              "2",
+              "2",
+              null,
+              "NOTE_INSN_BASIC_BLOCK"
+            ],
+            [
+              "insn",
+              "2",
+              "4",
+              "3",
+              "2",
+              [
+                "set",
+                [
+                  "reg/v/f:DI",
+                  "100",
+                  null
+                ],
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3305:1",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "3",
+              "2",
+              "6",
+              "2",
+              "NOTE_INSN_FUNCTION_BEG"
+            ],
+            [
+              "insn",
+              "6",
+              "3",
+              "7",
+              "2",
+              [
+                "set",
+                [
+                  "reg:SI",
+                  "101",
+                  null
+                ],
+                [
+                  "mem:SI",
+                  [
+                    "reg/v/f:DI",
+                    "100",
+                    null
+                  ],
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":2869:64",
+              "discrim",
+              "1",
+              "85",
+              "{*movsi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg/v/f:DI",
+                  "100",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "7",
+              "6",
+              "11",
+              "2",
+              [
+                "set",
+                [
+                  "reg:SI",
+                  "99",
+                  null
+                ],
+                [
+                  "bswap:SI",
+                  [
+                    "reg:SI",
+                    "101",
+                    null
+                  ]
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":2869:64",
+              "discrim",
+              "1",
+              "1289",
+              "{*bswapsi2}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:SI",
+                  "101",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "11",
+              "7",
+              "12",
+              "2",
+              [
+                "set",
+                [
+                  "reg/i:SI",
+                  "0",
+                  "ax"
+                ],
+                [
+                  "reg:SI",
+                  "99",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3307:1",
+              "85",
+              "{*movsi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:SI",
+                  "99",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "12",
+              "11",
+              "0",
+              "2",
+              [
+                "use",
+                [
+                  "reg/i:SI",
+                  "0",
+                  "ax"
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3307:1",
+              "-1",
+              [
+                "nil"
+              ]
+            ]
+          ],
+          "stage": "rtl",
+          "target": "x86_64-linux-gnu"
+        },
+        "staging_id": 1
+      },
+      "payload_sha256": "b60d0b89b40e1af18b99ca698ff95776a7fbb6c12a311e051510e5fdf519b890",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 2,
+      "key": "a0b58cb9b751cd4affbee0d1f43c7e08f93822f58934c3962f97be8d313b3b48",
+      "origin": {
+        "local_id": 2,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "524bc9821ce3ac802cdae174a3027b656e99f19ea7d74ba05e1f176ae22cd13f",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            [
+              "note",
+              "5",
+              "0",
+              "11",
+              "2",
+              null,
+              "NOTE_INSN_BASIC_BLOCK"
+            ],
+            [
+              "insn",
+              "11",
+              "5",
+              "2",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "101"
+                ],
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3793:1",
+              "-1",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "2",
+              "11",
+              "12",
+              "2",
+              "NOTE_INSN_DELETED"
+            ],
+            [
+              "insn",
+              "12",
+              "2",
+              "3",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "102"
+                ],
+                [
+                  "reg:DI",
+                  "4",
+                  "si",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3793:1",
+              "-1",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "4",
+                  "si",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "3",
+              "12",
+              "4",
+              "2",
+              "NOTE_INSN_DELETED"
+            ],
+            [
+              "note",
+              "4",
+              "3",
+              "7",
+              "2",
+              "NOTE_INSN_FUNCTION_BEG"
+            ],
+            [
+              "insn",
+              "7",
+              "4",
+              "8",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "98",
+                  null
+                ],
+                [
+                  "bswap:DI",
+                  [
+                    "reg:DI",
+                    "102"
+                  ]
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3795:39",
+              "discrim",
+              "1",
+              "1290",
+              "{*bswapdi2}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "102"
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "8",
+              "7",
+              "0",
+              "2",
+              [
+                "set",
+                [
+                  "mem:DI",
+                  [
+                    "reg:DI",
+                    "101"
+                  ],
+                  null
+                ],
+                [
+                  "reg:DI",
+                  "98",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":2402:12",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "101"
+                ],
+                [
+                  "expr_list:REG_DEAD",
+                  [
+                    "reg:DI",
+                    "98",
+                    null
+                  ],
+                  [
+                    "nil"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "encoding": "typed-snapshot-staging-v1",
+          "guards": [
+            "exact typed source and ABI/context match",
+            "reprove instantiated source/target and nonempty source domain",
+            "native live legality and transaction adapter required"
+          ],
+          "kind": "changed",
+          "proof_contract": {
+            "features": [
+              "gcc14_single_block_rtl"
+            ],
+            "scope": "conditional_cross_teacher_abi",
+            "status": "proved_conditional"
+          },
+          "source": [
+            [
+              "note",
+              "5",
+              "0",
+              "2",
+              "2",
+              null,
+              "NOTE_INSN_BASIC_BLOCK"
+            ],
+            [
+              "insn",
+              "2",
+              "5",
+              "3",
+              "2",
+              [
+                "set",
+                [
+                  "reg/v/f:DI",
+                  "99",
+                  null
+                ],
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3793:1",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "3",
+              "2",
+              "4",
+              "2",
+              [
+                "set",
+                [
+                  "reg/v:DI",
+                  "100",
+                  null
+                ],
+                [
+                  "reg:DI",
+                  "4",
+                  "si",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3793:1",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "4",
+                  "si",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "4",
+              "3",
+              "7",
+              "2",
+              "NOTE_INSN_FUNCTION_BEG"
+            ],
+            [
+              "insn",
+              "7",
+              "4",
+              "8",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "98",
+                  null
+                ],
+                [
+                  "bswap:DI",
+                  [
+                    "reg/v:DI",
+                    "100",
+                    null
+                  ]
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3795:39",
+              "discrim",
+              "1",
+              "1290",
+              "{*bswapdi2}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg/v:DI",
+                  "100",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "8",
+              "7",
+              "0",
+              "2",
+              [
+                "set",
+                [
+                  "mem:DI",
+                  [
+                    "reg/v/f:DI",
+                    "99",
+                    null
+                  ],
+                  null
+                ],
+                [
+                  "reg:DI",
+                  "98",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":2402:12",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg/v/f:DI",
+                  "99",
+                  null
+                ],
+                [
+                  "expr_list:REG_DEAD",
+                  [
+                    "reg:DI",
+                    "98",
+                    null
+                  ],
+                  [
+                    "nil"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "stage": "rtl",
+          "target": "x86_64-linux-gnu"
+        },
+        "staging_id": 2
+      },
+      "payload_sha256": "9fbfe1675db7fe3d57cf63aee6ce5f8911c347805c380f95e274fbfab57ab17a",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 3,
+      "key": "501fe05ce7673d779a45a8cea894b22b0450f8c0369a6fc85c8e5f74046a19f3",
+      "origin": {
+        "local_id": 3,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "cf2139baf107d76411967bf9901a6b20be0f0b31c3e89657e95ac38ee8396502",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            [
+              "note",
+              "4",
+              "0",
+              "14",
+              "2",
+              null,
+              "NOTE_INSN_BASIC_BLOCK"
+            ],
+            [
+              "insn",
+              "14",
+              "4",
+              "2",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "103"
+                ],
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3801:1",
+              "-1",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "2",
+              "14",
+              "3",
+              "2",
+              "NOTE_INSN_DELETED"
+            ],
+            [
+              "note",
+              "3",
+              "2",
+              "6",
+              "2",
+              "NOTE_INSN_FUNCTION_BEG"
+            ],
+            [
+              "insn",
+              "6",
+              "3",
+              "7",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "101",
+                  null
+                ],
+                [
+                  "mem:DI",
+                  [
+                    "reg:DI",
+                    "103"
+                  ],
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3430:64",
+              "discrim",
+              "1",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "103"
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "7",
+              "6",
+              "11",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "99",
+                  null
+                ],
+                [
+                  "bswap:DI",
+                  [
+                    "reg:DI",
+                    "101",
+                    null
+                  ]
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3430:64",
+              "discrim",
+              "1",
+              "1290",
+              "{*bswapdi2}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "101",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "11",
+              "7",
+              "12",
+              "2",
+              [
+                "set",
+                [
+                  "reg/i:DI",
+                  "0",
+                  "ax"
+                ],
+                [
+                  "reg:DI",
+                  "99",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3803:1",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "99",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "12",
+              "11",
+              "0",
+              "2",
+              [
+                "use",
+                [
+                  "reg/i:DI",
+                  "0",
+                  "ax"
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3803:1",
+              "-1",
+              [
+                "nil"
+              ]
+            ]
+          ],
+          "encoding": "typed-snapshot-staging-v1",
+          "guards": [
+            "exact typed source and ABI/context match",
+            "reprove instantiated source/target and nonempty source domain",
+            "native live legality and transaction adapter required"
+          ],
+          "kind": "changed",
+          "proof_contract": {
+            "features": [
+              "gcc14_single_block_rtl"
+            ],
+            "scope": "conditional_cross_teacher_abi",
+            "status": "proved_conditional"
+          },
+          "source": [
+            [
+              "note",
+              "4",
+              "0",
+              "2",
+              "2",
+              null,
+              "NOTE_INSN_BASIC_BLOCK"
+            ],
+            [
+              "insn",
+              "2",
+              "4",
+              "3",
+              "2",
+              [
+                "set",
+                [
+                  "reg/v/f:DI",
+                  "100",
+                  null
+                ],
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3801:1",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "5",
+                  "di",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "note",
+              "3",
+              "2",
+              "6",
+              "2",
+              "NOTE_INSN_FUNCTION_BEG"
+            ],
+            [
+              "insn",
+              "6",
+              "3",
+              "7",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "101",
+                  null
+                ],
+                [
+                  "mem:DI",
+                  [
+                    "reg/v/f:DI",
+                    "100",
+                    null
+                  ],
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3430:64",
+              "discrim",
+              "1",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg/v/f:DI",
+                  "100",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "7",
+              "6",
+              "11",
+              "2",
+              [
+                "set",
+                [
+                  "reg:DI",
+                  "99",
+                  null
+                ],
+                [
+                  "bswap:DI",
+                  [
+                    "reg:DI",
+                    "101",
+                    null
+                  ]
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3430:64",
+              "discrim",
+              "1",
+              "1290",
+              "{*bswapdi2}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "101",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "11",
+              "7",
+              "12",
+              "2",
+              [
+                "set",
+                [
+                  "reg/i:DI",
+                  "0",
+                  "ax"
+                ],
+                [
+                  "reg:DI",
+                  "99",
+                  null
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3803:1",
+              "84",
+              "{*movdi_internal}",
+              [
+                "expr_list:REG_DEAD",
+                [
+                  "reg:DI",
+                  "99",
+                  null
+                ],
+                [
+                  "nil"
+                ]
+              ]
+            ],
+            [
+              "insn",
+              "12",
+              "11",
+              "0",
+              "2",
+              [
+                "use",
+                [
+                  "reg/i:DI",
+                  "0",
+                  "ax"
+                ]
+              ],
+              "\"/mnt/data/v2input/xxhash.h\"",
+              ":3803:1",
+              "-1",
+              [
+                "nil"
+              ]
+            ]
+          ],
+          "stage": "rtl",
+          "target": "x86_64-linux-gnu"
+        },
+        "staging_id": 3
+      },
+      "payload_sha256": "0518011eb3c90441b8060c8f25900f25928dea5301cb19fdbdd9e0f979ef106a",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 4,
+      "key": "dd97a89e081d77a2b33c3036e7bcfb397bad48983a000e9cd0553569f770551c",
+      "origin": {
+        "local_id": 4,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "9a11357d2f9b43b57ccb1633d774c13ea29dc8935822187f849cdb4a60ca8260",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "mode:IsSSA, TracksLiveness",
+            "bb.0 (%ir-block.0):",
+            "%v0:gr32 = MOV32ri 803",
+            "$eax = COPY %v0:gr32",
+            "RET 0, $eax"
+          ],
+          "encoding": "typed-snapshot-staging-v1",
+          "guards": [
+            "exact typed source and ABI/context match",
+            "reprove instantiated source/target and nonempty source domain",
+            "native live legality and transaction adapter required"
+          ],
+          "kind": "representation_boundary",
+          "proof_contract": {
+            "features": [
+              "register_semantics",
+              "isel_bridge",
+              "acyclic_mir_paths"
+            ],
+            "scope": "restricted_semantics",
+            "status": "proved"
+          },
+          "source": {
+            "blocks": [
+              [
+                "%b0",
+                [
+                  "ret i32 803"
+                ]
+              ]
+            ],
+            "entry": "%b0",
+            "signature": {
+              "args": [],
+              "cc": "ccc",
+              "internal": false,
+              "ret": "i32"
+            }
+          },
+          "stage": "mir",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "staging_id": 4
+      },
+      "payload_sha256": "3d941e31f939e62be2c1b0f655e6c7cca0458460c82d52e566836c9f0e679c5f",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 5,
+      "key": "9958616342ab25dbbb94ce01e0ccc8aac219ec939fe4d1b58ce1e1fc6ef58ea1",
+      "origin": {
+        "local_id": 6,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "07f81ba56375c940d222ea09d36aeeede92b76a2c4c5e7a3871cb968547da446",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "mode:IsSSA, TracksLiveness",
+            "Function Live Ins: $rdi in %v0, $esi in %v1",
+            "bb.0 (%ir-block.2):",
+            "liveins: $rdi, $esi",
+            "%v1:gr32 = COPY $esi",
+            "%v0:gr64 = COPY $rdi",
+            "%v2:gr32 = BSWAP32r %v1:gr32(tied-def 0)",
+            "MOV32mr %v0:gr64, 1, $noreg, 0, $noreg, killed %v2:gr32, debug-location !293 :: (store (s32) into %ir.0, align 1); v2input/xxhash.h:2402:12 @[ v2input/xxhash.h:3301:5 ]",
+            "RET 0"
+          ],
+          "encoding": "typed-snapshot-staging-v1",
+          "guards": [
+            "exact typed source and ABI/context match",
+            "reprove instantiated source/target and nonempty source domain",
+            "native live legality and transaction adapter required"
+          ],
+          "kind": "representation_boundary",
+          "proof_contract": {
+            "features": [
+              "register_semantics",
+              "isel_bridge",
+              "acyclic_mir_paths"
+            ],
+            "scope": "restricted_semantics",
+            "status": "proved"
+          },
+          "source": {
+            "blocks": [
+              [
+                "%b0",
+                [
+                  "%v0 = tail call noundef i32 @llvm.bswap.i32(i32 %a1)",
+                  "store i32 %v0, ptr %a0, align 1",
+                  "ret void"
+                ]
+              ]
+            ],
+            "entry": "%b0",
+            "signature": {
+              "args": [
+                "ptr",
+                "i32"
+              ],
+              "cc": "ccc",
+              "internal": false,
+              "ret": "void"
+            }
+          },
+          "stage": "mir",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "staging_id": 6
+      },
+      "payload_sha256": "06f800ef7c8e6e6ccfb2187d651856c08f57b705d307106c1f721f5a4ca33e54",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 6,
+      "key": "c7cab7e0f63b5bcc30a6ced3bd29b518c305e9538dca9b28d34486fead912cc7",
+      "origin": {
+        "local_id": 7,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "9fb27d992426b22cb13cc5c16f02ceebb6dbd3109e698b41f0c778e519d1e2b4",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "mode:IsSSA, TracksLiveness",
+            "Function Live Ins: $rdi in %v0",
+            "bb.0 (%ir-block.1):",
+            "liveins: $rdi",
+            "%v0:gr64 = COPY $rdi",
+            "%v1:gr32 = MOV32rm %v0:gr64, 1, $noreg, 0, $noreg, debug-location !297 :: (load (s32) from %ir.0, align 1, !tbaa !34); v2input/xxhash.h:2643:12 @[ v2input/xxhash.h:2869:47 @[ v2input/xxhash.h:3306:12 ] ]",
+            "%v2:gr32 = BSWAP32r %v1:gr32(tied-def 0)",
+            "$eax = COPY %v2:gr32",
+            "RET 0, $eax"
+          ],
+          "encoding": "typed-snapshot-staging-v1",
+          "guards": [
+            "exact typed source and ABI/context match",
+            "reprove instantiated source/target and nonempty source domain",
+            "native live legality and transaction adapter required"
+          ],
+          "kind": "representation_boundary",
+          "proof_contract": {
+            "features": [
+              "register_semantics",
+              "isel_bridge",
+              "acyclic_mir_paths"
+            ],
+            "scope": "restricted_semantics",
+            "status": "proved"
+          },
+          "source": {
+            "blocks": [
+              [
+                "%b0",
+                [
+                  "%v0 = load i32, ptr %a0, align 1",
+                  "%v1 = tail call noundef i32 @llvm.bswap.i32(i32 %v0)",
+                  "ret i32 %v1"
+                ]
+              ]
+            ],
+            "entry": "%b0",
+            "signature": {
+              "args": [
+                "ptr"
+              ],
+              "cc": "ccc",
+              "internal": false,
+              "ret": "i32"
+            }
+          },
+          "stage": "mir",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "staging_id": 7
+      },
+      "payload_sha256": "a45ddad0e1fc8c96953dc9f955f31c9fe0632affec36b9d3edb00745f202cf2b",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 7,
+      "key": "ac4792fe60029d6fe65da54b3c1bd04d155586696a3360a983a5ccacbb096559",
+      "origin": {
+        "local_id": 8,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "24d338885f57e263d7107ea4d7fbd11c87d7d1e41cb3a38389a73f78299dda2c",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "mode:IsSSA, TracksLiveness",
+            "Function Live Ins: $rdi in %v0, $rsi in %v1",
+            "bb.0 (%ir-block.2):",
+            "liveins: $rdi, $rsi",
+            "%v1:gr64 = COPY $rsi",
+            "%v0:gr64 = COPY $rdi",
+            "%v2:gr64 = BSWAP64r %v1:gr64(tied-def 0)",
+            "MOV64mr %v0:gr64, 1, $noreg, 0, $noreg, killed %v2:gr64, debug-location !751 :: (store (s64) into %ir.0, align 1); v2input/xxhash.h:2402:12 @[ v2input/xxhash.h:3796:5 ]",
+            "RET 0"
+          ],
+          "encoding": "typed-snapshot-staging-v1",
+          "guards": [
+            "exact typed source and ABI/context match",
+            "reprove instantiated source/target and nonempty source domain",
+            "native live legality and transaction adapter required"
+          ],
+          "kind": "representation_boundary",
+          "proof_contract": {
+            "features": [
+              "register_semantics",
+              "isel_bridge",
+              "acyclic_mir_paths"
+            ],
+            "scope": "restricted_semantics",
+            "status": "proved"
+          },
+          "source": {
+            "blocks": [
+              [
+                "%b0",
+                [
+                  "%v0 = tail call noundef i64 @llvm.bswap.i64(i64 %a1)",
+                  "store i64 %v0, ptr %a0, align 1",
+                  "ret void"
+                ]
+              ]
+            ],
+            "entry": "%b0",
+            "signature": {
+              "args": [
+                "ptr",
+                "i64"
+              ],
+              "cc": "ccc",
+              "internal": false,
+              "ret": "void"
+            }
+          },
+          "stage": "mir",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "staging_id": 8
+      },
+      "payload_sha256": "d9f4749e8da2aa751a43322a6316121ec9f198b2aac56a02f7f0f55dc6ae07d8",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 8,
+      "key": "b32a339dca489d84d3e0c5944af85845c5c8578435f70174f57c6bab64d4afaa",
+      "origin": {
+        "local_id": 9,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "8d608de9dea945c84100035f99fbcb82e46eeb51704198e64eef231e956a49be",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "mode:IsSSA, TracksLiveness",
+            "Function Live Ins: $rdi in %v0",
+            "bb.0 (%ir-block.1):",
+            "liveins: $rdi",
+            "%v0:gr64 = COPY $rdi",
+            "%v1:gr64 = MOV64rm %v0:gr64, 1, $noreg, 0, $noreg, debug-location !755 :: (load (s64) from %ir.0, align 1, !tbaa !327); v2input/xxhash.h:3356:12 @[ v2input/xxhash.h:3430:47 @[ v2input/xxhash.h:3802:12 ] ]",
+            "%v2:gr64 = BSWAP64r %v1:gr64(tied-def 0)",
+            "$rax = COPY %v2:gr64",
+            "RET 0, $rax"
+          ],
+          "encoding": "typed-snapshot-staging-v1",
+          "guards": [
+            "exact typed source and ABI/context match",
+            "reprove instantiated source/target and nonempty source domain",
+            "native live legality and transaction adapter required"
+          ],
+          "kind": "representation_boundary",
+          "proof_contract": {
+            "features": [
+              "register_semantics",
+              "isel_bridge",
+              "acyclic_mir_paths"
+            ],
+            "scope": "restricted_semantics",
+            "status": "proved"
+          },
+          "source": {
+            "blocks": [
+              [
+                "%b0",
+                [
+                  "%v0 = load i64, ptr %a0, align 1",
+                  "%v1 = tail call noundef i64 @llvm.bswap.i64(i64 %v0)",
+                  "ret i64 %v1"
+                ]
+              ]
+            ],
+            "entry": "%b0",
+            "signature": {
+              "args": [
+                "ptr"
+              ],
+              "cc": "ccc",
+              "internal": false,
+              "ret": "i64"
+            }
+          },
+          "stage": "mir",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "staging_id": 9
+      },
+      "payload_sha256": "37595a3ca3c353c95b5ff80c33de6d8408dfe804af1e39640768cedef2bd14a2",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 9,
+      "key": "bb93b770cc8b791bfbba73041947f2750ec301daae79cc79ae5ba13fa5347b60",
+      "origin": {
+        "local_id": 10,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "a1c367379ccba5d91131fd0d4bdda0735ed1a98c1bb573684d1b379bf2dc82e4",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "rotl",
+            [
+              "v",
+              0
+            ],
+            [
+              "c",
+              13
+            ]
+          ],
+          "encoding": "native-ssa-to-observed-rotate-v1",
+          "guards": [
+            "exact native typed SSA crop",
+            "all input values defined and stable",
+            "all source shifts in range",
+            "preserve live intermediate uses",
+            "dead flags and native ABI/encoding check"
+          ],
+          "isa": "x86-64",
+          "objective": {
+            "source_tree_ops": 3,
+            "target_ops": 1
+          },
+          "source": [
+            "or",
+            [
+              "shl",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                13
+              ]
+            ],
+            [
+              "lshr",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                19
+              ]
+            ]
+          ],
+          "width": 32
+        },
+        "staging_id": 10
+      },
+      "payload_sha256": "29d13803b109f2f4b05dcebbc9a3ad1d6d3013eb12103dcc85bf3108c7d47fd9",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 10,
+      "key": "18fd7156b541b3c0dde13d141048af7b71833a29737f7bdf186a8cb3d6a02e71",
+      "origin": {
+        "local_id": 11,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "f59cdbe8fbdd4676e913564efd413af1a7980fbfe8e0eb9a26dd11670f28f939",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "rotl",
+            [
+              "v",
+              0
+            ],
+            [
+              "c",
+              17
+            ]
+          ],
+          "encoding": "native-ssa-to-observed-rotate-v1",
+          "guards": [
+            "exact native typed SSA crop",
+            "all input values defined and stable",
+            "all source shifts in range",
+            "preserve live intermediate uses",
+            "dead flags and native ABI/encoding check"
+          ],
+          "isa": "x86-64",
+          "objective": {
+            "source_tree_ops": 3,
+            "target_ops": 1
+          },
+          "source": [
+            "or",
+            [
+              "shl",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                17
+              ]
+            ],
+            [
+              "lshr",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                15
+              ]
+            ]
+          ],
+          "width": 32
+        },
+        "staging_id": 11
+      },
+      "payload_sha256": "c7c7ae1f828228a79cbea1d225a9aa43b484b0e38d8bbb668a028d6f57faacc3",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 11,
+      "key": "7f736f8c4b0b784c7fbfca8227d3cb0c7c70759d22b401c25df9977a64d673f3",
+      "origin": {
+        "local_id": 12,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "ac160e7c05860785b380f62573d42b348468f96df99d88870890e5bc0402e723",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "rotl",
+            [
+              "v",
+              0
+            ],
+            [
+              "c",
+              11
+            ]
+          ],
+          "encoding": "native-ssa-to-observed-rotate-v1",
+          "guards": [
+            "exact native typed SSA crop",
+            "all input values defined and stable",
+            "all source shifts in range",
+            "preserve live intermediate uses",
+            "dead flags and native ABI/encoding check"
+          ],
+          "isa": "x86-64",
+          "objective": {
+            "source_tree_ops": 3,
+            "target_ops": 1
+          },
+          "source": [
+            "or",
+            [
+              "shl",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                11
+              ]
+            ],
+            [
+              "lshr",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                21
+              ]
+            ]
+          ],
+          "width": 32
+        },
+        "staging_id": 12
+      },
+      "payload_sha256": "648cd2692bd9db0425a6da2e140452b76425f3af7fe9ee5c9aa98dff0562c56a",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 12,
+      "key": "b7574dcb522b242f37ac2d5afc08ed5553e183bda1725f867cb2bba9b806b81c",
+      "origin": {
+        "local_id": 13,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "acaac8c8fd6ef13bf40d04641f1e4a92370010a9f378a4f9a9dbe0dbb42360f7",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "rotl",
+            [
+              "v",
+              0
+            ],
+            [
+              "c",
+              31
+            ]
+          ],
+          "encoding": "native-ssa-to-observed-rotate-v1",
+          "guards": [
+            "exact native typed SSA crop",
+            "all input values defined and stable",
+            "all source shifts in range",
+            "preserve live intermediate uses",
+            "dead flags and native ABI/encoding check"
+          ],
+          "isa": "x86-64",
+          "objective": {
+            "source_tree_ops": 3,
+            "target_ops": 1
+          },
+          "source": [
+            "or",
+            [
+              "shl",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                31
+              ]
+            ],
+            [
+              "lshr",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                33
+              ]
+            ]
+          ],
+          "width": 64
+        },
+        "staging_id": 13
+      },
+      "payload_sha256": "d3e6db82cf848a24e36d03b6f69f444110c42a0f11a9078420fe0f139c2353cd",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 13,
+      "key": "10ec52de4ba17ac9aaf9403d5fa9be7ce148926cb569f8d93792b6e467e5c453",
+      "origin": {
+        "local_id": 14,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "0ae75db1982a421bcbbd3354a62c96f379a29707f67bf706afb9516d6de9724d",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "rotl",
+            [
+              "v",
+              0
+            ],
+            [
+              "c",
+              27
+            ]
+          ],
+          "encoding": "native-ssa-to-observed-rotate-v1",
+          "guards": [
+            "exact native typed SSA crop",
+            "all input values defined and stable",
+            "all source shifts in range",
+            "preserve live intermediate uses",
+            "dead flags and native ABI/encoding check"
+          ],
+          "isa": "x86-64",
+          "objective": {
+            "source_tree_ops": 3,
+            "target_ops": 1
+          },
+          "source": [
+            "or",
+            [
+              "shl",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                27
+              ]
+            ],
+            [
+              "lshr",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                37
+              ]
+            ]
+          ],
+          "width": 64
+        },
+        "staging_id": 14
+      },
+      "payload_sha256": "be53901422ee7bb402f33ada302777db0e884ab26f02ba68df1cbe66564cff5a",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 14,
+      "key": "2c58085369e7b5daccbdab90af9c0d8fecc2cf57d158e8cce650b879910d08b0",
+      "origin": {
+        "local_id": 15,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "cb7fb9c20057b6422e4eb47b98da453d07d442ee0c331b1da98f3059d091e190",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "rotl",
+            [
+              "v",
+              0
+            ],
+            [
+              "c",
+              23
+            ]
+          ],
+          "encoding": "native-ssa-to-observed-rotate-v1",
+          "guards": [
+            "exact native typed SSA crop",
+            "all input values defined and stable",
+            "all source shifts in range",
+            "preserve live intermediate uses",
+            "dead flags and native ABI/encoding check"
+          ],
+          "isa": "x86-64",
+          "objective": {
+            "source_tree_ops": 3,
+            "target_ops": 1
+          },
+          "source": [
+            "or",
+            [
+              "shl",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                23
+              ]
+            ],
+            [
+              "lshr",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                41
+              ]
+            ]
+          ],
+          "width": 64
+        },
+        "staging_id": 15
+      },
+      "payload_sha256": "06343cda769d2ad960d59df9949ac3a96870fb7ee06e5a01df7bea4304ca0326",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 15,
+      "key": "f861f036f86811489810dd3bdc6b8d12729c0cbf83106fe544bb1bdc0a6da2de",
+      "origin": {
+        "local_id": 16,
+        "namespace": "R10/isel"
+      },
+      "payload": {
+        "execution": "requires_native_adapter",
+        "key": "32b34f137143b72f761acf049cec4c106c9c921b6c49bef9a26a0965fe92ed4f",
+        "native_selector_id": null,
+        "recipe": {
+          "destination": [
+            "rotl",
+            [
+              "v",
+              0
+            ],
+            [
+              "c",
+              11
+            ]
+          ],
+          "encoding": "native-ssa-to-observed-rotate-v1",
+          "guards": [
+            "exact native typed SSA crop",
+            "all input values defined and stable",
+            "all source shifts in range",
+            "preserve live intermediate uses",
+            "dead flags and native ABI/encoding check"
+          ],
+          "isa": "x86-64",
+          "objective": {
+            "source_tree_ops": 3,
+            "target_ops": 1
+          },
+          "source": [
+            "or",
+            [
+              "shl",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                11
+              ]
+            ],
+            [
+              "lshr",
+              [
+                "v",
+                0
+              ],
+              [
+                "c",
+                53
+              ]
+            ]
+          ],
+          "width": 64
+        },
+        "staging_id": 16
+      },
+      "payload_sha256": "d4421450e1ac37d88965609e7ea3645d8a4e068b98ae6b47ff38ba255b9b82d9",
+      "state": "teacher_staging"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 16,
+      "key": "475d0d2fd68ea170bcb29b732e9f9dbbebdd33d6f80b95fb53276e666992609a",
+      "origin": {
+        "local_id": "backend-2d6d6162c7cdbcdf5ace7988",
+        "namespace": "R7/isel_research"
+      },
+      "payload": {
+        "id": "backend-2d6d6162c7cdbcdf5ace7988",
+        "kind": "isel",
+        "variants": [
+          {
+            "after": [
+              "# Machine code for function XXH32_hashFromCanonical: IsSSA, TracksLiveness",
+              "Function Live Ins: $rdi in %0",
+              "",
+              "bb.0 (%ir-block.1):",
+              "  liveins: $rdi",
+              "  %0:gr64 = COPY $rdi",
+              "  %1:gr32 = MOV32rm %0:gr64, 1, $noreg, 0, $noreg, debug-location !297 :: (load (s32) from %ir.0, align 1, !tbaa !34); v2input/xxhash.h:2643:12 @[ v2input/xxhash.h:2869:47 @[ v2input/xxhash.h:3306:12 ] ]",
+              "  %2:gr32 = BSWAP32r %1:gr32(tied-def 0), debug-location !302; v2input/xxhash.h:2817:39 @[ v2input/xxhash.h:2869:36 @[ v2input/xxhash.h:3306:12 ] ]",
+              "  $eax = COPY %2:gr32, debug-location !304; v2input/xxhash.h:3306:5",
+              "  RET 0, $eax, debug-location !304; v2input/xxhash.h:3306:5",
+              "",
+              "# End machine code for function XXH32_hashFromCanonical."
+            ],
+            "before": [
+              "define dso_local noundef i32 @XXH32_hashFromCanonical(ptr nocapture noundef readonly %0) local_unnamed_addr #10 !dbg !296 {",
+              "  %2 = load i32, ptr %0, align 1, !dbg !297, !tbaa !34",
+              "  %3 = tail call noundef i32 @llvm.bswap.i32(i32 %2), !dbg !302",
+              "  ret i32 %3, !dbg !304",
+              "}"
+            ],
+            "candidate_id": "fdb89d9e9e581b01e70b807124095a353eabe8676560913c96dbe8b9a2e92c67",
+            "context": [],
+            "cost": {
+              "after_mir_instructions": 4,
+              "before_mir_instructions": null
+            },
+            "domain_sha256": "34a16686cbd295047c5d653870b3eb5376f718dc003d9da6bf3c32c0c9a005d5",
+            "normalized_after": [
+              "bb.0:",
+              "%v0:gr64 = COPY $rdi",
+              "%v1:gr32 = MOV32rm %v0:gr64, 1, $noreg, 0, $noreg",
+              "%v2:gr32 = BSWAP32r %v1:gr32(tied-def 0)",
+              "$eax = COPY %v2:gr32",
+              "RET 0, $eax"
+            ],
+            "normalized_before": [
+              "block",
+              "%v1 = load i32, ptr %v0, align 1",
+              "%v2 = tail call noundef i32 @llvm.bswap.i32(i32 %v1)",
+              "ret i32 %v2"
+            ],
+            "proof_sha256": "173375b7f8a1bb0c13409431dd16dab780e72513e986b0911e9d25db243dc9c4",
+            "record_id": "ac9328a1721b8f4c1735c9b1e2011c5d1f9825360b329c4b9ca679c0d205b98a",
+            "scope": "proved",
+            "signature": [
+              "define dso_local noundef i32 @XXH32_hashFromCanonical(ptr nocapture noundef readonly %0) local_unnamed_addr #10 !dbg !296 {",
+              "  %2 = load i32, ptr %0, align 1, !dbg !297, !tbaa !34",
+              "  %3 = tail call noundef i32 @llvm.bswap.i32(i32 %2), !dbg !302",
+              "  ret i32 %3, !dbg !304",
+              "}"
+            ],
+            "signature_key": [
+              "i32",
+              [
+                "ptr"
+              ],
+              "ccc",
+              false
+            ],
+            "symbol": "XXH32_hashFromCanonical",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          {
+            "after": [
+              "# Machine code for function XXH64_hashFromCanonical: IsSSA, TracksLiveness",
+              "Function Live Ins: $rdi in %0",
+              "",
+              "bb.0 (%ir-block.1):",
+              "  liveins: $rdi",
+              "  %0:gr64 = COPY $rdi",
+              "  %1:gr64 = MOV64rm %0:gr64, 1, $noreg, 0, $noreg, debug-location !755 :: (load (s64) from %ir.0, align 1, !tbaa !327); v2input/xxhash.h:3356:12 @[ v2input/xxhash.h:3430:47 @[ v2input/xxhash.h:3802:12 ] ]",
+              "  %2:gr64 = BSWAP64r %1:gr64(tied-def 0), debug-location !760; v2input/xxhash.h:3387:49 @[ v2input/xxhash.h:3430:36 @[ v2input/xxhash.h:3802:12 ] ]",
+              "  $rax = COPY %2:gr64, debug-location !762; v2input/xxhash.h:3802:5",
+              "  RET 0, $rax, debug-location !762; v2input/xxhash.h:3802:5",
+              "",
+              "# End machine code for function XXH64_hashFromCanonical."
+            ],
+            "before": [
+              "define dso_local noundef i64 @XXH64_hashFromCanonical(ptr nocapture noundef readonly %0) local_unnamed_addr #10 !dbg !754 {",
+              "  %2 = load i64, ptr %0, align 1, !dbg !755, !tbaa !327",
+              "  %3 = tail call noundef i64 @llvm.bswap.i64(i64 %2), !dbg !760",
+              "  ret i64 %3, !dbg !762",
+              "}"
+            ],
+            "candidate_id": "457301d02fa54dcb20290ec94ef71b7779cc82a0576188623e2db688d272b58d",
+            "context": [],
+            "cost": {
+              "after_mir_instructions": 4,
+              "before_mir_instructions": null
+            },
+            "domain_sha256": "0dcfdcdb3361d1a565ee69d014532dc2f95313b5c9557002cf531505954d118a",
+            "normalized_after": [
+              "bb.0:",
+              "%v0:gr64 = COPY $rdi",
+              "%v1:gr64 = MOV64rm %v0:gr64, 1, $noreg, 0, $noreg",
+              "%v2:gr64 = BSWAP64r %v1:gr64(tied-def 0)",
+              "$rax = COPY %v2:gr64",
+              "RET 0, $rax"
+            ],
+            "normalized_before": [
+              "block",
+              "%v1 = load i64, ptr %v0, align 1",
+              "%v2 = tail call noundef i64 @llvm.bswap.i64(i64 %v1)",
+              "ret i64 %v2"
+            ],
+            "proof_sha256": "c89a427823343d96af59615caa3780da4303d861f0f35b870ce3dc0975c63760",
+            "record_id": "38e5ca0002a7873bac8af4c52136cf2a44691a38da41d5ce51d4f86135f7bd97",
+            "scope": "proved",
+            "signature": [
+              "define dso_local noundef i64 @XXH64_hashFromCanonical(ptr nocapture noundef readonly %0) local_unnamed_addr #10 !dbg !754 {",
+              "  %2 = load i64, ptr %0, align 1, !dbg !755, !tbaa !327",
+              "  %3 = tail call noundef i64 @llvm.bswap.i64(i64 %2), !dbg !760",
+              "  ret i64 %3, !dbg !762",
+              "}"
+            ],
+            "signature_key": [
+              "i64",
+              [
+                "ptr"
+              ],
+              "ccc",
+              false
+            ],
+            "symbol": "XXH64_hashFromCanonical",
+            "target": "x86_64-unknown-linux-gnu"
+          }
+        ]
+      },
+      "payload_sha256": "d6ebee6bb65386db013519ab6094adbd2fc50f145aa11ef1a9e3595db2534402",
+      "state": "legacy_research"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 17,
+      "key": "e289870819ee05e64b670bc758dc5dae755028f5ea78aecb49586a5929679b17",
+      "origin": {
+        "local_id": "backend-485ce0c06a4e657d417a0e89",
+        "namespace": "R7/isel_research"
+      },
+      "payload": {
+        "id": "backend-485ce0c06a4e657d417a0e89",
+        "kind": "isel",
+        "variants": [
+          {
+            "after": [
+              "# Machine code for function XXH_versionNumber: IsSSA, TracksLiveness",
+              "",
+              "bb.0 (%ir-block.0):",
+              "  %0:gr32 = MOV32ri 803",
+              "  $eax = COPY %0:gr32, debug-location !12; v2input/xxhash.h:2888:52",
+              "  RET 0, $eax, debug-location !12; v2input/xxhash.h:2888:52",
+              "",
+              "# End machine code for function XXH_versionNumber."
+            ],
+            "before": [
+              "define dso_local noundef i32 @XXH_versionNumber() local_unnamed_addr #0 !dbg !8 {",
+              "  ret i32 803, !dbg !12",
+              "}"
+            ],
+            "candidate_id": "95aea8547798fb3016fb5d76232d69e2ca43b81a948d0487e60cdb40d4c261da",
+            "context": [],
+            "cost": {
+              "after_mir_instructions": 2,
+              "before_mir_instructions": null
+            },
+            "domain_sha256": "9252bda753e4ce2f86b4589b048806cf63176dd4c02b694658f8c10b1a53005a",
+            "normalized_after": [
+              "bb.0:",
+              "%v0:gr32 = MOV32ri 803",
+              "$eax = COPY %v0:gr32",
+              "RET 0, $eax"
+            ],
+            "normalized_before": [
+              "block",
+              "ret i32 803"
+            ],
+            "proof_sha256": "fbaaaff66a006d88f28517cbef9ebbcbe94a4dcc0bdfb4b6ad0bfb5aed1b25a2",
+            "record_id": "9950bd710bfa008664736fb1c17b5cc6df1d2e2d459d45f711e5e888b1597f1c",
+            "scope": "proved",
+            "signature": [
+              "define dso_local noundef i32 @XXH_versionNumber() local_unnamed_addr #0 !dbg !8 {",
+              "  ret i32 803, !dbg !12",
+              "}"
+            ],
+            "signature_key": [
+              "i32",
+              [],
+              "ccc",
+              false
+            ],
+            "symbol": "XXH_versionNumber",
+            "target": "x86_64-unknown-linux-gnu"
+          }
+        ]
+      },
+      "payload_sha256": "0d9157c025d967a4253ef8709dd4108541243fd61ba2ac0245d72ee9759669da",
+      "state": "legacy_research"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 18,
+      "key": "b4bc2da451870a6e22ce2df5abb53284d0b158465b164346ecf94306b2df1504",
+      "origin": {
+        "local_id": "backend-99e110f97276ffd27b60ec9f",
+        "namespace": "R7/isel_research"
+      },
+      "payload": {
+        "id": "backend-99e110f97276ffd27b60ec9f",
+        "kind": "isel",
+        "variants": [
+          {
+            "after": [
+              "# Machine code for function XXH32_canonicalFromHash: IsSSA, TracksLiveness",
+              "Function Live Ins: $rdi in %0, $esi in %1",
+              "",
+              "bb.0 (%ir-block.2):",
+              "  liveins: $rdi, $esi",
+              "  %1:gr32 = COPY $esi",
+              "  %0:gr64 = COPY $rdi",
+              "  %2:gr32 = BSWAP32r %1:gr32(tied-def 0), debug-location !290; v2input/xxhash.h:2817:39 @[ v2input/xxhash.h:3300:39 ]",
+              "  MOV32mr %0:gr64, 1, $noreg, 0, $noreg, killed %2:gr32, debug-location !293 :: (store (s32) into %ir.0, align 1); v2input/xxhash.h:2402:12 @[ v2input/xxhash.h:3301:5 ]",
+              "  RET 0, debug-location !295; v2input/xxhash.h:3302:1",
+              "",
+              "# End machine code for function XXH32_canonicalFromHash."
+            ],
+            "before": [
+              "define dso_local void @XXH32_canonicalFromHash(ptr nocapture noundef writeonly %0, i32 noundef %1) local_unnamed_addr #9 !dbg !289 {",
+              "  %3 = tail call noundef i32 @llvm.bswap.i32(i32 %1), !dbg !290",
+              "  store i32 %3, ptr %0, align 1, !dbg !293",
+              "  ret void, !dbg !295",
+              "}"
+            ],
+            "candidate_id": "5f66dfcd59d427fd34f5a5cb37202347881f9d83b988f7eb50a3f5c30a562d1b",
+            "context": [],
+            "cost": {
+              "after_mir_instructions": 4,
+              "before_mir_instructions": null
+            },
+            "domain_sha256": "f816941cc8f755e0c1635fb347cc0da4d1edaf533f10dfedb6c7dc14ccd635ff",
+            "normalized_after": [
+              "bb.0:",
+              "%v0:gr32 = COPY $esi",
+              "%v1:gr64 = COPY $rdi",
+              "%v2:gr32 = BSWAP32r %v0:gr32(tied-def 0)",
+              "MOV32mr %v1:gr64, 1, $noreg, 0, $noreg, %v2:gr32",
+              "RET 0"
+            ],
+            "normalized_before": [
+              "block",
+              "%v2 = tail call noundef i32 @llvm.bswap.i32(i32 %v1)",
+              "store i32 %v2, ptr %v0, align 1",
+              "ret void"
+            ],
+            "proof_sha256": "7d3209d083d512eef1afaaa7905dddda8c5703c4a7020d2bbadb5d858cee4177",
+            "record_id": "a884ca714745d1c68229b56da2149d21a4afd55eef27ae985a0f279294954014",
+            "scope": "proved",
+            "signature": [
+              "define dso_local void @XXH32_canonicalFromHash(ptr nocapture noundef writeonly %0, i32 noundef %1) local_unnamed_addr #9 !dbg !289 {",
+              "  %3 = tail call noundef i32 @llvm.bswap.i32(i32 %1), !dbg !290",
+              "  store i32 %3, ptr %0, align 1, !dbg !293",
+              "  ret void, !dbg !295",
+              "}"
+            ],
+            "signature_key": [
+              "void",
+              [
+                "ptr",
+                "i32"
+              ],
+              "ccc",
+              false
+            ],
+            "symbol": "XXH32_canonicalFromHash",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          {
+            "after": [
+              "# Machine code for function XXH64_canonicalFromHash: IsSSA, TracksLiveness",
+              "Function Live Ins: $rdi in %0, $rsi in %1",
+              "",
+              "bb.0 (%ir-block.2):",
+              "  liveins: $rdi, $rsi",
+              "  %1:gr64 = COPY $rsi",
+              "  %0:gr64 = COPY $rdi",
+              "  %2:gr64 = BSWAP64r %1:gr64(tied-def 0), debug-location !748; v2input/xxhash.h:3387:49 @[ v2input/xxhash.h:3795:39 ]",
+              "  MOV64mr %0:gr64, 1, $noreg, 0, $noreg, killed %2:gr64, debug-location !751 :: (store (s64) into %ir.0, align 1); v2input/xxhash.h:2402:12 @[ v2input/xxhash.h:3796:5 ]",
+              "  RET 0, debug-location !753; v2input/xxhash.h:3797:1",
+              "",
+              "# End machine code for function XXH64_canonicalFromHash."
+            ],
+            "before": [
+              "define dso_local void @XXH64_canonicalFromHash(ptr nocapture noundef writeonly %0, i64 noundef %1) local_unnamed_addr #9 !dbg !747 {",
+              "  %3 = tail call noundef i64 @llvm.bswap.i64(i64 %1), !dbg !748",
+              "  store i64 %3, ptr %0, align 1, !dbg !751",
+              "  ret void, !dbg !753",
+              "}"
+            ],
+            "candidate_id": "a6398480c22f4aa9aa6ae83c13e2f335192c9388c21961c9b4a22c6397bd5a98",
+            "context": [],
+            "cost": {
+              "after_mir_instructions": 4,
+              "before_mir_instructions": null
+            },
+            "domain_sha256": "fee6b00e227bc14bf06308f796147201867bc1d791ed8989870d32b84a00f928",
+            "normalized_after": [
+              "bb.0:",
+              "%v0:gr64 = COPY $rsi",
+              "%v1:gr64 = COPY $rdi",
+              "%v2:gr64 = BSWAP64r %v0:gr64(tied-def 0)",
+              "MOV64mr %v1:gr64, 1, $noreg, 0, $noreg, %v2:gr64",
+              "RET 0"
+            ],
+            "normalized_before": [
+              "block",
+              "%v2 = tail call noundef i64 @llvm.bswap.i64(i64 %v1)",
+              "store i64 %v2, ptr %v0, align 1",
+              "ret void"
+            ],
+            "proof_sha256": "e936d5517c1dfb22cf4933578166b1024c55e92add4386b1d71fb0e8d31b36d8",
+            "record_id": "5b8876840a3872fd1ace8d44cff0d4ef348ffa63d84ff196967f9ff5ce8efad2",
+            "scope": "proved",
+            "signature": [
+              "define dso_local void @XXH64_canonicalFromHash(ptr nocapture noundef writeonly %0, i64 noundef %1) local_unnamed_addr #9 !dbg !747 {",
+              "  %3 = tail call noundef i64 @llvm.bswap.i64(i64 %1), !dbg !748",
+              "  store i64 %3, ptr %0, align 1, !dbg !751",
+              "  ret void, !dbg !753",
+              "}"
+            ],
+            "signature_key": [
+              "void",
+              [
+                "ptr",
+                "i64"
+              ],
+              "ccc",
+              false
+            ],
+            "symbol": "XXH64_canonicalFromHash",
+            "target": "x86_64-unknown-linux-gnu"
+          }
+        ]
+      },
+      "payload_sha256": "1f86bc4991a90abedd53c290157de7ae7e1d4a36b59d8e1449a27192cd89a15d",
+      "state": "legacy_research"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 19,
+      "key": "5982d10596cdd235882338abef4f3e92850bb56c597416ef7b2e97ae8dd33f2e",
+      "origin": {
+        "local_id": 10,
+        "namespace": "R11/rotate"
+      },
+      "payload": {
+        "a": 13,
+        "b": 19,
+        "dir": 0,
+        "id": 10,
+        "k": 13,
+        "lhs": 17,
+        "proof": "bb355a0abe68563a279958b12f73ac3f42fc4f32ef4856d02d6dbc3b81fd8d03",
+        "rhs": 19,
+        "root": 15,
+        "solver": "4.13.3.0",
+        "w": 32
+      },
+      "payload_sha256": "520e9e02272cdd4989c66b99b9afa669ce42d076c763566120452739940b05a9",
+      "state": "legacy_native_format"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 20,
+      "key": "38f6b8ed53d44c0a029575f9dc6d22c838ae918265b6f90fe967eecaf086506b",
+      "origin": {
+        "local_id": 11,
+        "namespace": "R11/rotate"
+      },
+      "payload": {
+        "a": 17,
+        "b": 15,
+        "dir": 0,
+        "id": 11,
+        "k": 17,
+        "lhs": 17,
+        "proof": "4358c663c16f5b04a7d7274b977eec1f820decb0389f0b238a6a4114855ef7f7",
+        "rhs": 19,
+        "root": 15,
+        "solver": "4.13.3.0",
+        "w": 32
+      },
+      "payload_sha256": "d83e18b51dcda8e30a1366cabe478869cc079c51bf7428929ba959f2720c4e10",
+      "state": "legacy_native_format"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 21,
+      "key": "1e9b7b8ac82fe862ef8017016f872536c937ac88fa558ac8c3de8b39e218f7d4",
+      "origin": {
+        "local_id": 12,
+        "namespace": "R11/rotate"
+      },
+      "payload": {
+        "a": 11,
+        "b": 21,
+        "dir": 0,
+        "id": 12,
+        "k": 11,
+        "lhs": 17,
+        "proof": "c105b7443a59b6f4f0c355310cd48880f17e8d1976f81d5454f23821ed8824e0",
+        "rhs": 19,
+        "root": 15,
+        "solver": "4.13.3.0",
+        "w": 32
+      },
+      "payload_sha256": "a967f5379c81abaa1963deb3764d83a8302fd854378b5546c4bb826062f0ac62",
+      "state": "legacy_native_format"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 22,
+      "key": "f55b6f61335e4a8332916f5c995abb4c075c25a19b4fb7528120eb6c8a8d7366",
+      "origin": {
+        "local_id": 13,
+        "namespace": "R11/rotate"
+      },
+      "payload": {
+        "a": 31,
+        "b": 33,
+        "dir": 0,
+        "id": 13,
+        "k": 31,
+        "lhs": 17,
+        "proof": "31f49ca7e2be1c841373ae4c56296ef03305b2c2c8253759535d7f3758bab5ee",
+        "rhs": 19,
+        "root": 15,
+        "solver": "4.13.3.0",
+        "w": 64
+      },
+      "payload_sha256": "506c841d53df96a82ca134d67901074a3dd4e16fa61dbb0f4f18eed809e182ad",
+      "state": "legacy_native_format"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 23,
+      "key": "c9dfd7d69ae883ef524c24a03aa0cb93754bc63c6a30f04f5fdbd60436b8d9e8",
+      "origin": {
+        "local_id": 14,
+        "namespace": "R11/rotate"
+      },
+      "payload": {
+        "a": 27,
+        "b": 37,
+        "dir": 0,
+        "id": 14,
+        "k": 27,
+        "lhs": 17,
+        "proof": "d20b6ef7d04162814fd5fa452a1823620dd63bb6ceb9cb1b6f462e025adb6fa1",
+        "rhs": 19,
+        "root": 15,
+        "solver": "4.13.3.0",
+        "w": 64
+      },
+      "payload_sha256": "22c360f55a412dd30adcc44f7006b3363b118b4e47fa18ee9a83860cc4b53a98",
+      "state": "legacy_native_format"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 24,
+      "key": "612fbb82d9f997c5a11ec71b8cef2afe9da65d21c56e841a293072673d475a17",
+      "origin": {
+        "local_id": 15,
+        "namespace": "R11/rotate"
+      },
+      "payload": {
+        "a": 23,
+        "b": 41,
+        "dir": 0,
+        "id": 15,
+        "k": 23,
+        "lhs": 17,
+        "proof": "0fec5d7a3294ef723846a5eeb5da5688ea597a77f2b0ad36097d20c1c78e10c0",
+        "rhs": 19,
+        "root": 15,
+        "solver": "4.13.3.0",
+        "w": 64
+      },
+      "payload_sha256": "428a23735349b87fb25efb194ad3037cdf494df003e38063c1c8c9412c15b2fe",
+      "state": "legacy_native_format"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 25,
+      "key": "d645d77c2180292b9bbda394f438b40c43c044d5c96bf7d5ad70772ab24bcf13",
+      "origin": {
+        "local_id": 16,
+        "namespace": "R11/rotate"
+      },
+      "payload": {
+        "a": 11,
+        "b": 53,
+        "dir": 0,
+        "id": 16,
+        "k": 11,
+        "lhs": 17,
+        "proof": "664dc5fa0f25cfb0979908da110c06863822f3e726b0ead28aae1eff29cb07fc",
+        "rhs": 19,
+        "root": 15,
+        "solver": "4.13.3.0",
+        "w": 64
+      },
+      "payload_sha256": "5d210c42bdc68a8a0f7dd5f02129f8081cb07f99b9862357de76e7d4d1b1220d",
+      "state": "legacy_native_format"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 26,
+      "key": "b402ad3854598909799e1e9f073d50726ed4c885b2369f1e1d431b70cdc2ed51",
+      "origin": {
+        "local_id": 0,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 0,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          3,
+          1,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "3dd3e716187a8aa925d50122725b7558613a71a70d927830e66fe1e45428bfaa",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 27,
+      "key": "ce7739fedb56b9d94d441e0ca525818947e4cf09158ffa1b3d3769bd4d459795",
+      "origin": {
+        "local_id": 3,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 1,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "03872a71bd31658e4d840fe5963c551b82a342c75a48ec002e6ad8eee962c6aa",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 28,
+      "key": "ed0a471db48effd4cae090ed549281db097dfb1ab3c4b6b51cb93f2a0066e086",
+      "origin": {
+        "local_id": 4,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 2,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "a32445e97b5f6cb9e019b9b87916d4447913acbe99c7b5eb814542e41dc66545",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 29,
+      "key": "dda2781c758a1e2cc08fdfb7f266435e3e2a3b9ad2e4672909c8009b569712f5",
+      "origin": {
+        "local_id": 7,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 3,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          0,
+          2,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "2045512986bb951621410093462b0a91cfa17b7a10f354f848d1b7096dbd7635",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 30,
+      "key": "bf8ae42d2dec6cfd176344d56d54b3d5e510086b34eb4a983777b7e5d71ffd78",
+      "origin": {
+        "local_id": 8,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 4,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "10c75d95ec08ce78f50fbbd6c7e30fe489ed9e650fae95087b147ce06fbff830",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 31,
+      "key": "15533ed419e411c35a479525642fdce0e8e6c980c2c1034ea4100741a5e5c6a2",
+      "origin": {
+        "local_id": 13,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 5,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          0,
+          4,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "5cf4a394d075a9b89f664a5cdf9df224bbe0780b9ee1b38792b6bc2e9367a798",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 32,
+      "key": "87dbede26e306db2212e7725c05842a5799c30ea2dac7ca19e2e022f14cc7e35",
+      "origin": {
+        "local_id": 14,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 6,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          0,
+          4,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "f4c27cee072d5fb10551ed53861a39e51ef6bf56c0f012a06bb7fed4afd01d42",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 33,
+      "key": "7b2f142db1d7d42a200119c795f3df4fb3c7dab661d3a0c03316699a1e1a6e99",
+      "origin": {
+        "local_id": 19,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 7,
+        "source_module": "native_e17bq",
+        "template": [
+          3,
+          0,
+          3,
+          1,
+          3,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "46bf9ced897feb9f8c1f5d76b48ab2a72724cee7104098e05f64dcfb22883b9b",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 34,
+      "key": "cf283afd9a8bf226558c33476c746849defbf49aa3dabbe63e6ad0044dc7babe",
+      "origin": {
+        "local_id": 27,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 8,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          0,
+          8,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "c2c505901c00ac98dba253db4a16fe831cfcf6f148560cf55aa2a9ac50f6d5a2",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 35,
+      "key": "ddd2f4b70e433c4f46f1ba5900aacd5ad7ecb92f46e3cb6b6843b9ccae1fcf23",
+      "origin": {
+        "local_id": 28,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 9,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          0,
+          8,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "217cb8c4a60b134112d6d6ef7581e1cd672d4ad4fe9c5202cb7d37e6bf32cb6c",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 36,
+      "key": "4055e9f71695bb2d0dafdbcb7f24c6b2b3bedb3dc6ced4ceb7ab313ccf1ae727",
+      "origin": {
+        "local_id": 50,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 10,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "13fd919beb1a7122a87eee11266c57a756f7db3e12a55256c12390414d32bc0c",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 37,
+      "key": "db1e4630e4ad0da03bdd6b113b15edcd878829ca7d7a437d15dd46f14c591025",
+      "origin": {
+        "local_id": 51,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 11,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "e1e0884f81b7fb22c335c7d9399c19296eb4fee3ddb6c903f90374834165582e",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 38,
+      "key": "034222bcd9cb60f9b6deceadad4a0c787373b709476b6e7273c7139c16af314b",
+      "origin": {
+        "local_id": 53,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 12,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          1,
+          2,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "1402f7e24c5e3c4fb7756c87dd51ace5233c7dc80ec53709bfeb7c0659937464",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 39,
+      "key": "77ea448d22e97ef82f24e6535c3c30a3ae93064ca603681cbde0ea0e93cc912a",
+      "origin": {
+        "local_id": 54,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 13,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "d50b72e8a667afb38b297ddf7887fe326ef8d75b221b8e68a7de5d650543ebaf",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 40,
+      "key": "dc65038b88e4812d8ebd9ea2ee0e3f249ec85a626875b002c53d2321dcd74c08",
+      "origin": {
+        "local_id": 56,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 14,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          1,
+          4,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "dea4b37c9a6c28e6c6772581bdbe93fb92c9442982cdc89d6507b2b3fa76522c",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 41,
+      "key": "b9908c64f480ae475a7f163fe5cf464b0906843be881624f8a4b21f38aa41bdf",
+      "origin": {
+        "local_id": 57,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 15,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          1,
+          4,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "9d8ad0c0301ddf9a46cc162d5dd2a7324ae62c95e18002aa0508dcea5f16277f",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 42,
+      "key": "c7c9a92f1f8d328d2853c0efc24e57b07bc49d9d117edfcd0ceceb8ab2c79ab6",
+      "origin": {
+        "local_id": 59,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 16,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          1,
+          8,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "43fa450b224af12720e37a5031001f8b16eccc8344759b37433f05a465e9b848",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 43,
+      "key": "3bb344d4a8aaefd516dea1500ef25d836987e15be3dbb4f35caf801d6f31f6e7",
+      "origin": {
+        "local_id": 60,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 17,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          0,
+          1,
+          8,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "7f939949e6de81767bb439c7c0500390ed07643c765e6aaf6b6818e4ca25ec18",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 44,
+      "key": "7f6dd945a1854468f4c1aa091129d698901edc77a62ab2e6e47934d4d35f71ba",
+      "origin": {
+        "local_id": 65,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 18,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "3dedd85121f71f47b4b136d06d0b5ff0ba54413db95e861db7ac06bef724d2ae",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 45,
+      "key": "0bbfd11c3c150cf0321859703b1e07248d83b05b5a3ec927fba8fdf6db5974e6",
+      "origin": {
+        "local_id": 66,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 19,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          1,
+          0,
+          2,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "2808b366ef0c5ce93cad746545f82571c3bc1e1be304aa1eb4c245f355723461",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 46,
+      "key": "483c3cfd1ff6f7866d82d050b45d468672cff85e387eeb0a01eb919a9b8568ce",
+      "origin": {
+        "local_id": 71,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 20,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          1,
+          0,
+          4,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "7814617e4c93a6a25728d859b72598f2c6c77ee7389945b7bc1e4dd18499eb66",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 47,
+      "key": "0211d3e2991a8e1ec679e53c065a747f8200e983f4bc04eb4e76b0e8459d8a3e",
+      "origin": {
+        "local_id": 72,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 21,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          1,
+          0,
+          4,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "39ea1c8491bd68ed9b74c1791c470f9a7a09c876388a7d4cb8565edda3c1e94a",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 48,
+      "key": "b4d1b1573c15bca3bf7ed3d7948e89af4de0eac0ad0f327f9c6f4bf32a4f8be8",
+      "origin": {
+        "local_id": 77,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 22,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          1,
+          0,
+          8,
+          1,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "8af4ee7a4ae1db43413d9d9d3ef58144f91a1bb93eaf22ee70dd0fa21304dcf7",
+      "state": "frozen_native_reference"
+    },
+    {
+      "canonical_native_selector": false,
+      "id": 49,
+      "key": "137738ac1e7de454163caa1224173a07793f10f38459f741f44272618ad406b7",
+      "origin": {
+        "local_id": 78,
+        "namespace": "frozen/G3C"
+      },
+      "payload": {
+        "slot": 23,
+        "source_module": "native_e17bq",
+        "template": [
+          1,
+          1,
+          0,
+          8,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "payload_sha256": "77c65427c61289551f5126ce649b9a76acd27f1e9a8620d5235236b3a0c353b2",
+      "state": "frozen_native_reference"
+    }
+  ],
+  "model_slots": {
+    "locator": "locator.pt",
+    "selector": "selector.pt"
+  },
+  "phase": "isel",
+  "production_ready": false,
+  "schema": "phase-bank-v1"
+}

@@ -1,0 +1,3 @@
+PASS archived source anchors, installed-R5 ledger, C17 launcher syntax and read-only preflight
+R5 source and modules restored; use a fresh build directory.
+PASS changed-baseline refusal and byte-exact rollback

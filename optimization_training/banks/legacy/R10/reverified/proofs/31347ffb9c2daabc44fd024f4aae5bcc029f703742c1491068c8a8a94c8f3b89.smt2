@@ -1,0 +1,6 @@
+(set-logic QF_AUFBV)
+(set-option :timeout 5000)
+(declare-fun memory0 () (Array (_ BitVec 64) (_ BitVec 8)))
+(declare-fun valid0 () (Array (_ BitVec 64) Bool))
+(assert true)
+(check-sat)

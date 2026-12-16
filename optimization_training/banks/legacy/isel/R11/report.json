@@ -1,0 +1,33 @@
+{
+  "proofs": 7,
+  "rows": 5127,
+  "positive": 25,
+  "training_native": {
+    "live": 1561,
+    "positive": 5,
+    "raw_locator_hits": 5,
+    "raw_locator_false": 0,
+    "joint_certified": 5,
+    "false_commits": 0
+  },
+  "withheld_native_function14": {
+    "live": 714,
+    "positive": 20,
+    "raw_locator_hits": 20,
+    "raw_locator_false": 0,
+    "joint_certified": 20,
+    "false_commits": 0
+  },
+  "all_native": {
+    "live": 2275,
+    "positive": 25,
+    "raw_locator_hits": 25,
+    "raw_locator_false": 0,
+    "joint_certified": 25,
+    "false_commits": 0
+  },
+  "cpu_torch_decision_parity": 5127,
+  "raw_selector_accuracy": 1.0,
+  "scope": "archived SSA; staged IDs, no live MIR commit or flags/ABI proof; teacher recipes mined from same library; not independent generalization",
+  "capture_sha256": "f36e1fd6a70d2e9195771facbcf2ff57f27117e41ec1dea5e9ddb8ab3ecc0ca8"
+}

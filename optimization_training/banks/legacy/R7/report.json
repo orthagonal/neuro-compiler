@@ -1,0 +1,219 @@
+{
+  "scope": "independent warm-start research banks; no production checkpoint modified; no GPU binding or binary benchmark; prior R6 shared model not used",
+  "banks": {
+    "ssa": {
+      "status": "warm_started_research_checkpoint",
+      "entries": 235,
+      "teacher_observations": 490,
+      "before": {
+        "teacher": {
+          "rows": 2780,
+          "positive": 1489,
+          "locator_tp": 1327,
+          "locator_fp": 71,
+          "selector_correct": 1485,
+          "joint_correct": 1323
+        },
+        "native_archived": {
+          "rows": 288,
+          "positive": 125,
+          "locator_tp": 98,
+          "locator_fp": 31,
+          "selector_correct": 103,
+          "joint_correct": 91
+        }
+      },
+      "after": {
+        "teacher": {
+          "rows": 2780,
+          "positive": 1489,
+          "locator_tp": 1344,
+          "locator_fp": 70,
+          "selector_correct": 1489,
+          "joint_correct": 1344
+        },
+        "native_archived": {
+          "rows": 288,
+          "positive": 125,
+          "locator_tp": 100,
+          "locator_fp": 31,
+          "selector_correct": 102,
+          "joint_correct": 90
+        }
+      },
+      "native_scope": "archived structural matches only"
+    },
+    "cfg": {
+      "status": "warm_started_R5_research_checkpoint",
+      "entries": 2,
+      "teacher_observations": 6,
+      "teacher_examples": 11,
+      "before": {
+        "rows": 11,
+        "positive": 6,
+        "locator_tp": 6,
+        "locator_fp": 0,
+        "selector_correct": 6,
+        "joint_correct": 6
+      },
+      "after": {
+        "rows": 11,
+        "positive": 6,
+        "locator_tp": 6,
+        "locator_fp": 0,
+        "selector_correct": 6,
+        "joint_correct": 6
+      },
+      "native_proposals": 34,
+      "native_wrong_proposals": 0
+    },
+    "regalloc_research": {
+      "status": "warm_started_split_R3_research_checkpoint",
+      "entries": 9,
+      "teacher_observations": 15,
+      "before": {
+        "rows": 31,
+        "positive": 15,
+        "locator_tp": 15,
+        "locator_fp": 0,
+        "selector_correct": 15,
+        "joint_correct": 15
+      },
+      "after": {
+        "rows": 31,
+        "positive": 15,
+        "locator_tp": 15,
+        "locator_fp": 0,
+        "selector_correct": 15,
+        "joint_correct": 15
+      },
+      "negative_parse_rejections": {},
+      "locator_negative_examples": 16
+    },
+    "isel_research": {
+      "status": "warm_started_split_R3_research_checkpoint",
+      "entries": 3,
+      "teacher_observations": 5,
+      "before": {
+        "rows": 5,
+        "positive": 5,
+        "locator_tp": 5,
+        "locator_fp": 0,
+        "selector_correct": 5,
+        "joint_correct": 5
+      },
+      "after": {
+        "rows": 5,
+        "positive": 5,
+        "locator_tp": 5,
+        "locator_fp": 0,
+        "selector_correct": 5,
+        "joint_correct": 5
+      },
+      "negative_parse_rejections": {},
+      "locator_negative_examples": 0
+    }
+  },
+  "routing": {
+    "unclassified": {
+      "records": 1808,
+      "proved": 55,
+      "paired": 746,
+      "conditional": 36,
+      "unknown": 1717,
+      "positive_training_records": 5,
+      "unpaired": 1062
+    },
+    "cfg": {
+      "records": 246,
+      "proved": 3,
+      "paired": 187,
+      "conditional": 40,
+      "positive_training_records": 8,
+      "unknown": 203,
+      "unpaired": 59
+    },
+    "inlining": {
+      "records": 364,
+      "unknown": 354,
+      "paired": 67,
+      "unpaired": 297,
+      "conditional": 10
+    },
+    "ssa": {
+      "records": 560,
+      "unknown": 523,
+      "paired": 389,
+      "proved": 26,
+      "positive_training_records": 69,
+      "conditional": 11,
+      "unpaired": 171
+    },
+    "memory_address": {
+      "records": 153,
+      "unknown": 128,
+      "paired": 105,
+      "conditional": 17,
+      "unpaired": 48,
+      "proved": 8,
+      "positive_training_records": 2
+    },
+    "loops": {
+      "records": 462,
+      "unknown": 462,
+      "paired": 197,
+      "unpaired": 265
+    },
+    "isel": {
+      "records": 171,
+      "unknown": 161,
+      "paired": 123,
+      "conditional": 4,
+      "proved": 6,
+      "positive_training_records": 6,
+      "unpaired": 48
+    },
+    "regalloc": {
+      "records": 246,
+      "unknown": 204,
+      "paired": 140,
+      "conditional": 9,
+      "positive_training_records": 14,
+      "proved": 33,
+      "unpaired": 106
+    },
+    "stack_frame": {
+      "records": 57,
+      "unknown": 52,
+      "paired": 31,
+      "conditional": 5,
+      "unpaired": 26
+    },
+    "scheduling": {
+      "records": 36,
+      "unknown": 31,
+      "paired": 30,
+      "conditional": 5,
+      "unpaired": 6
+    },
+    "interprocedural": {
+      "records": 217,
+      "unknown": 175,
+      "unpaired": 84,
+      "paired": 133,
+      "proved": 34,
+      "conditional": 8
+    }
+  },
+  "observations": 4320,
+  "paired": 2148,
+  "positive_training_observation_ids": 104,
+  "proof_checks": 473,
+  "blocked_original_native_banks": [
+    "R6 regalloc: 142-feature tied home/interval inputs not aligned to teacher MIR/RTL",
+    "R13 memory/CFG: typed witness features and exact bank IDs not aligned",
+    "R11 scheduling: native dependency/transaction features not aligned",
+    "G3C/joint ISEL: native recipe IDs and operands not aligned"
+  ],
+  "shared_R6_loaded": false
+}

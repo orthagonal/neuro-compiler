@@ -1,0 +1,250 @@
+{
+  "banks": {
+    "cfg": {
+      "appended": 0,
+      "base": 13,
+      "labels": 13,
+      "native_contract": "XR5 literal branch (2 IDs); other CFG contracts need native transaction support",
+      "native_ids_added": 0,
+      "observations": 13,
+      "total": 13
+    },
+    "inlining": {
+      "appended": 0,
+      "base": 10,
+      "labels": 10,
+      "native_contract": "No established dedicated native locator/selector bank",
+      "native_ids_added": 0,
+      "observations": 10,
+      "total": 10
+    },
+    "interprocedural": {
+      "appended": 0,
+      "base": 0,
+      "labels": 0,
+      "native_contract": "No established dedicated native bank",
+      "native_ids_added": 0,
+      "observations": 0,
+      "total": 0
+    },
+    "isel": {
+      "appended": 0,
+      "base": 17,
+      "labels": 78,
+      "native_contract": "G3C affine templates / cost model (24 original IDs); rotate and other machine forms need encoder and dedicated network binding",
+      "native_ids_added": 0,
+      "observations": 15,
+      "total": 17
+    },
+    "loops": {
+      "appended": 0,
+      "base": 0,
+      "labels": 0,
+      "native_contract": "No established general dedicated native locator/selector bank",
+      "native_ids_added": 0,
+      "observations": 0,
+      "total": 0
+    },
+    "memory_address": {
+      "appended": 0,
+      "base": 25,
+      "labels": 25,
+      "native_contract": "R13 original 750 IDs / four live witness forms; address model is separate",
+      "native_ids_added": 0,
+      "observations": 25,
+      "total": 25
+    },
+    "regalloc": {
+      "appended": 0,
+      "base": 27,
+      "labels": 27,
+      "native_contract": "R6 original tied-home coalescing (15 IDs); pre-R6 native home/interval alignment required",
+      "native_ids_added": 0,
+      "observations": 27,
+      "total": 27
+    },
+    "scheduling": {
+      "appended": 0,
+      "base": 5,
+      "labels": 5,
+      "native_contract": "R11 original 18 slots including reserved zero; runtime capacity and network dimensions fixed",
+      "native_ids_added": 0,
+      "observations": 5,
+      "total": 5
+    },
+    "ssa": {
+      "appended": 0,
+      "base": 30,
+      "labels": 30,
+      "native_contract": "XR4 R9 expansion is separate",
+      "native_ids_added": 0,
+      "observations": 30,
+      "total": 30
+    },
+    "stack_frame": {
+      "appended": 0,
+      "base": 5,
+      "labels": 5,
+      "native_contract": "No established dedicated general native bank",
+      "native_ids_added": 0,
+      "observations": 5,
+      "total": 5
+    },
+    "unclassified": {
+      "appended": 0,
+      "base": 45,
+      "labels": 45,
+      "native_contract": "Needs finer phase classification",
+      "native_ids_added": 0,
+      "observations": 45,
+      "total": 45
+    }
+  },
+  "by_phase": {
+    "cfg": {
+      "proof_covered_pending": 24,
+      "staged_or_bound": 19,
+      "unpaired": 59,
+      "verification_required": 144
+    },
+    "inlining": {
+      "staged_or_bound": 10,
+      "unpaired": 297,
+      "verification_required": 57
+    },
+    "interprocedural": {
+      "proof_covered_pending": 42,
+      "unpaired": 84,
+      "verification_required": 91
+    },
+    "isel": {
+      "staged_or_bound": 15,
+      "unpaired": 48,
+      "verification_required": 108
+    },
+    "loops": {
+      "unpaired": 265,
+      "verification_required": 197
+    },
+    "memory_address": {
+      "staged_or_bound": 25,
+      "unpaired": 48,
+      "verification_required": 80
+    },
+    "regalloc": {
+      "proof_covered_pending": 15,
+      "staged_or_bound": 27,
+      "unpaired": 106,
+      "verification_required": 98
+    },
+    "scheduling": {
+      "staged_or_bound": 5,
+      "unpaired": 6,
+      "verification_required": 25
+    },
+    "ssa": {
+      "proof_covered_pending": 7,
+      "staged_or_bound": 30,
+      "unpaired": 171,
+      "verification_required": 352
+    },
+    "stack_frame": {
+      "staged_or_bound": 5,
+      "unpaired": 26,
+      "verification_required": 26
+    },
+    "unclassified": {
+      "proof_covered_pending": 46,
+      "staged_or_bound": 45,
+      "unpaired": 1062,
+      "verification_required": 655
+    }
+  },
+  "dispositions": {
+    "proof_covered_pending": 134,
+    "staged_or_bound": 181,
+    "unpaired": 2172,
+    "verification_required": 1833
+  },
+  "existing_cfg": {
+    "cfg_xr5": {
+      "features": [
+        6,
+        3
+      ],
+      "ids": 2,
+      "rows": 6
+    }
+  },
+  "memory_r13": {
+    "appended": 0,
+    "base_slots": 750,
+    "native_training_rows": 0,
+    "positive_rows": 0,
+    "reasons": {
+      "R13 signature": 268,
+      "unsupported R13 instruction": 9
+    },
+    "slots": 750
+  },
+  "native_asset_sha256": {
+    "optimization_training/native_xxhash_r5/generated/cfg-bank.json": "f886287219c5d7bd7b96bc7825848e7896803c66f035e9a103dfd65015b4011d",
+    "selfhost/assets/manifests/native_e17ay/assets/manifest.json": "9e831c3619c0e27d49a4e99de76350caf15d0e5b33017e4f24633984d88a7bee",
+    "selfhost/assets/manifests/native_e17bt/assets/vocab.json": "a3b0aa858fbeb0216877c4b3dd3f66a3630d8d26480c2a9460d245ad601c74b9",
+    "selfhost/assets/transformation_banks/native_e17ay/assets/counts.i64": "9e35d58e96b96f9e9542dcf124ca7ca89a20149b6e0bef06a59a94c4766bfa72",
+    "selfhost/assets/transformation_banks/native_e17ay/assets/length.i64": "a9e7fe632de07e065c8ecc91e1d4f8e1daf50f5c9d299785b4609aa4f31bb859",
+    "selfhost/assets/transformation_banks/native_e17ay/assets/perm.i64": "c1922e1f8b2f01b9ad0048011e836111a94cc263ac2c383a6540dcf4763101fe",
+    "selfhost/assets/transformation_banks/native_e17ay/assets/shape.u8": "43249a7bdedb6188d70e234897323c5c9e6961ff4a0522d6a17a7ee1c8b38009",
+    "selfhost/assets/transformation_banks/native_e17bt/assets/first.i64": "0c475df7326dbf788e17c21bdf7c6a54237adb60115e949cd2bef23843d67ca8",
+    "selfhost/assets/transformation_banks/native_e17bt/assets/kinds.i64": "b459f496690c94f8775c04cc6df16bb77556ca3fb527882e04d2b77a8e7951d9",
+    "selfhost/assets/transformation_banks/native_e17bt/assets/length.i64": "7c3d8b7cfb89bdc38505badb38e2e9329107545bcbfee46aacd4b43aff8b1d2d",
+    "selfhost/assets/transformation_banks/native_e17bt/assets/outlen.i64": "9758445f4ffe7c11e821cccffd9c73e7e439152b79409aad39db332000a1e681",
+    "selfhost/assets/transformation_banks/native_e17bt/assets/pattern.i64": "21734a9d3fe29c0c51cfb40e13a6976759e2250b1fd1ddb750f48a8b84e3f004",
+    "selfhost/assets/transformation_banks/native_e17bt/assets/roles.i64": "72514466edef55041f7fc8d1d3ba2b200e324ea1d67063a49c382b36cf33e431",
+    "selfhost/assets/transformation_banks/native_e17bt/assets/target.i64": "e2316d02eb1bdb5389301eec20da9c34832b06eb286d5bc60e474fc6deb4b000",
+    "selfhost/assets/transformation_banks/native_e17bt/assets/target_roles.i64": "0a153e53e728448e1737b895292dc75a2e0b25e191699b309cb7648383de2b49",
+    "selfhost/assets/transformation_banks/native_e17bw/assets/alternative.i8": "8936aeda1c5d407e37fc232e61fd99eedb310112b6ec38634bb7430a01a59620",
+    "selfhost/assets/transformation_banks/native_e17bw/assets/alternative_len.i8": "7e338fa4edb8c1c83576ab91973af52342db134d6bb891f2d316c91a7b08ec35",
+    "selfhost/assets/transformation_banks/native_e17bw/assets/expected.i8": "6ad7b204095bf1fc27258c564189d75911947300bd5c5a1819ecec3c2f928336",
+    "selfhost/assets/transformation_banks/native_e17bw/assets/expected_len.i8": "c8d98a32fd42ff5e00f056749288213fe86c377320461bcc1dad24af0ca11308",
+    "selfhost/assets/transformation_banks/native_e17bw/assets/kind.i8": "7d87ffa22ad5cf43c92c4241252cbaa73a67c2937b25084d5864b482b5b1f243",
+    "selfhost/assets/transformation_banks/native_e17bw/assets/length.i8": "da3ca23aabdbf2b5ef4920ff5f551477fd67c1740da559c604c12572b12921da",
+    "selfhost/assets/transformation_banks/native_e17bw/assets/query.i8": "0844274d382d672e65fb136331836e765ae80e4e9ce457a79a765e043fdffb4d",
+    "selfhost/assets/weights/native_e17bw/assets/features.f4": "6e9dabd7abb3d0696d1035bbaa1a68e210e9da2f313494c8240a6bf491b9b554"
+  },
+  "native_isel": {
+    "all_smt_queries": 94,
+    "native_capture_sha256": "f36e1fd6a70d2e9195771facbcf2ff57f27117e41ec1dea5e9ddb8ab3ecc0ca8",
+    "native_matches": 25,
+    "native_roots": 25,
+    "proved_recipes": 7,
+    "teacher_instruction_observations": 80,
+    "teacher_target_forms": 15,
+    "unique_recipe_ids": 7,
+    "unique_screened": 335
+  },
+  "production_native_ids_added": 0,
+  "production_weights_changed": false,
+  "proof_rechecks": 252,
+  "records": 4320,
+  "rotate": {
+    "by_teacher": {},
+    "local_recipe_ids": 0,
+    "observation_records": 0,
+    "positive_labels": 0,
+    "proof_queries": 0,
+    "proposals": 60,
+    "rejected": {
+      "concrete_counterexample": 60
+    }
+  },
+  "schedule_r11": {
+    "appended": 0,
+    "base_slots": 18,
+    "new_records": 0,
+    "positive_rows": 0,
+    "records": 0,
+    "slots": 18
+  },
+  "scope": "offline phase-specific expansion; exact-context staging candidates are not executable native transforms; no checkpoint or compiler changed"
+}

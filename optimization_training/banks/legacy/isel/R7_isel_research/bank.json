@@ -1,0 +1,328 @@
+[
+  {
+    "id": "backend-2d6d6162c7cdbcdf5ace7988",
+    "kind": "isel",
+    "variants": [
+      {
+        "symbol": "XXH32_hashFromCanonical",
+        "target": "x86_64-unknown-linux-gnu",
+        "signature": [
+          "define dso_local noundef i32 @XXH32_hashFromCanonical(ptr nocapture noundef readonly %0) local_unnamed_addr #10 !dbg !296 {",
+          "  %2 = load i32, ptr %0, align 1, !dbg !297, !tbaa !34",
+          "  %3 = tail call noundef i32 @llvm.bswap.i32(i32 %2), !dbg !302",
+          "  ret i32 %3, !dbg !304",
+          "}"
+        ],
+        "signature_key": [
+          "i32",
+          [
+            "ptr"
+          ],
+          "ccc",
+          false
+        ],
+        "before": [
+          "define dso_local noundef i32 @XXH32_hashFromCanonical(ptr nocapture noundef readonly %0) local_unnamed_addr #10 !dbg !296 {",
+          "  %2 = load i32, ptr %0, align 1, !dbg !297, !tbaa !34",
+          "  %3 = tail call noundef i32 @llvm.bswap.i32(i32 %2), !dbg !302",
+          "  ret i32 %3, !dbg !304",
+          "}"
+        ],
+        "after": [
+          "# Machine code for function XXH32_hashFromCanonical: IsSSA, TracksLiveness",
+          "Function Live Ins: $rdi in %0",
+          "",
+          "bb.0 (%ir-block.1):",
+          "  liveins: $rdi",
+          "  %0:gr64 = COPY $rdi",
+          "  %1:gr32 = MOV32rm %0:gr64, 1, $noreg, 0, $noreg, debug-location !297 :: (load (s32) from %ir.0, align 1, !tbaa !34); v2input/xxhash.h:2643:12 @[ v2input/xxhash.h:2869:47 @[ v2input/xxhash.h:3306:12 ] ]",
+          "  %2:gr32 = BSWAP32r %1:gr32(tied-def 0), debug-location !302; v2input/xxhash.h:2817:39 @[ v2input/xxhash.h:2869:36 @[ v2input/xxhash.h:3306:12 ] ]",
+          "  $eax = COPY %2:gr32, debug-location !304; v2input/xxhash.h:3306:5",
+          "  RET 0, $eax, debug-location !304; v2input/xxhash.h:3306:5",
+          "",
+          "# End machine code for function XXH32_hashFromCanonical."
+        ],
+        "normalized_before": [
+          "block",
+          "%v1 = load i32, ptr %v0, align 1",
+          "%v2 = tail call noundef i32 @llvm.bswap.i32(i32 %v1)",
+          "ret i32 %v2"
+        ],
+        "normalized_after": [
+          "bb.0:",
+          "%v0:gr64 = COPY $rdi",
+          "%v1:gr32 = MOV32rm %v0:gr64, 1, $noreg, 0, $noreg",
+          "%v2:gr32 = BSWAP32r %v1:gr32(tied-def 0)",
+          "$eax = COPY %v2:gr32",
+          "RET 0, $eax"
+        ],
+        "proof_sha256": "173375b7f8a1bb0c13409431dd16dab780e72513e986b0911e9d25db243dc9c4",
+        "domain_sha256": "34a16686cbd295047c5d653870b3eb5376f718dc003d9da6bf3c32c0c9a005d5",
+        "scope": "proved",
+        "candidate_id": "fdb89d9e9e581b01e70b807124095a353eabe8676560913c96dbe8b9a2e92c67",
+        "record_id": "ac9328a1721b8f4c1735c9b1e2011c5d1f9825360b329c4b9ca679c0d205b98a",
+        "cost": {
+          "after_mir_instructions": 4,
+          "before_mir_instructions": null
+        },
+        "context": []
+      },
+      {
+        "symbol": "XXH64_hashFromCanonical",
+        "target": "x86_64-unknown-linux-gnu",
+        "signature": [
+          "define dso_local noundef i64 @XXH64_hashFromCanonical(ptr nocapture noundef readonly %0) local_unnamed_addr #10 !dbg !754 {",
+          "  %2 = load i64, ptr %0, align 1, !dbg !755, !tbaa !327",
+          "  %3 = tail call noundef i64 @llvm.bswap.i64(i64 %2), !dbg !760",
+          "  ret i64 %3, !dbg !762",
+          "}"
+        ],
+        "signature_key": [
+          "i64",
+          [
+            "ptr"
+          ],
+          "ccc",
+          false
+        ],
+        "before": [
+          "define dso_local noundef i64 @XXH64_hashFromCanonical(ptr nocapture noundef readonly %0) local_unnamed_addr #10 !dbg !754 {",
+          "  %2 = load i64, ptr %0, align 1, !dbg !755, !tbaa !327",
+          "  %3 = tail call noundef i64 @llvm.bswap.i64(i64 %2), !dbg !760",
+          "  ret i64 %3, !dbg !762",
+          "}"
+        ],
+        "after": [
+          "# Machine code for function XXH64_hashFromCanonical: IsSSA, TracksLiveness",
+          "Function Live Ins: $rdi in %0",
+          "",
+          "bb.0 (%ir-block.1):",
+          "  liveins: $rdi",
+          "  %0:gr64 = COPY $rdi",
+          "  %1:gr64 = MOV64rm %0:gr64, 1, $noreg, 0, $noreg, debug-location !755 :: (load (s64) from %ir.0, align 1, !tbaa !327); v2input/xxhash.h:3356:12 @[ v2input/xxhash.h:3430:47 @[ v2input/xxhash.h:3802:12 ] ]",
+          "  %2:gr64 = BSWAP64r %1:gr64(tied-def 0), debug-location !760; v2input/xxhash.h:3387:49 @[ v2input/xxhash.h:3430:36 @[ v2input/xxhash.h:3802:12 ] ]",
+          "  $rax = COPY %2:gr64, debug-location !762; v2input/xxhash.h:3802:5",
+          "  RET 0, $rax, debug-location !762; v2input/xxhash.h:3802:5",
+          "",
+          "# End machine code for function XXH64_hashFromCanonical."
+        ],
+        "normalized_before": [
+          "block",
+          "%v1 = load i64, ptr %v0, align 1",
+          "%v2 = tail call noundef i64 @llvm.bswap.i64(i64 %v1)",
+          "ret i64 %v2"
+        ],
+        "normalized_after": [
+          "bb.0:",
+          "%v0:gr64 = COPY $rdi",
+          "%v1:gr64 = MOV64rm %v0:gr64, 1, $noreg, 0, $noreg",
+          "%v2:gr64 = BSWAP64r %v1:gr64(tied-def 0)",
+          "$rax = COPY %v2:gr64",
+          "RET 0, $rax"
+        ],
+        "proof_sha256": "c89a427823343d96af59615caa3780da4303d861f0f35b870ce3dc0975c63760",
+        "domain_sha256": "0dcfdcdb3361d1a565ee69d014532dc2f95313b5c9557002cf531505954d118a",
+        "scope": "proved",
+        "candidate_id": "457301d02fa54dcb20290ec94ef71b7779cc82a0576188623e2db688d272b58d",
+        "record_id": "38e5ca0002a7873bac8af4c52136cf2a44691a38da41d5ce51d4f86135f7bd97",
+        "cost": {
+          "after_mir_instructions": 4,
+          "before_mir_instructions": null
+        },
+        "context": []
+      }
+    ]
+  },
+  {
+    "id": "backend-485ce0c06a4e657d417a0e89",
+    "kind": "isel",
+    "variants": [
+      {
+        "symbol": "XXH_versionNumber",
+        "target": "x86_64-unknown-linux-gnu",
+        "signature": [
+          "define dso_local noundef i32 @XXH_versionNumber() local_unnamed_addr #0 !dbg !8 {",
+          "  ret i32 803, !dbg !12",
+          "}"
+        ],
+        "signature_key": [
+          "i32",
+          [],
+          "ccc",
+          false
+        ],
+        "before": [
+          "define dso_local noundef i32 @XXH_versionNumber() local_unnamed_addr #0 !dbg !8 {",
+          "  ret i32 803, !dbg !12",
+          "}"
+        ],
+        "after": [
+          "# Machine code for function XXH_versionNumber: IsSSA, TracksLiveness",
+          "",
+          "bb.0 (%ir-block.0):",
+          "  %0:gr32 = MOV32ri 803",
+          "  $eax = COPY %0:gr32, debug-location !12; v2input/xxhash.h:2888:52",
+          "  RET 0, $eax, debug-location !12; v2input/xxhash.h:2888:52",
+          "",
+          "# End machine code for function XXH_versionNumber."
+        ],
+        "normalized_before": [
+          "block",
+          "ret i32 803"
+        ],
+        "normalized_after": [
+          "bb.0:",
+          "%v0:gr32 = MOV32ri 803",
+          "$eax = COPY %v0:gr32",
+          "RET 0, $eax"
+        ],
+        "proof_sha256": "fbaaaff66a006d88f28517cbef9ebbcbe94a4dcc0bdfb4b6ad0bfb5aed1b25a2",
+        "domain_sha256": "9252bda753e4ce2f86b4589b048806cf63176dd4c02b694658f8c10b1a53005a",
+        "scope": "proved",
+        "candidate_id": "95aea8547798fb3016fb5d76232d69e2ca43b81a948d0487e60cdb40d4c261da",
+        "record_id": "9950bd710bfa008664736fb1c17b5cc6df1d2e2d459d45f711e5e888b1597f1c",
+        "cost": {
+          "after_mir_instructions": 2,
+          "before_mir_instructions": null
+        },
+        "context": []
+      }
+    ]
+  },
+  {
+    "id": "backend-99e110f97276ffd27b60ec9f",
+    "kind": "isel",
+    "variants": [
+      {
+        "symbol": "XXH32_canonicalFromHash",
+        "target": "x86_64-unknown-linux-gnu",
+        "signature": [
+          "define dso_local void @XXH32_canonicalFromHash(ptr nocapture noundef writeonly %0, i32 noundef %1) local_unnamed_addr #9 !dbg !289 {",
+          "  %3 = tail call noundef i32 @llvm.bswap.i32(i32 %1), !dbg !290",
+          "  store i32 %3, ptr %0, align 1, !dbg !293",
+          "  ret void, !dbg !295",
+          "}"
+        ],
+        "signature_key": [
+          "void",
+          [
+            "ptr",
+            "i32"
+          ],
+          "ccc",
+          false
+        ],
+        "before": [
+          "define dso_local void @XXH32_canonicalFromHash(ptr nocapture noundef writeonly %0, i32 noundef %1) local_unnamed_addr #9 !dbg !289 {",
+          "  %3 = tail call noundef i32 @llvm.bswap.i32(i32 %1), !dbg !290",
+          "  store i32 %3, ptr %0, align 1, !dbg !293",
+          "  ret void, !dbg !295",
+          "}"
+        ],
+        "after": [
+          "# Machine code for function XXH32_canonicalFromHash: IsSSA, TracksLiveness",
+          "Function Live Ins: $rdi in %0, $esi in %1",
+          "",
+          "bb.0 (%ir-block.2):",
+          "  liveins: $rdi, $esi",
+          "  %1:gr32 = COPY $esi",
+          "  %0:gr64 = COPY $rdi",
+          "  %2:gr32 = BSWAP32r %1:gr32(tied-def 0), debug-location !290; v2input/xxhash.h:2817:39 @[ v2input/xxhash.h:3300:39 ]",
+          "  MOV32mr %0:gr64, 1, $noreg, 0, $noreg, killed %2:gr32, debug-location !293 :: (store (s32) into %ir.0, align 1); v2input/xxhash.h:2402:12 @[ v2input/xxhash.h:3301:5 ]",
+          "  RET 0, debug-location !295; v2input/xxhash.h:3302:1",
+          "",
+          "# End machine code for function XXH32_canonicalFromHash."
+        ],
+        "normalized_before": [
+          "block",
+          "%v2 = tail call noundef i32 @llvm.bswap.i32(i32 %v1)",
+          "store i32 %v2, ptr %v0, align 1",
+          "ret void"
+        ],
+        "normalized_after": [
+          "bb.0:",
+          "%v0:gr32 = COPY $esi",
+          "%v1:gr64 = COPY $rdi",
+          "%v2:gr32 = BSWAP32r %v0:gr32(tied-def 0)",
+          "MOV32mr %v1:gr64, 1, $noreg, 0, $noreg, %v2:gr32",
+          "RET 0"
+        ],
+        "proof_sha256": "7d3209d083d512eef1afaaa7905dddda8c5703c4a7020d2bbadb5d858cee4177",
+        "domain_sha256": "f816941cc8f755e0c1635fb347cc0da4d1edaf533f10dfedb6c7dc14ccd635ff",
+        "scope": "proved",
+        "candidate_id": "5f66dfcd59d427fd34f5a5cb37202347881f9d83b988f7eb50a3f5c30a562d1b",
+        "record_id": "a884ca714745d1c68229b56da2149d21a4afd55eef27ae985a0f279294954014",
+        "cost": {
+          "after_mir_instructions": 4,
+          "before_mir_instructions": null
+        },
+        "context": []
+      },
+      {
+        "symbol": "XXH64_canonicalFromHash",
+        "target": "x86_64-unknown-linux-gnu",
+        "signature": [
+          "define dso_local void @XXH64_canonicalFromHash(ptr nocapture noundef writeonly %0, i64 noundef %1) local_unnamed_addr #9 !dbg !747 {",
+          "  %3 = tail call noundef i64 @llvm.bswap.i64(i64 %1), !dbg !748",
+          "  store i64 %3, ptr %0, align 1, !dbg !751",
+          "  ret void, !dbg !753",
+          "}"
+        ],
+        "signature_key": [
+          "void",
+          [
+            "ptr",
+            "i64"
+          ],
+          "ccc",
+          false
+        ],
+        "before": [
+          "define dso_local void @XXH64_canonicalFromHash(ptr nocapture noundef writeonly %0, i64 noundef %1) local_unnamed_addr #9 !dbg !747 {",
+          "  %3 = tail call noundef i64 @llvm.bswap.i64(i64 %1), !dbg !748",
+          "  store i64 %3, ptr %0, align 1, !dbg !751",
+          "  ret void, !dbg !753",
+          "}"
+        ],
+        "after": [
+          "# Machine code for function XXH64_canonicalFromHash: IsSSA, TracksLiveness",
+          "Function Live Ins: $rdi in %0, $rsi in %1",
+          "",
+          "bb.0 (%ir-block.2):",
+          "  liveins: $rdi, $rsi",
+          "  %1:gr64 = COPY $rsi",
+          "  %0:gr64 = COPY $rdi",
+          "  %2:gr64 = BSWAP64r %1:gr64(tied-def 0), debug-location !748; v2input/xxhash.h:3387:49 @[ v2input/xxhash.h:3795:39 ]",
+          "  MOV64mr %0:gr64, 1, $noreg, 0, $noreg, killed %2:gr64, debug-location !751 :: (store (s64) into %ir.0, align 1); v2input/xxhash.h:2402:12 @[ v2input/xxhash.h:3796:5 ]",
+          "  RET 0, debug-location !753; v2input/xxhash.h:3797:1",
+          "",
+          "# End machine code for function XXH64_canonicalFromHash."
+        ],
+        "normalized_before": [
+          "block",
+          "%v2 = tail call noundef i64 @llvm.bswap.i64(i64 %v1)",
+          "store i64 %v2, ptr %v0, align 1",
+          "ret void"
+        ],
+        "normalized_after": [
+          "bb.0:",
+          "%v0:gr64 = COPY $rsi",
+          "%v1:gr64 = COPY $rdi",
+          "%v2:gr64 = BSWAP64r %v0:gr64(tied-def 0)",
+          "MOV64mr %v1:gr64, 1, $noreg, 0, $noreg, %v2:gr64",
+          "RET 0"
+        ],
+        "proof_sha256": "e936d5517c1dfb22cf4933578166b1024c55e92add4386b1d71fb0e8d31b36d8",
+        "domain_sha256": "fee6b00e227bc14bf06308f796147201867bc1d791ed8989870d32b84a00f928",
+        "scope": "proved",
+        "candidate_id": "a6398480c22f4aa9aa6ae83c13e2f335192c9388c21961c9b4a22c6397bd5a98",
+        "record_id": "5b8876840a3872fd1ace8d44cff0d4ef348ffa63d84ff196967f9ff5ce8efad2",
+        "cost": {
+          "after_mir_instructions": 4,
+          "before_mir_instructions": null
+        },
+        "context": []
+      }
+    ]
+  }
+]

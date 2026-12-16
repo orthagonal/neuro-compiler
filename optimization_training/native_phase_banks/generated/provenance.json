@@ -1,0 +1,8 @@
+{
+  "ssa/bank.json": "42e6393e4d52d9c2af41afd422f034cd75a4f314117b4b8ad2a704930f243264",
+  "ssa/locator.pt": "20dd8ccacb3d8bebd0d3044ca605a336b9d05545e8ab0b48ed542ed203bad5d8",
+  "ssa/selector.pt": "4a72f255c3505422a6c770a7a3d4e6b8b0016848e87591d665e1df41002298b6",
+  "isel/bank.json": "0e4ce56166852be45a3cd32950c1437463d30c7ba0cf7debede1f43841bddfd8",
+  "isel/locator.pt": "7319eab453aa53223906629b5e19eaf1712d9dd6b39f92d6eec1caf920fcd127",
+  "isel/selector.pt": "b38cbf93b12cf65f69f2aa18610cb2818bf02de8de7d0ca0e679856544766003"
+}
