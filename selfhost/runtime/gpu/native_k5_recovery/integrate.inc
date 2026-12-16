@@ -1,5 +1,5 @@
 #include "compiler/middleend/native_e16/runtime.h"
-/* Included by compiler/middleend/native_e17bp/runtime.c. CUDA launch scheduling only. */
+/* Included by compiler/middleend/graph_bdd/runtime.c. CUDA launch scheduling only. */
 static int k5_choose_multi(const E2Runtime*rt,I B,I C,const I*source,I*g,const I*valid,const E9Graphs*h){E2Result tmp={0};I*proved=take(rt,&tmp,B*C,8);int*scratch=take(rt,&tmp,B*C*(3*4096+8192+4*8192+5*256+2*32*64+3*64),4);int rc=tmp.error;E9Choice choice={0};if(!rc){void*a[]={&B,&C,(void*)&source,(void*)&valid,(void*)&h->graph,(void*)&h->valid,&proved,&scratch};rc=rt->launch(rt->user,"ncc_k5_pair_proof",(unsigned)C,(unsigned)B,a);}if(!rc)rc=e9_choose(rt,B,C,g,valid,h->graph,h->valid,proved,&choice);if(!rc)rc=rt->copy(rt->user,g,choice.graph,(size_t)B*197*8);rc=done(rt,&choice.storage,rc);return done(rt,&tmp,rc);}
 /* Full and cropped bank candidates, every original top-8 rank. Reuse the
  * exact E8 tensor models and E9 materializer. Root search uses both original commutative views and every top-8 rank. */

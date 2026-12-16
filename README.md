@@ -14,12 +14,13 @@ Exported from the local source tree, not reconstructed from old overlays.
 - `selfhost/runtime`: host/GPU runtime support.
 - `selfhost/assets`: PTX/cubins, frozen weights, learned transformation banks and manifests.
 - `selfhost/legacy/e17_history`: historical modules retained during migration.
-- `selfhost/path-mapping.json`: machine-readable old-to-new path mapping with sizes and SHA-256 values.
+- `selfhost/registry/module-map.json`: semantic module and asset migration registry, including legacy IDs and SHA-256 values.
+- `selfhost/path-mapping.json`: machine-readable source-export-to-workspace path mapping with sizes and SHA-256 values.
 - `selfhost/`: shared compiler schemas and IDs.
 - `build.ps1`: Windows x64 Developer PowerShell build and integrity / GPU queue checks.
 - `EXPORT_MANIFEST.json`: SHA-256 and sizes of copied files; records any export-only manifest cleanup.
 
-No Python/PyTorch runtime, training code, training corpus, experiments, overlay installers, backup directories, old build outputs or qualification logs are required. A small native queue check and integrity verifier are kept because the existing build includes them. Original directory names are retained deliberately to preserve relative asset paths. The two old serialized PyTorch checkpoints (if present solely as extension provenance) are omitted; runtime tensors and bank bytes are retained. Manifest-bound JSON metadata is retained. The export does not change the original directory.
+No Python/PyTorch runtime, training code, training corpus, experiments, overlay installers, backup directories, old build outputs or qualification logs are required. A small native queue check and integrity verifier are kept because the existing build includes them. Compiler sources and E17 assets are organized by semantic component; the registry retains their original opaque IDs for provenance and compatibility auditing. The two old serialized PyTorch checkpoints (if present solely as extension provenance) are omitted; runtime tensors and bank bytes are retained. Manifest-bound JSON metadata is retained. The export does not change the original directory.
 
 ## Build
 

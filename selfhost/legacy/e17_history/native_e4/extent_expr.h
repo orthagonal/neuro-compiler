@@ -1,6 +1,6 @@
 #ifndef NCC_EXTENT_EXPR_H
 #define NCC_EXTENT_EXPR_H
-#include "compiler/middleend/native_e17z/integer_fold.h"
+#include "compiler/middleend/constants_integer_fold/integer_fold.h"
 /* Infix integer constant expression; the S15 typed_constant operations
  * are shared with the AST wave. Precedence is the C17 operator order.
  * Each declarator is independent, with bounded lane-private scratch. */

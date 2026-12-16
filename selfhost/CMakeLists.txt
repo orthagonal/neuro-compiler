@@ -15,18 +15,18 @@ include_directories("${ROOT}" "${ROOT}/legacy/e17_history")
 set(RUNTIME_SOURCES
   "${ROOT}/compiler/middleend/native_e6/runtime.c"
   "${ROOT}/compiler/optimizer/native_e7/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17bn/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17bp/runtime.c"
-  "${ROOT}/compiler/optimizer/native_e17bq/runtime.c"
-  "${ROOT}/compiler/optimizer/native_e17br/runtime.c"
-  "${ROOT}/compiler/optimizer/native_e17bs/runtime.c"
-  "${ROOT}/compiler/optimizer/native_e17bt/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17bw/runtime.c"
-  "${ROOT}/compiler/optimizer/native_e17bu/runtime.c"
-  "${ROOT}/compiler/optimizer/native_e17bu/fuse_runtime.c"
-  "${ROOT}/compiler/optimizer/native_e17bv/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17bo/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17bo/global_runtime.c"
+  "${ROOT}/compiler/middleend/core_4/runtime.c"
+  "${ROOT}/compiler/middleend/graph_bdd/runtime.c"
+  "${ROOT}/compiler/optimizer/isel_ids_templates/runtime.c"
+  "${ROOT}/compiler/optimizer/address_weights/runtime.c"
+  "${ROOT}/compiler/optimizer/fold_caller_frames/runtime.c"
+  "${ROOT}/compiler/optimizer/bank_first_kinds/runtime.c"
+  "${ROOT}/compiler/middleend/memory_cfg_placement_alternative/runtime.c"
+  "${ROOT}/compiler/optimizer/loop_fixed_fuse_runtime/runtime.c"
+  "${ROOT}/compiler/optimizer/loop_fixed_fuse_runtime/fuse_runtime.c"
+  "${ROOT}/compiler/optimizer/regions_layout_dispatch/runtime.c"
+  "${ROOT}/compiler/middleend/copies_global_phi/runtime.c"
+  "${ROOT}/compiler/middleend/copies_global_phi/global_runtime.c"
   "${ROOT}/compiler/optimizer/native_e8/runtime.c"
   "${ROOT}/compiler/optimizer/native_e9/runtime.c"
   "${ROOT}/compiler/middleend/native_e10/schedule.c"
@@ -42,67 +42,67 @@ set(RUNTIME_SOURCES
   "${ROOT}/compiler/middleend/native_e15/pipeline_e15.c"
   "${ROOT}/compiler/middleend/native_e16/runtime.c"
   "${ROOT}/compiler/middleend/native_e16/integrated.c"
-  "${ROOT}/compiler/middleend/native_e17/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17b/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17c/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17d/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17d/source.c"
-  "${ROOT}/compiler/middleend/native_e17d/source_e15.c"
-  "${ROOT}/compiler/middleend/native_e17e/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17r/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17t/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17v/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17v/source.c"
-  "${ROOT}/compiler/middleend/native_e17w/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17x/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17y/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17z/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17aa/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17ab/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17ac/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17ad/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17ad/source.c"
-  "${ROOT}/compiler/middleend/native_e17ai/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17aj/source_e15.c"
-  "${ROOT}/compiler/middleend/native_e17ap/arena.c"
-  "${ROOT}/compiler/middleend/native_e17aq/packet.c"
-  "${ROOT}/compiler/middleend/native_e17ar/adapters.c"
-  "${ROOT}/compiler/middleend/native_e17ar/prepare.c"
-  "${ROOT}/compiler/middleend/native_e17as/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17au/resident.c"
-  "${ROOT}/compiler/middleend/native_e17au/source.c"
-  "${ROOT}/compiler/middleend/native_e17av/batch.c"
-  "${ROOT}/compiler/cli/native_e17aw/backend.c"
-  "${ROOT}/compiler/backend/x86_64/native_e17ax/runtime.c"
-  "${ROOT}/compiler/backend/x86_64/native_e17ax/abi_runtime.c"
-  "${ROOT}/compiler/middleend/native_e17ay/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17bb/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17bc/runtime.c"
-  "${ROOT}/compiler/middleend/native_e17bd/runtime.c"
-  "${ROOT}/compiler/backend/coff_pe/native_e17bg/runtime.c"
-  "${ROOT}/compiler/backend/coff_pe/native_e17bh/runtime.c"
-  "${ROOT}/compiler/backend/coff_pe/native_e17bi/runtime.c"
-  "${ROOT}/compiler/backend/coff_pe/native_e17bk/runtime.c"
-  "${ROOT}/compiler/backend/coff_pe/native_e17bk/pe_runtime.c"
+  "${ROOT}/compiler/middleend/core/runtime.c"
+  "${ROOT}/compiler/middleend/layout_signatures/runtime.c"
+  "${ROOT}/compiler/middleend/expressions_plan_emit_plan_masks/runtime.c"
+  "${ROOT}/compiler/middleend/blocks_emit_masks/runtime.c"
+  "${ROOT}/compiler/middleend/blocks_emit_masks/source.c"
+  "${ROOT}/compiler/middleend/blocks_emit_masks/source_e15.c"
+  "${ROOT}/compiler/middleend/members_plan_emit_plan_masks/runtime.c"
+  "${ROOT}/compiler/middleend/static_2/runtime.c"
+  "${ROOT}/compiler/middleend/array/runtime.c"
+  "${ROOT}/compiler/middleend/initializer_masks_combined/runtime.c"
+  "${ROOT}/compiler/middleend/initializer_masks_combined/source.c"
+  "${ROOT}/compiler/middleend/designator_fp/runtime.c"
+  "${ROOT}/compiler/middleend/decimal_power_table/runtime.c"
+  "${ROOT}/compiler/middleend/strings/runtime.c"
+  "${ROOT}/compiler/middleend/constants_integer_fold/runtime.c"
+  "${ROOT}/compiler/middleend/readonly_switches_control/runtime.c"
+  "${ROOT}/compiler/middleend/seed_size_step/runtime.c"
+  "${ROOT}/compiler/middleend/control/runtime.c"
+  "${ROOT}/compiler/middleend/masks_prepare_plan/runtime.c"
+  "${ROOT}/compiler/middleend/masks_prepare_plan/source.c"
+  "${ROOT}/compiler/middleend/static/runtime.c"
+  "${ROOT}/compiler/middleend/source_e15/source_e15.c"
+  "${ROOT}/compiler/middleend/arena/arena.c"
+  "${ROOT}/compiler/middleend/status_packet/packet.c"
+  "${ROOT}/compiler/middleend/adapters_prepare/adapters.c"
+  "${ROOT}/compiler/middleend/adapters_prepare/prepare.c"
+  "${ROOT}/compiler/middleend/dependencies_ssa_packed_packed_bits/runtime.c"
+  "${ROOT}/compiler/middleend/metadata_status_resident/resident.c"
+  "${ROOT}/compiler/middleend/metadata_status_resident/source.c"
+  "${ROOT}/compiler/middleend/batch/batch.c"
+  "${ROOT}/compiler/cli/gate_backend_plan_trace/backend.c"
+  "${ROOT}/compiler/backend/x86_64/abi_coff_unwind/runtime.c"
+  "${ROOT}/compiler/backend/x86_64/abi_coff_unwind/abi_runtime.c"
+  "${ROOT}/compiler/middleend/features_counts_length/runtime.c"
+  "${ROOT}/compiler/middleend/core_2/runtime.c"
+  "${ROOT}/compiler/middleend/defuse_bank_bank_transactions/runtime.c"
+  "${ROOT}/compiler/middleend/core_3/runtime.c"
+  "${ROOT}/compiler/backend/coff_pe/pe/runtime.c"
+  "${ROOT}/compiler/backend/coff_pe/elf/runtime.c"
+  "${ROOT}/compiler/backend/coff_pe/preprocess_expand_expand_impl/runtime.c"
+  "${ROOT}/compiler/backend/coff_pe/archive_elf_pe_runtime/runtime.c"
+  "${ROOT}/compiler/backend/coff_pe/archive_elf_pe_runtime/pe_runtime.c"
 )
 # Object library + static runtime avoid a platform-specific DLL export list.
 add_library(ncc_runtime STATIC $<TARGET_OBJECTS:ncc_front> ${RUNTIME_SOURCES})
 target_link_libraries(ncc_runtime PUBLIC ${CMAKE_DL_LIBS})
 set_property(TARGET ncc_runtime PROPERTY POSITION_INDEPENDENT_CODE ON)
-add_executable(neurocc "${ROOT}/compiler/cli/native_e17aw/preview.c" "${ROOT}/compiler/middleend/native_e17al/sha256.c")
+add_executable(neurocc "${ROOT}/compiler/cli/gate_backend_plan_trace/preview.c" "${ROOT}/compiler/middleend/sha256/sha256.c")
 target_link_libraries(neurocc PRIVATE ncc_runtime)
 # A separate executable is explicitly labelled test-only; the production CLI
 # never accepts an injected driver override.
 if(NCC_QUALIFICATION_DRIVER)
-  add_executable(neurocc-qualification "${ROOT}/compiler/cli/native_e17aw/preview.c" "${ROOT}/compiler/middleend/native_e17al/sha256.c")
+  add_executable(neurocc-qualification "${ROOT}/compiler/cli/gate_backend_plan_trace/preview.c" "${ROOT}/compiler/middleend/sha256/sha256.c")
   target_compile_definitions(neurocc-qualification PRIVATE NCC_E17AT_TEST_DRIVER)
   target_link_libraries(neurocc-qualification PRIVATE ncc_runtime)
 endif()
 
-add_executable(neurocc-verify-extensions "${ROOT}/compiler/cli/native_e17az/verify_extensions.c" "${ROOT}/compiler/middleend/native_e17al/sha256.c")
+add_executable(neurocc-verify-extensions "${ROOT}/compiler/cli/extension_manifest_verify_extensions/verify_extensions.c" "${ROOT}/compiler/middleend/sha256/sha256.c")
 
 # Recovered original hosted C17 NeuroLinker, separate CPU-hosted stage.
-add_executable(neurold-pe "${ROOT}/compiler/backend/coff_pe/native_e17ba/linker/standalone/pe_link.c" "${ROOT}/compiler/backend/coff_pe/native_e17ba/linker/c17/core.c" "${ROOT}/compiler/backend/coff_pe/native_e17ba/linker/c17/inference.c" "${ROOT}/compiler/backend/coff_pe/native_e17ba/linker/c17/partition.c")
+add_executable(neurold-pe "${ROOT}/compiler/backend/coff_pe/placement_pe_core_inference/linker/standalone/pe_link.c" "${ROOT}/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/core.c" "${ROOT}/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/inference.c" "${ROOT}/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/partition.c")
 target_compile_definitions(neurold-pe PRIVATE NL_PE_NEURAL)
 if(NOT WIN32)
  target_link_libraries(neurold-pe PRIVATE m)

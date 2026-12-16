@@ -1,61 +1,61 @@
 {
-  "schema": 1,
+  "schema": 2,
   "generated": "2026-12-15T13:47:22.8674943Z",
   "source_root": "selfhost/r20_native",
   "destination_root": "selfhost",
   "files": [
     {
       "old_path": "selfhost/r20_native/native_e17ay/assets/manifest.json",
-      "new_path": "selfhost/assets/manifests/native_e17ay/assets/manifest.json",
+      "new_path": "selfhost/assets/manifests/features_counts_length/assets/manifest.json",
       "kind": "asset",
       "size": 695,
       "sha256": "9e831c3619c0e27d49a4e99de76350caf15d0e5b33017e4f24633984d88a7bee"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bc/defuse_bank.json",
-      "new_path": "selfhost/assets/manifests/native_e17bc/defuse_bank.json",
+      "new_path": "selfhost/assets/manifests/defuse_bank_bank_transactions/defuse_bank.json",
       "kind": "asset",
       "size": 1151,
       "sha256": "9e25bf821e632b96e0a43625e5a7a4c2ccb8626de820b1a985d2bd53b455e474"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bq/assets/provenance.json",
-      "new_path": "selfhost/assets/manifests/native_e17bq/assets/provenance.json",
+      "new_path": "selfhost/assets/manifests/isel_ids_templates/assets/provenance.json",
       "kind": "asset",
       "size": 463,
       "sha256": "1475aef743be198fa51eba76aaf4ddaf055f2873208d6903da30cf82ab768bc9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17br/assets/provenance.json",
-      "new_path": "selfhost/assets/manifests/native_e17br/assets/provenance.json",
+      "new_path": "selfhost/assets/manifests/address_weights/assets/provenance.json",
       "kind": "asset",
       "size": 747,
       "sha256": "e83fedf2bc74103ec9ba0f830c9d5fae6d1c81e873c87392064422138d84d495"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/provenance.json",
-      "new_path": "selfhost/assets/manifests/native_e17bt/assets/provenance.json",
+      "new_path": "selfhost/assets/manifests/bank_first_kinds/assets/provenance.json",
       "kind": "asset",
       "size": 1019,
       "sha256": "68578a796a943578da259c61a502f6febabbe52676971736dc87bb1cd8b8f001"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/vocab.json",
-      "new_path": "selfhost/assets/manifests/native_e17bt/assets/vocab.json",
+      "new_path": "selfhost/assets/manifests/bank_first_kinds/assets/vocab.json",
       "kind": "asset",
       "size": 31303,
       "sha256": "a3b0aa858fbeb0216877c4b3dd3f66a3630d8d26480c2a9460d245ad601c74b9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bu/assets/provenance.json",
-      "new_path": "selfhost/assets/manifests/native_e17bu/assets/provenance.json",
+      "new_path": "selfhost/assets/manifests/loop_fixed_fuse_runtime/assets/provenance.json",
       "kind": "asset",
       "size": 811,
       "sha256": "100fb20c6214f63343867f2855777c15c7675772b447bc78b178933314be215c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bv/assets/provenance.json",
-      "new_path": "selfhost/assets/manifests/native_e17bv/assets/provenance.json",
+      "new_path": "selfhost/assets/manifests/regions_layout_dispatch/assets/provenance.json",
       "kind": "asset",
       "size": 443,
       "sha256": "2b416f18b8d9b6b6f52b0d22d341aaab2206b046632989fc272aceff890e39b5"
@@ -181,672 +181,672 @@
     },
     {
       "old_path": "selfhost/r20_native/native_e17aa/ptx/ptx/readonly.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17aa/ptx/readonly.ptx",
+      "new_path": "selfhost/assets/ptx/readonly_switches_control/ptx/readonly.ptx",
       "kind": "asset",
       "size": 273300,
       "sha256": "8e910523dff2f5830ea7c10221d92745712b3e9c9be77c873a5aae21f6a918cb"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aa/ptx/ptx/switches.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17aa/ptx/switches.ptx",
+      "new_path": "selfhost/assets/ptx/readonly_switches_control/ptx/switches.ptx",
       "kind": "asset",
       "size": 36450,
       "sha256": "e84de956dbf7215a317f696f10ea365c3a4858560612c9753f3c25d70c16c8c6"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/ptx/ptx/seed.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ab/ptx/seed.ptx",
+      "new_path": "selfhost/assets/ptx/seed_size_step/ptx/seed.ptx",
       "kind": "asset",
       "size": 16240,
       "sha256": "31b45098861a5a8f2f4a141e6a1da4ff4999fb49b3d337fd74d9f0d883c0dd65"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/ptx/ptx/size.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ab/ptx/size.ptx",
+      "new_path": "selfhost/assets/ptx/seed_size_step/ptx/size.ptx",
       "kind": "asset",
       "size": 22404,
       "sha256": "ed85a953e25b3d569acbbce866697a199afac676034dc03ecb656118ba468438"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/ptx/ptx/step.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ab/ptx/step.ptx",
+      "new_path": "selfhost/assets/ptx/seed_size_step/ptx/step.ptx",
       "kind": "asset",
       "size": 100950,
       "sha256": "6a45d5b8368e3df2b7e5e4fe2ade6289c374c2166cd433773d47704f13845e8a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ac/ptx/ptx/control.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ac/ptx/control.ptx",
+      "new_path": "selfhost/assets/ptx/control/ptx/control.ptx",
       "kind": "asset",
       "size": 35048,
       "sha256": "5d384d54c54594c95b9c3ca6a5e3d85f4891228a8fc9e4b31fd9656f5c4c9e7f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ad/ptx/ptx/masks.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ad/ptx/masks.ptx",
+      "new_path": "selfhost/assets/ptx/masks_prepare_plan/ptx/masks.ptx",
       "kind": "asset",
       "size": 118263,
       "sha256": "ae550fdeb1f8950737d90ea8a638dfbe81a0f95878d96a04f4a9cfa8cc923ff5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ad/ptx/ptx/prepare.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ad/ptx/prepare.ptx",
+      "new_path": "selfhost/assets/ptx/masks_prepare_plan/ptx/prepare.ptx",
       "kind": "asset",
       "size": 6104,
       "sha256": "689b7d43599c237fb02b1523da6948715814c050dc2ebb64d88af5cbed050242"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/ptx/ptx/calls.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ae/ptx/calls.ptx",
+      "new_path": "selfhost/assets/ptx/calls_connect_emit/ptx/calls.ptx",
       "kind": "asset",
       "size": 29866,
       "sha256": "bd55ed18c89adedf2f5233175d28bd99979a95862a375ad8428ec00a36feca59"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/ptx/ptx/connect.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ae/ptx/connect.ptx",
+      "new_path": "selfhost/assets/ptx/calls_connect_emit/ptx/connect.ptx",
       "kind": "asset",
       "size": 33952,
       "sha256": "2426738040f523b56422d1a13ba65b7cb9ebde6de7810171a3dc7e2a849206f0"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/ptx/ptx/emit.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ae/ptx/emit.ptx",
+      "new_path": "selfhost/assets/ptx/calls_connect_emit/ptx/emit.ptx",
       "kind": "asset",
       "size": 18970,
       "sha256": "3d2749dc687379d67bcaa2ba4e5d6aed949df55fb6f01b20fdce899de0a4f8a8"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/ptx/ptx/scatter.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ae/ptx/scatter.ptx",
+      "new_path": "selfhost/assets/ptx/calls_connect_emit/ptx/scatter.ptx",
       "kind": "asset",
       "size": 37750,
       "sha256": "9d3e7195abfe16707ab957e2323b7ca773a089b9d79519a2f9cb0f18e4d71f94"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/ptx/ptx/slots.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ae/ptx/slots.ptx",
+      "new_path": "selfhost/assets/ptx/calls_connect_emit/ptx/slots.ptx",
       "kind": "asset",
       "size": 27957,
       "sha256": "34626fcdcf23658090fc9507c6dd2d0091297c134e3ec86da5089dd222ad4ed5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17af/ptx/ptx/control.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17af/ptx/control.ptx",
+      "new_path": "selfhost/assets/ptx/control_2/ptx/control.ptx",
       "kind": "asset",
       "size": 59761,
       "sha256": "2274f5611c5309ce099325dc48bfb08d5e986a67c32da89ed6c1df6885a4c698"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ag/ptx/ptx/mutation.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ag/ptx/mutation.ptx",
+      "new_path": "selfhost/assets/ptx/mutation/ptx/mutation.ptx",
       "kind": "asset",
       "size": 69248,
       "sha256": "b1afdbc1abbda2d053cf8b0418ec6132a1563947e208d5f06b655c0f19d3bdf4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ah/ptx/ptx/conditional.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ah/ptx/conditional.ptx",
+      "new_path": "selfhost/assets/ptx/conditional/ptx/conditional.ptx",
       "kind": "asset",
       "size": 40460,
       "sha256": "fcb4167765b87d0a183bcd0d8c2487af9e08101e4ba47b5f1f044663bb3957cc"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ai/ptx/ptx/static.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ai/ptx/static.ptx",
+      "new_path": "selfhost/assets/ptx/static/ptx/static.ptx",
       "kind": "asset",
       "size": 89210,
       "sha256": "9232207d8bcdcd96871b1a80686df4087507be5b97a18f900313de68fe503528"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aq/ptx/ptx/status.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17aq/ptx/status.ptx",
+      "new_path": "selfhost/assets/ptx/status_packet/ptx/status.ptx",
       "kind": "asset",
       "size": 5510,
       "sha256": "b4495653cde51c3c49e0de48266431fad2d4befa314ff361af7609f5c580c3f6"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ar/ptx/ptx/kernels.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ar/ptx/kernels.ptx",
+      "new_path": "selfhost/assets/ptx/adapters_prepare/ptx/kernels.ptx",
       "kind": "asset",
       "size": 22910,
       "sha256": "b940bfbe755f3edcfb00fbb5657d1f26bc28d0e868d101d49fa84f2e6d5cacb4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17as/ptx/ptx/dependencies.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17as/ptx/dependencies.ptx",
+      "new_path": "selfhost/assets/ptx/dependencies_ssa_packed_packed_bits/ptx/dependencies.ptx",
       "kind": "asset",
       "size": 7236,
       "sha256": "142415863aea5b051a7213e64d4df608d3a414369adefc7af5063eae44e069f8"
     },
     {
       "old_path": "selfhost/r20_native/native_e17as/ptx/ptx/ssa_packed.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17as/ptx/ssa_packed.ptx",
+      "new_path": "selfhost/assets/ptx/dependencies_ssa_packed_packed_bits/ptx/ssa_packed.ptx",
       "kind": "asset",
       "size": 24773,
       "sha256": "e80c861ce3c59eb9b7e73bef20c6340e6799f4c4b50edb44ff795c7da04a1e4f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17au/ptx/ptx/metadata.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17au/ptx/metadata.ptx",
+      "new_path": "selfhost/assets/ptx/metadata_status_resident/ptx/metadata.ptx",
       "kind": "asset",
       "size": 5018,
       "sha256": "85335fdc0fe371d42458706518a14953fe2fdb2eab445e24accab65ef117c9e2"
     },
     {
       "old_path": "selfhost/r20_native/native_e17au/ptx/ptx/status.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17au/ptx/status.ptx",
+      "new_path": "selfhost/assets/ptx/metadata_status_resident/ptx/status.ptx",
       "kind": "asset",
       "size": 6701,
       "sha256": "2716a2fdc315d95278fc060e6feb4b661c21b7c115ab156695207eaba7bf8df7"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/ptx/ptx/gate.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17aw/ptx/gate.ptx",
+      "new_path": "selfhost/assets/ptx/gate_backend_plan_trace/ptx/gate.ptx",
       "kind": "asset",
       "size": 1585,
       "sha256": "6f04f810030230b6b2ce36a5067484d546d533d3c95cc6c9663caa6f612b4f21"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/ptx/ptx/abi.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ax/ptx/abi.ptx",
+      "new_path": "selfhost/assets/ptx/abi_coff_unwind/ptx/abi.ptx",
       "kind": "asset",
       "size": 41906,
       "sha256": "9832877bfe39b9ffc03a365a844c25bd32ff621369a7c26c1ab19839232823b9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/ptx/ptx/coff.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ax/ptx/coff.ptx",
+      "new_path": "selfhost/assets/ptx/abi_coff_unwind/ptx/coff.ptx",
       "kind": "asset",
       "size": 61830,
       "sha256": "a980b0b07950e2057ab78075cbb623559a29ab822ccf4dbed20d51ae3607a652"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/ptx/ptx/unwind.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ax/ptx/unwind.ptx",
+      "new_path": "selfhost/assets/ptx/abi_coff_unwind/ptx/unwind.ptx",
       "kind": "asset",
       "size": 24087,
       "sha256": "c5f61a86bf0bb993b14612240629f804c1f32b52003947a19685cbff103857ec"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ay/ptx/ptx/features.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ay/ptx/features.ptx",
+      "new_path": "selfhost/assets/ptx/features_counts_length/ptx/features.ptx",
       "kind": "asset",
       "size": 73450,
       "sha256": "c2d78e7c606fcb567eadd8b96a128056d8ab590dbd3dd7b0ef5e801507c38f5d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17b/ptx/ptx/layout.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17b/ptx/layout.ptx",
+      "new_path": "selfhost/assets/ptx/layout_signatures/ptx/layout.ptx",
       "kind": "asset",
       "size": 394715,
       "sha256": "46147e657b6acd9dc3314c5eab9d57a4c9efd8820d948d5649c786a1f38b2f64"
     },
     {
       "old_path": "selfhost/r20_native/native_e17b/ptx/ptx/signatures.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17b/ptx/signatures.ptx",
+      "new_path": "selfhost/assets/ptx/layout_signatures/ptx/signatures.ptx",
       "kind": "asset",
       "size": 33825,
       "sha256": "771aa28b4b43538bdd81394d3d9cccf928dcec80763e6c536be5a1f36da62d4b"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/ptx/ptx/kernels.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ba/ptx/kernels.ptx",
+      "new_path": "selfhost/assets/ptx/placement_pe_core_inference/ptx/kernels.ptx",
       "kind": "asset",
       "size": 23720,
       "sha256": "c0e1c80a365e8c43ddc27ac27145eea047a6192f4cc5dacf23356f876bda9696"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bb/ptx/ptx/kernels.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bb/ptx/kernels.ptx",
+      "new_path": "selfhost/assets/ptx/core/ptx/kernels.ptx",
       "kind": "asset",
       "size": 68731,
       "sha256": "3e81bfcfd6a2d3842876a20978f568aa808e56c785e53e8ab6855658fbccfc4a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bc/ptx/ptx/kernels.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bc/ptx/kernels.ptx",
+      "new_path": "selfhost/assets/ptx/defuse_bank_bank_transactions/ptx/kernels.ptx",
       "kind": "asset",
       "size": 18732,
       "sha256": "27aab78dbc48dbcf740c6f01da464a27d396420f245011430f6917d9a74e8d4c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bd/ptx/ptx/kernels.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bd/ptx/kernels.ptx",
+      "new_path": "selfhost/assets/ptx/core_2/ptx/kernels.ptx",
       "kind": "asset",
       "size": 81311,
       "sha256": "808e4dab8355ff3619a6d327f3413b0148e0c5ef00a5b70c288c7653c3f43d0c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bf/ptx/ptx/guard.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bf/ptx/guard.ptx",
+      "new_path": "selfhost/assets/ptx/guard/ptx/guard.ptx",
       "kind": "asset",
       "size": 5648,
       "sha256": "8e4b3e287f7dd59acb731baf22bcfa7606f8b94c4b94c3700ea0a88428d74771"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bg/ptx/ptx/pe.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bg/ptx/pe.ptx",
+      "new_path": "selfhost/assets/ptx/pe/ptx/pe.ptx",
       "kind": "asset",
       "size": 165347,
       "sha256": "b08e4d82c4dfad9ee638eb39991f0de8939117bcc9219e509a100b276d9322be"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bh/ptx/ptx/elf.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bh/ptx/elf.ptx",
+      "new_path": "selfhost/assets/ptx/elf/ptx/elf.ptx",
       "kind": "asset",
       "size": 70134,
       "sha256": "ac86833df9737a4db44b662281d305a7f0ce67f9614759414e42ade323b5fe44"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bi/ptx/ptx/preprocess.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bi/ptx/preprocess.ptx",
+      "new_path": "selfhost/assets/ptx/preprocess_expand_expand_impl/ptx/preprocess.ptx",
       "kind": "asset",
       "size": 248060,
       "sha256": "8e2e7be238b26353acc69ce53582d09a31d735e79d85598c3ab2b63ee77b8d7c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bk/ptx/ptx/archive.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bk/ptx/archive.ptx",
+      "new_path": "selfhost/assets/ptx/archive_elf_pe_runtime/ptx/archive.ptx",
       "kind": "asset",
       "size": 20008,
       "sha256": "c7a05b90269b480cfc7545e47a40178a2445471625a21058e48fff85e0fe0539"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bk/ptx/ptx/elf.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bk/ptx/elf.ptx",
+      "new_path": "selfhost/assets/ptx/archive_elf_pe_runtime/ptx/elf.ptx",
       "kind": "asset",
       "size": 73747,
       "sha256": "faebb5686eec5dfd11d18453799eaa2816d7318535d87538b115c1ddac8ce7f7"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bn/ptx/ptx/kernels.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bn/ptx/kernels.ptx",
+      "new_path": "selfhost/assets/ptx/core_3/ptx/kernels.ptx",
       "kind": "asset",
       "size": 30650,
       "sha256": "913b233aee30d6cf11da074a8b9ed5c44453d6176816bce43afb9e5076918e65"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/ptx/ptx/copies.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bo/ptx/copies.ptx",
+      "new_path": "selfhost/assets/ptx/copies_global_phi/ptx/copies.ptx",
       "kind": "asset",
       "size": 39839,
       "sha256": "440d145e51f3d4ce9eee516d3a0c5073ef530148b52f72821b4754992821f26d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/ptx/ptx/global.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bo/ptx/global.ptx",
+      "new_path": "selfhost/assets/ptx/copies_global_phi/ptx/global.ptx",
       "kind": "asset",
       "size": 49248,
       "sha256": "628aeb49f889a5fa7d9fa4bee9fade98194d4593173ead8be43758a38345d001"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/ptx/ptx/phi.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bo/ptx/phi.ptx",
+      "new_path": "selfhost/assets/ptx/copies_global_phi/ptx/phi.ptx",
       "kind": "asset",
       "size": 38054,
       "sha256": "5838d85e6b4464f571f6c21dc74d88064d4cd9a1d71a66a958d8e2b16d54b2d7"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bp/ptx/ptx/graph.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bp/ptx/graph.ptx",
+      "new_path": "selfhost/assets/ptx/graph_bdd/ptx/graph.ptx",
       "kind": "asset",
       "size": 67148,
       "sha256": "4776e53bbca34d6f140588ca6864eadcd3d1c9f1e652f89e0896f994aa0051fb"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bq/ptx/ptx/isel.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bq/ptx/isel.ptx",
+      "new_path": "selfhost/assets/ptx/isel_ids_templates/ptx/isel.ptx",
       "kind": "asset",
       "size": 67065,
       "sha256": "882cabd53dcb3104e2f6264a13eda50ba988c9a940d39612ed745f34552e127b"
     },
     {
       "old_path": "selfhost/r20_native/native_e17br/ptx/ptx/address.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17br/ptx/address.ptx",
+      "new_path": "selfhost/assets/ptx/address_weights/ptx/address.ptx",
       "kind": "asset",
       "size": 67426,
       "sha256": "8d5c4e7599cffe6fcdc23367e34f07d63abfba6e7c9cfcd4090a3e8c34f340f0"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bs/ptx/ptx/fold.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bs/ptx/fold.ptx",
+      "new_path": "selfhost/assets/ptx/fold_caller_frames/ptx/fold.ptx",
       "kind": "asset",
       "size": 12847,
       "sha256": "8843a2d0ce4dd52a2bf4555371843e3e7482365671d2f0109e3bdcb895a2e67e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/ptx/ptx/bank.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bt/ptx/bank.ptx",
+      "new_path": "selfhost/assets/ptx/bank_first_kinds/ptx/bank.ptx",
       "kind": "asset",
       "size": 10585,
       "sha256": "811bc824042f067fa7016b4f337095594873d2d6f4b71cb87488190f954e6ba9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bu/ptx/ptx/loop.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bu/ptx/loop.ptx",
+      "new_path": "selfhost/assets/ptx/loop_fixed_fuse_runtime/ptx/loop.ptx",
       "kind": "asset",
       "size": 50071,
       "sha256": "a11742f6ba57f718177842b5b5f8a0f3c4b2e7f4cd0bff3e94227e5d742f6a31"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bv/ptx/ptx/regions.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bv/ptx/regions.ptx",
+      "new_path": "selfhost/assets/ptx/regions_layout_dispatch/ptx/regions.ptx",
       "kind": "asset",
       "size": 93184,
       "sha256": "25f91b0128ed4a5da7806c0a1cfac9a13327d31fe61ec21980f4edf72c8aefc9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/ptx/ptx/memory_cfg.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bw/ptx/memory_cfg.ptx",
+      "new_path": "selfhost/assets/ptx/memory_cfg_placement_alternative/ptx/memory_cfg.ptx",
       "kind": "asset",
       "size": 65125,
       "sha256": "b4b57a689ac5ba2649452776547e20bd2e7628c86c835c8b9823e4d336342e7d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/ptx/ptx/placement.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17bw/ptx/placement.ptx",
+      "new_path": "selfhost/assets/ptx/memory_cfg_placement_alternative/ptx/placement.ptx",
       "kind": "asset",
       "size": 42116,
       "sha256": "5d77d26a3efd173dc2949ff3dfeddb2ca7a209aaae4bd3ff6eef79ef696e674a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/ptx/ptx/expressions.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17c/ptx/expressions.ptx",
+      "new_path": "selfhost/assets/ptx/expressions_plan_emit_plan_masks/ptx/expressions.ptx",
       "kind": "asset",
       "size": 474543,
       "sha256": "fe6e7fdae5fa83a22f9f66278a14e79125b685e39d08799fe5e5aefd01f0a59d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/ptx/ptx/plan_emit.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17c/ptx/plan_emit.ptx",
+      "new_path": "selfhost/assets/ptx/expressions_plan_emit_plan_masks/ptx/plan_emit.ptx",
       "kind": "asset",
       "size": 95076,
       "sha256": "39438c37fd441959261f69b8bb749f40756ba6998c582b66d9c7436e16522038"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/ptx/ptx/plan_masks.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17c/ptx/plan_masks.ptx",
+      "new_path": "selfhost/assets/ptx/expressions_plan_emit_plan_masks/ptx/plan_masks.ptx",
       "kind": "asset",
       "size": 1013583,
       "sha256": "30724280982cec5a2c9b3981e586d394cbd88932aff7ea4fffc986652aa88a5d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/ptx/ptx/plan_setup.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17c/ptx/plan_setup.ptx",
+      "new_path": "selfhost/assets/ptx/expressions_plan_emit_plan_masks/ptx/plan_setup.ptx",
       "kind": "asset",
       "size": 130593,
       "sha256": "6e1b1f85a75bb3155d6620b432a53fa9b5c1a2b4bd4a6c045bda1e9f2387bf19"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/ptx/ptx/plan_slots.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17c/ptx/plan_slots.ptx",
+      "new_path": "selfhost/assets/ptx/expressions_plan_emit_plan_masks/ptx/plan_slots.ptx",
       "kind": "asset",
       "size": 149110,
       "sha256": "332aa9668d8be90b9fd34e495b239fa832dfe5e3ab16a244df9e93a04873427a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ce/ptx/agenda.sm75.cubin",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17ce/agenda.sm75.cubin",
+      "new_path": "selfhost/assets/cubin/sm75/agenda_sm75_agenda/agenda.sm75.cubin",
       "kind": "asset",
       "size": 63264,
       "sha256": "9fb92174603a305009b3471aacc2b01afe8f54b92e344ecf57bd5709d2fde290"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/ptx/ptx/blocks.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17d/ptx/blocks.ptx",
+      "new_path": "selfhost/assets/ptx/blocks_emit_masks/ptx/blocks.ptx",
       "kind": "asset",
       "size": 86870,
       "sha256": "c73a9abadd712a17361e9dc34ec3a1e60ef23f3dd0e5ad6a34f77663a99dd14f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/ptx/ptx/emit.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17d/ptx/emit.ptx",
+      "new_path": "selfhost/assets/ptx/blocks_emit_masks/ptx/emit.ptx",
       "kind": "asset",
       "size": 154736,
       "sha256": "6668944894bfdc852b65daa9847be73eae464d5a71030b41c93a7508fadbf054"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/ptx/ptx/masks.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17d/ptx/masks.ptx",
+      "new_path": "selfhost/assets/ptx/blocks_emit_masks/ptx/masks.ptx",
       "kind": "asset",
       "size": 1119285,
       "sha256": "863f46d979fe98f85d880c39c99f78b13f83190457316a62e1e11b59a9ff938e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/ptx/ptx/slots.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17d/ptx/slots.ptx",
+      "new_path": "selfhost/assets/ptx/blocks_emit_masks/ptx/slots.ptx",
       "kind": "asset",
       "size": 197516,
       "sha256": "1724357dc695ef75debf974e88d9ad9d4a8e2874f9fdcb9eef6ff3483fbf0ab3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/ptx/ptx/symbols.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17d/ptx/symbols.ptx",
+      "new_path": "selfhost/assets/ptx/blocks_emit_masks/ptx/symbols.ptx",
       "kind": "asset",
       "size": 44281,
       "sha256": "b9fa0c1cbc089a745c9b9693d2912848fdfeaa6367603273ce2c5820c17fb6e8"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/ptx/ptx/members.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17e/ptx/members.ptx",
+      "new_path": "selfhost/assets/ptx/members_plan_emit_plan_masks/ptx/members.ptx",
       "kind": "asset",
       "size": 158522,
       "sha256": "2fc1b3c7327c0e2de9e7f3aa6e4575cf75bc417925d9f05dc784e39e7ebe7473"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/ptx/ptx/plan_emit.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17e/ptx/plan_emit.ptx",
+      "new_path": "selfhost/assets/ptx/members_plan_emit_plan_masks/ptx/plan_emit.ptx",
       "kind": "asset",
       "size": 12530,
       "sha256": "108df3d60cd4e15778b812f874dd837215e87146a3cf78bc7466cf6ddc2931c2"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/ptx/ptx/plan_masks.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17e/ptx/plan_masks.ptx",
+      "new_path": "selfhost/assets/ptx/members_plan_emit_plan_masks/ptx/plan_masks.ptx",
       "kind": "asset",
       "size": 51412,
       "sha256": "65eb2341c4d5572ce5fe06a965697ce7cdb2897b45e531239a4682b550cac3d1"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/ptx/ptx/plan_slots.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17e/ptx/plan_slots.ptx",
+      "new_path": "selfhost/assets/ptx/members_plan_emit_plan_masks/ptx/plan_slots.ptx",
       "kind": "asset",
       "size": 34175,
       "sha256": "7b76c460d832b38198b8208a3e4e74f357dddffdda1157c90a80d93232db5f1a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/ptx/ptx/pointers.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17e/ptx/pointers.ptx",
+      "new_path": "selfhost/assets/ptx/members_plan_emit_plan_masks/ptx/pointers.ptx",
       "kind": "asset",
       "size": 34244,
       "sha256": "c4656d1a50d0d98c6259ef7f02a710986c9596634d2e063c37e047ecfad12f26"
     },
     {
       "old_path": "selfhost/r20_native/native_e17i/ptx/ptx/blocks.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17i/ptx/blocks.ptx",
+      "new_path": "selfhost/assets/ptx/blocks_calls/ptx/blocks.ptx",
       "kind": "asset",
       "size": 21819,
       "sha256": "dddb1d2b0e57136da05df7b8311d698f25e5de71f0c63fe68aa78ac541f0e341"
     },
     {
       "old_path": "selfhost/r20_native/native_e17i/ptx/ptx/calls.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17i/ptx/calls.ptx",
+      "new_path": "selfhost/assets/ptx/blocks_calls/ptx/calls.ptx",
       "kind": "asset",
       "size": 79136,
       "sha256": "f7c09c28543043a60ee0645c52b42bef0c59e3ec8bce51cebe6e70b0d2bb28db"
     },
     {
       "old_path": "selfhost/r20_native/native_e17n/ptx/ptx/calls.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17n/ptx/calls.ptx",
+      "new_path": "selfhost/assets/ptx/calls_names_spec/ptx/calls.ptx",
       "kind": "asset",
       "size": 161297,
       "sha256": "fe250b438bae787720bb36be9d3e6512a36e10c430969da237fd43a76d796d01"
     },
     {
       "old_path": "selfhost/r20_native/native_e17n/ptx/ptx/names.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17n/ptx/names.ptx",
+      "new_path": "selfhost/assets/ptx/calls_names_spec/ptx/names.ptx",
       "kind": "asset",
       "size": 45445,
       "sha256": "559191561b46833a976ba07102f8bfd8a6a724d1285720608d9dfc297084c365"
     },
     {
       "old_path": "selfhost/r20_native/native_e17n/ptx/ptx/spec.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17n/ptx/spec.ptx",
+      "new_path": "selfhost/assets/ptx/calls_names_spec/ptx/spec.ptx",
       "kind": "asset",
       "size": 50737,
       "sha256": "abb6f752021fe5ef029c55db7c90e9f8fb855f64a5067f9d58fa66ff8549a235"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/ptx/ptx/aggregate.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17q/ptx/aggregate.ptx",
+      "new_path": "selfhost/assets/ptx/aggregate_emit_initializer/ptx/aggregate.ptx",
       "kind": "asset",
       "size": 434918,
       "sha256": "5293f194dcf20787c393c765a387467277e58f8cc005d0d2b688d12ba2356417"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/ptx/ptx/emit.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17q/ptx/emit.ptx",
+      "new_path": "selfhost/assets/ptx/aggregate_emit_initializer/ptx/emit.ptx",
       "kind": "asset",
       "size": 295852,
       "sha256": "ac609524770114b7550ec8eeae130da6bc9bbdacb18244699ab93d61fde2923d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/ptx/ptx/initializer.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17q/ptx/initializer.ptx",
+      "new_path": "selfhost/assets/ptx/aggregate_emit_initializer/ptx/initializer.ptx",
       "kind": "asset",
       "size": 72595,
       "sha256": "e55d215f396068a1ea64351d248c9d391cce19e3f20f85c2a8f4bbf865c5fb76"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/ptx/ptx/masks.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17q/ptx/masks.ptx",
+      "new_path": "selfhost/assets/ptx/aggregate_emit_initializer/ptx/masks.ptx",
       "kind": "asset",
       "size": 6098633,
       "sha256": "486fc0928772e1cbe2e790adee98c95c42851f9475269a1f959e08eb9c666513"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/ptx/ptx/slots.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17q/ptx/slots.ptx",
+      "new_path": "selfhost/assets/ptx/aggregate_emit_initializer/ptx/slots.ptx",
       "kind": "asset",
       "size": 791905,
       "sha256": "32859074961734d89bca801bbe29184d866421fda21dec5291bae789756fb065"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/ptx/ptx/storage.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17q/ptx/storage.ptx",
+      "new_path": "selfhost/assets/ptx/aggregate_emit_initializer/ptx/storage.ptx",
       "kind": "asset",
       "size": 17732,
       "sha256": "92e41a04d0eef37ffede70403e78d79ee48edaa74eb7b2aae8ad84cb44eb8162"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/ptx/ptx/stride_calls.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17q/ptx/stride_calls.ptx",
+      "new_path": "selfhost/assets/ptx/aggregate_emit_initializer/ptx/stride_calls.ptx",
       "kind": "asset",
       "size": 106624,
       "sha256": "be35aa3a24a30c59f598e111b0c9eb05a8ee3bb707bd801e6fa949c461795017"
     },
     {
       "old_path": "selfhost/r20_native/native_e17r/ptx/ptx/static.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17r/ptx/static.ptx",
+      "new_path": "selfhost/assets/ptx/static_2/ptx/static.ptx",
       "kind": "asset",
       "size": 502626,
       "sha256": "77257eae0923e1c713778714848c1b97a90e953400612e672a4ec4934584e096"
     },
     {
       "old_path": "selfhost/r20_native/native_e17s/ptx/ptx/emit.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17s/ptx/emit.ptx",
+      "new_path": "selfhost/assets/ptx/emit_globals_masks/ptx/emit.ptx",
       "kind": "asset",
       "size": 301164,
       "sha256": "582af4025e921a51820548a87f1e9d3187f01420df8db75c53cccb6d2a004ed2"
     },
     {
       "old_path": "selfhost/r20_native/native_e17s/ptx/ptx/globals.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17s/ptx/globals.ptx",
+      "new_path": "selfhost/assets/ptx/emit_globals_masks/ptx/globals.ptx",
       "kind": "asset",
       "size": 24021,
       "sha256": "71e1bf0cdd3a8d5e6a200dbe9f8abd70d479c3802b7556aefef3d10a14280a88"
     },
     {
       "old_path": "selfhost/r20_native/native_e17s/ptx/ptx/masks.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17s/ptx/masks.ptx",
+      "new_path": "selfhost/assets/ptx/emit_globals_masks/ptx/masks.ptx",
       "kind": "asset",
       "size": 102809,
       "sha256": "db146f944ee7c19fa0baf2c13f79e26ce449ce7d173e6902e2750232d5210efb"
     },
     {
       "old_path": "selfhost/r20_native/native_e17s/ptx/ptx/slots.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17s/ptx/slots.ptx",
+      "new_path": "selfhost/assets/ptx/emit_globals_masks/ptx/slots.ptx",
       "kind": "asset",
       "size": 855737,
       "sha256": "0d01a42f252d05756b76c505d5f75a8c12b39f107862f7c1b81be0213ff31f7f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17t/ptx/ptx/array.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17t/ptx/array.ptx",
+      "new_path": "selfhost/assets/ptx/array/ptx/array.ptx",
       "kind": "asset",
       "size": 113681,
       "sha256": "be9d8281c9776471c0f51fdddefbc7239496906fd72d8ead27aff0786d58230e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17u/ptx/ptx/pointers.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17u/ptx/pointers.ptx",
+      "new_path": "selfhost/assets/ptx/pointers_slots/ptx/pointers.ptx",
       "kind": "asset",
       "size": 16874,
       "sha256": "a8b2f654f708a8dd9b57142a1387b3d383b5c0acfc7cc6be89f996247bb72f7c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17u/ptx/ptx/slots.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17u/ptx/slots.ptx",
+      "new_path": "selfhost/assets/ptx/pointers_slots/ptx/slots.ptx",
       "kind": "asset",
       "size": 904220,
       "sha256": "d594d09ebdf2ed5b84b831b164eaab3e059ae8f15afe2eee7014c6f30ba86228"
     },
     {
       "old_path": "selfhost/r20_native/native_e17v/ptx/ptx/initializer.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17v/ptx/initializer.ptx",
+      "new_path": "selfhost/assets/ptx/initializer_masks_combined/ptx/initializer.ptx",
       "kind": "asset",
       "size": 72746,
       "sha256": "9ea1fc26f1d31c66d33764a1085c4bf8f0bdb0dbefd45b0c98c20e1d89accd18"
     },
     {
       "old_path": "selfhost/r20_native/native_e17v/ptx/ptx/masks.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17v/ptx/masks.ptx",
+      "new_path": "selfhost/assets/ptx/initializer_masks_combined/ptx/masks.ptx",
       "kind": "asset",
       "size": 7289524,
       "sha256": "7dca47274f8dd182a110e9f6a05b368ffe53399cd65c828e61be13ea7ba1a545"
     },
     {
       "old_path": "selfhost/r20_native/native_e17w/ptx/ptx/designator.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17w/ptx/designator.ptx",
+      "new_path": "selfhost/assets/ptx/designator_fp/ptx/designator.ptx",
       "kind": "asset",
       "size": 15190,
       "sha256": "fdfc6753588e8c3c7d5fbe195ea25054cd9035c5160616e718fdfaba443062a4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17w/ptx/ptx/fp.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17w/ptx/fp.ptx",
+      "new_path": "selfhost/assets/ptx/designator_fp/ptx/fp.ptx",
       "kind": "asset",
       "size": 65259,
       "sha256": "0b47607cf0e6582692987400fad1dfcf158b7d737363339cb0884ac850aa21e9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17x/ptx/ptx/decimal.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17x/ptx/decimal.ptx",
+      "new_path": "selfhost/assets/ptx/decimal_power_table/ptx/decimal.ptx",
       "kind": "asset",
       "size": 30077,
       "sha256": "ce0b1259031e48ceb59cd990f7973324d103cd13dca6b168035c28d15101443f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17y/ptx/ptx/strings.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17y/ptx/strings.ptx",
+      "new_path": "selfhost/assets/ptx/strings/ptx/strings.ptx",
       "kind": "asset",
       "size": 371097,
       "sha256": "af52809f6ce96f02835030b29719a6b6faf093d1b07e619948cde1d75702c521"
     },
     {
       "old_path": "selfhost/r20_native/native_e17z/ptx/ptx/constants.ptx",
-      "new_path": "selfhost/assets/ptx_cubin/native_e17z/ptx/constants.ptx",
+      "new_path": "selfhost/assets/ptx/constants_integer_fold/ptx/constants.ptx",
       "kind": "asset",
       "size": 78965,
       "sha256": "7ea8a7b467c477adec6c0cfe1e66cfd588c6bd71a5060c129901d00e35ffad2c"
@@ -1518,182 +1518,182 @@
     },
     {
       "old_path": "selfhost/r20_native/native_e17ay/assets/counts.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17ay/assets/counts.i64",
+      "new_path": "selfhost/assets/transformation_banks/features_counts_length/assets/counts.i64",
       "kind": "asset",
       "size": 144,
       "sha256": "9e35d58e96b96f9e9542dcf124ca7ca89a20149b6e0bef06a59a94c4766bfa72"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ay/assets/length.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17ay/assets/length.i64",
+      "new_path": "selfhost/assets/transformation_banks/features_counts_length/assets/length.i64",
       "kind": "asset",
       "size": 576,
       "sha256": "a9e7fe632de07e065c8ecc91e1d4f8e1daf50f5c9d299785b4609aa4f31bb859"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ay/assets/perm.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17ay/assets/perm.i64",
+      "new_path": "selfhost/assets/transformation_banks/features_counts_length/assets/perm.i64",
       "kind": "asset",
       "size": 576,
       "sha256": "c1922e1f8b2f01b9ad0048011e836111a94cc263ac2c383a6540dcf4763101fe"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ay/assets/shape.u8",
-      "new_path": "selfhost/assets/transformation_banks/native_e17ay/assets/shape.u8",
+      "new_path": "selfhost/assets/transformation_banks/features_counts_length/assets/shape.u8",
       "kind": "asset",
       "size": 4608,
       "sha256": "43249a7bdedb6188d70e234897323c5c9e6961ff4a0522d6a17a7ee1c8b38009"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bc/defuse_bank.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bc/defuse_bank.i64",
+      "new_path": "selfhost/assets/transformation_banks/defuse_bank_bank_transactions/defuse_bank.i64",
       "kind": "asset",
       "size": 200,
       "sha256": "8af0f3d4091ed1e17c0669a66cf87351274326ab220e6808b82d1de50912f1ee"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bq/assets/ids.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bq/assets/ids.i64",
+      "new_path": "selfhost/assets/transformation_banks/isel_ids_templates/assets/ids.i64",
       "kind": "asset",
       "size": 192,
       "sha256": "26201f776ff745b375f685dbc8fcf06d82479738431424b2a0118eb83bdd721a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bq/assets/templates.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bq/assets/templates.i64",
+      "new_path": "selfhost/assets/transformation_banks/isel_ids_templates/assets/templates.i64",
       "kind": "asset",
       "size": 2880,
       "sha256": "4d446f1ba2be9e643158c05a58d590eb5ba24948f84a64b0a3b86afc65f5eb18"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/first.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bt/assets/first.i64",
+      "new_path": "selfhost/assets/transformation_banks/bank_first_kinds/assets/first.i64",
       "kind": "asset",
       "size": 72000,
       "sha256": "0c475df7326dbf788e17c21bdf7c6a54237adb60115e949cd2bef23843d67ca8"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/kinds.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bt/assets/kinds.i64",
+      "new_path": "selfhost/assets/transformation_banks/bank_first_kinds/assets/kinds.i64",
       "kind": "asset",
       "size": 3066000,
       "sha256": "b459f496690c94f8775c04cc6df16bb77556ca3fb527882e04d2b77a8e7951d9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/length.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bt/assets/length.i64",
+      "new_path": "selfhost/assets/transformation_banks/bank_first_kinds/assets/length.i64",
       "kind": "asset",
       "size": 6000,
       "sha256": "7c3d8b7cfb89bdc38505badb38e2e9329107545bcbfee46aacd4b43aff8b1d2d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/outlen.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bt/assets/outlen.i64",
+      "new_path": "selfhost/assets/transformation_banks/bank_first_kinds/assets/outlen.i64",
       "kind": "asset",
       "size": 6000,
       "sha256": "9758445f4ffe7c11e821cccffd9c73e7e439152b79409aad39db332000a1e681"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/pattern.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bt/assets/pattern.i64",
+      "new_path": "selfhost/assets/transformation_banks/bank_first_kinds/assets/pattern.i64",
       "kind": "asset",
       "size": 3066000,
       "sha256": "21734a9d3fe29c0c51cfb40e13a6976759e2250b1fd1ddb750f48a8b84e3f004"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/roles.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bt/assets/roles.i64",
+      "new_path": "selfhost/assets/transformation_banks/bank_first_kinds/assets/roles.i64",
       "kind": "asset",
       "size": 3066000,
       "sha256": "72514466edef55041f7fc8d1d3ba2b200e324ea1d67063a49c382b36cf33e431"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/target_roles.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bt/assets/target_roles.i64",
+      "new_path": "selfhost/assets/transformation_banks/bank_first_kinds/assets/target_roles.i64",
       "kind": "asset",
       "size": 2760000,
       "sha256": "0a153e53e728448e1737b895292dc75a2e0b25e191699b309cb7648383de2b49"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/target.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bt/assets/target.i64",
+      "new_path": "selfhost/assets/transformation_banks/bank_first_kinds/assets/target.i64",
       "kind": "asset",
       "size": 2760000,
       "sha256": "e2316d02eb1bdb5389301eec20da9c34832b06eb286d5bc60e474fc6deb4b000"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bu/assets/fixed.bin",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bu/assets/fixed.bin",
+      "new_path": "selfhost/assets/transformation_banks/loop_fixed_fuse_runtime/assets/fixed.bin",
       "kind": "asset",
       "size": 6316284,
       "sha256": "03c03a27ac7e4c5cc582fcd67873d8cecd0be725b9132ce535e5c5e49b0ea722"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bv/assets/regions.bin",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bv/assets/regions.bin",
+      "new_path": "selfhost/assets/transformation_banks/regions_layout_dispatch/assets/regions.bin",
       "kind": "asset",
       "size": 3819952,
       "sha256": "d11fa82d3fda8932de744f64583cd8f9161ed884dd9ec284c2c6d6292d3d0195"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/assets/alternative_len.i8",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bw/assets/alternative_len.i8",
+      "new_path": "selfhost/assets/transformation_banks/memory_cfg_placement_alternative/assets/alternative_len.i8",
       "kind": "asset",
       "size": 32,
       "sha256": "7e338fa4edb8c1c83576ab91973af52342db134d6bb891f2d316c91a7b08ec35"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/assets/alternative.i8",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bw/assets/alternative.i8",
+      "new_path": "selfhost/assets/transformation_banks/memory_cfg_placement_alternative/assets/alternative.i8",
       "kind": "asset",
       "size": 14720,
       "sha256": "8936aeda1c5d407e37fc232e61fd99eedb310112b6ec38634bb7430a01a59620"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/assets/expected_len.i8",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bw/assets/expected_len.i8",
+      "new_path": "selfhost/assets/transformation_banks/memory_cfg_placement_alternative/assets/expected_len.i8",
       "kind": "asset",
       "size": 32,
       "sha256": "c8d98a32fd42ff5e00f056749288213fe86c377320461bcc1dad24af0ca11308"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/assets/expected.i8",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bw/assets/expected.i8",
+      "new_path": "selfhost/assets/transformation_banks/memory_cfg_placement_alternative/assets/expected.i8",
       "kind": "asset",
       "size": 14720,
       "sha256": "6ad7b204095bf1fc27258c564189d75911947300bd5c5a1819ecec3c2f928336"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/assets/kind.i8",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bw/assets/kind.i8",
+      "new_path": "selfhost/assets/transformation_banks/memory_cfg_placement_alternative/assets/kind.i8",
       "kind": "asset",
       "size": 16352,
       "sha256": "7d87ffa22ad5cf43c92c4241252cbaa73a67c2937b25084d5864b482b5b1f243"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/assets/length.i8",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bw/assets/length.i8",
+      "new_path": "selfhost/assets/transformation_banks/memory_cfg_placement_alternative/assets/length.i8",
       "kind": "asset",
       "size": 32,
       "sha256": "da3ca23aabdbf2b5ef4920ff5f551477fd67c1740da559c604c12572b12921da"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/assets/query.i8",
-      "new_path": "selfhost/assets/transformation_banks/native_e17bw/assets/query.i8",
+      "new_path": "selfhost/assets/transformation_banks/memory_cfg_placement_alternative/assets/query.i8",
       "kind": "asset",
       "size": 16352,
       "sha256": "0844274d382d672e65fb136331836e765ae80e4e9ce457a79a765e043fdffb4d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/assets/frontend.i64",
-      "new_path": "selfhost/assets/transformation_banks/native_e17d/assets/frontend.i64",
+      "new_path": "selfhost/assets/transformation_banks/blocks_emit_masks/assets/frontend.i64",
       "kind": "asset",
       "size": 848256,
       "sha256": "86a8597586a4f7d1c0f69edc23e3c9fa90390dd421c4cd55a095bb9796a8b8e7"
     },
     {
       "old_path": "selfhost/r20_native/native_e17x/power_table.bin",
-      "new_path": "selfhost/assets/transformation_banks/native_e17x/power_table.bin",
+      "new_path": "selfhost/assets/transformation_banks/decimal_power_table/power_table.bin",
       "kind": "asset",
       "size": 45504,
       "sha256": "103f699317849ad11b32ce0fb7bfcb6897cc168d7b427967b4e9dd0686a64dfb"
@@ -2218,98 +2218,98 @@
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/standalone/models/placement_pe.f32",
-      "new_path": "selfhost/assets/weights/native_e17ba/linker/standalone/models/placement_pe.f32",
+      "new_path": "selfhost/assets/weights/placement_pe_core_inference/linker/standalone/models/placement_pe.f32",
       "kind": "asset",
       "size": 134028,
       "sha256": "94b82327d06b85928ba31bb0c069b6309fa860225a0dbaff89692645353e1ce3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/assets/g2_ranker.f32",
-      "new_path": "selfhost/assets/weights/native_e17bo/assets/g2_ranker.f32",
+      "new_path": "selfhost/assets/weights/copies_global_phi/assets/g2_ranker.f32",
       "kind": "asset",
       "size": 580,
       "sha256": "792db189d2832c58ecde32dbef49c7adc36551df82bd8617fa1e7d685be061fa"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/assets/g4b12_cost.f32",
-      "new_path": "selfhost/assets/weights/native_e17bo/assets/g4b12_cost.f32",
+      "new_path": "selfhost/assets/weights/copies_global_phi/assets/g4b12_cost.f32",
       "kind": "asset",
       "size": 3588,
       "sha256": "749c3cf60d11c12f833a59d12da04ca55b4c14d3a0c81c0ba5f432ed87a4c595"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bq/assets/cost.f32",
-      "new_path": "selfhost/assets/weights/native_e17bq/assets/cost.f32",
+      "new_path": "selfhost/assets/weights/isel_ids_templates/assets/cost.f32",
       "kind": "asset",
       "size": 53764,
       "sha256": "29781b40f9ab6f1fa7327d74c70936f9a2b60c00b4207da297cdb5436163588f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17br/assets/weights.f32",
-      "new_path": "selfhost/assets/weights/native_e17br/assets/weights.f32",
+      "new_path": "selfhost/assets/weights/address_weights/assets/weights.f32",
       "kind": "asset",
       "size": 317828,
       "sha256": "da9d30efebdb7f80324c77c637b4a353bb6787e355b247df9c014651be85ce03"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/locator_0.bias.f32",
-      "new_path": "selfhost/assets/weights/native_e17bt/assets/locator_0.bias.f32",
+      "new_path": "selfhost/assets/weights/bank_first_kinds/assets/locator_0.bias.f32",
       "kind": "asset",
       "size": 768,
       "sha256": "d3fe28cb558d23ccba442b7ef241ef26b5f5422ccfcc7b7540dfa48c670eaa15"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/locator_0.weight.f32",
-      "new_path": "selfhost/assets/weights/native_e17bt/assets/locator_0.weight.f32",
+      "new_path": "selfhost/assets/weights/bank_first_kinds/assets/locator_0.weight.f32",
       "kind": "asset",
       "size": 196608,
       "sha256": "5014c4dc8ab9ecd9695b4ba9819336d800e01c6fe5b5df7343718e028ecb127f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/locator_2.bias.f32",
-      "new_path": "selfhost/assets/weights/native_e17bt/assets/locator_2.bias.f32",
+      "new_path": "selfhost/assets/weights/bank_first_kinds/assets/locator_2.bias.f32",
       "kind": "asset",
       "size": 4,
       "sha256": "aea48aa914d256ad33f270baddb313c6040bc94a0a5966ceb4c658ac79be7697"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/locator_2.weight.f32",
-      "new_path": "selfhost/assets/weights/native_e17bt/assets/locator_2.weight.f32",
+      "new_path": "selfhost/assets/weights/bank_first_kinds/assets/locator_2.weight.f32",
       "kind": "asset",
       "size": 768,
       "sha256": "5b31a304f9105f4c06a154c00510ca1586a7b2dff555a95dbd5f54e5036d895f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/selector_0.bias.f32",
-      "new_path": "selfhost/assets/weights/native_e17bt/assets/selector_0.bias.f32",
+      "new_path": "selfhost/assets/weights/bank_first_kinds/assets/selector_0.bias.f32",
       "kind": "asset",
       "size": 1536,
       "sha256": "baae5841e0b3556bfbf6d2fe665d5de1591a17306ef857f2aa02ee873d8187d5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/selector_0.weight.f32",
-      "new_path": "selfhost/assets/weights/native_e17bt/assets/selector_0.weight.f32",
+      "new_path": "selfhost/assets/weights/bank_first_kinds/assets/selector_0.weight.f32",
       "kind": "asset",
       "size": 393216,
       "sha256": "bbc7ffa096267944613fd748f0b3a676f7be9f7c76a055c7ecee8724c1ff7655"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/selector_2.bias.f32",
-      "new_path": "selfhost/assets/weights/native_e17bt/assets/selector_2.bias.f32",
+      "new_path": "selfhost/assets/weights/bank_first_kinds/assets/selector_2.bias.f32",
       "kind": "asset",
       "size": 3000,
       "sha256": "a7bcfc7391989fb3539eb3f7d77e170bf91fd5b6920a7889703376b4b0310255"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/assets/selector_2.weight.f32",
-      "new_path": "selfhost/assets/weights/native_e17bt/assets/selector_2.weight.f32",
+      "new_path": "selfhost/assets/weights/bank_first_kinds/assets/selector_2.weight.f32",
       "kind": "asset",
       "size": 1152000,
       "sha256": "75a2dd00ec5ceb5c2a67309f087e3027101dcdb61c4d0f3b227b529c0bfec0f5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/assets/features.f4",
-      "new_path": "selfhost/assets/weights/native_e17bw/assets/features.f4",
+      "new_path": "selfhost/assets/weights/memory_cfg_placement_alternative/assets/features.f4",
       "kind": "asset",
       "size": 4096,
       "sha256": "6e9dabd7abb3d0696d1035bbaa1a68e210e9da2f313494c8240a6bf491b9b554"
@@ -2603,350 +2603,350 @@
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/frozen.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/frozen.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/frozen.h",
       "kind": "production",
       "size": 1179,
       "sha256": "ec085335f5150a6098a992f140b43f1183c6ab0e8562d1c7f809560ed3f0724b"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/kernels.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/kernels.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/kernels.c",
       "kind": "production",
       "size": 3353,
       "sha256": "cf386165c51da515bd9d7b8a1b1054bfefd7baa8b22562b0b281bd01c05d84de"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/runtime.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/runtime.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/runtime.h",
       "kind": "production",
       "size": 709,
       "sha256": "b64c920030556f9f92d1d34eafb4bf1dad9e8ae0fbfb37a31c5eae9c50ed1fd3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/c17/core.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/c17/core.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/core.c",
       "kind": "production",
       "size": 4379,
       "sha256": "4db29f188ca92afbb4c1351b901ea536102e1e8822326152170321e8d47dd749"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/c17/core.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/c17/core.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/core.h",
       "kind": "production",
       "size": 1590,
       "sha256": "ba30679cf695df0bf9bfc10f393b70dfe34c5d0f443eaa69ad6c3e80e8a77615"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/c17/inference.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/c17/inference.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/inference.c",
       "kind": "production",
       "size": 4020,
       "sha256": "37183f36446fcf8bb3327decc5674c36f9482dcffe66429fcef8d858f212389d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/c17/inference.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/c17/inference.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/inference.h",
       "kind": "production",
       "size": 718,
       "sha256": "6afc84e72d4dbe3e4f196ca7998a1d190cb2049dd2670f6065db245a3e16634c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/c17/partition.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/c17/partition.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/partition.c",
       "kind": "production",
       "size": 3017,
       "sha256": "0ad9ca7af4a7a0ddd4d97ed2b464135f1659b3c00d6dbc9578fc51eeb39fd301"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/c17/simd.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/c17/simd.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/simd.c",
       "kind": "production",
       "size": 3143,
       "sha256": "bb3e7bea9db52812140542dbb2334418449e793b0e99f04321c40c5db2d3e800"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/c17/start_linux.s",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/c17/start_linux.s",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/c17/start_linux.s",
       "kind": "production",
       "size": 188,
       "sha256": "00435dc2087bf99552d81f38150ae703c8c1f182b43fd384135ebca1773c5459"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/standalone/graph_seed.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/standalone/graph_seed.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/standalone/graph_seed.h",
       "kind": "production",
       "size": 1737,
       "sha256": "a7944bfa87e93db0f84d6a70c16596498f8cdc39826485b1f7c694775c4e23d6"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/standalone/pe_link.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/standalone/pe_link.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/standalone/pe_link.c",
       "kind": "production",
       "size": 20730,
       "sha256": "2569f7761d3a5b58434e8e00256d540c5a902f45f68353e8126b741298f0367c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ba/linker/standalone/pe_placement.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17ba/linker/standalone/pe_placement.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/placement_pe_core_inference/linker/standalone/pe_placement.h",
       "kind": "production",
       "size": 6515,
       "sha256": "103dc288c6812310fd56a482dfa74a787113281579d5c989b9415569e3079142"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bg/frozen.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bg/frozen.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/pe/frozen.h",
       "kind": "production",
       "size": 546,
       "sha256": "9cfd7b83d0719e410fddbfe795b3bc5b9ddae30fd466466ade981e8fa3ec77ff"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bg/pe.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bg/pe.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/pe/pe.c",
       "kind": "production",
       "size": 15573,
       "sha256": "1e1bcc1b0be8c3ab9ccc128c5236841a609e6c9d8b00543f5c8166b3e5fa2a73"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bg/runtime.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bg/runtime.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/pe/runtime.c",
       "kind": "production",
       "size": 2910,
       "sha256": "22b19d63ab2eabe732310eb29ed27557caae95cf704e32e94268f41dc598e0d3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bg/runtime.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bg/runtime.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/pe/runtime.h",
       "kind": "production",
       "size": 565,
       "sha256": "851bc277e56bf235c62611ea8e97674a639cd67965f43fc37db18a81df4d0de4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bh/elf.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bh/elf.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/elf/elf.c",
       "kind": "production",
       "size": 6655,
       "sha256": "6b69c7f1c94bcbcf7a28520bdf0ebb92ba89926a219aed01504d61810f105d41"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bh/frozen.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bh/frozen.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/elf/frozen.h",
       "kind": "production",
       "size": 380,
       "sha256": "d606427a1590fdb7b1d844b94a892c9b5709339eb84232f32810a78f60b675ff"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bh/runtime.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bh/runtime.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/elf/runtime.c",
       "kind": "production",
       "size": 2485,
       "sha256": "ef4d6d0b2d7533c980f00d2e12a3e788a098ce1f141edcb9c941ea2ed0e4b2d5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bh/runtime.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bh/runtime.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/elf/runtime.h",
       "kind": "production",
       "size": 387,
       "sha256": "9630a63dd9999ae3b4a50d4dccd1f1f2c5e2037ed9c7b5bb0f47813188e1042a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bi/expand_impl.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bi/expand_impl.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/preprocess_expand_expand_impl/expand_impl.h",
       "kind": "production",
       "size": 16415,
       "sha256": "e3208aacc67a41bc2200afeb6f712fdd30859e8640689bec9ac5022331f512dd"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bi/expand.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bi/expand.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/preprocess_expand_expand_impl/expand.h",
       "kind": "production",
       "size": 391,
       "sha256": "c41030fae7cafd4f69e1cc44a85002ca42e2583e736e3f0860e0ea93f79efdad"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bi/frozen.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bi/frozen.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/preprocess_expand_expand_impl/frozen.h",
       "kind": "production",
       "size": 501,
       "sha256": "ecdde189b91bf32381b5cd725fd6d3944e450958afc587b0c42b47c8779e05bf"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bi/include_impl.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bi/include_impl.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/preprocess_expand_expand_impl/include_impl.h",
       "kind": "production",
       "size": 2781,
       "sha256": "3c3cf23fe420c37db77036513341d60b24e7100fc9ac1588dbcd8ea132ce2a7d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bi/preprocess.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bi/preprocess.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/preprocess_expand_expand_impl/preprocess.c",
       "kind": "production",
       "size": 5432,
       "sha256": "532492721917dac68c79ad1512cca30beeeed4498d7b3e524f4eb3c6d5fb8943"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bi/runtime.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bi/runtime.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/preprocess_expand_expand_impl/runtime.c",
       "kind": "production",
       "size": 5001,
       "sha256": "64132428adce628348fedb88ae59239c73e9b7c3ffe0816dca0dc68ab8fd4419"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bi/runtime.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bi/runtime.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/preprocess_expand_expand_impl/runtime.h",
       "kind": "production",
       "size": 882,
       "sha256": "e8aed0e808684e5bc28b738af91191151566ee9c7d91e2826200faa484cf9031"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bk/archive.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bk/archive.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/archive_elf_pe_runtime/archive.c",
       "kind": "production",
       "size": 2071,
       "sha256": "145a4fa6e6d1c4346bc7ad4081ab7d42564fb8e1264eb54211c7611d293e1c3a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bk/elf.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bk/elf.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/archive_elf_pe_runtime/elf.c",
       "kind": "production",
       "size": 6942,
       "sha256": "ef69fb15cd38981c16ee75fe890b3f4d596d95d35ef3e343c338a91329cfaa2f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bk/frozen.h",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bk/frozen.h",
+      "new_path": "selfhost/compiler/backend/coff_pe/archive_elf_pe_runtime/frozen.h",
       "kind": "production",
       "size": 506,
       "sha256": "48cdc405bfab7d6dd58f005798737e9ed63c107a821d871139bfd67bb3f77b0f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bk/pe_runtime.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bk/pe_runtime.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/archive_elf_pe_runtime/pe_runtime.c",
       "kind": "production",
       "size": 3310,
       "sha256": "9926aab968488ecdd19a7bc23cbb27a4d94d91e4b5d06247dd5fb37eb970e9a3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bk/runtime.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bk/runtime.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/archive_elf_pe_runtime/runtime.c",
       "kind": "production",
       "size": 2515,
       "sha256": "66ccb252cbd35feaed93627a808c49e49660b10ef76498f42e64c2e6a4670268"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bk/smoke_catalog.c",
-      "new_path": "selfhost/compiler/backend/coff_pe/native_e17bk/smoke_catalog.c",
+      "new_path": "selfhost/compiler/backend/coff_pe/archive_elf_pe_runtime/smoke_catalog.c",
       "kind": "production",
       "size": 2257,
       "sha256": "b7002d2bd7d4a862888dce7c333ab709b98fe259a571e859f2344cdb20ca2598"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/abi_runtime.c",
-      "new_path": "selfhost/compiler/backend/x86_64/native_e17ax/abi_runtime.c",
+      "new_path": "selfhost/compiler/backend/x86_64/abi_coff_unwind/abi_runtime.c",
       "kind": "production",
       "size": 3398,
       "sha256": "932d6ccbc7c7b0d5cf35b66fdad9c2712aa3927ee2a857030fc11954be028696"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/abi.c",
-      "new_path": "selfhost/compiler/backend/x86_64/native_e17ax/abi.c",
+      "new_path": "selfhost/compiler/backend/x86_64/abi_coff_unwind/abi.c",
       "kind": "production",
       "size": 6305,
       "sha256": "073fac8b77faabebfca2bccdd35d2314ce38ddfb2188ee93850708eba2c97691"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/abi.h",
-      "new_path": "selfhost/compiler/backend/x86_64/native_e17ax/abi.h",
+      "new_path": "selfhost/compiler/backend/x86_64/abi_coff_unwind/abi.h",
       "kind": "production",
       "size": 1807,
       "sha256": "441a52bd55241101381f44026254f9cc2efa9d1ebb495841ccbcb846280a93a0"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/coff.c",
-      "new_path": "selfhost/compiler/backend/x86_64/native_e17ax/coff.c",
+      "new_path": "selfhost/compiler/backend/x86_64/abi_coff_unwind/coff.c",
       "kind": "production",
       "size": 6649,
       "sha256": "18e172703dd0c40954a12ccaac276d8cd8d27f3326da70dcca0e66dbf3f94943"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/coff.h",
-      "new_path": "selfhost/compiler/backend/x86_64/native_e17ax/coff.h",
+      "new_path": "selfhost/compiler/backend/x86_64/abi_coff_unwind/coff.h",
       "kind": "production",
       "size": 635,
       "sha256": "d56e1f436fdd3864e26c953ccb71d315697320c68e6ddf4ff7353d1d81231f69"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/runtime.c",
-      "new_path": "selfhost/compiler/backend/x86_64/native_e17ax/runtime.c",
+      "new_path": "selfhost/compiler/backend/x86_64/abi_coff_unwind/runtime.c",
       "kind": "production",
       "size": 3775,
       "sha256": "57c43e29e784aef6fb1793a7b658a2d52a4f9bf26450a17440c22b170cbe79af"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ax/unwind.c",
-      "new_path": "selfhost/compiler/backend/x86_64/native_e17ax/unwind.c",
+      "new_path": "selfhost/compiler/backend/x86_64/abi_coff_unwind/unwind.c",
       "kind": "production",
       "size": 3668,
       "sha256": "05b4478398f63eb1ef72a9e5523ce1d6a244bc78a2c7749e28fd5689c41cde66"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/backend.c",
-      "new_path": "selfhost/compiler/cli/native_e17aw/backend.c",
+      "new_path": "selfhost/compiler/cli/gate_backend_plan_trace/backend.c",
       "kind": "production",
       "size": 1714,
       "sha256": "817c15ea57d067fb861b53df3788b6d54f1e30cdaf95412c3d0324f19128037e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/backend.h",
-      "new_path": "selfhost/compiler/cli/native_e17aw/backend.h",
+      "new_path": "selfhost/compiler/cli/gate_backend_plan_trace/backend.h",
       "kind": "production",
       "size": 1092,
       "sha256": "c6742ba104ac1b3945be7e0ea9f09b8a3468c48e23349eb52a3ee92d0dcf9b26"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/frozen.h",
-      "new_path": "selfhost/compiler/cli/native_e17aw/frozen.h",
+      "new_path": "selfhost/compiler/cli/gate_backend_plan_trace/frozen.h",
       "kind": "production",
       "size": 58921,
       "sha256": "1ebf960bf2599e56fed7f7be1bded9532745865958c155755e01fb8bdd5d23ba"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/gate.c",
-      "new_path": "selfhost/compiler/cli/native_e17aw/gate.c",
+      "new_path": "selfhost/compiler/cli/gate_backend_plan_trace/gate.c",
       "kind": "production",
       "size": 403,
       "sha256": "2d8f4693de9ab89b5b2dce56774fa012320f263d08442f52a08c199088cf6376"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/plan_trace.h",
-      "new_path": "selfhost/compiler/cli/native_e17aw/plan_trace.h",
+      "new_path": "selfhost/compiler/cli/gate_backend_plan_trace/plan_trace.h",
       "kind": "production",
       "size": 5219,
       "sha256": "b9ec0a20aa8c18ddbac3d0899ab7bcab5dcba3d6eab1881413ef344b75882b28"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/preview.c",
-      "new_path": "selfhost/compiler/cli/native_e17aw/preview.c",
+      "new_path": "selfhost/compiler/cli/gate_backend_plan_trace/preview.c",
       "kind": "production",
       "size": 71580,
       "sha256": "300765bb1816f9bfbe1de714475d7f76ee66ecdd944c34d93658b3529d64c30d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/ssa_trace.h",
-      "new_path": "selfhost/compiler/cli/native_e17aw/ssa_trace.h",
+      "new_path": "selfhost/compiler/cli/gate_backend_plan_trace/ssa_trace.h",
       "kind": "production",
       "size": 2177,
       "sha256": "250273ec58c834cdaac1d206b0e1b188cacf284171cb1b04907796262699a92e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17az/extension_manifest.h",
-      "new_path": "selfhost/compiler/cli/native_e17az/extension_manifest.h",
+      "new_path": "selfhost/compiler/cli/extension_manifest_verify_extensions/extension_manifest.h",
       "kind": "production",
       "size": 21659,
       "sha256": "669107fcf461faa4467a63982a535265685fb5e85d1306840cccf363101e7426"
     },
     {
       "old_path": "selfhost/r20_native/native_e17az/verify_extensions.c",
-      "new_path": "selfhost/compiler/cli/native_e17az/verify_extensions.c",
+      "new_path": "selfhost/compiler/cli/extension_manifest_verify_extensions/verify_extensions.c",
       "kind": "production",
       "size": 464,
       "sha256": "ea0962c63c751f9a7e41f4bebdf6853efdc797c93bc68348c33e326f3070d13e"
@@ -3198,980 +3198,980 @@
     },
     {
       "old_path": "selfhost/r20_native/native_e17/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17/runtime.c",
+      "new_path": "selfhost/compiler/middleend/core/runtime.c",
       "kind": "production",
       "size": 2928,
       "sha256": "6400a562b20d43783ab9c82b3668f189fa263e48299692bcee3187fe1b4733a7"
     },
     {
       "old_path": "selfhost/r20_native/native_e17/runtime.h",
-      "new_path": "selfhost/compiler/middleend/native_e17/runtime.h",
+      "new_path": "selfhost/compiler/middleend/core/runtime.h",
       "kind": "production",
       "size": 1010,
       "sha256": "4309678b36a21c7726382a9d67e6884a4729727544e9c029e68762dba6378b80"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aa/control.h",
-      "new_path": "selfhost/compiler/middleend/native_e17aa/control.h",
+      "new_path": "selfhost/compiler/middleend/readonly_switches_control/control.h",
       "kind": "production",
       "size": 1066,
       "sha256": "9edf48b64f63d2620b12808997a1782394a6e0f96240d4090b5136512c380ad0"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aa/readonly.c",
-      "new_path": "selfhost/compiler/middleend/native_e17aa/readonly.c",
+      "new_path": "selfhost/compiler/middleend/readonly_switches_control/readonly.c",
       "kind": "production",
       "size": 3101,
       "sha256": "412e7c66c264fb666337a6fc2a74ef446894351b1818b53263cf548bbb3580c4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aa/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17aa/runtime.c",
+      "new_path": "selfhost/compiler/middleend/readonly_switches_control/runtime.c",
       "kind": "production",
       "size": 5547,
       "sha256": "009736a9eeab04873e87ce11738e5f0bbcea40508b9aa1d7225c7ccda657eb07"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aa/switches.c",
-      "new_path": "selfhost/compiler/middleend/native_e17aa/switches.c",
+      "new_path": "selfhost/compiler/middleend/readonly_switches_control/switches.c",
       "kind": "production",
       "size": 6019,
       "sha256": "c9018c1708542a8223c8fa14f96ce23aa33c194560183cbb5e326e5271588b12"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/analysis.h",
-      "new_path": "selfhost/compiler/middleend/native_e17ab/analysis.h",
+      "new_path": "selfhost/compiler/middleend/seed_size_step/analysis.h",
       "kind": "production",
       "size": 1082,
       "sha256": "699a080ed0e01f3e593826712663dc07ec38183c88fcf6239afac2b41b08dd40"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ab/runtime.c",
+      "new_path": "selfhost/compiler/middleend/seed_size_step/runtime.c",
       "kind": "production",
       "size": 6239,
       "sha256": "e0215472b9594b4612575c2c28533509bb567feacceed0f08457bed42c826918"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/seed.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ab/seed.c",
+      "new_path": "selfhost/compiler/middleend/seed_size_step/seed.c",
       "kind": "production",
       "size": 2474,
       "sha256": "b1ab318264e3f7267c2aa54c4d8ee4d4dc03daa153d658a258326f58af383de6"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/size.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ab/size.c",
+      "new_path": "selfhost/compiler/middleend/seed_size_step/size.c",
       "kind": "production",
       "size": 3304,
       "sha256": "65af7dc6c7efa367bca74a6d2ae58a05e050e2badb8378f51129d99e9728897a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ab/step.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ab/step.c",
+      "new_path": "selfhost/compiler/middleend/seed_size_step/step.c",
       "kind": "production",
       "size": 917,
       "sha256": "d952d11c870a71ce9ebe6ef52a176399e883a3f1c6d36ecfbc6afb20d39257ac"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ac/control.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ac/control.c",
+      "new_path": "selfhost/compiler/middleend/control/control.c",
       "kind": "production",
       "size": 3331,
       "sha256": "191e1f88af5c86ca3ba593d0d0e609eae2cbe24e6a891b312e80c4085c844afd"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ac/control.h",
-      "new_path": "selfhost/compiler/middleend/native_e17ac/control.h",
+      "new_path": "selfhost/compiler/middleend/control/control.h",
       "kind": "production",
       "size": 742,
       "sha256": "64278223c6490adf48482f750dd56363cbbd66c6ef067424b4827fa41cf3b075"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ac/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ac/runtime.c",
+      "new_path": "selfhost/compiler/middleend/control/runtime.c",
       "kind": "production",
       "size": 4875,
       "sha256": "e0600d8613262c7e42ad74b82cef223ccf16f20f80a2fe51a868c7278b51b82c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ad/masks.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ad/masks.c",
+      "new_path": "selfhost/compiler/middleend/masks_prepare_plan/masks.c",
       "kind": "production",
       "size": 14089,
       "sha256": "4839989164131c82d548227e6ff3dd2c94617920de37bb3d7cd2813e4168fb72"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ad/plan.h",
-      "new_path": "selfhost/compiler/middleend/native_e17ad/plan.h",
+      "new_path": "selfhost/compiler/middleend/masks_prepare_plan/plan.h",
       "kind": "production",
       "size": 1216,
       "sha256": "e4b4db42c1b8be3889656c4a79d713c44e992350eee7372f080815109894ade9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ad/prepare.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ad/prepare.c",
+      "new_path": "selfhost/compiler/middleend/masks_prepare_plan/prepare.c",
       "kind": "production",
       "size": 962,
       "sha256": "c5294826cdffab5b92783b597efc32ec341fc3f7f0384f17c6e039034a919101"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ad/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ad/runtime.c",
+      "new_path": "selfhost/compiler/middleend/masks_prepare_plan/runtime.c",
       "kind": "production",
       "size": 16881,
       "sha256": "758d4f8f12ad9fac3d6aa5978b1f684fb4c7cad5160b1dfd1896557c7c496c4c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ad/source.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ad/source.c",
+      "new_path": "selfhost/compiler/middleend/masks_prepare_plan/source.c",
       "kind": "production",
       "size": 4483,
       "sha256": "0403b5d1071956fcc8f7dc36a2ead0f87d86c8cdfc176fb93e0102b7ed767e3f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ai/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ai/runtime.c",
+      "new_path": "selfhost/compiler/middleend/static/runtime.c",
       "kind": "production",
       "size": 5714,
       "sha256": "06c8acd395de122ced789626af641dda7bf6308c1769ac585af8a60346e466a5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ai/static.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ai/static.c",
+      "new_path": "selfhost/compiler/middleend/static/static.c",
       "kind": "production",
       "size": 12652,
       "sha256": "fd7c8625d849bc1c37e2df58cfc80de59b60630cef9be620302bd8bd04313100"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ai/static.h",
-      "new_path": "selfhost/compiler/middleend/native_e17ai/static.h",
+      "new_path": "selfhost/compiler/middleend/static/static.h",
       "kind": "production",
       "size": 415,
       "sha256": "f989e24e8cabd60338916a4ff7351170982f2d1726e7a06dab134a7d43bc7a45"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aj/source_e15.c",
-      "new_path": "selfhost/compiler/middleend/native_e17aj/source_e15.c",
+      "new_path": "selfhost/compiler/middleend/source_e15/source_e15.c",
       "kind": "production",
       "size": 1253,
       "sha256": "ac87037558a7537fb47a3015dd6ead4ad9bd45a347a2d56da83fc78b047f6942"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aj/source_e15.h",
-      "new_path": "selfhost/compiler/middleend/native_e17aj/source_e15.h",
+      "new_path": "selfhost/compiler/middleend/source_e15/source_e15.h",
       "kind": "production",
       "size": 694,
       "sha256": "09870d56487e18b36ea75e85df9c8a5ed9de9bdc4928c3b0fd9f274b157ead41"
     },
     {
       "old_path": "selfhost/r20_native/native_e17al/sha256.c",
-      "new_path": "selfhost/compiler/middleend/native_e17al/sha256.c",
+      "new_path": "selfhost/compiler/middleend/sha256/sha256.c",
       "kind": "production",
       "size": 3177,
       "sha256": "9d7ae785a2111e7bdd5af790858cc7875fad3b9e5b7c443b753a1357b2a375f7"
     },
     {
       "old_path": "selfhost/r20_native/native_e17al/sha256.h",
-      "new_path": "selfhost/compiler/middleend/native_e17al/sha256.h",
+      "new_path": "selfhost/compiler/middleend/sha256/sha256.h",
       "kind": "production",
       "size": 382,
       "sha256": "9c0403ab7df0033713fffd46694d4e7a9eab5eff12933d0999a4bbb444d32912"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ap/arena.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ap/arena.c",
+      "new_path": "selfhost/compiler/middleend/arena/arena.c",
       "kind": "production",
       "size": 7411,
       "sha256": "bbd821a1573959780951152dc040a347874cf5034a030b1420be93a83efcc807"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ap/arena.h",
-      "new_path": "selfhost/compiler/middleend/native_e17ap/arena.h",
+      "new_path": "selfhost/compiler/middleend/arena/arena.h",
       "kind": "production",
       "size": 1779,
       "sha256": "5205a889def31b8b1c0402e0031e1546fde7790741d5eb955421d4568a35a4fb"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aq/packet.c",
-      "new_path": "selfhost/compiler/middleend/native_e17aq/packet.c",
+      "new_path": "selfhost/compiler/middleend/status_packet/packet.c",
       "kind": "production",
       "size": 8687,
       "sha256": "7a6745904424fd8edcf3357d9813e936eb2500248778a641bbd75cb0bcf0fd76"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aq/packet.h",
-      "new_path": "selfhost/compiler/middleend/native_e17aq/packet.h",
+      "new_path": "selfhost/compiler/middleend/status_packet/packet.h",
       "kind": "production",
       "size": 1204,
       "sha256": "2d1ba0919027f6f3cc2b73ed9da3671bd54ad0624f6e9726e6e44a99be5bf629"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aq/status.c",
-      "new_path": "selfhost/compiler/middleend/native_e17aq/status.c",
+      "new_path": "selfhost/compiler/middleend/status_packet/status.c",
       "kind": "production",
       "size": 848,
       "sha256": "b9a48c697745f4eb441647dd723310e9b4199f958f7ac593859a88cdc56738b4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ar/adapters.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ar/adapters.c",
+      "new_path": "selfhost/compiler/middleend/adapters_prepare/adapters.c",
       "kind": "production",
       "size": 4346,
       "sha256": "834b0ceffdfba1afd2ca8ab7a0a2e96a54e2f0f9fbab3dcb4ea14f37b5049531"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ar/adapters.h",
-      "new_path": "selfhost/compiler/middleend/native_e17ar/adapters.h",
+      "new_path": "selfhost/compiler/middleend/adapters_prepare/adapters.h",
       "kind": "production",
       "size": 1777,
       "sha256": "58dd6638c438630f0d4435338304a6dfc66d08ff6aa01b7eee9cd65ffad5d7e3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ar/kernels.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ar/kernels.c",
+      "new_path": "selfhost/compiler/middleend/adapters_prepare/kernels.c",
       "kind": "production",
       "size": 2916,
       "sha256": "e85db493f3bdc4d2d55e6ac3788a0b8362cbdab86975a5544d928d12eee63d93"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ar/prepare.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ar/prepare.c",
+      "new_path": "selfhost/compiler/middleend/adapters_prepare/prepare.c",
       "kind": "production",
       "size": 819,
       "sha256": "862ae1082ec5753fda9acba42111c95cee3e5f10cafd846ea6e4d479c9157d68"
     },
     {
       "old_path": "selfhost/r20_native/native_e17as/dependencies.c",
-      "new_path": "selfhost/compiler/middleend/native_e17as/dependencies.c",
+      "new_path": "selfhost/compiler/middleend/dependencies_ssa_packed_packed_bits/dependencies.c",
       "kind": "production",
       "size": 851,
       "sha256": "83c80eacddd4d8611028542b27484b14a2dac070e7dec1babc6aa1e20ac6f6d3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17as/dependencies.h",
-      "new_path": "selfhost/compiler/middleend/native_e17as/dependencies.h",
+      "new_path": "selfhost/compiler/middleend/dependencies_ssa_packed_packed_bits/dependencies.h",
       "kind": "production",
       "size": 887,
       "sha256": "50a994f5d65614b2cf637158c4b37bff7474cc765c4e02e1137c897e67780743"
     },
     {
       "old_path": "selfhost/r20_native/native_e17as/packed_bits.h",
-      "new_path": "selfhost/compiler/middleend/native_e17as/packed_bits.h",
+      "new_path": "selfhost/compiler/middleend/dependencies_ssa_packed_packed_bits/packed_bits.h",
       "kind": "production",
       "size": 589,
       "sha256": "4a916f1d1e4ca8fe638a954a3233d933ce7ad3c63fe658a0f2ccfcb359277361"
     },
     {
       "old_path": "selfhost/r20_native/native_e17as/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17as/runtime.c",
+      "new_path": "selfhost/compiler/middleend/dependencies_ssa_packed_packed_bits/runtime.c",
       "kind": "production",
       "size": 1451,
       "sha256": "032cb336ba07a7ee6bea8e5c84f9e6579e844645f4ea779ec458627c012d7103"
     },
     {
       "old_path": "selfhost/r20_native/native_e17as/ssa_packed.c",
-      "new_path": "selfhost/compiler/middleend/native_e17as/ssa_packed.c",
+      "new_path": "selfhost/compiler/middleend/dependencies_ssa_packed_packed_bits/ssa_packed.c",
       "kind": "production",
       "size": 2709,
       "sha256": "7b7b2387f0ff8598fdd81be091724c13c2c7875ce70bae50d4102c10b12d289d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17au/metadata.c",
-      "new_path": "selfhost/compiler/middleend/native_e17au/metadata.c",
+      "new_path": "selfhost/compiler/middleend/metadata_status_resident/metadata.c",
       "kind": "production",
       "size": 868,
       "sha256": "a68c17497ea262b2ec9ab00379a1adf54e392925e66a0adb89618c473bba0205"
     },
     {
       "old_path": "selfhost/r20_native/native_e17au/resident.c",
-      "new_path": "selfhost/compiler/middleend/native_e17au/resident.c",
+      "new_path": "selfhost/compiler/middleend/metadata_status_resident/resident.c",
       "kind": "production",
       "size": 3190,
       "sha256": "61db243c4719c8f69256b80c81afd6bc127c0042f49b63a4aaa08e219978ec7b"
     },
     {
       "old_path": "selfhost/r20_native/native_e17au/resident.h",
-      "new_path": "selfhost/compiler/middleend/native_e17au/resident.h",
+      "new_path": "selfhost/compiler/middleend/metadata_status_resident/resident.h",
       "kind": "production",
       "size": 827,
       "sha256": "69474d0ee3545b42d61191c399da1a7f3cb33d9290ae50e817505a1342927cff"
     },
     {
       "old_path": "selfhost/r20_native/native_e17au/source.c",
-      "new_path": "selfhost/compiler/middleend/native_e17au/source.c",
+      "new_path": "selfhost/compiler/middleend/metadata_status_resident/source.c",
       "kind": "production",
       "size": 7433,
       "sha256": "789708171d0815ad841214a0b42f048ae6d78adc4446e0c9e9a5d06f3a8abadf"
     },
     {
       "old_path": "selfhost/r20_native/native_e17au/source.h",
-      "new_path": "selfhost/compiler/middleend/native_e17au/source.h",
+      "new_path": "selfhost/compiler/middleend/metadata_status_resident/source.h",
       "kind": "production",
       "size": 1266,
       "sha256": "303a617aecfa5dedd9724eb193d9f849c6058f08c967bc15906ed0aa9788f5ce"
     },
     {
       "old_path": "selfhost/r20_native/native_e17au/status.c",
-      "new_path": "selfhost/compiler/middleend/native_e17au/status.c",
+      "new_path": "selfhost/compiler/middleend/metadata_status_resident/status.c",
       "kind": "production",
       "size": 1010,
       "sha256": "240997466cdf651be97ce5ffc27e2e243ca67726f9c325af5544c9b6177b966d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17av/batch.c",
-      "new_path": "selfhost/compiler/middleend/native_e17av/batch.c",
+      "new_path": "selfhost/compiler/middleend/batch/batch.c",
       "kind": "production",
       "size": 3193,
       "sha256": "eaced3e713acc4ed744284c70556f2696431b6766e21f0c23900e6e1b03a0267"
     },
     {
       "old_path": "selfhost/r20_native/native_e17av/batch.h",
-      "new_path": "selfhost/compiler/middleend/native_e17av/batch.h",
+      "new_path": "selfhost/compiler/middleend/batch/batch.h",
       "kind": "production",
       "size": 1325,
       "sha256": "b79823e8bc3efc9b21f60e6ba41f18bbb560213f3cc1e74cd06200ee8ae24ccb"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ay/aliases.h",
-      "new_path": "selfhost/compiler/middleend/native_e17ay/aliases.h",
+      "new_path": "selfhost/compiler/middleend/features_counts_length/aliases.h",
       "kind": "production",
       "size": 2700,
       "sha256": "1eec7b8ae6adcc5a320d847b3a8a3e5cabbf6d7b6b8b424e4b73b787e035dfe9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ay/features.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ay/features.c",
+      "new_path": "selfhost/compiler/middleend/features_counts_length/features.c",
       "kind": "production",
       "size": 7371,
       "sha256": "30647ba1201cd926847ac26fe44970a6214ff4e04b9707a4fd5bfaf5160a3891"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ay/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17ay/runtime.c",
+      "new_path": "selfhost/compiler/middleend/features_counts_length/runtime.c",
       "kind": "production",
       "size": 2753,
       "sha256": "59b392e893b1c0c3b6a888dd655c420a0c83bbc777acac4512edf45ab05b6d19"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ay/runtime.h",
-      "new_path": "selfhost/compiler/middleend/native_e17ay/runtime.h",
+      "new_path": "selfhost/compiler/middleend/features_counts_length/runtime.h",
       "kind": "production",
       "size": 917,
       "sha256": "cb1754b9cd2b96c1005336e5d0dfb8f855ed3408949647f46ab67bb816cb5d00"
     },
     {
       "old_path": "selfhost/r20_native/native_e17b/layout.c",
-      "new_path": "selfhost/compiler/middleend/native_e17b/layout.c",
+      "new_path": "selfhost/compiler/middleend/layout_signatures/layout.c",
       "kind": "production",
       "size": 5989,
       "sha256": "0e9e0c3fef23631889c5cb4e600e4fe5fed0e2c9c6c5dc90373f86d56bf9e031"
     },
     {
       "old_path": "selfhost/r20_native/native_e17b/layout.h",
-      "new_path": "selfhost/compiler/middleend/native_e17b/layout.h",
+      "new_path": "selfhost/compiler/middleend/layout_signatures/layout.h",
       "kind": "production",
       "size": 1376,
       "sha256": "d5fed771764b6d285a5622395275507d3cfac6813926ccec50f1e2c439b3e4bb"
     },
     {
       "old_path": "selfhost/r20_native/native_e17b/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17b/runtime.c",
+      "new_path": "selfhost/compiler/middleend/layout_signatures/runtime.c",
       "kind": "production",
       "size": 6613,
       "sha256": "9b0d8f29b301c15f65952728909f310ec090531a7b57f56b51561b0d69c525bc"
     },
     {
       "old_path": "selfhost/r20_native/native_e17b/signatures.c",
-      "new_path": "selfhost/compiler/middleend/native_e17b/signatures.c",
+      "new_path": "selfhost/compiler/middleend/layout_signatures/signatures.c",
       "kind": "production",
       "size": 5277,
       "sha256": "5de58b1049f723d84ec9ff60753837bb94f7bf2a2bfe3a88dd3be0bb0b5ec77a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bb/frozen.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bb/frozen.h",
+      "new_path": "selfhost/compiler/middleend/core_2/frozen.h",
       "kind": "production",
       "size": 693,
       "sha256": "f51b0c20886e3ae6021300bc4d2adf818cd0d1290eadb587eb59f25bb314597f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bb/kernels.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bb/kernels.c",
+      "new_path": "selfhost/compiler/middleend/core_2/kernels.c",
       "kind": "production",
       "size": 8668,
       "sha256": "90b47ebce4066dd6951daf7f84b7a8749000e1942a26122e25436634b54f25b8"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bb/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bb/runtime.c",
+      "new_path": "selfhost/compiler/middleend/core_2/runtime.c",
       "kind": "production",
       "size": 2204,
       "sha256": "a4512b96b5ae2ef2305b1c93b64e5cd51ad55b20121dfcd72661c20fbb99f941"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bb/runtime.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bb/runtime.h",
+      "new_path": "selfhost/compiler/middleend/core_2/runtime.h",
       "kind": "production",
       "size": 647,
       "sha256": "8d6461ddeddf88272a6341b4bec690ffefeaa329ebf48a7f1a8cf6767ef22181"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bc/bank.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bc/bank.c",
+      "new_path": "selfhost/compiler/middleend/defuse_bank_bank_transactions/bank.c",
       "kind": "production",
       "size": 997,
       "sha256": "0ea571dd8ff954d3d08e7da12b91102d9a2dbb7931e33ac27cdb9034cea6b461"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bc/kernels.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bc/kernels.c",
+      "new_path": "selfhost/compiler/middleend/defuse_bank_bank_transactions/kernels.c",
       "kind": "production",
       "size": 2958,
       "sha256": "a1e5aae074f5d33931afcf83fbb2816c44ed297071f8073e909a42013eb2e87e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bc/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bc/runtime.c",
+      "new_path": "selfhost/compiler/middleend/defuse_bank_bank_transactions/runtime.c",
       "kind": "production",
       "size": 3056,
       "sha256": "01b75716c661de5475c280e15d8999af6c79a518ce0d1792dd9bc0fc7f2bf041"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bc/runtime.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bc/runtime.h",
+      "new_path": "selfhost/compiler/middleend/defuse_bank_bank_transactions/runtime.h",
       "kind": "production",
       "size": 849,
       "sha256": "460ce7b5e06014c00dd1ca607b7509c18446c8754b1091aa2f571a562183408c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bc/transactions.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bc/transactions.c",
+      "new_path": "selfhost/compiler/middleend/defuse_bank_bank_transactions/transactions.c",
       "kind": "production",
       "size": 3194,
       "sha256": "ee6e144ac5f42f69846a35fb53395f52aec544e851b4abb68187fb3291786132"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bd/frozen.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bd/frozen.h",
+      "new_path": "selfhost/compiler/middleend/core_3/frozen.h",
       "kind": "production",
       "size": 697,
       "sha256": "aefd2e33f65187efafa35d015deec573744855d5828019b5756cc8bfc1d8ecb1"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bd/kernels.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bd/kernels.c",
+      "new_path": "selfhost/compiler/middleend/core_3/kernels.c",
       "kind": "production",
       "size": 9488,
       "sha256": "6e4d6f442799d2b3d05613915b9c4b322b254e4092feaa09cbbe6b810dea4b85"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bd/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bd/runtime.c",
+      "new_path": "selfhost/compiler/middleend/core_3/runtime.c",
       "kind": "production",
       "size": 4149,
       "sha256": "826b1035344da7a5a37a0444c65c61dd3b45ab1e736716c2df54022a004260f5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bd/runtime.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bd/runtime.h",
+      "new_path": "selfhost/compiler/middleend/core_3/runtime.h",
       "kind": "production",
       "size": 719,
       "sha256": "18a933c08b91c934cc22b691f1779b6b980f4ccccb32a4d7d71d444748d24ea3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bn/kernels.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bn/kernels.c",
+      "new_path": "selfhost/compiler/middleend/core_4/kernels.c",
       "kind": "production",
       "size": 4365,
       "sha256": "bedce35f2bec3cd041e29e9dd479b477ed37cdb245ad12ddc7fa3e2651aa7d56"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bn/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bn/runtime.c",
+      "new_path": "selfhost/compiler/middleend/core_4/runtime.c",
       "kind": "production",
       "size": 1425,
       "sha256": "d0e43e099a610ea1c7c7e5c70da6a1574124d3ddd9f958dc748cb32978e690d2"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bn/runtime.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bn/runtime.h",
+      "new_path": "selfhost/compiler/middleend/core_4/runtime.h",
       "kind": "production",
       "size": 1133,
       "sha256": "42585f637340df2f1bd792560f1eb555c2af74b0586ed4cc266c23e685fec933"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/copies.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bo/copies.c",
+      "new_path": "selfhost/compiler/middleend/copies_global_phi/copies.c",
       "kind": "production",
       "size": 4509,
       "sha256": "21e9e4fb11f90f4a51382bc732cac2314fa7420b5907a4b18269cb6ad89251dc"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/global_runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bo/global_runtime.c",
+      "new_path": "selfhost/compiler/middleend/copies_global_phi/global_runtime.c",
       "kind": "production",
       "size": 4322,
       "sha256": "814e81bafb0b94419a2554b70399ee34c2cb05606a5d8c4368b34d63edc23f98"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/global.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bo/global.c",
+      "new_path": "selfhost/compiler/middleend/copies_global_phi/global.c",
       "kind": "production",
       "size": 5900,
       "sha256": "854d536287687f391a760406ed031c80b0eb8482c6a89e334990a5b4475b68be"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/phi.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bo/phi.c",
+      "new_path": "selfhost/compiler/middleend/copies_global_phi/phi.c",
       "kind": "production",
       "size": 4659,
       "sha256": "207d63c57581e9851b1aefafacbb9d0d0f69b0a952fba6155db9b2f3329d7dc4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bo/runtime.c",
+      "new_path": "selfhost/compiler/middleend/copies_global_phi/runtime.c",
       "kind": "production",
       "size": 4675,
       "sha256": "47c083eecbcf464022154645327e38dd74cb05ebfdde7cbd559a2ccea59ef0b5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bo/runtime.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bo/runtime.h",
+      "new_path": "selfhost/compiler/middleend/copies_global_phi/runtime.h",
       "kind": "production",
       "size": 919,
       "sha256": "6f41fb343dca31417210ed063a100d4089fdccffda364e2a25026707bb68ccb9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bp/bdd.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bp/bdd.h",
+      "new_path": "selfhost/compiler/middleend/graph_bdd/bdd.h",
       "kind": "production",
       "size": 4204,
       "sha256": "8dd10bb69b0ff903896cdd24c5c3f5118110ef394ff1ae2a3701e559d7962147"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bp/graph.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bp/graph.c",
+      "new_path": "selfhost/compiler/middleend/graph_bdd/graph.c",
       "kind": "production",
       "size": 6377,
       "sha256": "74c7f1a6686aa9eabec46921b33b06132e5da93408f95d803fcbcb27962e0648"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bp/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bp/runtime.c",
+      "new_path": "selfhost/compiler/middleend/graph_bdd/runtime.c",
       "kind": "production",
       "size": 6076,
       "sha256": "5fde42bad481a7f75d25e306d543ab16127861069bee3e9bd4b018589aa7da13"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bp/runtime.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bp/runtime.h",
+      "new_path": "selfhost/compiler/middleend/graph_bdd/runtime.h",
       "kind": "production",
       "size": 959,
       "sha256": "e74f2a47021fd895310ea8d1fd838bc18ef6ca786856b8e0f10370bb953c2b0f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/memory_cfg.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bw/memory_cfg.c",
+      "new_path": "selfhost/compiler/middleend/memory_cfg_placement_alternative/memory_cfg.c",
       "kind": "production",
       "size": 8799,
       "sha256": "90df8991f38e00b65548640738b079e68ac773a369d7911e3c1327c038073220"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/placement.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bw/placement.c",
+      "new_path": "selfhost/compiler/middleend/memory_cfg_placement_alternative/placement.c",
       "kind": "production",
       "size": 6512,
       "sha256": "7633b3baa477164f1c2665a781927110f8b65a68ecc2f8ca753b81c255f3961f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17bw/runtime.c",
+      "new_path": "selfhost/compiler/middleend/memory_cfg_placement_alternative/runtime.c",
       "kind": "production",
       "size": 7538,
       "sha256": "ce6b54730e3af56f67aa4dd706ba41feb01891015832852d499bde667e3808a2"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bw/runtime.h",
-      "new_path": "selfhost/compiler/middleend/native_e17bw/runtime.h",
+      "new_path": "selfhost/compiler/middleend/memory_cfg_placement_alternative/runtime.h",
       "kind": "production",
       "size": 546,
       "sha256": "d953b3456c3275ff0bc02a209f8810984203ee3627d0c9e0ef3336f103cfa4fc"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/expressions.c",
-      "new_path": "selfhost/compiler/middleend/native_e17c/expressions.c",
+      "new_path": "selfhost/compiler/middleend/expressions_plan_emit_plan_masks/expressions.c",
       "kind": "production",
       "size": 5446,
       "sha256": "556b7b4855532f3e27c6281b53d1e56f2bdff77dc861e2c26db2089d85734ce3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/expressions.h",
-      "new_path": "selfhost/compiler/middleend/native_e17c/expressions.h",
+      "new_path": "selfhost/compiler/middleend/expressions_plan_emit_plan_masks/expressions.h",
       "kind": "production",
       "size": 976,
       "sha256": "6710d7de213a9857ea790c7400b8ea2f20dc4b4ccb346c767cd388963dced3b1"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/plan_common.h",
-      "new_path": "selfhost/compiler/middleend/native_e17c/plan_common.h",
+      "new_path": "selfhost/compiler/middleend/expressions_plan_emit_plan_masks/plan_common.h",
       "kind": "production",
       "size": 1064,
       "sha256": "61147e21a6d36a7308cdfbf272531d2986b6d8a58190059c15605ac8513477f1"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/plan_emit.c",
-      "new_path": "selfhost/compiler/middleend/native_e17c/plan_emit.c",
+      "new_path": "selfhost/compiler/middleend/expressions_plan_emit_plan_masks/plan_emit.c",
       "kind": "production",
       "size": 1264,
       "sha256": "af041a89f863088cf6f657c4fe2a48d54158332bb13eaa8490bad49090296ae6"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/plan_masks.c",
-      "new_path": "selfhost/compiler/middleend/native_e17c/plan_masks.c",
+      "new_path": "selfhost/compiler/middleend/expressions_plan_emit_plan_masks/plan_masks.c",
       "kind": "production",
       "size": 3062,
       "sha256": "6b31c06c483da95dcd6d95d517a38a021d830aae49684eb03630693ad3c4aa2d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/plan_setup.c",
-      "new_path": "selfhost/compiler/middleend/native_e17c/plan_setup.c",
+      "new_path": "selfhost/compiler/middleend/expressions_plan_emit_plan_masks/plan_setup.c",
       "kind": "production",
       "size": 2741,
       "sha256": "8b739b5c604416da0b8cabe772609a0877123cfa9b2334a2dad87bb9285c6787"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/plan_slots.c",
-      "new_path": "selfhost/compiler/middleend/native_e17c/plan_slots.c",
+      "new_path": "selfhost/compiler/middleend/expressions_plan_emit_plan_masks/plan_slots.c",
       "kind": "production",
       "size": 1947,
       "sha256": "553ebd70d54b56da73426f0decdb1aa16c387393ed1e5112f69f3a2553e88cd2"
     },
     {
       "old_path": "selfhost/r20_native/native_e17c/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17c/runtime.c",
+      "new_path": "selfhost/compiler/middleend/expressions_plan_emit_plan_masks/runtime.c",
       "kind": "production",
       "size": 7500,
       "sha256": "28e76fbcc0e0c915b4942b88525a87b5fc10604bbf746f71204b063001f1616e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/asset_layout.h",
-      "new_path": "selfhost/compiler/middleend/native_e17d/asset_layout.h",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/asset_layout.h",
       "kind": "production",
       "size": 654,
       "sha256": "10974e4a1103224e7141fd47ebf8bd700110014ae47220e499110e6ddabaa77e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/blocks.c",
-      "new_path": "selfhost/compiler/middleend/native_e17d/blocks.c",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/blocks.c",
       "kind": "production",
       "size": 2135,
       "sha256": "8404da44ef9d2a8f0dad40e88fd14b8b01a605a9f7527cda610c53b3179b0254"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/emit.c",
-      "new_path": "selfhost/compiler/middleend/native_e17d/emit.c",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/emit.c",
       "kind": "production",
       "size": 1723,
       "sha256": "4b8f9de78d722d9ec270c5d589e10c7fab5eb63b9188329120d5f5cc6286e4b5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/masks.c",
-      "new_path": "selfhost/compiler/middleend/native_e17d/masks.c",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/masks.c",
       "kind": "production",
       "size": 3218,
       "sha256": "eed29862b989d4d554fa0a10117ba2bf476ea49d2411532a9e135e6d7344a2c5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17d/runtime.c",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/runtime.c",
       "kind": "production",
       "size": 5951,
       "sha256": "0f9eaf591831fd981cbf0cf0d1b130c8e003f3b618688de3b1516adc784153c4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/slots.c",
-      "new_path": "selfhost/compiler/middleend/native_e17d/slots.c",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/slots.c",
       "kind": "production",
       "size": 2401,
       "sha256": "b3959a8ec8c57b3cf0deab91069f11ea37380e81d2ddd52ae783654cf1445926"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/source_e15.c",
-      "new_path": "selfhost/compiler/middleend/native_e17d/source_e15.c",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/source_e15.c",
       "kind": "production",
       "size": 599,
       "sha256": "35853335e2a23f070146fdaafac7b687763f76841c17dbbeeecfa1dc7aee6562"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/source_e15.h",
-      "new_path": "selfhost/compiler/middleend/native_e17d/source_e15.h",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/source_e15.h",
       "kind": "production",
       "size": 482,
       "sha256": "c2d60f50e714706598abc5c3ad1c9e877b6b72aac14a5df7df38b96ee58fa235"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/source.c",
-      "new_path": "selfhost/compiler/middleend/native_e17d/source.c",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/source.c",
       "kind": "production",
       "size": 2975,
       "sha256": "739428745d5d0fe7c4bdf426cb17c86f45e9013f0e36831f7cc7a80675fd4d55"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/source.h",
-      "new_path": "selfhost/compiler/middleend/native_e17d/source.h",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/source.h",
       "kind": "production",
       "size": 837,
       "sha256": "a00b5e600c113f1d2c7fefbf4297d7f82ad01756ca3d350f0932d237077732ca"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/structured.h",
-      "new_path": "selfhost/compiler/middleend/native_e17d/structured.h",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/structured.h",
       "kind": "production",
       "size": 381,
       "sha256": "72e0264fd229c015aef7296eba20d3ff92b6cfbe6a8e39ac4407e0ed50f76bf2"
     },
     {
       "old_path": "selfhost/r20_native/native_e17d/symbols.c",
-      "new_path": "selfhost/compiler/middleend/native_e17d/symbols.c",
+      "new_path": "selfhost/compiler/middleend/blocks_emit_masks/symbols.c",
       "kind": "production",
       "size": 1116,
       "sha256": "82577918e833369c4fab527e35207376f60ef50c003edc46a44923bea49f5fe0"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/members.c",
-      "new_path": "selfhost/compiler/middleend/native_e17e/members.c",
+      "new_path": "selfhost/compiler/middleend/members_plan_emit_plan_masks/members.c",
       "kind": "production",
       "size": 2545,
       "sha256": "45024819a20e2a094793cb35d8b992bdae23bc1f1d06d71ace917c0ab44556ec"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/memory.h",
-      "new_path": "selfhost/compiler/middleend/native_e17e/memory.h",
+      "new_path": "selfhost/compiler/middleend/members_plan_emit_plan_masks/memory.h",
       "kind": "production",
       "size": 1137,
       "sha256": "4e5a41bf6f63d4d0e898af13b922c8f5af2f63af343dbf6be877f24d6c2fcdab"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/plan_emit.c",
-      "new_path": "selfhost/compiler/middleend/native_e17e/plan_emit.c",
+      "new_path": "selfhost/compiler/middleend/members_plan_emit_plan_masks/plan_emit.c",
       "kind": "production",
       "size": 1612,
       "sha256": "2642c5ebbcbab6ddf766a880ad5cf0d706be54c0fec901179502879af5844968"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/plan_masks.c",
-      "new_path": "selfhost/compiler/middleend/native_e17e/plan_masks.c",
+      "new_path": "selfhost/compiler/middleend/members_plan_emit_plan_masks/plan_masks.c",
       "kind": "production",
       "size": 6372,
       "sha256": "16f60997e7547b66abdda3a544e10df087acd95be8653c83606f3cae40b2c696"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/plan_slots.c",
-      "new_path": "selfhost/compiler/middleend/native_e17e/plan_slots.c",
+      "new_path": "selfhost/compiler/middleend/members_plan_emit_plan_masks/plan_slots.c",
       "kind": "production",
       "size": 3886,
       "sha256": "0e5a25a02f6cac5df13b3d77e989c2498fa9ee92e09d7897a448fc477dfb239d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/pointer_ops.h",
-      "new_path": "selfhost/compiler/middleend/native_e17e/pointer_ops.h",
+      "new_path": "selfhost/compiler/middleend/members_plan_emit_plan_masks/pointer_ops.h",
       "kind": "production",
       "size": 1278,
       "sha256": "62cc85209e097f5538af51c662e9e6252343377b8210526e882a460aaab8a163"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/pointers.c",
-      "new_path": "selfhost/compiler/middleend/native_e17e/pointers.c",
+      "new_path": "selfhost/compiler/middleend/members_plan_emit_plan_masks/pointers.c",
       "kind": "production",
       "size": 3859,
       "sha256": "022479466979a7d6987afd2135892b111d8b76f0bccbfa80ff84f1c2f705aeed"
     },
     {
       "old_path": "selfhost/r20_native/native_e17e/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17e/runtime.c",
+      "new_path": "selfhost/compiler/middleend/members_plan_emit_plan_masks/runtime.c",
       "kind": "production",
       "size": 9760,
       "sha256": "37d9368cb94bd86ef5c5fa4dcb74c2451ffd17ec664ef2d9eb528c9103fca908"
     },
     {
       "old_path": "selfhost/r20_native/native_e17r/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17r/runtime.c",
+      "new_path": "selfhost/compiler/middleend/static_2/runtime.c",
       "kind": "production",
       "size": 4826,
       "sha256": "3d1c9f289302a45eeed3d439bbaa721dc712e4a26a5f2dc438d5622809d7e27d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17r/static.c",
-      "new_path": "selfhost/compiler/middleend/native_e17r/static.c",
+      "new_path": "selfhost/compiler/middleend/static_2/static.c",
       "kind": "production",
       "size": 7173,
       "sha256": "b46fb4b3eba587f3de5996b3a749c81a45bbe1ce79cf6d92dcd26f278007d79d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17r/static.h",
-      "new_path": "selfhost/compiler/middleend/native_e17r/static.h",
+      "new_path": "selfhost/compiler/middleend/static_2/static.h",
       "kind": "production",
       "size": 419,
       "sha256": "c89e3ca7144c3bb63375dbeccf018cb7cc7b9e5255b69a5b89a3feba66438f0e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17t/array.c",
-      "new_path": "selfhost/compiler/middleend/native_e17t/array.c",
+      "new_path": "selfhost/compiler/middleend/array/array.c",
       "kind": "production",
       "size": 9159,
       "sha256": "9476dbd120eb71b345c4f9c8be208a9ee0057fc8034d8b9750177bdef3e7215d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17t/array.h",
-      "new_path": "selfhost/compiler/middleend/native_e17t/array.h",
+      "new_path": "selfhost/compiler/middleend/array/array.h",
       "kind": "production",
       "size": 594,
       "sha256": "a35e12b6bfc9c1ce09309e193367e3d8dfbd7a211c0f54caaac0813b5fd61b72"
     },
     {
       "old_path": "selfhost/r20_native/native_e17t/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17t/runtime.c",
+      "new_path": "selfhost/compiler/middleend/array/runtime.c",
       "kind": "production",
       "size": 4111,
       "sha256": "2f0114ca81520bde6fa5afa6277ef8e9e347d99bfe176543449cd4de0065e409"
     },
     {
       "old_path": "selfhost/r20_native/native_e17v/combined.h",
-      "new_path": "selfhost/compiler/middleend/native_e17v/combined.h",
+      "new_path": "selfhost/compiler/middleend/initializer_masks_combined/combined.h",
       "kind": "production",
       "size": 621,
       "sha256": "b3a54fd4643df1ef06928cb5dd0e94f2206446dec105c719458215a0eae62495"
     },
     {
       "old_path": "selfhost/r20_native/native_e17v/initializer.c",
-      "new_path": "selfhost/compiler/middleend/native_e17v/initializer.c",
+      "new_path": "selfhost/compiler/middleend/initializer_masks_combined/initializer.c",
       "kind": "production",
       "size": 4781,
       "sha256": "f5c827f17212cb347f47f6c3554cd9a9a3e48076d97da115874de8e8d6fbefe5"
     },
     {
       "old_path": "selfhost/r20_native/native_e17v/masks.c",
-      "new_path": "selfhost/compiler/middleend/native_e17v/masks.c",
+      "new_path": "selfhost/compiler/middleend/initializer_masks_combined/masks.c",
       "kind": "production",
       "size": 11016,
       "sha256": "0052ef18acb6b904760f81cd545a61cc0375cbd82c09ce92fa400f2d207ddc52"
     },
     {
       "old_path": "selfhost/r20_native/native_e17v/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17v/runtime.c",
+      "new_path": "selfhost/compiler/middleend/initializer_masks_combined/runtime.c",
       "kind": "production",
       "size": 14740,
       "sha256": "84fe77a10e770f7c049a003393829dda3d3d354aedf72151f867c77a78f77fa4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17v/source.c",
-      "new_path": "selfhost/compiler/middleend/native_e17v/source.c",
+      "new_path": "selfhost/compiler/middleend/initializer_masks_combined/source.c",
       "kind": "production",
       "size": 3572,
       "sha256": "328ebae82b72c7cb952ca473b994fb7e950218b5c77c2675fe2649587efa36d7"
     },
     {
       "old_path": "selfhost/r20_native/native_e17v/source.h",
-      "new_path": "selfhost/compiler/middleend/native_e17v/source.h",
+      "new_path": "selfhost/compiler/middleend/initializer_masks_combined/source.h",
       "kind": "production",
       "size": 863,
       "sha256": "55edece6872de9559c3638e17327afd0f734589a0deea4044d7e22a26d14af89"
     },
     {
       "old_path": "selfhost/r20_native/native_e17w/designator.c",
-      "new_path": "selfhost/compiler/middleend/native_e17w/designator.c",
+      "new_path": "selfhost/compiler/middleend/designator_fp/designator.c",
       "kind": "production",
       "size": 2712,
       "sha256": "19b8e16eef92104b026fd83a0dec19842b94eef00f0a6cb3b0d9a2fe9953c22c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17w/fp.c",
-      "new_path": "selfhost/compiler/middleend/native_e17w/fp.c",
+      "new_path": "selfhost/compiler/middleend/designator_fp/fp.c",
       "kind": "production",
       "size": 9043,
       "sha256": "4567dd113f1dddd41340f74b1bcf490e72ad608e109b51414304e64d6ac4ec24"
     },
     {
       "old_path": "selfhost/r20_native/native_e17w/fp.h",
-      "new_path": "selfhost/compiler/middleend/native_e17w/fp.h",
+      "new_path": "selfhost/compiler/middleend/designator_fp/fp.h",
       "kind": "production",
       "size": 522,
       "sha256": "531124527679afd4f54819143df9b4fcc9794ec953ef32e642b12a2c7b100a1f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17w/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17w/runtime.c",
+      "new_path": "selfhost/compiler/middleend/designator_fp/runtime.c",
       "kind": "production",
       "size": 4610,
       "sha256": "94d9f124b2fc75946eae1131c069e5e2625743a818586579b02a710f48290834"
     },
     {
       "old_path": "selfhost/r20_native/native_e17x/decimal.c",
-      "new_path": "selfhost/compiler/middleend/native_e17x/decimal.c",
+      "new_path": "selfhost/compiler/middleend/decimal_power_table/decimal.c",
       "kind": "production",
       "size": 3996,
       "sha256": "4c6a8b6e6b3fb5c549df68a17fa51b27451cd0e1ff136a01e12ed965d06b6b6e"
     },
     {
       "old_path": "selfhost/r20_native/native_e17x/decimal.h",
-      "new_path": "selfhost/compiler/middleend/native_e17x/decimal.h",
+      "new_path": "selfhost/compiler/middleend/decimal_power_table/decimal.h",
       "kind": "production",
       "size": 659,
       "sha256": "47461de2947c578d0a6457c9728c7ace00f512f96465cf4ec360f5c0fba9129d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17x/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17x/runtime.c",
+      "new_path": "selfhost/compiler/middleend/decimal_power_table/runtime.c",
       "kind": "production",
       "size": 2351,
       "sha256": "dc5fc53292b0476bdccac92857c933ac7c8b8f952ca7b0534effa8baa2c0fc6f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17y/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17y/runtime.c",
+      "new_path": "selfhost/compiler/middleend/strings/runtime.c",
       "kind": "production",
       "size": 4273,
       "sha256": "23c9d9b76a9c6fcb8fee540aaae5ffd509f814227b0335dc75fc2eb27678f2e0"
     },
     {
       "old_path": "selfhost/r20_native/native_e17y/strings.c",
-      "new_path": "selfhost/compiler/middleend/native_e17y/strings.c",
+      "new_path": "selfhost/compiler/middleend/strings/strings.c",
       "kind": "production",
       "size": 5935,
       "sha256": "9c39614df0af8f93ba97057d6fe5c42defb57f11cc7c2fd07bb91084b64d4654"
     },
     {
       "old_path": "selfhost/r20_native/native_e17y/strings.h",
-      "new_path": "selfhost/compiler/middleend/native_e17y/strings.h",
+      "new_path": "selfhost/compiler/middleend/strings/strings.h",
       "kind": "production",
       "size": 457,
       "sha256": "a945f6e93c7b3dc9577860ee80c7eef80890adaf3ea7420e5d8f8bf1986968eb"
     },
     {
       "old_path": "selfhost/r20_native/native_e17z/constants.c",
-      "new_path": "selfhost/compiler/middleend/native_e17z/constants.c",
+      "new_path": "selfhost/compiler/middleend/constants_integer_fold/constants.c",
       "kind": "production",
       "size": 9061,
       "sha256": "6f98a1e146bbe78b9c5ad247cd977bb5f52174c1b54c320426acd098cf7d6058"
     },
     {
       "old_path": "selfhost/r20_native/native_e17z/constants.h",
-      "new_path": "selfhost/compiler/middleend/native_e17z/constants.h",
+      "new_path": "selfhost/compiler/middleend/constants_integer_fold/constants.h",
       "kind": "production",
       "size": 804,
       "sha256": "0fa1c55cf03cbc7821587d3f53891e2d503a7a6305e089f81ba7ccd73beb4af4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17z/integer_fold.h",
-      "new_path": "selfhost/compiler/middleend/native_e17z/integer_fold.h",
+      "new_path": "selfhost/compiler/middleend/constants_integer_fold/integer_fold.h",
       "kind": "production",
       "size": 2797,
       "sha256": "5c7580310d21450af335c47be17865526ec98f1d947ffcdce7a8b36d6a9c8744"
     },
     {
       "old_path": "selfhost/r20_native/native_e17z/runtime.c",
-      "new_path": "selfhost/compiler/middleend/native_e17z/runtime.c",
+      "new_path": "selfhost/compiler/middleend/constants_integer_fold/runtime.c",
       "kind": "production",
       "size": 4727,
       "sha256": "6d1725eba0d3c52990b067f2c2c449fe4db052eb95f5dc83f3e553e6c8681247"
@@ -4213,189 +4213,189 @@
     },
     {
       "old_path": "selfhost/r20_native/native_e17bq/isel.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bq/isel.c",
+      "new_path": "selfhost/compiler/optimizer/isel_ids_templates/isel.c",
       "kind": "production",
       "size": 9048,
       "sha256": "5e794aa7d7564597a22cf658c434b87c24251ebb72ee7fc2f6f82b992e3daba8"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bq/runtime.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bq/runtime.c",
+      "new_path": "selfhost/compiler/optimizer/isel_ids_templates/runtime.c",
       "kind": "production",
       "size": 2369,
       "sha256": "759a9eb5061dbd3f46b9245aa5b19ab603c647f4ca79d4c9268363b119ed2bdb"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bq/runtime.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17bq/runtime.h",
+      "new_path": "selfhost/compiler/optimizer/isel_ids_templates/runtime.h",
       "kind": "production",
       "size": 274,
       "sha256": "a789cc9f36826ed7ee2d3b3496d0e62c80998c5015ba8d352f4f447acdc211c7"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bq/qualify/forms.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bq/qualify/forms.c",
+      "new_path": "selfhost/compiler/optimizer/isel_ids_templates/qualify/forms.c",
       "kind": "production",
       "size": 727,
       "sha256": "40516184d8a04d9c7deafab03c7d26be54393b82ca85b4761ea206c9393bb372"
     },
     {
       "old_path": "selfhost/r20_native/native_e17br/address.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17br/address.c",
+      "new_path": "selfhost/compiler/optimizer/address_weights/address.c",
       "kind": "production",
       "size": 9034,
       "sha256": "daa8d81b4cd9d3b1c6a7ff04286a9fa21f3054a70d0fb07963f4720561764b4a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17br/runtime.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17br/runtime.c",
+      "new_path": "selfhost/compiler/optimizer/address_weights/runtime.c",
       "kind": "production",
       "size": 1711,
       "sha256": "eefa24b26a2f767df5680e5b82be44d8c8ac51773e98b69023a1d98e4023846b"
     },
     {
       "old_path": "selfhost/r20_native/native_e17br/runtime.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17br/runtime.h",
+      "new_path": "selfhost/compiler/optimizer/address_weights/runtime.h",
       "kind": "production",
       "size": 203,
       "sha256": "3feb7243a6dd856a8182c01713f93149e8fe56e9b733305f09ab266255caee2d"
     },
     {
       "old_path": "selfhost/r20_native/native_e17br/weights.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17br/weights.h",
+      "new_path": "selfhost/compiler/optimizer/address_weights/weights.h",
       "kind": "production",
       "size": 901,
       "sha256": "ceb80722b0b260907440c51d19959b9c80423f36ed68d72603b5313f2d68673c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bs/fold.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bs/fold.c",
+      "new_path": "selfhost/compiler/optimizer/fold_caller_frames/fold.c",
       "kind": "production",
       "size": 1947,
       "sha256": "a654f814160beaa4d9dfeed4d55682c5c8e8a07d2fe146aee21b49fe4e3f1572"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bs/runtime.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bs/runtime.c",
+      "new_path": "selfhost/compiler/optimizer/fold_caller_frames/runtime.c",
       "kind": "production",
       "size": 1448,
       "sha256": "7e623b4f27e93ad54429a279546aab19c4032a70bcc399790c82926c95524449"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bs/runtime.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17bs/runtime.h",
+      "new_path": "selfhost/compiler/optimizer/fold_caller_frames/runtime.h",
       "kind": "production",
       "size": 181,
       "sha256": "0bb7eb7f45c92ed76365a5859bc048d7aa4096e4e95c5ff3e5e99ca92d93c40f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bs/qualify/caller.S",
-      "new_path": "selfhost/compiler/optimizer/native_e17bs/qualify/caller.S",
+      "new_path": "selfhost/compiler/optimizer/fold_caller_frames/qualify/caller.S",
       "kind": "production",
       "size": 1600,
       "sha256": "fdbc03b37c5f27c7c98e0e0605178b94d06f4e9797fcf1c9d1d6ad0e81a72d76"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bs/qualify/frames.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bs/qualify/frames.c",
+      "new_path": "selfhost/compiler/optimizer/fold_caller_frames/qualify/frames.c",
       "kind": "production",
       "size": 4584,
       "sha256": "56e76de983e45a205db264ed5f618dc2a855e3bd1156628e099a2a3e304c529a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/bank.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bt/bank.c",
+      "new_path": "selfhost/compiler/optimizer/bank_first_kinds/bank.c",
       "kind": "production",
       "size": 1573,
       "sha256": "281e8ba128f624de6779d9fb8e69d3dc1a6800b7d94d5b93ddd65775c9bca318"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/runtime.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bt/runtime.c",
+      "new_path": "selfhost/compiler/optimizer/bank_first_kinds/runtime.c",
       "kind": "production",
       "size": 2060,
       "sha256": "4806b168f3a6f05491bbbeef3c2c6c1f78671b53b685a71e8f4e4b444e7ce2bd"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bt/runtime.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17bt/runtime.h",
+      "new_path": "selfhost/compiler/optimizer/bank_first_kinds/runtime.h",
       "kind": "production",
       "size": 709,
       "sha256": "baa0f75d6cb99869a9dbd84cc238d0e5eb49c7a845fb514897217995bb453ce1"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bu/fuse_runtime.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bu/fuse_runtime.c",
+      "new_path": "selfhost/compiler/optimizer/loop_fixed_fuse_runtime/fuse_runtime.c",
       "kind": "production",
       "size": 1877,
       "sha256": "3ffb5c58fa0c0383b71364aaa097091af6eaefbe7b7fe384613978300d64bf91"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bu/layout.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17bu/layout.h",
+      "new_path": "selfhost/compiler/optimizer/loop_fixed_fuse_runtime/layout.h",
       "kind": "production",
       "size": 2605,
       "sha256": "6b2af48bc09484d7bf2caf5b1e8e79e7e39d87869ee08f0a6dcf7f3921418e18"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bu/loop.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bu/loop.c",
+      "new_path": "selfhost/compiler/optimizer/loop_fixed_fuse_runtime/loop.c",
       "kind": "production",
       "size": 6294,
       "sha256": "02f2770d9f76f216f0cb9ee38adc39f9a1815d9f6c5eebd00be1d38706b807b9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bu/runtime.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bu/runtime.c",
+      "new_path": "selfhost/compiler/optimizer/loop_fixed_fuse_runtime/runtime.c",
       "kind": "production",
       "size": 4167,
       "sha256": "a197d960def7f7f105ceab66e3fe47c808eab8e4e09d4b88c94a849d3654b610"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bu/runtime.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17bu/runtime.h",
+      "new_path": "selfhost/compiler/optimizer/loop_fixed_fuse_runtime/runtime.h",
       "kind": "production",
       "size": 702,
       "sha256": "3f8d0983ee5a410736b0bb39b86f187957012c817aa12627943e2612d6a9013f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bu/spec.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17bu/spec.h",
+      "new_path": "selfhost/compiler/optimizer/loop_fixed_fuse_runtime/spec.h",
       "kind": "production",
       "size": 1346,
       "sha256": "7e313700e550735138e1ffceac3acc3aafd9879ca7bb2b131a41dce9360561f8"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bv/layout.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17bv/layout.h",
+      "new_path": "selfhost/compiler/optimizer/regions_layout_dispatch/layout.h",
       "kind": "production",
       "size": 2779,
       "sha256": "b8fb758bffb6ad34b3f5fca432af1ce2df6a76f323932d53b6c4240d3c36856c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bv/regions.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bv/regions.c",
+      "new_path": "selfhost/compiler/optimizer/regions_layout_dispatch/regions.c",
       "kind": "production",
       "size": 11567,
       "sha256": "b605f39a7b35bbdca2ef8ec3355d06a748c3b7dd7ce77f19ab0b3df674ff7f82"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bv/runtime.c",
-      "new_path": "selfhost/compiler/optimizer/native_e17bv/runtime.c",
+      "new_path": "selfhost/compiler/optimizer/regions_layout_dispatch/runtime.c",
       "kind": "production",
       "size": 4229,
       "sha256": "95aa5e4b118e149dee64e13c972c21683b325df50ee6037f4738914e42a92234"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bv/runtime.h",
-      "new_path": "selfhost/compiler/optimizer/native_e17bv/runtime.h",
+      "new_path": "selfhost/compiler/optimizer/regions_layout_dispatch/runtime.h",
       "kind": "production",
       "size": 504,
       "sha256": "38e4d3def86b6649dd204548d06b07ec8727e264a212140e525bb43e2565bdbd"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bv/qualify/dispatch.inc",
-      "new_path": "selfhost/compiler/optimizer/native_e17bv/qualify/dispatch.inc",
+      "new_path": "selfhost/compiler/optimizer/regions_layout_dispatch/qualify/dispatch.inc",
       "kind": "production",
       "size": 3223,
       "sha256": "e87245d5b0dd17b8d83f5a04c125b0d1127df78f078d443dd83805ccf43c4df1"
@@ -4521,196 +4521,196 @@
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/calls.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17ae/calls.c",
+      "new_path": "selfhost/legacy/e17_history/calls_connect_emit/calls.c",
       "kind": "legacy",
       "size": 3378,
       "sha256": "253bdcf3989b32fd832bfacc6f18527782cb50ca6d17493308ea6dcc46571221"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/connect.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17ae/connect.c",
+      "new_path": "selfhost/legacy/e17_history/calls_connect_emit/connect.c",
       "kind": "legacy",
       "size": 4167,
       "sha256": "d726913349848fc187e9db08bd5400b82d55681870e1432fba50c3ce60489083"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/emit.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17ae/emit.c",
+      "new_path": "selfhost/legacy/e17_history/calls_connect_emit/emit.c",
       "kind": "legacy",
       "size": 2493,
       "sha256": "d4b2031d2c7a25183fa5472aa1eb3802a45bdd81a07c0cb7f4eb9eb31e6c74fa"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/scatter.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17ae/scatter.c",
+      "new_path": "selfhost/legacy/e17_history/calls_connect_emit/scatter.c",
       "kind": "legacy",
       "size": 698,
       "sha256": "4d5f882c984efef8db6d59f625b170ca17ef01be0d4c40ac4221de73da52e8ae"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ae/slots.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17ae/slots.c",
+      "new_path": "selfhost/legacy/e17_history/calls_connect_emit/slots.c",
       "kind": "legacy",
       "size": 655,
       "sha256": "df647899ab95577744cf4c7a8359fd91662a439408e16bd7bbf69fba83f3273a"
     },
     {
       "old_path": "selfhost/r20_native/native_e17af/control.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17af/control.c",
+      "new_path": "selfhost/legacy/e17_history/control/control.c",
       "kind": "legacy",
       "size": 8652,
       "sha256": "0ebb647be315faa493109122585db89c25bf08f3a968d52e91a0be28a307bb14"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ag/mutation.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17ag/mutation.c",
+      "new_path": "selfhost/legacy/e17_history/mutation/mutation.c",
       "kind": "legacy",
       "size": 8148,
       "sha256": "f286bd4599bf75334e3d8959322beadee30e9c592e970e9edb4ca5c4da936e52"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ah/conditional.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17ah/conditional.c",
+      "new_path": "selfhost/legacy/e17_history/conditional/conditional.c",
       "kind": "legacy",
       "size": 3968,
       "sha256": "8560987c16310cc189e14deb6ab824d16494c0f630e9848eae77299224210eea"
     },
     {
       "old_path": "selfhost/r20_native/native_e17bf/guard.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17bf/guard.c",
+      "new_path": "selfhost/legacy/e17_history/guard/guard.c",
       "kind": "legacy",
       "size": 1003,
       "sha256": "2881c77b8af64bc3544e4b129a218d04c1a4a0a63b1714dd57081e06f4e1f6d2"
     },
     {
       "old_path": "selfhost/r20_native/native_e17ce/agenda.cu",
-      "new_path": "selfhost/legacy/e17_history/native_e17ce/agenda.cu",
+      "new_path": "selfhost/legacy/e17_history/agenda_sm75_agenda/agenda.cu",
       "kind": "legacy",
       "size": 6314,
       "sha256": "3dd6c4277815b91368698a8d99a52c2703cbaee636c9fa18e84d60ed4502cdb8"
     },
     {
       "old_path": "selfhost/r20_native/native_e17i/blocks.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17i/blocks.c",
+      "new_path": "selfhost/legacy/e17_history/blocks_calls/blocks.c",
       "kind": "legacy",
       "size": 2761,
       "sha256": "b100f1e5343140cfaf05bdecd72d8f69d693889a7f41a7d39804572ed5c5af26"
     },
     {
       "old_path": "selfhost/r20_native/native_e17i/calls.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17i/calls.c",
+      "new_path": "selfhost/legacy/e17_history/blocks_calls/calls.c",
       "kind": "legacy",
       "size": 1610,
       "sha256": "db5ab153bb7935999adcfbbcc221537e375ded02ceae653b7d093d6117d43cf3"
     },
     {
       "old_path": "selfhost/r20_native/native_e17n/calls.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17n/calls.c",
+      "new_path": "selfhost/legacy/e17_history/calls_names_spec/calls.c",
       "kind": "legacy",
       "size": 2067,
       "sha256": "c28946c0d9799f598f52a4590dff30e2109925cc058b7497b2bb3e61ccc52096"
     },
     {
       "old_path": "selfhost/r20_native/native_e17n/names.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17n/names.c",
+      "new_path": "selfhost/legacy/e17_history/calls_names_spec/names.c",
       "kind": "legacy",
       "size": 1045,
       "sha256": "3eb5d21e7198122ca61ac5eaa0d26da01c674330eba6c5bdd9c7e51511e6c1a1"
     },
     {
       "old_path": "selfhost/r20_native/native_e17n/spec.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17n/spec.c",
+      "new_path": "selfhost/legacy/e17_history/calls_names_spec/spec.c",
       "kind": "legacy",
       "size": 1075,
       "sha256": "2721b4a97073d3107ea8a47013e6d1c473d751cd687d91bac09b79b5c4a7aed4"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/aggregate.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17q/aggregate.c",
+      "new_path": "selfhost/legacy/e17_history/aggregate_emit_initializer/aggregate.c",
       "kind": "legacy",
       "size": 5395,
       "sha256": "654d39ade06b3758175998056399702d26db45891e7663600a9cff75b3009865"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/emit.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17q/emit.c",
+      "new_path": "selfhost/legacy/e17_history/aggregate_emit_initializer/emit.c",
       "kind": "legacy",
       "size": 2460,
       "sha256": "7b9cf64af5cf533ed697123a87d123c50cfbef63afb574a58b071d7a50a8c646"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/initializer.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17q/initializer.c",
+      "new_path": "selfhost/legacy/e17_history/aggregate_emit_initializer/initializer.c",
       "kind": "legacy",
       "size": 4545,
       "sha256": "2c7a97f6f5e98d9a9a3fe50c1fd7b8933446d55c759ce708d092e957adf35ed9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/masks.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17q/masks.c",
+      "new_path": "selfhost/legacy/e17_history/aggregate_emit_initializer/masks.c",
       "kind": "legacy",
       "size": 11791,
       "sha256": "a633442e13fbf893fb54a61b827fe49f7c47946993920d853c3b4bb853810246"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/slots.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17q/slots.c",
+      "new_path": "selfhost/legacy/e17_history/aggregate_emit_initializer/slots.c",
       "kind": "legacy",
       "size": 7685,
       "sha256": "61913d9dfecedd7cfd0bff3619d79b6f8d580161b0273cc6dc6058906cdbc2f9"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/storage.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17q/storage.c",
+      "new_path": "selfhost/legacy/e17_history/aggregate_emit_initializer/storage.c",
       "kind": "legacy",
       "size": 2288,
       "sha256": "89aa63538de1fb70cc26ebb4e83d7a01d32d868702eed3ef96f477ccbf480f01"
     },
     {
       "old_path": "selfhost/r20_native/native_e17q/stride_calls.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17q/stride_calls.c",
+      "new_path": "selfhost/legacy/e17_history/aggregate_emit_initializer/stride_calls.c",
       "kind": "legacy",
       "size": 1188,
       "sha256": "861d52a0f84b19b916f90accba66baaeaad9b86dea4498080e9c1e1b579cbe62"
     },
     {
       "old_path": "selfhost/r20_native/native_e17s/emit.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17s/emit.c",
+      "new_path": "selfhost/legacy/e17_history/emit_globals_masks/emit.c",
       "kind": "legacy",
       "size": 2476,
       "sha256": "b22bfdf06725c6e0f1a9f59397d945da59c13748de767280a74179faa5edf42f"
     },
     {
       "old_path": "selfhost/r20_native/native_e17s/globals.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17s/globals.c",
+      "new_path": "selfhost/legacy/e17_history/emit_globals_masks/globals.c",
       "kind": "legacy",
       "size": 3378,
       "sha256": "a375a4a679dfdc52a1baa1c6e0b8518ef642fc6a8877c5396c39f3b28d4c12af"
     },
     {
       "old_path": "selfhost/r20_native/native_e17s/masks.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17s/masks.c",
+      "new_path": "selfhost/legacy/e17_history/emit_globals_masks/masks.c",
       "kind": "legacy",
       "size": 12200,
       "sha256": "d1439c1f0ad54ff60b2c1a5595eef315edff03b27a720b112fb059bc629ad754"
     },
     {
       "old_path": "selfhost/r20_native/native_e17s/slots.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17s/slots.c",
+      "new_path": "selfhost/legacy/e17_history/emit_globals_masks/slots.c",
       "kind": "legacy",
       "size": 7959,
       "sha256": "71abb3d6219d37567bcbfb1cf1126237b61bec1fd54101d4bda546e42f11b95c"
     },
     {
       "old_path": "selfhost/r20_native/native_e17u/pointers.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17u/pointers.c",
+      "new_path": "selfhost/legacy/e17_history/pointers_slots/pointers.c",
       "kind": "legacy",
       "size": 2002,
       "sha256": "fcc336a16ee40ff6a5fc6151e61f80b6be811ab14fcde23dfc31125c11965cdf"
     },
     {
       "old_path": "selfhost/r20_native/native_e17u/slots.c",
-      "new_path": "selfhost/legacy/e17_history/native_e17u/slots.c",
+      "new_path": "selfhost/legacy/e17_history/pointers_slots/slots.c",
       "kind": "legacy",
       "size": 8363,
       "sha256": "a20ad122686ec34952adbc9a684c5c83b4c1106aa178f83189ed6936741bfcce"
@@ -5156,5 +5156,6 @@
       "size": 0,
       "sha256": ""
     }
-  ]
+  ],
+  "layout_registry": "selfhost/registry/module-map.json"
 }

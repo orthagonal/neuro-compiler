@@ -1,0 +1,43 @@
+/* E37 structured_plan.py: device lanes for structured control-flow events.
+ * All ownership contraction, marker ordering and compaction stay resident. */
+#include "compiler/middleend/expressions_plan_emit_plan_masks/plan_common.h"
+#define SW 55
+#define SL 56
+#define SC 57
+#define LABEL 58
+#define GOTO 59
+#define EXIT 60
+static int ncc_dev_e17af_loop(I k){return k==17||k==20||k==39;}
+void ncc_e17af_seed(I N,const I*ac,const I*nodes,const I*next,I*prev,I*last,I*q){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i,p=nodes[9*o+4],k=nodes[9*o];q[o]=i<ac[b]&&p>=0&&!ncc_dev_e17af_loop(k)?p:i;if(i<ac[b]&&p>=0){if(next[o]>=0)ncc_dev_e17c_max(prev+b*N+next[o],i);else ncc_dev_e17c_max(last+b*N+p,i);}}
+void ncc_e17af_flags(I N,const I*ac,const I*nodes,const I*decl,const I*info,const I*sw,const I*labels,const I*loop,I*cf){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i,k=nodes[9*o],ar=info[14*o+3],own=k==3?sw[18*o+16]:loop[o],f=decl[11*o+9],lk=nodes[9*(b*N+own)],v=0;const I*l=labels+5*o;I t=l[2]>=0?b*N+l[2]:b*N;int label=l[0]&&ar==1&&!l[3],go=l[1]&&ar==0&&l[2]>=0&&labels[5*t]&&!labels[5*t+3]&&info[14*t+3]==1; if(i<ac[b]&&f>=0){if(sw[18*o])v|=BIT(SW);if(sw[18*o+2])v|=BIT(SL);if(sw[18*o+3])v|=BIT(SC);if(label)v|=BIT(LABEL);if(go)v|=BIT(GOTO);if((k==3||k==13)&&(ncc_dev_e17af_loop(lk)||(k==3&&lk==35)))v|=BIT(EXIT);}cf[o]=v;}
+void ncc_e17af_gate(I N,I T,const I*ac,const I*tc,const I*terms,const I*counts,const I*nodes,const I*decl,const I*next,const I*types,const I*term,const I*flags,const I*sw,const I*loop,const U*expr_status,const U*static_status,const I*cover,const I*vcover,U*status){I b=batch_id(),i=lane_id();if(!i&&(!counts[6*b+1]||(expr_status[b]&~2u)||static_status[b]))ncc_ptx_atomic_or_u32(status+b,16u);if(i<N&&i<ac[b]){I o=b*N+i,fl=flags[o],p=nodes[9*o+4],n=next[o];if(HAS(fl,0)&&types[9*o+1]!=0&&!term[b*N+imax(decl[11*o+7],0)])ncc_ptx_atomic_or_u32(status+b,32u);if(term[o]&&p>=0&&nodes[9*(b*N+p)]==11&&n>=0&&!HAS(flags[b*N+n],LABEL)&&!HAS(flags[b*N+n],SL))ncc_ptx_atomic_or_u32(status+b,32u);if(HAS(fl,EXIT)){I owner=nodes[9*o]==3?sw[18*o+16]:loop[o],of=flags[b*N+owner];if(!(HAS(of,33)||HAS(of,34)||HAS(of,35)||(nodes[9*o]==3&&HAS(of,SW))))ncc_ptx_atomic_or_u32(status+b,32u);}}if(i<T&&i<tc[b]){I op=terms[b*(T+1)+i];if((op==498&&vcover[b*(T+1)+i]<=0)||((op==548||op==562)&&cover[b*(T+1)+i]<=0))ncc_ptx_atomic_or_u32(status+b,64u);}}
+static void ncc_dev_e17af_set(I*p,I*key,I*count,I op,I ty,I a,I c,I imm,I r,int live){int old=p[0]>=0;if(old!=live)ncc_dev_e17c_add(count,live?1:-1);if(live){ncc_dev_e17c_slot(p,op,ty,a,c,imm,-1);p[6]=-1;*key=r;}else{ncc_dev_e17c_slot(p,-1,-1,-1,-1,0,-1);p[6]=-1;*key=r;}}
+void ncc_e17af_slots(I N,I E,const I*info,const I*nodes,const I*dfs,const I*flags,const I*term,const I*prev,const I*last,const I*kids,const I*sw,const I*expr,const I*value,I*slots,I*keys,I*counts,const I*decl,const I*types,const I*nr){I b=batch_id(),i=lane_id();if(i>=N)return;I base=b*N,o=base+i,fl=flags[o],x=base+info[14*o+4],y=base+info[14*o+5],c2=base+info[14*o+6],c4=base+kids[2*o+1],stride=8*N+32,sent=(2*N+2)*stride,slot=i*11,enter=dfs[2*o],leave=dfs[2*o+1];I*p=slots+7*(b*E+slot),*key=keys+b*E+slot,*count=counts+6*b+3;const I*w=sw+18*o;I so=base+w[1],cx=base+info[14*so+4],dispatch=dfs[2*cx+1]*stride+17+5*w[10],prev0=prev[o],parent=base+imax(nodes[9*o+4],0);int was=prev0>=0&&term[base+imax(prev0,0)];
+#define SET(j,m,op,t,a,c,im,r) ncc_dev_e17af_set(p+7*(j),key+(j),count,op,t,a,c,im,(r)+((m)?0:sent),m)
+ /* A falling-through void definition returns without a value. Do not add a second terminator to a body that already terminates. */
+ if(HAS(fl,0)&&types[9*o+1]==0&&decl[11*o+7]>=0&&decl[11*o+7]<N&&!term[base+decl[11*o+7]])SET(2,1,42,0,-1,-1,0,leave*stride+2);
+ if(HAS(fl,32)){if(term[y])SET(2,0,40,0,-1,-1,0,dfs[2*y+1]*stride+20);if(info[14*o+3]==3&&term[c2])SET(3,0,40,0,-1,-1,0,leave*stride);}
+ if(HAS(fl,33)&&term[y])SET(3,0,40,0,-1,-1,0,leave*stride);
+ /* The switch dispatch has already terminated its block. Do not add
+  * the ordinary lexical loop-entry jump there. The loop condition
+  * remains a valid target for the existing loop backedge. */
+ if(HAS(fl,33)&&w[6]==-1)SET(0,0,40,0,-1,-1,0,enter*stride);
+ if(HAS(fl,34)&&term[x])SET(1,0,40,0,-1,-1,0,dfs[2*x+1]*stride+20);
+ if(HAS(fl,35)&&term[c4])SET(3,0,40,0,-1,-1,0,dfs[2*c4+1]*stride+20);
+ if(HAS(fl,SW)){I ct=w[8];int cast=expr[8*x+1]!=ct,fall=!term[base+imax(last[y],0)];SET(0,cast,34,ct,value[x],-1,0,dfs[2*x+1]*stride+16);SET(1,1,40,0,-1,-1,0,dfs[2*x+1]*stride+17+5*w[12]);SET(2,fall,40,0,-1,-1,0,leave*stride);}
+ if(HAS(fl,SC)){I ct=sw[18*so+8],cv=expr[8*cx+1]!=ct?(so-base)*11:value[cx];SET(0,1,3,ct,-1,-1,w[7],dispatch);SET(1,1,20,6,cv,slot,0,dispatch+1);SET(2,1,33,6,slot+1,-1,0,dispatch+2);SET(3,1,41,0,slot+2,-1,0,dispatch+3);}
+ if(HAS(fl,SL)){I pp=nodes[9*parent+4];int loop_entry=prev0<0&&nodes[9*parent]==11&&pp>=0&&pp<N&&nodes[9*(base+pp)]==39&&sw[18*(base+pp)+6]==-1;int jump=w[6]!=i||(prev0>=0&&!was)||loop_entry;SET(4,jump,40,0,-1,-1,0,enter*stride);}
+ if(HAS(fl,LABEL)){int jump=!(nodes[9*parent]==11&&was);SET(0,jump,40,0,-1,-1,0,enter*stride);}
+ if(HAS(fl,GOTO)||HAS(fl,EXIT))SET(0,1,40,0,-1,-1,0,leave*stride);
+ /* The call and its memory effect remain. Emit the existing B3 unreachable
+    terminator after the call, with no successor. If an invalid callee
+    returns, the existing backend emits UD2 rather than falling through. */
+ if(nr[o]&&HAS(fl,37))SET(3,1,82,0,-1,-1,0,leave*stride+3);
+#undef SET
+}
+static I ncc_dev_e17af_rank(I base,I i,const I*flags,const I*dfs,const I*info){I o=base+i,f=flags[o];return HAS(f,32)||HAS(f,SW)||HAS(f,61)||HAS(f,62)?2*dfs[2*(base+info[14*o+4])+1]+1:HAS(f,35)?2*dfs[2*(base+info[14*o+5])+1]+1:2*dfs[2*o];}
+void ncc_e17af_block_keys(I N,const I*flags,const I*dfs,const I*info,const I*decl,const I*fid,const I*sw,I*keys,I*counts){I b=batch_id(),i=lane_id();if(i>=N)return;I base=b*N,o=base+i,fl=flags[o],f=fid[base+imax(decl[11*o+9],0)],rank=ncc_dev_e17af_rank(base,i,flags,dfs,info),span=(4*N+4)*(2*N+8)*5,scale=(2*N+8)*5;const I*w=sw+18*o;int ctl=HAS(fl,61)||HAS(fl,62)||HAS(fl,32)||HAS(fl,33)||HAS(fl,34)||HAS(fl,35);for(int j=0;j<5;j++){int live=j==0?HAS(fl,0):j==1?(ctl||HAS(fl,LABEL)||HAS(fl,SL)):j==2?(ctl||HAS(fl,SC)):j==3?(ctl||HAS(fl,SW)):HAS(fl,35);I k=(HAS(fl,LABEL)?i:rank)*scale+j;if(j==1&&HAS(fl,SL))k=ncc_dev_e17af_rank(base,w[1],flags,dfs,info)*scale+(w[9]+1)*5+1;if(j==2&&HAS(fl,SC))k=ncc_dev_e17af_rank(base,w[1],flags,dfs,info)*scale+(sw[18*(base+w[1])+11]+w[10]+1)*5+2;keys[5*o+j]=f*3*span+(HAS(fl,0)?0:HAS(fl,LABEL)?span:2*span)+k+(live?0:3*N*span);if(live)ncc_dev_e17c_add(counts+6*b,1);}}
+void ncc_e17af_markers(I N,const I*flags,const I*dfs,const I*info,const I*sw,const I*br,I*keys,I*mv){I b=batch_id(),i=lane_id();if(i>=N)return;I base=b*N,o=base+i,fl=flags[o],stride=8*N+32,so=base+sw[18*o+1],cx=base+info[14*so+4];I*k=keys+4*o,*v=mv+4*o;if(HAS(fl,SL)||HAS(fl,LABEL)){k[0]=dfs[2*o]*stride+1;v[0]=br[5*o+1];}if(HAS(fl,SC)){k[1]=dfs[2*cx+1]*stride+21+5*sw[18*o+10];v[1]=br[5*o+2];}if(HAS(fl,SW)){k[2]=dfs[2*o+1]*stride+1;v[2]=br[5*o+3];}if(HAS(fl,61)||HAS(fl,62)){k[0]=dfs[2*(base+info[14*o+4])+1]*stride+18;v[0]=br[5*o+1];k[1]=dfs[2*(base+info[14*o+5])+1]*stride+(HAS(fl,61)?19:21);v[1]=br[5*o+2];k[2]=dfs[2*o+1]*stride+(HAS(fl,61)?3:7);v[2]=br[5*o+3];}}
+void ncc_e17af_targets(I N,I E,const I*counts,const I*perm,const I*nodes,const I*flags,const I*sw,const I*labels,const I*loop,const I*br,I*targets,I*ev){I b=batch_id(),i=lane_id();if(i>=counts[6*b+3]||i>=E)return;I s=perm[b*E+i];if(s>=11*N)return;I base=b*N,o=base+s/11,j=s%11,fl=flags[o];I*t=targets+2*(b*E+i);const I*w=sw+18*o;if(HAS(fl,SW)){if(j==1)t[0]=w[13]?br[5*(base+w[14])+1]:br[5*o+3];if(j==2)t[0]=br[5*o+3];}if(HAS(fl,SC)&&j<4)ev[7*(b*E+i)+4]=w[1];if(HAS(fl,SC)&&j==3){t[0]=br[5*o+1];t[1]=br[5*o+2];}if(HAS(fl,SL)&&j==4)t[0]=br[5*o+1];if(HAS(fl,LABEL)&&j==0)t[0]=br[5*o+1];if(HAS(fl,GOTO)&&j==0)t[0]=br[5*(base+labels[5*o+2])+1];if(HAS(fl,EXIT)&&j==0){int bk=nodes[9*o]==3;I owner=base+(bk?w[16]:loop[o]),of=flags[owner];t[0]=br[5*owner+(bk?(HAS(of,35)?4:3):(HAS(of,35)?3:1))];}}
+void ncc_e17af_dead(I N,const I*flags,const I*term,const I*br,I*dead){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i;if(term[o]&&(HAS(flags[o],32)||HAS(flags[o],SW)))ncc_dev_e17c_max(dead+b*5*N+br[5*o+3],1);}
+void ncc_e17af_edges(I E,I K,const I*counts,const I*ev,const I*targets,const I*ep,I*edges,const I*blocks,const I*dead,U*status){I b=batch_id(),i=lane_id();if(i>=2*E)return;I*o=edges+2*(b*2*E+i);o[0]=o[1]=-1;if(i<counts[6*b+4]){I p=ep[b*2*E+i];o[0]=ev[7*(b*E+p/2)+2];o[1]=targets[2*b*E+p];}if(i<counts[6*b]&&blocks[4*(b*K+i)+3]!=1&&!(blocks[4*(b*K+i)+3]==0&&dead[b*K+i]))ncc_ptx_atomic_or_u32(status+b,512u);}

@@ -1,5 +1,5 @@
 #include "runtime.h"
-#include "compiler/middleend/native_e17bn/runtime.h"
+#include "compiler/middleend/core_4/runtime.h"
 int e17bn_machine_run(const E2Runtime*,const E2SSA*,const E2Result*,const E2MachineSymbols*,E2I,E2I,E2I,int,E2Machine*,const E6Assets*,E2I*);
 #include <limits.h>
 #include <stdint.h>

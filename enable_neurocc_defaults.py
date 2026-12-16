@@ -46,7 +46,7 @@ def patch(s):
   fprintf(stderr,"cannot resolve input or output path\n");return 2;
  }
  args[0]=input;args[1]=output;
- if(_access("assets/transformation_banks/native_e17d/assets/frontend.i64",0)!=0){
+ if(_access("assets/transformation_banks/blocks_emit_masks/assets/frontend.i64",0)!=0){
   DWORD n=GetModuleFileNameA(NULL,exe,(DWORD)sizeof exe);
   if(!n||n>=sizeof exe){fprintf(stderr,"cannot resolve compiler executable path\n");return 2;}
   char *slash=strrchr(exe,'\\');if(!slash){fprintf(stderr,"cannot locate compiler directory\n");return 2;}
@@ -73,7 +73,7 @@ int main(int argc,char**argv){IO io={0};const char*override=NULL;int j=1,rc=1;
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--root',type=Path,default=Path.cwd())
-    args=ap.parse_args(); p=args.root/'selfhost/compiler/cli/native_e17aw/preview.c'
+    args=ap.parse_args(); p=args.root/'selfhost/compiler/cli/gate_backend_plan_trace/preview.c'
     try:
         old=p.read_text(encoding='utf-8'); new=patch(old)
         if old==new:

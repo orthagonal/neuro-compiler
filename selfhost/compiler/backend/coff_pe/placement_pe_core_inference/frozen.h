@@ -1,0 +1,41 @@
+/* Explicit Win64 target PTX modules and frozen hashes. */
+static const char*const ba_modules[]={
+"assets/ptx/abi_coff_unwind/ptx/abi.ptx",
+"assets/ptx/abi_coff_unwind/ptx/coff.ptx",
+"assets/ptx/abi_coff_unwind/ptx/unwind.ptx",
+"assets/ptx/placement_pe_core_inference/ptx/kernels.ptx",
+};
+static const char*const ba_sha[]={
+"9832877bfe39b9ffc03a365a844c25bd32ff621369a7c26c1ab19839232823b9",
+"a980b0b07950e2057ab78075cbb623559a29ab822ccf4dbed20d51ae3607a652",
+"c5f61a86bf0bb993b14612240629f804c1f32b52003947a19685cbff103857ec",
+"c0e1c80a365e8c43ddc27ac27145eea047a6192f4cc5dacf23356f876bda9696",
+};
+static const char*const ba_entries[]={
+"ncc_ax_place",
+"ncc_ax_mir_ssa",
+"ncc_ax_mir_rows",
+"ncc_ax_mir_finish",
+"ncc_ax_out_init",
+"ncc_ax_out_reduce",
+"ncc_ax_out_check",
+"ncc_ax_out_apply",
+"ncc_ax_init",
+"ncc_ax_count",
+"ncc_ax_scan",
+"ncc_ax_validate",
+"ncc_ax_layout",
+"ncc_ax_emit",
+"ncc_ax_unwind_init",
+"ncc_ax_unwind",
+"ncc_ax_unwind_finish",
+"ncc_bs_unwind",
+"ncc_bs_coff_layout",
+"ncc_bs_coff_emit",
+"ncc_ba_source_gate",
+"ncc_ba_ssa_count",
+"ncc_ba_frame_init",
+"ncc_ba_frame_finish",
+"ncc_ba_coff_view",
+"ncc_ba_mask_nf",
+};

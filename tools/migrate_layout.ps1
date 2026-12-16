@@ -104,7 +104,7 @@ if (Test-Path $oldCmake) { Move-Item $oldCmake (Join-Path $Selfhost 'CMakeLists.
 $rootCmake = Join-Path $Selfhost 'CMakeLists.txt'
 $cmakeText = Get-Content -Raw $rootCmake
 $cmakeText = $cmakeText.Replace('get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)', 'set(ROOT "${CMAKE_CURRENT_SOURCE_DIR}")')
-$cmakeText = $cmakeText.Replace('add_executable(neurocc-verify-extensions verify_extensions.c', 'add_executable(neurocc-verify-extensions "${ROOT}/compiler/cli/native_e17az/verify_extensions.c"')
+$cmakeText = $cmakeText.Replace('add_executable(neurocc-verify-extensions verify_extensions.c', 'add_executable(neurocc-verify-extensions "${ROOT}/compiler/cli/extension_manifest_verify_extensions/verify_extensions.c"')
 $cmakeText = $cmakeText.Replace('set(RUNTIME_SOURCES', 'include_directories("${ROOT}" "${ROOT}/legacy/e17_history")\nset(RUNTIME_SOURCES')
 [IO.File]::WriteAllText($rootCmake, $cmakeText, [Text.UTF8Encoding]::new($false))
 
