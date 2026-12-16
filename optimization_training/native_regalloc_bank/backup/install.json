@@ -1,0 +1,30 @@
+{
+  "selfhost/compiler/cli/native_e17aw/preview.c": {
+    "before": "a5fe0adac303e9b0bb338bd4a90ce9b0183c1d3b2daa0e68e51151f3ba55d2dc",
+    "after": "300765bb1816f9bfbe1de714475d7f76ee66ecdd944c34d93658b3529d64c30d"
+  },
+  "selfhost/compiler/middleend/native_e17bw/runtime.c": {
+    "before": "3b842e2676e10d83f53bed55ece086ecba389ff87e48743a46e7a7251b520a8b",
+    "after": "ce6b54730e3af56f67aa4dd706ba41feb01891015832852d499bde667e3808a2"
+  },
+  "selfhost/compiler/middleend/native_e15/pipeline_e15.c": {
+    "before": "a3b2de591b3bf69697ea5e72968c0a317ccec9684496f22d792a5d94ddfccf8c",
+    "after": "4e3fb527d60912786c28f1009db0820c088202346bfcf5f40a87ca98c1017eb0"
+  },
+  "selfhost/path-mapping.json": {
+    "before": "df4364597e25ef2ad3314534d217701df781f3950ded659faf5ca8164e578a60",
+    "after": "28db34a4cb5ca827b03ffca41740725e805a899c31ed0cf81fa38ad5eacfeffe"
+  },
+  "selfhost/assets/ptx_cubin/native_r17/regalloc.sm75.cubin": {
+    "before": null,
+    "after": "320038e8be2befd66bb1a513174b2a56359514d07d92de969e622847cf1d844c"
+  },
+  "selfhost/compiler/optimizer/native_r17/module.h": {
+    "before": null,
+    "after": "58aece8651b4aadc18c97851ffd469017f428ed201c2d86a4510a7c6aa0bc304"
+  },
+  "selfhost/assets/manifests/native_r17/manifest.json": {
+    "before": null,
+    "after": "87028e404ac0ef51599dd81c9f0014e778914beb166f31fb97a31cb3fb0b0a33"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "native-phase-bank-r16",
+  "sha256": "995fbee06c98d674cf89673b7461241a2e3cd5ee38673847f16d928d499702a7",
+  "isel": "bounded R13 rotate",
+  "mir": "R13 exact source schedule",
+  "regalloc": "diagnostic only",
+  "gpu_gate": "passed before installation"
+}

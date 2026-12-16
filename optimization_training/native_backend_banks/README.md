@@ -1,0 +1,19 @@
+# R16 native backend-bank candidate (requires installed R15)
+
+This package does **not** replace all legacy optimizers. It adds three R13 phase-pair hooks, with the following execution scope:
+
+- ISEL: seven learned rotate recipes, exact source graph features and locator/selector, independent use/flags/effect certificate; removes two shift MIR instructions and replaces the OR before liveness. Register rewrite handles the new tied-immediate MIR opcode. The unchanged frozen lowerer is used for a one-row descriptor carrier; its descriptor is checked and replaced with ROL before encoding. No original module is edited. ROL bytes are produced on device before relaxation. R19 regional substitutions for changed functions are suppressed. Win64 single-unit only. Other ISEL IDs and ROR are not bound here.
+- MIR: uses R13 locator/selector on the exact canonical source-shape match supplied by the existing R11 normalizer. Seventeen permutations have an executable binding; an independent permutation dependency certificate and existing nonoverlap/commit stage remain mandatory. Legacy selection stays when the consolidated bank abstains. This is a scheduling-only subset, not general MIR optimization. `picked` counts accepted nonoverlapping scheduling choices, not an instruction-count reduction.
+- RegAlloc: the R13 pair runs a native tied-register graph probe on liveness/homes, without changing homes. All seventeen trained IDs are unbound teacher snapshot transactions, and this native feature distribution is not the original teacher input distribution. Existing R6/G4B12 passes remain active. Qualification benchmark also captures actual legacy R6 precommit teacher decisions (if any) in log lines `R16 RA_TEACHER ...`; useful for training native executable IDs later, not used for compilation decisions. No newly trained RegAlloc edit is deployed.
+
+CPU-only qualification: 25/25 pre-R5 and 7/7 surviving post-CFG rotate transactions, with byte-exact resulting MIR tensors; post-CFG SSA mask replay uses the older archived MIR, not a fresh native lowering. 1,410 carrier/encode descriptors and invalid carrier rejection; archived original lowerer C emits the expected one-row carrier for all 1,410 cases. MIR original shape replay 17/17, incorrect certificate rejected; the exact compatibility and certificate arrays are fixtures, not fresh xxHash MIR matches. RegAlloc diagnostic on archived final homes: 362 sites, 196 positive unbound predictions, zero edits. C17 syntax checks on the four patched host source modules and source-anchor/path mapping qualification on reconstructed R15. GPU compiler, full integrated live optimizer and xxHash performance remain untested here.
+
+Extract this archive into the same root as R15, then in Developer PowerShell run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\optimization_training\native_backend_banks\run_local.ps1
+```
+
+The installer checks R15/R5 digests and source anchors, builds a fresh SM75 cubin, and runs GPU fixture qualification before source mutation. Retains old cubins and backup. The script builds `build_r16` separately, uses the original workload, and checks all six same-source reference checksums plus live reports. No production CPU graph decisions. The optional benchmark capture is only for qualification and records the source at the old R6 commit boundary; absence of captures means no old R6 commit. `python optimization_training/native_backend_banks/apply.py --root . --rollback` restores R15 source and modules if R16 files still match their install ledger. Use `build_r15` for the restored R15 build.
+
+No native CUBIN is included: it is compiled and checked locally. The old R15 Python installer/gpu_check modules are prerequisites. This is an experimental candidate; the live benchmark is essential, especially because the new opcode crosses frozen native passes which have not been exercised end-to-end here.

@@ -1,0 +1,34 @@
+{
+  "selfhost/compiler/cli/native_e17aw/preview.c": {
+    "before": "d4faa935187c1800744e604cd09e2c9166f565f08fd1c6e2278a785efa252365",
+    "after": "a5fe0adac303e9b0bb338bd4a90ce9b0183c1d3b2daa0e68e51151f3ba55d2dc"
+  },
+  "selfhost/compiler/middleend/native_e15/pipeline_e15.c": {
+    "before": "954c72607a47ee44dc916303d90941fcef48c7650fbb7d4fe1e3e95dd4b45323",
+    "after": "a3b2de591b3bf69697ea5e72968c0a317ccec9684496f22d792a5d94ddfccf8c"
+  },
+  "selfhost/compiler/middleend/native_e17bb/runtime.c": {
+    "before": "d2f646aef72a978b357273072626876a4b98f5e76ca0d81e70eac8a0d7b63332",
+    "after": "a4512b96b5ae2ef2305b1c93b64e5cd51ad55b20121dfcd72661c20fbb99f941"
+  },
+  "selfhost/compiler/middleend/native_e17bw/runtime.c": {
+    "before": "19a2be442ddc31a8cbe8c009ba2fccb049843257b092dae1c1b15c406da9b04f",
+    "after": "3b842e2676e10d83f53bed55ece086ecba389ff87e48743a46e7a7251b520a8b"
+  },
+  "selfhost/path-mapping.json": {
+    "before": "4fd9cf6959b060cbc5c5477f4e33418bb87226f21baa46f756692564534a3032",
+    "after": "df4364597e25ef2ad3314534d217701df781f3950ded659faf5ca8164e578a60"
+  },
+  "selfhost/assets/ptx_cubin/native_r16/backend.sm75.cubin": {
+    "before": null,
+    "after": "995fbee06c98d674cf89673b7461241a2e3cd5ee38673847f16d928d499702a7"
+  },
+  "selfhost/compiler/optimizer/native_r16/module.h": {
+    "before": null,
+    "after": "bbdeccdf12372f67326200e625e40d1b2c8932fc49c6df567a11feca1d903700"
+  },
+  "selfhost/assets/manifests/native_r16/manifest.json": {
+    "before": null,
+    "after": "1bbc68100771adcdd9f5caa6264986ead6a6bb49e16d6f0da36d44cdf138dc75"
+  }
+}

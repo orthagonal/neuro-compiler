@@ -1,0 +1,18 @@
+{
+  "qualify.py": "78601afda48314d24f9a7cd8bdb1928ce1b55c9587be0c2b2a77f6cabb4b1934",
+  "run_local.ps1": "b8d8bf2494a7c5ca920acfd1bc4a47b56ee33c8eda70e655f25a1dc59b1a72bb",
+  "apply.py": "3a1c748774cd12707a0e504163d653de8eae08521d59a68439dc4a13eaf96eda",
+  "rotate.cu": "6f6c4ec07f42d3537bef07a58d260f7bdfca73bd13feb968de2034302daec07e",
+  "fixture.npz": "422cb04d08fe5d1d817806bfe246496a15f9c5bbcada15457082d196138cf767",
+  "baseline.json": "b9e2e7fc33dc607161dad72696c587cd41cdcdef9e9d987e554fe829e15d2765",
+  "rotate_core.h": "260e8d345b0369cc5b402b00fab972d6d2b9b8e5e46bc0ed904326c6fa4f03d8",
+  "README.md": "0ff13e1aa45978e0ba5dafc956b4b04049a8a172dcfab541172b12ec951935b5",
+  "benchmark.py": "b543fe1db6f1d49acbdbb5c7ae7fac36a8a79c7f0954c89b37808a3c840fe563",
+  "mir_shapes.npz": "f433cf2ba9a47cd20f16fda758d652b572f7cd788362ab5a5bea9fc7e044143e",
+  "graph.h": "e9f0e0deebc347911eed5c115cd7f0f9cb8941bd93283b015b0849a2307a8654",
+  "generated/mir.inc": "217339d2cb7ace1ea9be674e040ea0fef199174f0432a478e1b6a96b4ff13fee",
+  "generated/provenance.json": "3b2557861ae1450e452350d71f84d9be79ae8a9e33c5ebb376d3671445d1abb5",
+  "generated/regalloc.inc": "d64c4f6da84c39c4a8ad58e4c526b5dbd8131d485db086730379c8962e671199",
+  "generated/rotate.inc": "e7680bc6a6245759303ce63c3e42385e92237084b46c438b0fcdd0020b395f04",
+  "generated/isel.inc": "6c1d31b95fe6ac4f72a22e0624a4e17235b106c95b02ce1d4878fafb2a2817f2"
+}

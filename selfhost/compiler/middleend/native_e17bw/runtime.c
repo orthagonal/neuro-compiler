@@ -1,6 +1,7 @@
 #include "runtime.h"
 #include <stdint.h>
 #include <limits.h>
+#include <stdlib.h>
 #define TILE 64
 #define CHUNK 32
 typedef E2I I;
@@ -27,12 +28,16 @@ int e17bw_r6(const E2Runtime*t,const E2SSA*s,E2Result*r,const E8R6Model*m,I*stat
  float*f=NEW(float,maxR*142),*f1=NEW(float,maxR*48),*f2=NEW(float,maxR*48),*f3=NEW(float,maxR*32),*f4=NEW(float,maxR*32),*qkv=NEW(float,maxR*96),*att=NEW(float,maxR*32),*cat=NEW(float,maxR*64),*logits=NEW(float,maxR),*masked=NEW(float,maxR),*s0=NEW(float,maxR*143),*s1=NEW(float,maxR*64),*s2=NEW(float,maxR*64),*s3=NEW(float,maxR*48),*s4=NEW(float,maxR*48),*score=NEW(float,maxR*15);
  for(int round=0;round<8&&!w.error;round++){
   RUN(ncc_e2_fill,O,1,&O,&zero,&gain);
-  for(I offset=0;offset<tiles&&!w.error;offset+=chunk){I n=tiles-offset<chunk?tiles-offset:chunk,B=n,R=B*cap;
+  if(win64){
+   RUN(ncc_r17_ra_propose,O,1,&O,&V,&F,&K,&W,&win,&map,&length,&base,&inverse,&s->producer,&r->mir_status,&r->ra_status,&r->count,&r->headers,&r->operands,&r->owner,&r->bank,&r->width,&r->begin,&r->end,&r->live_out,&r->home,&m->bank,&gain);
+   if(getenv("NCC_R16_RA_CAPTURE"))RUN(ncc_r17_ra_report,1,1,&O,&gain);
+  }else for(I offset=0;offset<tiles&&!w.error;offset+=chunk){I n=tiles-offset<chunk?tiles-offset:chunk,B=n,R=B*cap;
    RUN(ncc_bw_r6_features,cap*142,B,&O,&V,&offset,&map,&inverse,&r->count,&r->headers,&r->operands,&r->owner,&r->bank,&r->width,&r->home,&r->begin,&r->end,&s->producer,&r->mir_status,&r->ra_status,&f,&mask);
    dense(t,&w,R,142,48,f,m->e0w,m->e0b,f1);gelu(t,&w,R,48,f1,f2);dense(t,&w,R,48,32,f2,m->e1w,m->e1b,f3);gelu(t,&w,R,32,f3,f4);dense(t,&w,R,32,96,f4,m->qkvw,m->qkvb,qkv);
    RUN(ncc_e8_r6_attention,cap*32,B,&cap,&qkv,&mask,&att);dense(t,&w,R,32,32,att,m->aw,m->ab,f3);RUN(ncc_e8_r6_concat,64,R,&R,&f4,&f3,&cat);dense(t,&w,R,64,1,cat,m->ow,m->ob,logits);RUN(ncc_e8_mask_logits,cap,B,&cap,&logits,&mask,&masked);top(t,&w,B,cap,four,masked,anchors);RUN(ncc_e8_r6_selector_input,143,R,&R,&f,&logits,&s0);dense(t,&w,R,143,64,s0,m->s0w,m->s0b,s1);gelu(t,&w,R,64,s1,s2);dense(t,&w,R,64,48,s2,m->s1w,m->s1b,s3);gelu(t,&w,R,48,s3,s4);dense(t,&w,R,48,15,s4,m->s2w,m->s2b,score);top(t,&w,R,15,four,score,ids);
    RUN(ncc_bw_r6_propose,cap,B,&O,&V,&F,&K,&W,&win,&offset,&map,&length,&base,&r->count,&r->headers,&r->operands,&r->owner,&r->bank,&r->width,&r->begin,&r->end,&r->live_out,&r->home,&ids,&anchors,&mask,&m->bank,&gain);
   }
+  if(win64&&getenv("NCC_R16_RA_CAPTURE")){I epoch=round;RUN(ncc_r16_ra_teacher_capture,F,1,&O,&V,&F,&epoch,&r->count,&r->headers,&r->operands,&gain,&map,&length,&base,&r->begin,&r->end,&r->home,&m->bank); }
   RUN(ncc_bw_r6_commit,F,1,&O,&V,&F,&r->count,&r->headers,&r->operands,&gain,&map,&length,&base,&r->home,&stats);
  }
  return release(t,&w);

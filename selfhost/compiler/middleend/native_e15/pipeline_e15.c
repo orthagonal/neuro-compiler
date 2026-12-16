@@ -99,6 +99,13 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
   * every SSA identity consumed by a previously prepared R19 transaction. */
  if(asset&&asset->recovery&&asset->recovery->g3c&&!r->error&&(win64||(schedule&&schedule->region_guard&&schedule->identity_guard)))r->error=e17bq_isel(rt,s,r,asset->recovery->g3c,schedule?schedule->region_guard:NULL);
  if(asset&&asset->recovery&&asset->recovery->address&&!r->error&&(win64||(schedule&&schedule->region_guard&&schedule->identity_guard)))r->error=e17br_address(rt,s,r,asset->recovery->address,schedule?schedule->region_guard:NULL);
+ /* R16: learned ISEL proposals are certified and applied before liveness. */
+ if(win64&&B==1&&asset&&!r->error){
+  fill(rt,r,1,3,0,scanout);
+  RUN(ncc_r16_rotate_plan,C,1,&C,&O,&P,&counts,&rows,&args,&live,&mem,&call,&targets,&phi,&producer,&ms,&total,&headers,&operands,&rank,&length,&keys,&perm,&tmp,&scanout);
+  RUN(ncc_r16_rotate_commit,C,1,&C,&rank,&length,&keys,&perm,&tmp,&headers,&operands,&scanout);
+  RUN(ncc_r16_rotate_report,1,1,&scanout);
+ }
  /* RA counts are copied from the existing device AoS counts. */
  I *rcount=PTR(I,B*3);RUN(ncc_e2_ra_counts,B,1,&B,&counts,&rcount);
  I *begin=r->begin=PTR(I,B*V),*end=r->end=PTR(I,B*V),*owner=r->owner=PTR(I,B*V),*bank=r->bank=PTR(I,B*V),*width=r->width=PTR(I,B*V),*block=PTR(I,B*V),*defpos=PTR(I,B*V),*first=PTR(I,B*K),*last=PTR(I,B*K),*objsize=PTR(I,B*C),*objowner=PTR(I,B*C),*degrees=PTR(I,B*K),*cursor=PTR(I,B*K),*ptr=PTR(I,B*(K+1)),*succ=PTR(I,B*(G?G:1));
@@ -118,6 +125,7 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
  if(asset&&asset->recovery&&asset->recovery->r6&&!r->error){I *stats=asset->recovery->r6_stats;if(!stats){stats=PTR(I,2);}if(!r->error){fill(rt,r,1,2,0,stats);if(!win64&&F<=8&&!r->error)r->error=e17bn_r6(rt,s,r,asset->recovery->r6,stats);if(!r->error)r->error=e17bw_r6(rt,s,r,asset->recovery->r6,stats,win64);}}
  if(asset&&asset->recovery&&!r->error)r->error=e17bo_g2b(rt,s,r,win64);
  if(asset&&asset->recovery&&asset->recovery->g4b12_cost&&!r->error)r->error=e17bo_global_live_target(rt,s,r,asset->recovery->g4b12_cost,win64);
+ /* R17 consolidated RegAlloc runs at the R6 transaction boundary. */
  I *sizes=PTR(I,B*R),*offset=PTR(I,B*(R+1)),*base=PTR(I,B*F),*objfirst=PTR(I,B*F),*record=r->record=PTR(I,B*R),*frame=r->frame=PTR(I,B*F),*saved=r->saved=PTR(I,B*F),*moves=r->moves=PTR(I,B*P*8);unsigned char *tied=r->tied=PTR(unsigned char,B*O),*mask=r->move_mask=PTR(unsigned char,B*P),*valid=r->valid=PTR(unsigned char,B);
  RUN(ncc_e2_ra_layout_records,R,B,&C,&V,&P,&F,&R,&owner,&home,&objsize,&objowner,&phi,&rows,&live,&rcount,&keys,&sizes);sort(rt,r,B,R,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,R,B,&R,&sizes,&perm,&gather);exclusive(rt,r,B,R,gather,offset,scanout,scanbuf);fill(rt,r,B,F,0,base);fill(rt,r,B,F,-1,objfirst);fill(rt,r,B,F,0,frame);fill(rt,r,B,F,0,saved);fill(rt,r,B,R,-1,record);
  RUN(ncc_e2_ra_group_starts,R,B,&C,&V,&R,&F,&sorted,&offset,&base,&objfirst);RUN(ncc_e2_ra_layout_finish,(R>O?R:O),B,&C,&V,&P,&F,&R,&O,&perm,&sorted,&offset,&base,&objfirst,&home,&owner,&headers,&operands,&total,&phi,&rows,&rcount,&producer,&ms,&status,&record,&frame,&saved,&tied,&moves,&mask);
@@ -169,11 +177,14 @@ static int machine_run_mode(const E2Runtime*rt,const E2SSA*s,const E2Result*src,
  const I *pc=src->phys_count,*ph=src->phys_headers,*pa=src->phys_operands,*frame=src->frame,*saved=src->saved,*blocks=s->blocks,*counts=s->counts,*physblocks=src->phys_blocks,*refs=sy->references,*fnmap=sy->functions;
  fill_u(rt,r,B,1,0,status);copy(rt,r,valid,src->phys_valid,B);if(sy->valid&&sy->status){const U*ss=sy->status;const unsigned char*sv=sy->valid;RUN(ncc_e2_symbol_valid,B,1,&B,&ss,&sv,&valid,&status);}RUN(ncc_e2_encode_validate,B,1,&B,&N,&pc,&valid,&status);RUN(ncc_e2_machine_counts,B,1,&B,&counts,&nf);fill(rt,r,B,F,K0,entry);fill(rt,r,B,F,N,first);
  RUN(ncc_e2_machine_entry,K0,B,&K0,&F,&counts,&blocks,&valid,&entry);RUN(ncc_e2_machine_first,N,B,&N,&H,&F,&pc,&ph,&valid,&first);RUN(ncc_e2_machine_first_block,F,B,&N,&H,&K0,&F,&first,&ph,&entry,&firstblock);
+ I *mutable_ph=src->phys_headers;
+ if(uw&&B==1)RUN(ncc_r16_lower_mask,N,B,&N,&H,&pc,&mutable_ph,&pa,&valid,&status);
  int probes=uw!=NULL;
  for(int emit=0;emit<2;emit++){
   RUN(ncc_e2_lower_pass_scalar,T,B,&N,&H,&F,&T,&M,&pc,&ph,&pa,&nf,&frame,&saved,&refs,&fnmap,&valid,&keys,&length,&perm,&offs,&h,&a,&rowmap,&labels,&status,&entry,&firstblock,&emit,&scratch,&probes);
   if(!emit){sort(rt,r,B,T,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,T,B,&T,&length,&perm,&gather);exclusive(rt,r,B,T,gather,offs,scanout,scanbuf);RUN(ncc_e2_machine_ranges,F+1,B,&N,&T,&F,&sorted,&offs,&ranges,&n);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);fill(rt,r,B,N+1,-1,rowmap);fill(rt,r,B,N*4,-1,labels);}
  }
+ if(uw&&B==1)RUN(ncc_r16_lower_restore,N,B,&N,&H,&M,&pc,&mutable_ph,&pa,&rowmap,&n,&h,&a,&valid,&status);
  RUN(ncc_e2_machine_sentinel,B,1,&B,&N,&pc,&n,&rowmap,&valid);RUN(ncc_e2_machine_blockmap,K,B,&N,&K,&physblocks,&rowmap,&blockmap);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);
  /* E7 operates on native recipes before layout/relaxation. E2's current
   * integer-frame lowering has the original RBP-relative slot formula and
@@ -192,7 +203,11 @@ static int machine_run_mode(const E2Runtime*rt,const E2SSA*s,const E2Result*src,
   if(changed)RUN(ncc_bn_changed,M,1,&M,&F,&n,&oh,&oa,&h,&a,&valid,&changed);
  }
  unsigned char *wide=PTR(unsigned char,B*M*15),*shorter=PTR(unsigned char,B*M*15),*iswide=PTR(unsigned char,B*M);I *ll=PTR(I,B*M),*sl=PTR(I,B*M),*target=PTR(I,B*M),*sym=PTR(I,B*M),*reloc=PTR(I,B*M),*fix=PTR(I,B*M),*flag=PTR(I,B*M),*offset=PTR(I,B*M);int *cursor=PTR(int,B*M);
- RUN(ncc_e2_encode_rows,M,B,&M,&K,&N,&n,&h,&a,&blockmap,&labels,&valid,&wide,&shorter,&ll,&sl,&target,&sym,&reloc,&fix,&iswide,&flag,&status,&cursor);if(uw&&regional&&work&&!r->error){
+ if(uw&&B==1&&regional&&work&&!r->error){if(!changed){changed=PTR(I,F);fill(rt,r,B,F,0,changed);}RUN(ncc_r16_rotate_changed,M,1,&M,&F,&n,&h,&valid,&changed);}
+ if(uw&&B==1)RUN(ncc_r16_encode_mask,M,B,&M,&n,&h,&valid);
+ RUN(ncc_e2_encode_rows,M,B,&M,&K,&N,&n,&h,&a,&blockmap,&labels,&valid,&wide,&shorter,&ll,&sl,&target,&sym,&reloc,&fix,&iswide,&flag,&status,&cursor);
+ if(uw&&B==1){RUN(ncc_r16_encode_restore,M,B,&M,&n,&h,&a,&valid,&wide,&shorter,&ll,&sl,&status,&cursor);RUN(ncc_r16_encoded_report,1,1,&M,&n,&h,&valid,&status);}
+ if(uw&&regional&&work&&!r->error){
   I S=s->C,Q=3*S;int C=regional->C;
   if(changed)RUN(ncc_bn_mask_region,Q,1,&Q,&F,&regional->meta,&changed,&work->length);
   I *rf=PTR(I,S),*rl=PTR(I,S),*targeted=PTR(I,M),*winner=PTR(I,M);unsigned char*body=PTR(unsigned char,Q*(64*C+32));
