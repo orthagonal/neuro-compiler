@@ -1,0 +1,166 @@
+archived 0 [105, 34, 0, 15, 105, 647, 150, 348]
+padded 0 [105, 34, 0, 15, 105, 647, 150, 348]
+repeat_noop 0 [53, 0, 0, 0, 0, 0, 0, 0]
+duplicate_edge 8 [0, 0, 0, 0, 0, 0, 0, 0]
+missing_edge 8 [105, 34, 0, 0, 0, 0, 0, 0]
+duplicate_phi 64 [105, 34, 0, 6, 19, 0, 0, 0]
+invalid_order 2 [0, 0, 0, 0, 0, 0, 0, 0]
+dead_live_use 32 [105, 34, 0, 15, 105, 118, 0, 0]
+producer_error 1 [0, 0, 0, 0, 0, 0, 0, 0]
+wrong_reach 128 [0, 0, 0, 0, 0, 0, 0, 0]
+{
+  "scope": "CPU kernel-body replay; original edges, active and reach reconstructed, no GPU/real compiler execution",
+  "trace_sha256": "f36e1fd6a70d2e9195771facbcf2ff57f27117e41ec1dea5e9ddb8ab3ecc0ca8",
+  "cases": [
+    {
+      "case": "archived",
+      "status": 0,
+      "stats": [
+        105,
+        34,
+        0,
+        15,
+        105,
+        647,
+        150,
+        348
+      ]
+    },
+    {
+      "case": "padded",
+      "status": 0,
+      "stats": [
+        105,
+        34,
+        0,
+        15,
+        105,
+        647,
+        150,
+        348
+      ]
+    },
+    {
+      "case": "repeat_noop",
+      "status": 0,
+      "stats": [
+        53,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "duplicate_edge",
+      "status": 8,
+      "stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "missing_edge",
+      "status": 8,
+      "stats": [
+        105,
+        34,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "duplicate_phi",
+      "status": 64,
+      "stats": [
+        105,
+        34,
+        0,
+        6,
+        19,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "invalid_order",
+      "status": 2,
+      "stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dead_live_use",
+      "status": 32,
+      "stats": [
+        105,
+        34,
+        0,
+        15,
+        105,
+        118,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "producer_error",
+      "status": 1,
+      "stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "wrong_reach",
+      "status": 128,
+      "stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "oracle": {
+    "commits": 15,
+    "dead_blocks": 105,
+    "dead_rows": 647,
+    "edges_removed": 150,
+    "phi_removed": 348
+  },
+  "dominance": "pass",
+  "fn14_live_before": 714,
+  "fn14_live_after": 113
+}

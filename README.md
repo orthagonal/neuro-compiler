@@ -1,3 +1,11 @@
+this is the single command to make an opt library from code
+python optimization_training/learn_from_source.py `
+    path/to/source.c `
+    --project mylibrary `
+    --out optimization_training/runs/mylibrary_v6 `
+    --opt O2 `
+    --jobs 4 `
+    --cache optimization_training/runs/teacher_proofs.sqlite
 # Clean NeuroCompiler workspace
 
 Exported from the local source tree, not reconstructed from old overlays.
@@ -35,3 +43,13 @@ $cc = '..\build\neurocc.exe'
 ```
 
 Use a new output file, and the same compiler flags/profiles as your qualified workspace. The command above is illustrative; the existing frontend and language coverage limits still apply. `neurold-pe.exe` is the existing separate hosted linker. No change to optimization algorithms or learned weights is made by exporting. This export is not a new library-benchmark qualification.
+
+
+
+python optimization_training/learn_from_source.py `
+    path/to/source.c `
+    --project mylibrary `
+    --out optimization_training/runs/mylibrary_v6 `
+    --opt O2 `
+    --jobs 4 `
+    --cache optimization_training/runs/teacher_proofs.sqlite

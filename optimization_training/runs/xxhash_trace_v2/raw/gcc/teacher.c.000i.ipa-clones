@@ -1,0 +1,95 @@
+Callgraph clone;XXH_read32;8;/mnt/data/v2input/xxhash.h;2640;16;XXH_readLE32;9;/mnt/data/v2input/xxhash.h;2862;26;inlining to
+Callgraph clone;XXH_readLE32;9;/mnt/data/v2input/xxhash.h;2862;26;XXH_readLE32_align;11;/mnt/data/v2input/xxhash.h;2874;1;inlining to
+Callgraph removal;XXH_readLE32;9;/mnt/data/v2input/xxhash.h;2862;26
+Callgraph clone;XXH_read64;29;/mnt/data/v2input/xxhash.h;3353;16;XXH_readLE64;30;/mnt/data/v2input/xxhash.h;3423;26;inlining to
+Callgraph clone;XXH_readLE64;30;/mnt/data/v2input/xxhash.h;3423;26;XXH_readLE64_align;32;/mnt/data/v2input/xxhash.h;3435;1;inlining to
+Callgraph removal;XXH_readLE64;30;/mnt/data/v2input/xxhash.h;3423;26
+Callgraph clone;XXH64_round;33;/mnt/data/v2input/xxhash.h;3469;16;XXH64_mergeRound;34;/mnt/data/v2input/xxhash.h;3494;16;inlining to
+Callgraph removal;XXH64_round;59;/mnt/data/v2input/xxhash.h;3469;16
+Callgraph clone;XXH32_round;13;/mnt/data/v2input/xxhash.h;2928;16;XXH32_consumeLong;16;/mnt/data/v2input/xxhash.h;3018;1;inlining to
+Callgraph clone;XXH_readLE32_align;11;/mnt/data/v2input/xxhash.h;2874;1;XXH32_consumeLong;16;/mnt/data/v2input/xxhash.h;3018;1;inlining to
+Callgraph clone;XXH32_round;13;/mnt/data/v2input/xxhash.h;2928;16;XXH32_consumeLong;16;/mnt/data/v2input/xxhash.h;3018;1;inlining to
+Callgraph clone;XXH_readLE32_align;11;/mnt/data/v2input/xxhash.h;2874;1;XXH32_consumeLong;16;/mnt/data/v2input/xxhash.h;3018;1;inlining to
+Callgraph clone;XXH32_round;13;/mnt/data/v2input/xxhash.h;2928;16;XXH32_consumeLong;16;/mnt/data/v2input/xxhash.h;3018;1;inlining to
+Callgraph clone;XXH_readLE32_align;11;/mnt/data/v2input/xxhash.h;2874;1;XXH32_consumeLong;16;/mnt/data/v2input/xxhash.h;3018;1;inlining to
+Callgraph clone;XXH32_round;13;/mnt/data/v2input/xxhash.h;2928;16;XXH32_consumeLong;16;/mnt/data/v2input/xxhash.h;3018;1;inlining to
+Callgraph clone;XXH_readLE32_align;11;/mnt/data/v2input/xxhash.h;2874;1;XXH32_consumeLong;16;/mnt/data/v2input/xxhash.h;3018;1;inlining to
+Callgraph removal;XXH32_round;60;/mnt/data/v2input/xxhash.h;2928;16
+Callgraph removal;XXH32_round;13;/mnt/data/v2input/xxhash.h;2928;16
+Callgraph removal;XXH_readLE32_align;66;/mnt/data/v2input/xxhash.h;2874;1
+Callgraph clone;XXH32_avalanche;14;/mnt/data/v2input/xxhash.h;2985;16;XXH32_finalize;18;/mnt/data/v2input/xxhash.h;3068;1;inlining to
+Callgraph clone;XXH_readLE32_align;11;/mnt/data/v2input/xxhash.h;2874;1;XXH32_finalize;18;/mnt/data/v2input/xxhash.h;3068;1;inlining to
+Callgraph removal;XXH_readLE32_align;67;/mnt/data/v2input/xxhash.h;2874;1
+Callgraph removal;XXH32_avalanche;14;/mnt/data/v2input/xxhash.h;2985;16
+Callgraph clone;XXH32_mergeAccs;17;/mnt/data/v2input/xxhash.h;3045;1;XXH32_endian_align;19;/mnt/data/v2input/xxhash.h;3157;1;inlining to
+Callgraph clone;XXH32_initAccs;15;/mnt/data/v2input/xxhash.h;3002;1;XXH32_endian_align;19;/mnt/data/v2input/xxhash.h;3157;1;inlining to
+Callgraph removal;XXH32_mergeAccs;68;/mnt/data/v2input/xxhash.h;3045;1
+Callgraph removal;XXH32_initAccs;69;/mnt/data/v2input/xxhash.h;3002;1
+Callgraph clone;XXH64_round;33;/mnt/data/v2input/xxhash.h;3469;16;XXH64_consumeLong;37;/mnt/data/v2input/xxhash.h;3537;1;inlining to
+Callgraph clone;XXH_readLE64_align;32;/mnt/data/v2input/xxhash.h;3435;1;XXH64_consumeLong;37;/mnt/data/v2input/xxhash.h;3537;1;inlining to
+Callgraph clone;XXH64_round;33;/mnt/data/v2input/xxhash.h;3469;16;XXH64_consumeLong;37;/mnt/data/v2input/xxhash.h;3537;1;inlining to
+Callgraph clone;XXH_readLE64_align;32;/mnt/data/v2input/xxhash.h;3435;1;XXH64_consumeLong;37;/mnt/data/v2input/xxhash.h;3537;1;inlining to
+Callgraph clone;XXH64_round;33;/mnt/data/v2input/xxhash.h;3469;16;XXH64_consumeLong;37;/mnt/data/v2input/xxhash.h;3537;1;inlining to
+Callgraph clone;XXH_readLE64_align;32;/mnt/data/v2input/xxhash.h;3435;1;XXH64_consumeLong;37;/mnt/data/v2input/xxhash.h;3537;1;inlining to
+Callgraph clone;XXH64_round;33;/mnt/data/v2input/xxhash.h;3469;16;XXH64_consumeLong;37;/mnt/data/v2input/xxhash.h;3537;1;inlining to
+Callgraph clone;XXH_readLE64_align;32;/mnt/data/v2input/xxhash.h;3435;1;XXH64_consumeLong;37;/mnt/data/v2input/xxhash.h;3537;1;inlining to
+Callgraph removal;XXH64_round;70;/mnt/data/v2input/xxhash.h;3469;16
+Callgraph removal;XXH_readLE64_align;71;/mnt/data/v2input/xxhash.h;3435;1
+Callgraph removal;XXH_readLE64_align;77;/mnt/data/v2input/xxhash.h;3435;1
+Callgraph clone;XXH64_mergeRound;34;/mnt/data/v2input/xxhash.h;3494;16;XXH64_mergeAccs;38;/mnt/data/v2input/xxhash.h;3573;1;inlining to
+Callgraph clone;XXH64_mergeRound;34;/mnt/data/v2input/xxhash.h;3494;16;XXH64_mergeAccs;38;/mnt/data/v2input/xxhash.h;3573;1;inlining to
+Callgraph clone;XXH64_mergeRound;34;/mnt/data/v2input/xxhash.h;3494;16;XXH64_mergeAccs;38;/mnt/data/v2input/xxhash.h;3573;1;inlining to
+Callgraph clone;XXH64_mergeRound;34;/mnt/data/v2input/xxhash.h;3494;16;XXH64_mergeAccs;38;/mnt/data/v2input/xxhash.h;3573;1;inlining to
+Callgraph removal;XXH64_mergeRound;34;/mnt/data/v2input/xxhash.h;3494;16
+Callgraph clone;XXH64_avalanche;35;/mnt/data/v2input/xxhash.h;3503;16;XXH64_finalize;39;/mnt/data/v2input/xxhash.h;3611;1;inlining to
+Callgraph clone;XXH_readLE32_align;11;/mnt/data/v2input/xxhash.h;2874;1;XXH64_finalize;39;/mnt/data/v2input/xxhash.h;3611;1;inlining to
+Callgraph clone;XXH64_round;33;/mnt/data/v2input/xxhash.h;3469;16;XXH64_finalize;39;/mnt/data/v2input/xxhash.h;3611;1;inlining to
+Callgraph clone;XXH_readLE64_align;32;/mnt/data/v2input/xxhash.h;3435;1;XXH64_finalize;39;/mnt/data/v2input/xxhash.h;3611;1;inlining to
+Callgraph removal;XXH64_round;33;/mnt/data/v2input/xxhash.h;3469;16
+Callgraph removal;XXH_readLE64_align;32;/mnt/data/v2input/xxhash.h;3435;1
+Callgraph removal;XXH_readLE32_align;11;/mnt/data/v2input/xxhash.h;2874;1
+Callgraph removal;XXH64_avalanche;35;/mnt/data/v2input/xxhash.h;3503;16
+Callgraph clone;XXH64_initAccs;36;/mnt/data/v2input/xxhash.h;3521;1;XXH64_endian_align;40;/mnt/data/v2input/xxhash.h;3655;1;inlining to
+Callgraph clone;XXH_read32;8;/mnt/data/v2input/xxhash.h;2640;16;XXH_readBE32;10;/mnt/data/v2input/xxhash.h;2867;16;inlining to
+Callgraph removal;XXH_read32;8;/mnt/data/v2input/xxhash.h;2640;16
+Callgraph clone;XXH_read64;29;/mnt/data/v2input/xxhash.h;3353;16;XXH_readBE64;31;/mnt/data/v2input/xxhash.h;3428;16;inlining to
+Callgraph removal;XXH_read64;29;/mnt/data/v2input/xxhash.h;3353;16
+Callgraph clone;XXH_malloc;5;/mnt/data/v2input/xxhash.h;2384;26;XXH32_createState;21;/mnt/data/v2input/xxhash.h;3203;31;inlining to
+Callgraph clone;XXH_free;6;/mnt/data/v2input/xxhash.h;2390;13;XXH32_freeState;22;/mnt/data/v2input/xxhash.h;3208;30;inlining to
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH32_copyState;23;/mnt/data/v2input/xxhash.h;3215;21;inlining to
+Callgraph clone;XXH32_initAccs;15;/mnt/data/v2input/xxhash.h;3002;1;XXH32_reset;24;/mnt/data/v2input/xxhash.h;3221;30;inlining to
+Callgraph removal;XXH32_initAccs;15;/mnt/data/v2input/xxhash.h;3002;1
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH32_update;25;/mnt/data/v2input/xxhash.h;3232;1;inlining to
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH32_update;25;/mnt/data/v2input/xxhash.h;3232;1;inlining to
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH32_update;25;/mnt/data/v2input/xxhash.h;3232;1;inlining to
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH32_canonicalFromHash;27;/mnt/data/v2input/xxhash.h;3297;21;inlining to
+Callgraph clone;XXH_readBE32;10;/mnt/data/v2input/xxhash.h;2867;16;XXH32_hashFromCanonical;28;/mnt/data/v2input/xxhash.h;3304;29;inlining to
+Callgraph removal;XXH_readBE32;10;/mnt/data/v2input/xxhash.h;2867;16
+Callgraph clone;XXH_malloc;5;/mnt/data/v2input/xxhash.h;2384;26;XXH64_createState;42;/mnt/data/v2input/xxhash.h;3700;31;inlining to
+Callgraph removal;XXH_malloc;5;/mnt/data/v2input/xxhash.h;2384;26
+Callgraph clone;XXH_free;6;/mnt/data/v2input/xxhash.h;2390;13;XXH64_freeState;43;/mnt/data/v2input/xxhash.h;3705;30;inlining to
+Callgraph removal;XXH_free;6;/mnt/data/v2input/xxhash.h;2390;13
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH64_copyState;44;/mnt/data/v2input/xxhash.h;3712;21;inlining to
+Callgraph clone;XXH64_initAccs;36;/mnt/data/v2input/xxhash.h;3521;1;XXH64_reset;45;/mnt/data/v2input/xxhash.h;3718;30;inlining to
+Callgraph removal;XXH64_initAccs;36;/mnt/data/v2input/xxhash.h;3521;1
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH64_update;46;/mnt/data/v2input/xxhash.h;3728;1;inlining to
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH64_update;46;/mnt/data/v2input/xxhash.h;3728;1;inlining to
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH64_update;46;/mnt/data/v2input/xxhash.h;3728;1;inlining to
+Callgraph removal;XXH_memcpy;92;/mnt/data/v2input/xxhash.h;2400;14
+Callgraph clone;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14;XXH64_canonicalFromHash;48;/mnt/data/v2input/xxhash.h;3792;21;inlining to
+Callgraph removal;XXH_memcpy;7;/mnt/data/v2input/xxhash.h;2400;14
+Callgraph clone;XXH_readBE64;31;/mnt/data/v2input/xxhash.h;3428;16;XXH64_hashFromCanonical;49;/mnt/data/v2input/xxhash.h;3800;29;inlining to
+Callgraph removal;XXH_readBE64;31;/mnt/data/v2input/xxhash.h;3428;16
+Callgraph clone;XXH64_endian_align;40;/mnt/data/v2input/xxhash.h;3655;1;XXH64_endian_align.constprop.0;93;/mnt/data/v2input/xxhash.h;3655;1;constprop
+Callgraph clone;XXH32_endian_align;19;/mnt/data/v2input/xxhash.h;3157;1;XXH32_endian_align.constprop.0;94;/mnt/data/v2input/xxhash.h;3157;1;constprop
+Callgraph clone;XXH32_freeState;22;/mnt/data/v2input/xxhash.h;3208;30;XXH64_freeState;43;/mnt/data/v2input/xxhash.h;3705;30;inlining to
+Callgraph clone;XXH32_mergeAccs;17;/mnt/data/v2input/xxhash.h;3045;1;XXH32_digest;26;/mnt/data/v2input/xxhash.h;3278;29;inlining to
+Callgraph clone;XXH64_endian_align.constprop.0;93;/mnt/data/v2input/xxhash.h;3655;1;XXH64;41;/mnt/data/v2input/xxhash.h;3678;29;inlining to
+Callgraph clone;XXH32_endian_align.constprop.0;94;/mnt/data/v2input/xxhash.h;3157;1;XXH32;20;/mnt/data/v2input/xxhash.h;3180;29;inlining to
+Callgraph clone;XXH64_consumeLong;37;/mnt/data/v2input/xxhash.h;3537;1;XXH64;41;/mnt/data/v2input/xxhash.h;3678;29;inlining to
+Callgraph clone;XXH32_consumeLong;16;/mnt/data/v2input/xxhash.h;3018;1;XXH32;20;/mnt/data/v2input/xxhash.h;3180;29;inlining to
+Callgraph removal;XXH32_endian_align.constprop.0;94;/mnt/data/v2input/xxhash.h;3157;1
+Callgraph removal;XXH32_mergeAccs;17;/mnt/data/v2input/xxhash.h;3045;1
+Callgraph removal;XXH64_endian_align.constprop.0;93;/mnt/data/v2input/xxhash.h;3655;1
+Callgraph removal;XXH64_consumeLong;96;/mnt/data/v2input/xxhash.h;3537;1
+Callgraph removal;XXH32_freeState;95;/mnt/data/v2input/xxhash.h;3208;30

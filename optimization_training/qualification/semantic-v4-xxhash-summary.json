@@ -1,0 +1,137 @@
+{
+  "by_family": {
+    "cfg:proved": 3,
+    "cfg:unknown": 243,
+    "frame:unknown": 57,
+    "inlining:proved_conditional": 9,
+    "inlining:unknown": 355,
+    "instruction_selection:proved": 6,
+    "instruction_selection:unknown": 165,
+    "interprocedural:proved": 34,
+    "interprocedural:unknown": 183,
+    "loop:unknown": 462,
+    "memory:proved": 8,
+    "memory:proved_conditional": 9,
+    "memory:unknown": 136,
+    "other:proved": 45,
+    "other:unknown": 1763,
+    "register_allocation:proved": 25,
+    "register_allocation:unknown": 221,
+    "scalar:proved": 24,
+    "scalar:proved_conditional": 1,
+    "scalar:unknown": 535,
+    "scheduling:unknown": 36
+  },
+  "counts": {
+    "proved": 145,
+    "proved_conditional": 19,
+    "unknown": 4156
+  },
+  "distinct_proved_snapshots": 164,
+  "native_bank_additions": 0,
+  "native_training_rows": 0,
+  "scope": "restricted GCC unsigned scalar; LLVM acyclic integer/CFG/private or flat memory; x86-64 SysV single-block integer MIR with flat memory; conditional callee snapshots; body semantics only, not full compiler semantics or native transactions",
+  "solver_queries": 174,
+  "top_reasons": [
+    [
+      "not a paired transformation",
+      2172
+    ],
+    [
+      "stage adapter unavailable",
+      699
+    ],
+    [
+      "unsupported GIMPLE parameter",
+      293
+    ],
+    [
+      "unsupported GIMPLE signature",
+      233
+    ],
+    [
+      "unsat",
+      164
+    ],
+    [
+      "unexpected MIR layout",
+      71
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %0, i64 4",
+      64
+    ],
+    [
+      "unsupported MIR instruction:successors: %bb.6(0x30000000), %bb.1(0x50000000); %bb.6(37.50%), %bb.1(62.50%)",
+      44
+    ],
+    [
+      "unsupported instruction:trunc nuw i64 %1 to i32",
+      42
+    ],
+    [
+      "unsupported physical register:%2:vr128",
+      30
+    ],
+    [
+      "function interface changed",
+      28
+    ],
+    [
+      "unsupported SysV signature",
+      28
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %0, i64 24",
+      27
+    ],
+    [
+      "unsupported argument attributes",
+      26
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %1, i64 %2",
+      26
+    ],
+    [
+      "unsupported MIR instruction:ADJCALLSTACKDOWN64 0, 0, 0, implicit-def dead $rsp, implicit-def dead $eflags, implicit-def ",
+      24
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %0, i64 72",
+      23
+    ],
+    [
+      "unsupported MIR instruction:successors: %bb.1(0x40000000), %bb.2(0x40000000); %bb.1(50.00%), %bb.2(50.00%)",
+      21
+    ],
+    [
+      "callee body unavailable:free",
+      20
+    ],
+    [
+      "unsupported MIR instruction:successors: %bb.11(0x30000000), %bb.1(0x50000000); %bb.11(37.50%), %bb.1(62.50%)",
+      18
+    ],
+    [
+      "missing MIR return",
+      17
+    ],
+    [
+      "untyped GIMPLE destination",
+      12
+    ],
+    [
+      "local pointer passed to call",
+      12
+    ],
+    [
+      "unsupported instruction:alloca [4 x i32], align 16",
+      9
+    ],
+    [
+      "unsupported instruction:alloca [4 x i64], align 16",
+      9
+    ]
+  ]
+}

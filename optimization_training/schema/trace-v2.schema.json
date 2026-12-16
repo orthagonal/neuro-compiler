@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "project",
+    "pass",
+    "family",
+    "relation",
+    "split_group",
+    "schema_version",
+    "record_id",
+    "teacher",
+    "stage",
+    "symbol",
+    "kind",
+    "before",
+    "after",
+    "edits",
+    "remark",
+    "provenance",
+    "verification",
+    "labels",
+    "objective"
+  ],
+  "properties": {
+    "project": {
+      "type": "string"
+    },
+    "pass": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string"
+    },
+    "relation": {
+      "type": "string"
+    },
+    "split_group": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "2.0"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "teacher": {
+      "enum": [
+        "gcc",
+        "llvm"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "gimple",
+        "ipa",
+        "rtl",
+        "llvm_ir",
+        "mir",
+        "remarks"
+      ]
+    },
+    "symbol": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "changed",
+        "added",
+        "removed",
+        "representation_boundary",
+        "scope_change",
+        "remark"
+      ]
+    },
+    "before": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256",
+            "start_line",
+            "end_line",
+            "content_sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "content_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "start_line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "end_line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "after": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256",
+            "start_line",
+            "end_line",
+            "content_sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "content_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "start_line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "end_line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "edits": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "remark": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "compiler_version",
+        "target",
+        "argv",
+        "source_sha256",
+        "preprocessed_sha256",
+        "object_sha256"
+      ]
+    },
+    "verification": {
+      "const": "unverified"
+    },
+    "labels": {
+      "const": {
+        "locator": null,
+        "selector": null,
+        "native_bank_id": null,
+        "native_manifest_sha256": null
+      }
+    },
+    "objective": {
+      "const": {
+        "runtime_ns": null,
+        "machine_bytes": null
+      }
+    }
+  },
+  "additionalProperties": false
+}

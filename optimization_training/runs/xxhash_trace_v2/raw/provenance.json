@@ -1,0 +1,43 @@
+{
+  "gcc": {
+    "argv": [
+      "/usr/bin/gcc",
+      "-std=c17",
+      "-O2",
+      "-fdump-tree-all",
+      "-fdump-ipa-all",
+      "-fdump-rtl-all",
+      "-fopt-info-all=optimization.txt",
+      "-c",
+      "/mnt/data/v2input/xxhash64.c",
+      "-o",
+      "teacher.o"
+    ],
+    "compiler_version": "gcc (Debian 14.2.0-19) 14.2.0",
+    "object_sha256": "d1eddba3f230d30c398e6a4d9282b138f8918de4c0d0363e640960be35127318",
+    "preprocessed_sha256": "c367b66701a7bdd877129cf3c1925f2907cfd07821cc4f987d895b135699b542",
+    "source_sha256": "737498be5e5c8b5ad621de477dc506741577258095ba7fac17921286ef2ec05a",
+    "target": "x86_64-linux-gnu"
+  },
+  "llvm": {
+    "argv": [
+      "/usr/local/swift/usr/bin/clang",
+      "-std=c17",
+      "-O2",
+      "-fsave-optimization-record",
+      "-mllvm",
+      "-print-before-all",
+      "-mllvm",
+      "-print-after-all",
+      "-c",
+      "/mnt/data/v2input/xxhash64.c",
+      "-o",
+      "teacher.o"
+    ],
+    "compiler_version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "object_sha256": "8babec35b93cc782611d89bfc6698ccc4fee8806f6480f162971a5c0e9934b0e",
+    "preprocessed_sha256": "0239b14331f76488f3b736b0acbef2fde78915165aa4b51c7f4a5e16c71cf19c",
+    "source_sha256": "737498be5e5c8b5ad621de477dc506741577258095ba7fac17921286ef2ec05a",
+    "target": "x86_64-unknown-linux-gnu"
+  }
+}

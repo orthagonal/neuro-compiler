@@ -9,3 +9,5 @@ cmake-build*/
 *.dll
 /build_cuda
 /build_migrated
+/build_xr4
+/build_xr5

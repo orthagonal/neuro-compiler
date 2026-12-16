@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "/usr/local/swift/usr/bin/clang",
+    "-dumpmachine"
+  ],
+  "cwd": "/mnt/data/trace-v2-final/raw/llvm",
+  "returncode": 0
+}

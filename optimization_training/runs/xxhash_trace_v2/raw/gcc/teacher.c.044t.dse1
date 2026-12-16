@@ -1,0 +1,1893 @@
+
+;; Function XXH_read32 (XXH_read32, funcdef_no=8, decl_uid=2599, cgraph_uid=9, symbol_order=8)
+
+xxh_u32 XXH_read32 (const void * ptr)
+{
+  xxh_u32 _3;
+
+  <bb 2> :
+  _3 = MEM[(const xxh_unalign32 *)ptr_2(D)];
+  return _3;
+
+}
+
+
+
+;; Function XXH_readLE32 (XXH_readLE32, funcdef_no=9, decl_uid=2607, cgraph_uid=10, symbol_order=9)
+
+__attribute__((unused))
+xxh_u32 XXH_readLE32 (const void * ptr)
+{
+  xxh_u32 D.3135;
+  unsigned int _3;
+
+  <bb 2> :
+  _3 = MEM[(const xxh_unalign32 *)ptr_2(D)];
+  return _3;
+
+}
+
+
+
+;; Function XXH_readLE32_align (XXH_readLE32_align, funcdef_no=11, decl_uid=2614, cgraph_uid=12, symbol_order=11)
+
+__attribute__((unused))
+xxh_u32 XXH_readLE32_align (const void * ptr, XXH_alignment align)
+{
+  xxh_u32 D.3139;
+  xxh_u32 _1;
+  xxh_u32 _6;
+  unsigned int _7;
+
+  <bb 2> :
+  if (align_3(D) == 1)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  _7 = MEM[(const xxh_unalign32 *)ptr_5(D)];
+  // predicted unlikely by early return (on trees) predictor.
+  goto <bb 5>; [INV]
+
+  <bb 4> :
+  _6 = MEM[(const xxh_u32 *)ptr_5(D)];
+  // predicted unlikely by early return (on trees) predictor.
+
+  <bb 5> :
+  # _1 = PHI <_7(3), _6(4)>
+  return _1;
+
+}
+
+
+
+;; Function XXH32_round (XXH32_round, funcdef_no=13, decl_uid=2621, cgraph_uid=14, symbol_order=13)
+
+xxh_u32 XXH32_round (xxh_u32 acc, xxh_u32 input)
+{
+  unsigned int _1;
+
+  <bb 2> :
+  _1 = input_2(D) * 2246822519;
+  acc_4 = _1 + acc_3(D);
+  acc_5 = acc_4 r>> 19;
+  acc_6 = acc_5 * 2654435761;
+  return acc_6;
+
+}
+
+
+
+;; Function XXH32_avalanche (XXH32_avalanche, funcdef_no=14, decl_uid=2624, cgraph_uid=15, symbol_order=14)
+
+xxh_u32 XXH32_avalanche (xxh_u32 hash)
+{
+  unsigned int _1;
+  unsigned int _2;
+  unsigned int _3;
+
+  <bb 2> :
+  _1 = hash_4(D) >> 15;
+  hash_5 = _1 ^ hash_4(D);
+  hash_6 = hash_5 * 2246822519;
+  _2 = hash_6 >> 13;
+  hash_7 = _2 ^ hash_6;
+  hash_8 = hash_7 * 3266489917;
+  _3 = hash_8 >> 16;
+  hash_9 = _3 ^ hash_8;
+  return hash_9;
+
+}
+
+
+
+;; Function XXH_read64 (XXH_read64, funcdef_no=29, decl_uid=2762, cgraph_uid=30, symbol_order=29)
+
+xxh_u64 XXH_read64 (const void * ptr)
+{
+  xxh_u64 _3;
+
+  <bb 2> :
+  _3 = MEM[(const xxh_unalign64 *)ptr_2(D)];
+  return _3;
+
+}
+
+
+
+;; Function XXH_readLE64 (XXH_readLE64, funcdef_no=30, decl_uid=2766, cgraph_uid=31, symbol_order=30)
+
+__attribute__((unused))
+xxh_u64 XXH_readLE64 (const void * ptr)
+{
+  xxh_u64 D.3146;
+  long unsigned int _3;
+
+  <bb 2> :
+  _3 = MEM[(const xxh_unalign64 *)ptr_2(D)];
+  return _3;
+
+}
+
+
+
+;; Function XXH_readLE64_align (XXH_readLE64_align, funcdef_no=32, decl_uid=2773, cgraph_uid=33, symbol_order=32)
+
+__attribute__((unused))
+xxh_u64 XXH_readLE64_align (const void * ptr, XXH_alignment align)
+{
+  xxh_u64 D.3150;
+  xxh_u64 _1;
+  xxh_u64 _6;
+  long unsigned int _7;
+
+  <bb 2> :
+  if (align_3(D) == 1)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  _7 = MEM[(const xxh_unalign64 *)ptr_5(D)];
+  // predicted unlikely by early return (on trees) predictor.
+  goto <bb 5>; [INV]
+
+  <bb 4> :
+  _6 = MEM[(const xxh_u64 *)ptr_5(D)];
+  // predicted unlikely by early return (on trees) predictor.
+
+  <bb 5> :
+  # _1 = PHI <_7(3), _6(4)>
+  return _1;
+
+}
+
+
+
+;; Function XXH64_round (XXH64_round, funcdef_no=33, decl_uid=2777, cgraph_uid=34, symbol_order=33)
+
+xxh_u64 XXH64_round (xxh_u64 acc, xxh_u64 input)
+{
+  long long unsigned int _1;
+
+  <bb 2> :
+  _1 = input_2(D) * 14029467366897019727;
+  acc_4 = _1 + acc_3(D);
+  acc_5 = acc_4 r>> 33;
+  acc_6 = acc_5 * 11400714785074694791;
+  return acc_6;
+
+}
+
+
+
+;; Function XXH64_mergeRound (XXH64_mergeRound, funcdef_no=34, decl_uid=2781, cgraph_uid=35, symbol_order=34)
+
+xxh_u64 XXH64_mergeRound (xxh_u64 acc, xxh_u64 val)
+{
+  xxh_u64 D.3155;
+  xxh_u64 acc;
+  long long unsigned int _1;
+  long long unsigned int _4;
+
+  <bb 2> :
+  _4 = val_3(D) * 14029467366897019727;
+  acc_11 = _4 r>> 33;
+  acc_12 = acc_11 * 11400714785074694791;
+  acc_7 = acc_6(D) ^ acc_12;
+  _1 = acc_7 * 11400714785074694791;
+  acc_8 = _1 + 9650029242287828579;
+  return acc_8;
+
+}
+
+
+
+;; Function XXH64_avalanche (XXH64_avalanche, funcdef_no=35, decl_uid=2784, cgraph_uid=36, symbol_order=35)
+
+xxh_u64 XXH64_avalanche (xxh_u64 hash)
+{
+  long unsigned int _1;
+  long unsigned int _2;
+  long unsigned int _3;
+
+  <bb 2> :
+  _1 = hash_4(D) >> 33;
+  hash_5 = _1 ^ hash_4(D);
+  hash_6 = hash_5 * 14029467366897019727;
+  _2 = hash_6 >> 29;
+  hash_7 = _2 ^ hash_6;
+  hash_8 = hash_7 * 1609587929392839161;
+  _3 = hash_8 >> 32;
+  hash_9 = _3 ^ hash_8;
+  return hash_9;
+
+}
+
+
+
+;; Function XXH32_initAccs (XXH32_initAccs, funcdef_no=15, decl_uid=2628, cgraph_uid=16, symbol_order=15)
+
+__attribute__((unused))
+void XXH32_initAccs (xxh_u32 * acc, xxh_u32 seed)
+{
+  unsigned int _1;
+  unsigned int _3;
+  unsigned int _6;
+
+  <bb 2> :
+  if (acc_7(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  __builtin_unreachable ();
+
+  <bb 4> :
+  _1 = seed_8(D) + 606290984;
+  *acc_7(D) = _1;
+  _3 = seed_8(D) + 2246822519;
+  MEM[(xxh_u32 *)acc_7(D) + 4B] = _3;
+  MEM[(xxh_u32 *)acc_7(D) + 8B] = seed_8(D);
+  _6 = seed_8(D) + 1640531535;
+  MEM[(xxh_u32 *)acc_7(D) + 12B] = _6;
+  return;
+
+}
+
+
+
+;; Function XXH32_consumeLong (XXH32_consumeLong, funcdef_no=16, decl_uid=2634, cgraph_uid=17, symbol_order=16)
+
+__attribute__((returns_nonnull, unused))
+const xxh_u8 * XXH32_consumeLong (xxh_u32 * restrict acc, const xxh_u8 * restrict input, size_t len, XXH_alignment align)
+{
+  xxh_u32 D.3186;
+  xxh_u32 D.3182;
+  xxh_u32 acc;
+  xxh_u32 D.3179;
+  xxh_u32 D.3175;
+  xxh_u32 acc;
+  xxh_u32 D.3172;
+  xxh_u32 D.3168;
+  xxh_u32 acc;
+  xxh_u32 D.3165;
+  xxh_u32 D.3161;
+  xxh_u32 acc;
+  const xxh_u8 * const limit;
+  const xxh_u8 * const bEnd;
+  unsigned int _2;
+  unsigned int _6;
+  unsigned int _11;
+  unsigned int _16;
+  unsigned int _28;
+  unsigned int _29;
+  unsigned int _32;
+  unsigned int _33;
+  unsigned int _41;
+  unsigned int _48;
+  unsigned int _49;
+  unsigned int _50;
+  unsigned int _51;
+  unsigned int _55;
+  unsigned int _56;
+  unsigned int _57;
+  unsigned int _58;
+  unsigned int _62;
+  unsigned int _63;
+  unsigned int _64;
+  long unsigned int _72;
+
+  <bb 2> :
+  _72 = len_22(D) + 18446744073709551601;
+  limit_24 = input_21(D) + _72;
+  if (acc_25(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  __builtin_unreachable ();
+
+  <bb 4> :
+  if (input_21(D) == 0B)
+    goto <bb 5>; [INV]
+  else
+    goto <bb 6>; [INV]
+
+  <bb 5> :
+  __builtin_unreachable ();
+
+  <bb 6> :
+  if (len_22(D) <= 15)
+    goto <bb 7>; [INV]
+  else
+    goto <bb 8>; [INV]
+
+  <bb 7> :
+  __builtin_unreachable ();
+
+  <bb 8> :
+  # input_19 = PHI <input_21(D)(6), input_43(20)>
+  if (align_27(D) == 1)
+    goto <bb 9>; [34.00%]
+  else
+    goto <bb 10>; [66.00%]
+
+  <bb 9> :
+  _62 = MEM[(const xxh_unalign32 *)input_19];
+  goto <bb 11>; [100.00%]
+
+  <bb 10> :
+  _63 = MEM[(const xxh_u32 *)input_19];
+
+  <bb 11> :
+  # _64 = PHI <_62(9), _63(10)>
+  _2 = *acc_25(D);
+  _58 = _64 * 2246822519;
+  acc_59 = _2 + _58;
+  acc_60 = acc_59 r>> 19;
+  acc_61 = acc_60 * 2654435761;
+  *acc_25(D) = acc_61;
+  if (align_27(D) == 1)
+    goto <bb 12>; [34.00%]
+  else
+    goto <bb 13>; [66.00%]
+
+  <bb 12> :
+  _55 = MEM[(const xxh_unalign32 *)input_19 + 4B];
+  goto <bb 14>; [100.00%]
+
+  <bb 13> :
+  _56 = MEM[(const xxh_u32 *)input_19 + 4B];
+
+  <bb 14> :
+  # _57 = PHI <_55(12), _56(13)>
+  _6 = MEM[(xxh_u32 *)acc_25(D) + 4B];
+  _51 = _57 * 2246822519;
+  acc_52 = _6 + _51;
+  acc_53 = acc_52 r>> 19;
+  acc_54 = acc_53 * 2654435761;
+  MEM[(xxh_u32 *)acc_25(D) + 4B] = acc_54;
+  if (align_27(D) == 1)
+    goto <bb 15>; [34.00%]
+  else
+    goto <bb 16>; [66.00%]
+
+  <bb 15> :
+  _48 = MEM[(const xxh_unalign32 *)input_19 + 8B];
+  goto <bb 17>; [100.00%]
+
+  <bb 16> :
+  _49 = MEM[(const xxh_u32 *)input_19 + 8B];
+
+  <bb 17> :
+  # _50 = PHI <_48(15), _49(16)>
+  _11 = MEM[(xxh_u32 *)acc_25(D) + 8B];
+  _28 = _50 * 2246822519;
+  acc_45 = _11 + _28;
+  acc_46 = acc_45 r>> 19;
+  acc_47 = acc_46 * 2654435761;
+  MEM[(xxh_u32 *)acc_25(D) + 8B] = acc_47;
+  if (align_27(D) == 1)
+    goto <bb 18>; [34.00%]
+  else
+    goto <bb 19>; [66.00%]
+
+  <bb 18> :
+  _33 = MEM[(const xxh_unalign32 *)input_19 + 12B];
+  goto <bb 20>; [100.00%]
+
+  <bb 19> :
+  _32 = MEM[(const xxh_u32 *)input_19 + 12B];
+
+  <bb 20> :
+  # _29 = PHI <_33(18), _32(19)>
+  _16 = MEM[(xxh_u32 *)acc_25(D) + 12B];
+  _41 = _29 * 2246822519;
+  acc_40 = _16 + _41;
+  acc_37 = acc_40 r>> 19;
+  acc_36 = acc_37 * 2654435761;
+  MEM[(xxh_u32 *)acc_25(D) + 12B] = acc_36;
+  input_43 = input_19 + 16;
+  if (limit_24 > input_43)
+    goto <bb 8>; [INV]
+  else
+    goto <bb 21>; [INV]
+
+  <bb 21> :
+  # input_17 = PHI <input_43(20)>
+  return input_17;
+
+}
+
+
+
+;; Function XXH32_mergeAccs (XXH32_mergeAccs, funcdef_no=17, decl_uid=2642, cgraph_uid=18, symbol_order=17)
+
+__attribute__((pure, unused))
+xxh_u32 XXH32_mergeAccs (const xxh_u32 * acc)
+{
+  unsigned int _1;
+  unsigned int _2;
+  unsigned int _4;
+  unsigned int _5;
+  unsigned int _6;
+  unsigned int _8;
+  unsigned int _9;
+  unsigned int _10;
+  unsigned int _12;
+  unsigned int _13;
+  xxh_u32 _16;
+
+  <bb 2> :
+  if (acc_14(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  __builtin_unreachable ();
+
+  <bb 4> :
+  _1 = *acc_14(D);
+  _2 = _1 r>> 31;
+  _4 = MEM[(const xxh_u32 *)acc_14(D) + 4B];
+  _5 = _4 r>> 25;
+  _6 = _2 + _5;
+  _8 = MEM[(const xxh_u32 *)acc_14(D) + 8B];
+  _9 = _8 r>> 20;
+  _10 = _6 + _9;
+  _12 = MEM[(const xxh_u32 *)acc_14(D) + 12B];
+  _13 = _12 r>> 14;
+  _16 = _10 + _13;
+  return _16;
+
+}
+
+
+
+;; Function XXH32_finalize (XXH32_finalize, funcdef_no=18, decl_uid=2648, cgraph_uid=19, symbol_order=18)
+
+__attribute__((pure))
+xxh_u32 XXH32_finalize (xxh_u32 hash, const xxh_u8 * ptr, size_t len, XXH_alignment align)
+{
+  xxh_u32 D.3196;
+  xxh_u32 hash;
+  xxh_u32 D.3194;
+  unsigned int _2;
+  unsigned char _4;
+  unsigned int _5;
+  unsigned int _6;
+  unsigned int _19;
+  unsigned int _24;
+  unsigned int _30;
+  unsigned int _31;
+  unsigned int _36;
+  unsigned int _37;
+  unsigned int _41;
+  unsigned int _42;
+
+  <bb 2> :
+  if (ptr_51(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 3> :
+  if (len_44(D) != 0)
+    goto <bb 4>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 4> :
+  __builtin_unreachable ();
+
+  <bb 5> :
+  len_45 = len_44(D) & 15;
+  goto <bb 10>; [INV]
+
+  <bb 6> :
+  if (align_29(D) == 1)
+    goto <bb 7>; [34.00%]
+  else
+    goto <bb 8>; [66.00%]
+
+  <bb 7> :
+  _42 = MEM[(const xxh_unalign32 *)ptr_54];
+  goto <bb 9>; [100.00%]
+
+  <bb 8> :
+  _30 = MEM[(const xxh_u32 *)ptr_54];
+
+  <bb 9> :
+  # _36 = PHI <_42(7), _30(8)>
+  _31 = _36 * 3266489917;
+  hash_32 = _31 + hash_52;
+  ptr_33 = ptr_54 + 4;
+  _2 = hash_32 r>> 15;
+  hash_34 = _2 * 668265263;
+  len_35 = len_48 + 18446744073709551612;
+
+  <bb 10> :
+  # hash_52 = PHI <hash_46(D)(5), hash_34(9)>
+  # ptr_54 = PHI <ptr_51(D)(5), ptr_33(9)>
+  # len_48 = PHI <len_45(5), len_35(9)>
+  if (len_48 > 3)
+    goto <bb 6>; [INV]
+  else
+    goto <bb 11>; [INV]
+
+  <bb 11> :
+  # len_3 = PHI <len_48(10)>
+  # hash_43 = PHI <hash_52(10)>
+  # ptr_21 = PHI <ptr_54(10)>
+  goto <bb 13>; [100.00%]
+
+  <bb 12> :
+  ptr_40 = ptr_55 + 1;
+  _4 = *ptr_55;
+  _5 = (unsigned int) _4;
+  _41 = _5 * 374761393;
+  hash_38 = _41 + hash_53;
+  _6 = hash_38 r>> 21;
+  hash_39 = _6 * 2654435761;
+  len_28 = len_49 + 18446744073709551615;
+
+  <bb 13> :
+  # hash_53 = PHI <hash_43(11), hash_39(12)>
+  # ptr_55 = PHI <ptr_21(11), ptr_40(12)>
+  # len_49 = PHI <len_3(11), len_28(12)>
+  if (len_49 != 0)
+    goto <bb 12>; [INV]
+  else
+    goto <bb 14>; [INV]
+
+  <bb 14> :
+  # hash_1 = PHI <hash_53(13)>
+  _37 = hash_1 >> 15;
+  hash_26 = hash_1 ^ _37;
+  hash_27 = hash_26 * 2246822519;
+  _24 = hash_27 >> 13;
+  hash_25 = _24 ^ hash_27;
+  hash_18 = hash_25 * 3266489917;
+  _19 = hash_18 >> 16;
+  hash_20 = hash_18 ^ _19;
+  // predicted unlikely by early return (on trees) predictor.
+  return hash_20;
+
+}
+
+
+
+;; Function XXH32_endian_align (XXH32_endian_align, funcdef_no=19, decl_uid=2717, cgraph_uid=20, symbol_order=19)
+
+__attribute__((pure, unused))
+xxh_u32 XXH32_endian_align (const xxh_u8 * input, size_t len, xxh_u32 seed, XXH_alignment align)
+{
+  xxh_u32 D.3199;
+  xxh_u32 acc[4];
+  xxh_u32 h32;
+  unsigned int _1;
+  long unsigned int _2;
+  xxh_u32 _18;
+  unsigned int _19;
+  unsigned int _20;
+  unsigned int _21;
+  unsigned int _22;
+  unsigned int _23;
+  unsigned int _24;
+  unsigned int _25;
+  unsigned int _26;
+  unsigned int _27;
+  unsigned int _28;
+  unsigned int _29;
+  unsigned int _30;
+  unsigned int _31;
+  unsigned int _32;
+
+  <bb 2> :
+  if (input_6(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 3> :
+  if (len_7(D) != 0)
+    goto <bb 4>; [INV]
+  else
+    goto <bb 7>; [INV]
+
+  <bb 4> :
+  __builtin_unreachable ();
+
+  <bb 5> :
+  if (len_7(D) > 15)
+    goto <bb 6>; [INV]
+  else
+    goto <bb 7>; [INV]
+
+  <bb 6> :
+  _30 = seed_8(D) + 606290984;
+  MEM[(xxh_u32 *)&acc] = _30;
+  _31 = seed_8(D) + 2246822519;
+  MEM[(xxh_u32 *)&acc + 4B] = _31;
+  MEM[(xxh_u32 *)&acc + 8B] = seed_8(D);
+  _32 = seed_8(D) + 1640531535;
+  MEM[(xxh_u32 *)&acc + 12B] = _32;
+  input_14 = XXH32_consumeLong (&acc, input_6(D), len_7(D), align_12(D));
+  _19 = MEM[(const xxh_u32 *)&acc];
+  _20 = _19 r>> 31;
+  _21 = MEM[(const xxh_u32 *)&acc + 4B];
+  _22 = _21 r>> 25;
+  _23 = _20 + _22;
+  _24 = MEM[(const xxh_u32 *)&acc + 8B];
+  _25 = _24 r>> 20;
+  _26 = _23 + _25;
+  _27 = MEM[(const xxh_u32 *)&acc + 12B];
+  _28 = _27 r>> 14;
+  _29 = _26 + _28;
+  acc ={v} {CLOBBER(eos)};
+  goto <bb 8>; [INV]
+
+  <bb 7> :
+  h32_9 = seed_8(D) + 374761393;
+
+  <bb 8> :
+  # input_3 = PHI <input_14(6), input_6(D)(7)>
+  # h32_4 = PHI <_29(6), h32_9(7)>
+  _1 = (unsigned int) len_7(D);
+  h32_17 = _1 + h32_4;
+  _2 = len_7(D) & 15;
+  _18 = XXH32_finalize (h32_17, input_3, _2, align_12(D));
+  return _18;
+
+}
+
+
+
+;; Function XXH64_initAccs (XXH64_initAccs, funcdef_no=36, decl_uid=2788, cgraph_uid=37, symbol_order=36)
+
+__attribute__((unused))
+void XXH64_initAccs (xxh_u64 * acc, xxh_u64 seed)
+{
+  long long unsigned int _1;
+  long long unsigned int _3;
+  long long unsigned int _6;
+
+  <bb 2> :
+  if (acc_7(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  __builtin_unreachable ();
+
+  <bb 4> :
+  _1 = seed_8(D) + 6983438078262162902;
+  *acc_7(D) = _1;
+  _3 = seed_8(D) + 14029467366897019727;
+  MEM[(xxh_u64 *)acc_7(D) + 8B] = _3;
+  MEM[(xxh_u64 *)acc_7(D) + 16B] = seed_8(D);
+  _6 = seed_8(D) + 7046029288634856825;
+  MEM[(xxh_u64 *)acc_7(D) + 24B] = _6;
+  return;
+
+}
+
+
+
+;; Function XXH64_consumeLong (XXH64_consumeLong, funcdef_no=37, decl_uid=2794, cgraph_uid=38, symbol_order=37)
+
+__attribute__((returns_nonnull, unused))
+const xxh_u8 * XXH64_consumeLong (xxh_u64 * restrict acc, const xxh_u8 * restrict input, size_t len, XXH_alignment align)
+{
+  xxh_u64 D.3231;
+  xxh_u64 D.3227;
+  xxh_u64 acc;
+  xxh_u64 D.3224;
+  xxh_u64 D.3220;
+  xxh_u64 acc;
+  xxh_u64 D.3217;
+  xxh_u64 D.3213;
+  xxh_u64 acc;
+  xxh_u64 D.3210;
+  xxh_u64 D.3206;
+  xxh_u64 acc;
+  const xxh_u8 * const limit;
+  const xxh_u8 * const bEnd;
+  long unsigned int _9;
+  long unsigned int _13;
+  long unsigned int _18;
+  long unsigned int _23;
+  long long unsigned int _28;
+  long unsigned int _29;
+  long unsigned int _32;
+  long unsigned int _33;
+  long long unsigned int _41;
+  long unsigned int _48;
+  long unsigned int _49;
+  long unsigned int _50;
+  long long unsigned int _51;
+  long unsigned int _55;
+  long unsigned int _56;
+  long unsigned int _57;
+  long long unsigned int _58;
+  long unsigned int _62;
+  long unsigned int _63;
+  long unsigned int _64;
+  long unsigned int _72;
+
+  <bb 2> :
+  _72 = len_4(D) + 18446744073709551585;
+  limit_6 = input_3(D) + _72;
+  if (acc_7(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  __builtin_unreachable ();
+
+  <bb 4> :
+  if (input_3(D) == 0B)
+    goto <bb 5>; [INV]
+  else
+    goto <bb 6>; [INV]
+
+  <bb 5> :
+  __builtin_unreachable ();
+
+  <bb 6> :
+  if (len_4(D) <= 31)
+    goto <bb 7>; [INV]
+  else
+    goto <bb 8>; [INV]
+
+  <bb 7> :
+  __builtin_unreachable ();
+
+  <bb 8> :
+  # input_1 = PHI <input_43(20), input_3(D)(6)>
+  if (align_27(D) == 1)
+    goto <bb 9>; [34.00%]
+  else
+    goto <bb 10>; [66.00%]
+
+  <bb 9> :
+  _62 = MEM[(const xxh_unalign64 *)input_1];
+  goto <bb 11>; [100.00%]
+
+  <bb 10> :
+  _63 = MEM[(const xxh_u64 *)input_1];
+
+  <bb 11> :
+  # _64 = PHI <_62(9), _63(10)>
+  _9 = *acc_7(D);
+  _58 = _64 * 14029467366897019727;
+  acc_59 = _9 + _58;
+  acc_60 = acc_59 r>> 33;
+  acc_61 = acc_60 * 11400714785074694791;
+  *acc_7(D) = acc_61;
+  if (align_27(D) == 1)
+    goto <bb 12>; [34.00%]
+  else
+    goto <bb 13>; [66.00%]
+
+  <bb 12> :
+  _55 = MEM[(const xxh_unalign64 *)input_1 + 8B];
+  goto <bb 14>; [100.00%]
+
+  <bb 13> :
+  _56 = MEM[(const xxh_u64 *)input_1 + 8B];
+
+  <bb 14> :
+  # _57 = PHI <_55(12), _56(13)>
+  _13 = MEM[(xxh_u64 *)acc_7(D) + 8B];
+  _51 = _57 * 14029467366897019727;
+  acc_52 = _13 + _51;
+  acc_53 = acc_52 r>> 33;
+  acc_54 = acc_53 * 11400714785074694791;
+  MEM[(xxh_u64 *)acc_7(D) + 8B] = acc_54;
+  if (align_27(D) == 1)
+    goto <bb 15>; [34.00%]
+  else
+    goto <bb 16>; [66.00%]
+
+  <bb 15> :
+  _48 = MEM[(const xxh_unalign64 *)input_1 + 16B];
+  goto <bb 17>; [100.00%]
+
+  <bb 16> :
+  _49 = MEM[(const xxh_u64 *)input_1 + 16B];
+
+  <bb 17> :
+  # _50 = PHI <_48(15), _49(16)>
+  _18 = MEM[(xxh_u64 *)acc_7(D) + 16B];
+  _28 = _50 * 14029467366897019727;
+  acc_45 = _18 + _28;
+  acc_46 = acc_45 r>> 33;
+  acc_47 = acc_46 * 11400714785074694791;
+  MEM[(xxh_u64 *)acc_7(D) + 16B] = acc_47;
+  if (align_27(D) == 1)
+    goto <bb 18>; [34.00%]
+  else
+    goto <bb 19>; [66.00%]
+
+  <bb 18> :
+  _33 = MEM[(const xxh_unalign64 *)input_1 + 24B];
+  goto <bb 20>; [100.00%]
+
+  <bb 19> :
+  _32 = MEM[(const xxh_u64 *)input_1 + 24B];
+
+  <bb 20> :
+  # _29 = PHI <_33(18), _32(19)>
+  _23 = MEM[(xxh_u64 *)acc_7(D) + 24B];
+  _41 = _29 * 14029467366897019727;
+  acc_40 = _23 + _41;
+  acc_37 = acc_40 r>> 33;
+  acc_36 = acc_37 * 11400714785074694791;
+  MEM[(xxh_u64 *)acc_7(D) + 24B] = acc_36;
+  input_43 = input_1 + 32;
+  if (limit_6 > input_43)
+    goto <bb 8>; [INV]
+  else
+    goto <bb 21>; [INV]
+
+  <bb 21> :
+  # input_24 = PHI <input_43(20)>
+  return input_24;
+
+}
+
+
+
+;; Function XXH64_mergeAccs (XXH64_mergeAccs, funcdef_no=38, decl_uid=2807, cgraph_uid=39, symbol_order=38)
+
+__attribute__((pure, unused))
+xxh_u64 XXH64_mergeAccs (const xxh_u64 * acc)
+{
+  xxh_u64 acc;
+  xxh_u64 D.3250;
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 D.3246;
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 D.3242;
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 D.3238;
+  xxh_u64 acc;
+  xxh_u64 h64;
+  long unsigned int _1;
+  long unsigned int _2;
+  long unsigned int _4;
+  long unsigned int _5;
+  long unsigned int _6;
+  long unsigned int _8;
+  long unsigned int _9;
+  long unsigned int _10;
+  long unsigned int _12;
+  long unsigned int _13;
+  long long unsigned int _30;
+  long long unsigned int _33;
+  long long unsigned int _35;
+  long long unsigned int _39;
+  long long unsigned int _41;
+  long long unsigned int _45;
+  long long unsigned int _47;
+  long long unsigned int _51;
+
+  <bb 2> :
+  if (acc_14(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  __builtin_unreachable ();
+
+  <bb 4> :
+  _1 = *acc_14(D);
+  _2 = _1 r>> 63;
+  _4 = MEM[(const xxh_u64 *)acc_14(D) + 8B];
+  _5 = _4 r>> 57;
+  _6 = _2 + _5;
+  _8 = MEM[(const xxh_u64 *)acc_14(D) + 16B];
+  _9 = _8 r>> 52;
+  _10 = _6 + _9;
+  _12 = MEM[(const xxh_u64 *)acc_14(D) + 24B];
+  _13 = _12 r>> 46;
+  h64_16 = _10 + _13;
+  _47 = _1 * 14029467366897019727;
+  acc_48 = _47 r>> 33;
+  acc_49 = acc_48 * 11400714785074694791;
+  acc_50 = h64_16 ^ acc_49;
+  _51 = acc_50 * 11400714785074694791;
+  acc_52 = _51 + 9650029242287828579;
+  _41 = _4 * 14029467366897019727;
+  acc_42 = _41 r>> 33;
+  acc_43 = acc_42 * 11400714785074694791;
+  acc_44 = acc_43 ^ acc_52;
+  _45 = acc_44 * 11400714785074694791;
+  acc_46 = _45 + 9650029242287828579;
+  _35 = _8 * 14029467366897019727;
+  acc_36 = _35 r>> 33;
+  acc_37 = acc_36 * 11400714785074694791;
+  acc_38 = acc_37 ^ acc_46;
+  _39 = acc_38 * 11400714785074694791;
+  acc_40 = _39 + 9650029242287828579;
+  _30 = _12 * 14029467366897019727;
+  acc_28 = _30 r>> 33;
+  acc_26 = acc_28 * 11400714785074694791;
+  acc_24 = acc_26 ^ acc_40;
+  _33 = acc_24 * 11400714785074694791;
+  acc_34 = _33 + 9650029242287828579;
+  return acc_34;
+
+}
+
+
+
+;; Function XXH64_finalize (XXH64_finalize, funcdef_no=39, decl_uid=2819, cgraph_uid=40, symbol_order=39)
+
+__attribute__((pure))
+xxh_u64 XXH64_finalize (xxh_u64 hash, const xxh_u8 * ptr, size_t len, XXH_alignment align)
+{
+  xxh_u64 D.3264;
+  xxh_u64 hash;
+  xxh_u32 D.3262;
+  xxh_u64 D.3258;
+  xxh_u64 D.3254;
+  xxh_u64 acc;
+  const xxh_u64 k1;
+  long unsigned int _2;
+  long long unsigned int _3;
+  long long unsigned int _5;
+  long unsigned int _6;
+  long long unsigned int _7;
+  unsigned char _9;
+  long long unsigned int _10;
+  long unsigned int _11;
+  long long unsigned int _27;
+  long long unsigned int _32;
+  long long unsigned int _35;
+  long unsigned int _50;
+  long unsigned int _51;
+  long unsigned int _52;
+  unsigned int _53;
+  unsigned int _54;
+  unsigned int _55;
+  long unsigned int _56;
+  long unsigned int _59;
+  long unsigned int _62;
+
+  <bb 2> :
+  if (ptr_20(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 3> :
+  if (len_21(D) != 0)
+    goto <bb 4>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 4> :
+  __builtin_unreachable ();
+
+  <bb 5> :
+  len_22 = len_21(D) & 31;
+  goto <bb 10>; [INV]
+
+  <bb 6> :
+  if (align_25(D) == 1)
+    goto <bb 7>; [34.00%]
+  else
+    goto <bb 8>; [66.00%]
+
+  <bb 7> :
+  _50 = MEM[(const xxh_unalign64 *)ptr_14];
+  goto <bb 9>; [100.00%]
+
+  <bb 8> :
+  _51 = MEM[(const xxh_u64 *)ptr_14];
+
+  <bb 9> :
+  # _52 = PHI <_50(7), _51(8)>
+  _32 = _52 * 14029467366897019727;
+  acc_40 = _32 r>> 33;
+  acc_39 = acc_40 * 11400714785074694791;
+  ptr_42 = ptr_14 + 8;
+  hash_43 = hash_12 ^ acc_39;
+  _2 = hash_43 r>> 37;
+  _3 = _2 * 11400714785074694791;
+  hash_44 = _3 + 9650029242287828579;
+  len_45 = len_16 + 18446744073709551608;
+
+  <bb 10> :
+  # hash_12 = PHI <hash_23(D)(5), hash_44(9)>
+  # ptr_14 = PHI <ptr_20(D)(5), ptr_42(9)>
+  # len_16 = PHI <len_22(5), len_45(9)>
+  if (len_16 > 7)
+    goto <bb 6>; [INV]
+  else
+    goto <bb 11>; [INV]
+
+  <bb 11> :
+  # hash_8 = PHI <hash_12(10)>
+  # ptr_67 = PHI <ptr_14(10)>
+  # len_66 = PHI <len_16(10)>
+  if (len_66 > 3)
+    goto <bb 12>; [INV]
+  else
+    goto <bb 18>; [INV]
+
+  <bb 12> :
+  if (align_25(D) == 1)
+    goto <bb 13>; [34.00%]
+  else
+    goto <bb 14>; [66.00%]
+
+  <bb 13> :
+  _53 = MEM[(const xxh_unalign32 *)ptr_67];
+  goto <bb 15>; [100.00%]
+
+  <bb 14> :
+  _54 = MEM[(const xxh_u32 *)ptr_67];
+
+  <bb 15> :
+  # _55 = PHI <_53(13), _54(14)>
+  _5 = (long long unsigned int) _55;
+  _27 = _5 * 11400714785074694791;
+  hash_28 = hash_8 ^ _27;
+  ptr_29 = ptr_67 + 4;
+  _6 = hash_28 r>> 41;
+  _7 = _6 * 14029467366897019727;
+  hash_30 = _7 + 1609587929392839161;
+  len_31 = len_66 + 18446744073709551612;
+  goto <bb 18>; [INV]
+
+  <bb 16> :
+  ptr_34 = ptr_15 + 1;
+  _9 = *ptr_15;
+  _10 = (long long unsigned int) _9;
+  _35 = _10 * 2870177450012600261;
+  hash_36 = hash_13 ^ _35;
+  _11 = hash_36 r>> 53;
+  hash_37 = _11 * 11400714785074694791;
+  len_38 = len_17 + 18446744073709551615;
+
+  <bb 18> :
+  # hash_13 = PHI <hash_8(11), hash_37(16), hash_30(15)>
+  # ptr_15 = PHI <ptr_67(11), ptr_34(16), ptr_29(15)>
+  # len_17 = PHI <len_66(11), len_38(16), len_31(15)>
+  if (len_17 != 0)
+    goto <bb 16>; [INV]
+  else
+    goto <bb 19>; [INV]
+
+  <bb 19> :
+  # hash_64 = PHI <hash_13(18)>
+  _56 = hash_64 >> 33;
+  hash_57 = _56 ^ hash_64;
+  hash_58 = hash_57 * 14029467366897019727;
+  _59 = hash_58 >> 29;
+  hash_60 = hash_58 ^ _59;
+  hash_61 = hash_60 * 1609587929392839161;
+  _62 = hash_61 >> 32;
+  hash_63 = hash_61 ^ _62;
+  return hash_63;
+
+}
+
+
+
+;; Function XXH64_endian_align (XXH64_endian_align, funcdef_no=40, decl_uid=2832, cgraph_uid=41, symbol_order=40)
+
+__attribute__((pure, unused))
+xxh_u64 XXH64_endian_align (const xxh_u8 * input, size_t len, xxh_u64 seed, XXH_alignment align)
+{
+  xxh_u64 acc[4];
+  xxh_u64 h64;
+  xxh_u64 _16;
+  long long unsigned int _17;
+  long long unsigned int _18;
+  long long unsigned int _19;
+
+  <bb 2> :
+  if (input_4(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 3> :
+  if (len_5(D) != 0)
+    goto <bb 4>; [INV]
+  else
+    goto <bb 7>; [INV]
+
+  <bb 4> :
+  __builtin_unreachable ();
+
+  <bb 5> :
+  if (len_5(D) > 31)
+    goto <bb 6>; [INV]
+  else
+    goto <bb 7>; [INV]
+
+  <bb 6> :
+  _17 = seed_6(D) + 6983438078262162902;
+  MEM[(xxh_u64 *)&acc] = _17;
+  _18 = seed_6(D) + 14029467366897019727;
+  MEM[(xxh_u64 *)&acc + 8B] = _18;
+  MEM[(xxh_u64 *)&acc + 16B] = seed_6(D);
+  _19 = seed_6(D) + 7046029288634856825;
+  MEM[(xxh_u64 *)&acc + 24B] = _19;
+  input_12 = XXH64_consumeLong (&acc, input_4(D), len_5(D), align_10(D));
+  h64_13 = XXH64_mergeAccs (&acc);
+  acc ={v} {CLOBBER(eos)};
+  goto <bb 8>; [INV]
+
+  <bb 7> :
+  h64_7 = seed_6(D) + 2870177450012600261;
+
+  <bb 8> :
+  # input_1 = PHI <input_12(6), input_4(D)(7)>
+  # h64_2 = PHI <h64_13(6), h64_7(7)>
+  h64_15 = h64_2 + len_5(D);
+  _16 = XXH64_finalize (h64_15, input_1, len_5(D), align_10(D));
+  return _16;
+
+}
+
+
+
+;; Function XXH_malloc (XXH_malloc, funcdef_no=5, decl_uid=2505, cgraph_uid=6, symbol_order=5)
+
+__attribute__((malloc))
+void * XXH_malloc (size_t s)
+{
+  void * _4;
+
+  <bb 2> :
+  _4 = malloc (s_2(D));
+  return _4;
+
+}
+
+
+
+;; Function XXH_free (XXH_free, funcdef_no=6, decl_uid=2508, cgraph_uid=7, symbol_order=6)
+
+void XXH_free (void * p)
+{
+  <bb 2> :
+  free (p_2(D));
+  return;
+
+}
+
+
+
+;; Function XXH_memcpy (XXH_memcpy, funcdef_no=7, decl_uid=2594, cgraph_uid=8, symbol_order=7)
+
+__attribute__((returns_nonnull))
+void * XXH_memcpy (void * dest, const void * src, size_t size)
+{
+  void * _6;
+
+  <bb 2> :
+  _6 = memcpy (dest_2(D), src_3(D), size_4(D));
+  return _6;
+
+}
+
+
+
+;; Function XXH_readBE32 (XXH_readBE32, funcdef_no=10, decl_uid=2610, cgraph_uid=11, symbol_order=10)
+
+xxh_u32 XXH_readBE32 (const void * ptr)
+{
+  xxh_u32 D.3275;
+  unsigned int _4;
+  xxh_u32 _5;
+
+  <bb 2> :
+  _4 = MEM[(const xxh_unalign32 *)ptr_3(D)];
+  _5 = __builtin_bswap32 (_4);
+  return _5;
+
+}
+
+
+
+;; Function XXH_readBE64 (XXH_readBE64, funcdef_no=31, decl_uid=2769, cgraph_uid=32, symbol_order=31)
+
+xxh_u64 XXH_readBE64 (const void * ptr)
+{
+  xxh_u64 D.3279;
+  long unsigned int _4;
+  xxh_u64 _5;
+
+  <bb 2> :
+  _4 = MEM[(const xxh_unalign64 *)ptr_3(D)];
+  _5 = __builtin_bswap64 (_4);
+  return _5;
+
+}
+
+
+
+;; Function XXH_versionNumber (XXH_versionNumber, funcdef_no=12, decl_uid=2172, cgraph_uid=13, symbol_order=12)
+
+__attribute__((const))
+unsigned int XXH_versionNumber ()
+{
+  <bb 2> :
+  return 803;
+
+}
+
+
+
+;; Function XXH32 (XXH32, funcdef_no=20, decl_uid=2281, cgraph_uid=21, symbol_order=20)
+
+__attribute__((pure))
+XXH32_hash_t XXH32 (const void * input, size_t len, XXH32_hash_t seed)
+{
+  XXH32_hash_t _5;
+
+  <bb 2> :
+  _5 = XXH32_endian_align (input_2(D), len_3(D), seed_4(D), 1);
+  return _5;
+
+}
+
+
+
+;; Function XXH32_createState (XXH32_createState, funcdef_no=21, decl_uid=2285, cgraph_uid=22, symbol_order=21)
+
+__attribute__((malloc))
+struct XXH32_state_t * XXH32_createState ()
+{
+  void * D.3284;
+  void * _4;
+
+  <bb 2> :
+  _4 = malloc (48);
+  return _4;
+
+}
+
+
+
+;; Function XXH32_freeState (XXH32_freeState, funcdef_no=22, decl_uid=2287, cgraph_uid=23, symbol_order=22)
+
+XXH_errorcode XXH32_freeState (struct XXH32_state_t * statePtr)
+{
+  <bb 2> :
+  free (statePtr_2(D));
+  return 0;
+
+}
+
+
+
+;; Function XXH32_copyState (XXH32_copyState, funcdef_no=23, decl_uid=2290, cgraph_uid=24, symbol_order=23)
+
+void XXH32_copyState (struct XXH32_state_t * dstState, const struct XXH32_state_t * srcState)
+{
+  void * _5;
+
+  <bb 2> :
+  _5 = memcpy (dstState_2(D), srcState_3(D), 48);
+  return;
+
+}
+
+
+
+;; Function XXH32_reset (XXH32_reset, funcdef_no=24, decl_uid=2293, cgraph_uid=25, symbol_order=24)
+
+XXH_errorcode XXH32_reset (struct XXH32_state_t * statePtr, XXH32_hash_t seed)
+{
+  unsigned int _8;
+  unsigned int _9;
+  unsigned int _10;
+
+  <bb 2> :
+  if (statePtr_2(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  __builtin_unreachable ();
+
+  <bb 4> :
+  memset (statePtr_2(D), 0, 48);
+  _8 = seed_5(D) + 606290984;
+  MEM[(xxh_u32 *)statePtr_2(D) + 8B] = _8;
+  _9 = seed_5(D) + 2246822519;
+  MEM[(xxh_u32 *)statePtr_2(D) + 12B] = _9;
+  MEM[(xxh_u32 *)statePtr_2(D) + 16B] = seed_5(D);
+  _10 = seed_5(D) + 1640531535;
+  MEM[(xxh_u32 *)statePtr_2(D) + 20B] = _10;
+  return 0;
+
+}
+
+
+
+;; Function XXH32_update (XXH32_update, funcdef_no=25, decl_uid=2297, cgraph_uid=26, symbol_order=25)
+
+XXH_errorcode XXH32_update (struct XXH32_state_t * state, const void * input, size_t len)
+{
+  const xxh_u8 * const bEnd;
+  const xxh_u8 * xinput;
+  unsigned int _1;
+  unsigned int _2;
+  unsigned int _3;
+  unsigned int _4;
+  _Bool _5;
+  _Bool _7;
+  _Bool _8;
+  unsigned int _9;
+  unsigned int _10;
+  unsigned int _11;
+  long unsigned int _13;
+  long unsigned int _14;
+  unsigned char[16] * _15;
+  void * _18;
+  unsigned int _19;
+  unsigned int _21;
+  unsigned char[16] * _26;
+  void * _29;
+  unsigned int _30;
+  long unsigned int _31;
+  long unsigned int _32;
+  XXH32_hash_t[4] * _34;
+  long int _35;
+  long unsigned int _36;
+  XXH32_hash_t[4] * _39;
+  long int _40;
+  long unsigned int _41;
+  unsigned char[16] * _42;
+  unsigned int _44;
+  void * _73;
+  void * _74;
+  void * _75;
+
+  <bb 2> :
+  if (input_52(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 6>; [INV]
+
+  <bb 3> :
+  if (len_55(D) != 0)
+    goto <bb 4>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 4> :
+  __builtin_unreachable ();
+
+  <bb 5> :
+  // predicted unlikely by early return (on trees) predictor.
+  goto <bb 19>; [INV]
+
+  <bb 6> :
+  _1 = state_54(D)->total_len_32;
+  _2 = (unsigned int) len_55(D);
+  _3 = _1 + _2;
+  state_54(D)->total_len_32 = _3;
+  _4 = state_54(D)->large_len;
+  _5 = len_55(D) > 15;
+  _7 = _3 > 15;
+  _8 = _5 | _7;
+  _9 = (unsigned int) _8;
+  _10 = _4 | _9;
+  state_54(D)->large_len = _10;
+  _11 = state_54(D)->bufferedSize;
+  if (_11 > 15)
+    goto <bb 7>; [INV]
+  else
+    goto <bb 8>; [INV]
+
+  <bb 7> :
+  __builtin_unreachable ();
+
+  <bb 8> :
+  _13 = (long unsigned int) _11;
+  _14 = 16 - _13;
+  if (_14 > len_55(D))
+    goto <bb 9>; [INV]
+  else
+    goto <bb 10>; [INV]
+
+  <bb 9> :
+  _15 = &state_54(D)->buffer;
+  _18 = _15 + _13;
+  _73 = memcpy (_18, input_52(D), len_55(D));
+  _19 = state_54(D)->bufferedSize;
+  _21 = _2 + _19;
+  state_54(D)->bufferedSize = _21;
+  // predicted unlikely by early return (on trees) predictor.
+  goto <bb 19>; [INV]
+
+  <bb 10> :
+  bEnd_59 = input_52(D) + len_55(D);
+  if (_11 != 0)
+    goto <bb 11>; [INV]
+  else
+    goto <bb 12>; [INV]
+
+  <bb 11> :
+  _26 = &state_54(D)->buffer;
+  _29 = _26 + _13;
+  _74 = memcpy (_29, input_52(D), _14);
+  _30 = state_54(D)->bufferedSize;
+  _31 = (long unsigned int) _30;
+  _32 = 16 - _31;
+  xinput_61 = input_52(D) + _32;
+  _34 = &state_54(D)->acc;
+  XXH32_consumeLong (_34, _26, 16, 0);
+  state_54(D)->bufferedSize = 0;
+
+  <bb 12> :
+  # xinput_45 = PHI <input_52(D)(10), xinput_61(11)>
+  if (xinput_45 > bEnd_59)
+    goto <bb 13>; [INV]
+  else
+    goto <bb 14>; [INV]
+
+  <bb 13> :
+  __builtin_unreachable ();
+
+  <bb 14> :
+  _35 = bEnd_59 - xinput_45;
+  _36 = (long unsigned int) _35;
+  if (_35 > 15)
+    goto <bb 15>; [INV]
+  else
+    goto <bb 16>; [INV]
+
+  <bb 15> :
+  _39 = &state_54(D)->acc;
+  xinput_65 = XXH32_consumeLong (_39, xinput_45, _36, 1);
+
+  <bb 16> :
+  # xinput_46 = PHI <xinput_45(14), xinput_65(15)>
+  if (xinput_46 < bEnd_59)
+    goto <bb 17>; [INV]
+  else
+    goto <bb 19>; [INV]
+
+  <bb 17> :
+  _40 = bEnd_59 - xinput_46;
+  _41 = (long unsigned int) _40;
+  _42 = &state_54(D)->buffer;
+  _75 = memcpy (_42, xinput_46, _41);
+  _44 = (unsigned int) _40;
+  state_54(D)->bufferedSize = _44;
+
+  <bb 19> :
+  return 0;
+
+}
+
+
+
+;; Function XXH32_digest (XXH32_digest, funcdef_no=26, decl_uid=2299, cgraph_uid=27, symbol_order=26)
+
+__attribute__((pure))
+XXH32_hash_t XXH32_digest (const struct XXH32_state_t * state)
+{
+  xxh_u32 h32;
+  unsigned int _1;
+  const XXH32_hash_t[4] * _2;
+  unsigned int _3;
+  unsigned int _4;
+  unsigned int _5;
+  long unsigned int _6;
+  const unsigned char[16] * _7;
+  XXH32_hash_t _14;
+
+  <bb 2> :
+  _1 = state_10(D)->large_len;
+  if (_1 != 0)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  _2 = &state_10(D)->acc;
+  h32_12 = XXH32_mergeAccs (_2);
+  goto <bb 5>; [INV]
+
+  <bb 4> :
+  _3 = state_10(D)->acc[2];
+  h32_11 = _3 + 374761393;
+
+  <bb 5> :
+  # h32_8 = PHI <h32_12(3), h32_11(4)>
+  _4 = state_10(D)->total_len_32;
+  h32_13 = _4 + h32_8;
+  _5 = state_10(D)->bufferedSize;
+  _6 = (long unsigned int) _5;
+  _7 = &state_10(D)->buffer;
+  _14 = XXH32_finalize (h32_13, _7, _6, 0);
+  return _14;
+
+}
+
+
+
+;; Function XXH32_canonicalFromHash (XXH32_canonicalFromHash, funcdef_no=27, decl_uid=2305, cgraph_uid=28, symbol_order=27)
+
+void XXH32_canonicalFromHash (struct XXH32_canonical_t * dst, XXH32_hash_t hash)
+{
+  unsigned int _2;
+
+  <bb 2> :
+  _2 = __builtin_bswap32 (hash_10(D));
+  MEM <unsigned int> [(char * {ref-all})dst_5(D)] = _2;
+  return;
+
+}
+
+
+
+;; Function XXH32_hashFromCanonical (XXH32_hashFromCanonical, funcdef_no=28, decl_uid=2307, cgraph_uid=29, symbol_order=28)
+
+__attribute__((pure))
+XXH32_hash_t XXH32_hashFromCanonical (const struct XXH32_canonical_t * src)
+{
+  xxh_u32 D.3318;
+  unsigned int _3;
+  unsigned int _5;
+
+  <bb 2> :
+  _3 = MEM[(const xxh_unalign32 *)src_2(D)];
+  _5 = __builtin_bswap32 (_3);
+  return _5;
+
+}
+
+
+
+;; Function XXH64 (XXH64, funcdef_no=41, decl_uid=2312, cgraph_uid=42, symbol_order=41)
+
+__attribute__((pure))
+XXH64_hash_t XXH64 (const void * input, size_t len, XXH64_hash_t seed)
+{
+  XXH64_hash_t _5;
+
+  <bb 2> :
+  _5 = XXH64_endian_align (input_2(D), len_3(D), seed_4(D), 1);
+  return _5;
+
+}
+
+
+
+;; Function XXH64_createState (XXH64_createState, funcdef_no=42, decl_uid=2316, cgraph_uid=43, symbol_order=42)
+
+__attribute__((malloc))
+struct XXH64_state_t * XXH64_createState ()
+{
+  void * D.3322;
+  void * _4;
+
+  <bb 2> :
+  _4 = malloc (88);
+  return _4;
+
+}
+
+
+
+;; Function XXH64_freeState (XXH64_freeState, funcdef_no=43, decl_uid=2318, cgraph_uid=44, symbol_order=43)
+
+XXH_errorcode XXH64_freeState (struct XXH64_state_t * statePtr)
+{
+  <bb 2> :
+  free (statePtr_2(D));
+  return 0;
+
+}
+
+
+
+;; Function XXH64_copyState (XXH64_copyState, funcdef_no=44, decl_uid=2321, cgraph_uid=45, symbol_order=44)
+
+void XXH64_copyState (struct XXH64_state_t * dstState, const struct XXH64_state_t * srcState)
+{
+  void * _5;
+
+  <bb 2> :
+  _5 = memcpy (dstState_2(D), srcState_3(D), 88);
+  return;
+
+}
+
+
+
+;; Function XXH64_reset (XXH64_reset, funcdef_no=45, decl_uid=2324, cgraph_uid=46, symbol_order=45)
+
+XXH_errorcode XXH64_reset (struct XXH64_state_t * statePtr, XXH64_hash_t seed)
+{
+  long long unsigned int _8;
+  long long unsigned int _9;
+  long long unsigned int _10;
+
+  <bb 2> :
+  if (statePtr_2(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  __builtin_unreachable ();
+
+  <bb 4> :
+  memset (statePtr_2(D), 0, 88);
+  _8 = seed_5(D) + 6983438078262162902;
+  MEM[(xxh_u64 *)statePtr_2(D) + 8B] = _8;
+  _9 = seed_5(D) + 14029467366897019727;
+  MEM[(xxh_u64 *)statePtr_2(D) + 16B] = _9;
+  MEM[(xxh_u64 *)statePtr_2(D) + 24B] = seed_5(D);
+  _10 = seed_5(D) + 7046029288634856825;
+  MEM[(xxh_u64 *)statePtr_2(D) + 32B] = _10;
+  return 0;
+
+}
+
+
+
+;; Function XXH64_update (XXH64_update, funcdef_no=46, decl_uid=2328, cgraph_uid=47, symbol_order=46)
+
+XXH_errorcode XXH64_update (struct XXH64_state_t * state, const void * input, size_t len)
+{
+  const xxh_u8 * const bEnd;
+  const xxh_u8 * xinput;
+  long unsigned int _1;
+  long unsigned int _2;
+  unsigned int _3;
+  long unsigned int _5;
+  long unsigned int _6;
+  unsigned char[32] * _7;
+  void * _10;
+  unsigned int _11;
+  unsigned int _12;
+  unsigned int _13;
+  unsigned char[32] * _18;
+  void * _21;
+  unsigned int _22;
+  long unsigned int _23;
+  long unsigned int _24;
+  XXH64_hash_t[4] * _26;
+  long int _27;
+  long unsigned int _28;
+  XXH64_hash_t[4] * _31;
+  long int _32;
+  long unsigned int _33;
+  unsigned char[32] * _34;
+  unsigned int _36;
+  void * _64;
+  void * _65;
+  void * _66;
+
+  <bb 2> :
+  if (input_44(D) == 0B)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 6>; [INV]
+
+  <bb 3> :
+  if (len_47(D) != 0)
+    goto <bb 4>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 4> :
+  __builtin_unreachable ();
+
+  <bb 5> :
+  // predicted unlikely by early return (on trees) predictor.
+  goto <bb 19>; [INV]
+
+  <bb 6> :
+  _1 = state_46(D)->total_len;
+  _2 = _1 + len_47(D);
+  state_46(D)->total_len = _2;
+  _3 = state_46(D)->bufferedSize;
+  if (_3 > 32)
+    goto <bb 7>; [INV]
+  else
+    goto <bb 8>; [INV]
+
+  <bb 7> :
+  __builtin_unreachable ();
+
+  <bb 8> :
+  _5 = (long unsigned int) _3;
+  _6 = 32 - _5;
+  if (_6 > len_47(D))
+    goto <bb 9>; [INV]
+  else
+    goto <bb 10>; [INV]
+
+  <bb 9> :
+  _7 = &state_46(D)->buffer;
+  _10 = _7 + _5;
+  _64 = memcpy (_10, input_44(D), len_47(D));
+  _11 = state_46(D)->bufferedSize;
+  _12 = (unsigned int) len_47(D);
+  _13 = _11 + _12;
+  state_46(D)->bufferedSize = _13;
+  // predicted unlikely by early return (on trees) predictor.
+  goto <bb 19>; [INV]
+
+  <bb 10> :
+  bEnd_50 = input_44(D) + len_47(D);
+  if (_3 != 0)
+    goto <bb 11>; [INV]
+  else
+    goto <bb 12>; [INV]
+
+  <bb 11> :
+  _18 = &state_46(D)->buffer;
+  _21 = _18 + _5;
+  _65 = memcpy (_21, input_44(D), _6);
+  _22 = state_46(D)->bufferedSize;
+  _23 = (long unsigned int) _22;
+  _24 = 32 - _23;
+  xinput_52 = input_44(D) + _24;
+  _26 = &state_46(D)->acc;
+  XXH64_consumeLong (_26, _18, 32, 0);
+  state_46(D)->bufferedSize = 0;
+
+  <bb 12> :
+  # xinput_37 = PHI <input_44(D)(10), xinput_52(11)>
+  if (xinput_37 > bEnd_50)
+    goto <bb 13>; [INV]
+  else
+    goto <bb 14>; [INV]
+
+  <bb 13> :
+  __builtin_unreachable ();
+
+  <bb 14> :
+  _27 = bEnd_50 - xinput_37;
+  _28 = (long unsigned int) _27;
+  if (_27 > 31)
+    goto <bb 15>; [INV]
+  else
+    goto <bb 16>; [INV]
+
+  <bb 15> :
+  _31 = &state_46(D)->acc;
+  xinput_56 = XXH64_consumeLong (_31, xinput_37, _28, 1);
+
+  <bb 16> :
+  # xinput_38 = PHI <xinput_37(14), xinput_56(15)>
+  if (xinput_38 < bEnd_50)
+    goto <bb 17>; [INV]
+  else
+    goto <bb 19>; [INV]
+
+  <bb 17> :
+  _32 = bEnd_50 - xinput_38;
+  _33 = (long unsigned int) _32;
+  _34 = &state_46(D)->buffer;
+  _66 = memcpy (_34, xinput_38, _33);
+  _36 = (unsigned int) _32;
+  state_46(D)->bufferedSize = _36;
+
+  <bb 19> :
+  return 0;
+
+}
+
+
+
+;; Function XXH64_digest (XXH64_digest, funcdef_no=47, decl_uid=2330, cgraph_uid=48, symbol_order=47)
+
+__attribute__((pure))
+XXH64_hash_t XXH64_digest (const struct XXH64_state_t * state)
+{
+  xxh_u64 h64;
+  long unsigned int _1;
+  const XXH64_hash_t[4] * _2;
+  long unsigned int _3;
+  const unsigned char[32] * _6;
+  XXH64_hash_t _13;
+
+  <bb 2> :
+  _1 = state_9(D)->total_len;
+  if (_1 > 31)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  _2 = &state_9(D)->acc;
+  h64_11 = XXH64_mergeAccs (_2);
+  goto <bb 5>; [INV]
+
+  <bb 4> :
+  _3 = state_9(D)->acc[2];
+  h64_10 = _3 + 2870177450012600261;
+
+  <bb 5> :
+  # h64_7 = PHI <h64_11(3), h64_10(4)>
+  h64_12 = _1 + h64_7;
+  _6 = &state_9(D)->buffer;
+  _13 = XXH64_finalize (h64_12, _6, _1, 0);
+  return _13;
+
+}
+
+
+
+;; Function XXH64_canonicalFromHash (XXH64_canonicalFromHash, funcdef_no=48, decl_uid=2336, cgraph_uid=49, symbol_order=48)
+
+void XXH64_canonicalFromHash (struct XXH64_canonical_t * dst, XXH64_hash_t hash)
+{
+  long unsigned int _2;
+
+  <bb 2> :
+  _2 = __builtin_bswap64 (hash_10(D));
+  MEM <unsigned long> [(char * {ref-all})dst_5(D)] = _2;
+  return;
+
+}
+
+
+
+;; Function XXH64_hashFromCanonical (XXH64_hashFromCanonical, funcdef_no=49, decl_uid=2338, cgraph_uid=50, symbol_order=49)
+
+__attribute__((pure))
+XXH64_hash_t XXH64_hashFromCanonical (const struct XXH64_canonical_t * src)
+{
+  xxh_u64 D.3356;
+  long unsigned int _3;
+  long unsigned int _5;
+
+  <bb 2> :
+  _3 = MEM[(const xxh_unalign64 *)src_2(D)];
+  _5 = __builtin_bswap64 (_3);
+  return _5;
+
+}
+
+

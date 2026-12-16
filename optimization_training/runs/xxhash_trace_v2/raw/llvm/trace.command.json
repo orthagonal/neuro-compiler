@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/usr/local/swift/usr/bin/clang",
+    "-std=c17",
+    "-O2",
+    "-fsave-optimization-record",
+    "-mllvm",
+    "-print-before-all",
+    "-mllvm",
+    "-print-after-all",
+    "-c",
+    "/mnt/data/v2input/xxhash64.c",
+    "-o",
+    "teacher.o"
+  ],
+  "cwd": "/mnt/data/trace-v2-final/raw/llvm",
+  "returncode": 0
+}

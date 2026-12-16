@@ -1,0 +1,111 @@
+{
+  "scope": "CPU execution of the same CUDA kernel bodies; archived SSA only; no CUDA/binary benchmark",
+  "before": {
+    "eligible": 201,
+    "locator": 14,
+    "certified": 3,
+    "committed": 3,
+    "removed_rows": 2,
+    "feature_rows": 248,
+    "selector_exact": 248,
+    "locator_decision_mismatches": 0,
+    "max_abs_logit_error": 1.52587890625e-05,
+    "edits": [
+      {
+        "root": 1781,
+        "inner": 1779,
+        "index": 2,
+        "old_op": 14,
+        "new_op": 17,
+        "new_const": false,
+        "rows_removed": 1
+      },
+      {
+        "root": 1992,
+        "inner": 1990,
+        "index": 12,
+        "old_op": 7,
+        "new_op": 7,
+        "new_const": true,
+        "rows_removed": 0
+      },
+      {
+        "root": 3738,
+        "inner": 3736,
+        "index": 7,
+        "old_op": 14,
+        "new_op": 17,
+        "new_const": false,
+        "rows_removed": 1
+      }
+    ],
+    "negative_controls": [
+      {
+        "root": 1781,
+        "case": "extra phi use rejected"
+      },
+      {
+        "root": 1992,
+        "case": "extra phi use rejected"
+      },
+      {
+        "root": 3738,
+        "case": "extra phi use rejected"
+      }
+    ]
+  },
+  "after": {
+    "eligible": 214,
+    "locator": 13,
+    "certified": 3,
+    "committed": 3,
+    "removed_rows": 2,
+    "feature_rows": 246,
+    "selector_exact": 246,
+    "locator_decision_mismatches": 0,
+    "max_abs_logit_error": 1.52587890625e-05,
+    "edits": [
+      {
+        "root": 1781,
+        "inner": 1779,
+        "index": 2,
+        "old_op": 14,
+        "new_op": 17,
+        "new_const": false,
+        "rows_removed": 1
+      },
+      {
+        "root": 1992,
+        "inner": 1990,
+        "index": 12,
+        "old_op": 7,
+        "new_op": 7,
+        "new_const": true,
+        "rows_removed": 0
+      },
+      {
+        "root": 3738,
+        "inner": 3736,
+        "index": 7,
+        "old_op": 14,
+        "new_op": 17,
+        "new_const": false,
+        "rows_removed": 1
+      }
+    ],
+    "negative_controls": [
+      {
+        "root": 1781,
+        "case": "extra phi use rejected"
+      },
+      {
+        "root": 1992,
+        "case": "extra phi use rejected"
+      },
+      {
+        "root": 3738,
+        "case": "extra phi use rejected"
+      }
+    ]
+  }
+}

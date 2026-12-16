@@ -1,0 +1,90 @@
+[
+  {
+    "candidate_id": "d9071f04d191d196a18db96882f464083cf903ec5d4a7b78985f698cc78e8ed1",
+    "recipe": {
+      "encoding": "literal-branch-v1",
+      "source": {
+        "kind": "conditional_branch",
+        "condition": 0
+      },
+      "target": {
+        "kind": "unconditional_branch",
+        "target_port": 1
+      },
+      "guards": [
+        "same live branch, typed nonpoison literal condition",
+        "first target is nonzero edge, second target zero edge",
+        "valid CFG and PHI dependencies"
+      ]
+    },
+    "proof": "(set-logic QF_BV)\n(declare-fun true_edge () (_ BitVec 64))\n(declare-fun false_edge () (_ BitVec 64))\n(assert (not (= (ite (= (_ bv0 1) (_ bv1 1)) true_edge false_edge) false_edge)))\n(check-sat)\n",
+    "proof_sha256": "cdf42ae8bda25298624e58cba49e63a7c0a3dac3b6dfde570b08fda61e6fefca",
+    "observations": [
+      {
+        "record_id": "99360410e49a9eeb789d8a88711d3383001212d5d605103b393e61cbef88da3b",
+        "symbol": "XXH32",
+        "source_site": 0,
+        "predicate": "0 != 0",
+        "certificate": "b3a9f0280b7549fb8c1ded4ac77de451c9fd9d8c9002058bb756140ecb2ec8cd"
+      },
+      {
+        "record_id": "3a5e449c4226c50cdf8e1f2a25b0e827624a54a7b9f20e709b1a1bc5ede3dbd6",
+        "symbol": "XXH64",
+        "source_site": 0,
+        "predicate": "0 != 0",
+        "certificate": "403a14edb1d3c43375bae1688b67816163fbe1a034860408536f041d6bf08518"
+      },
+      {
+        "record_id": "e3b2d12f18789fe8ecd93396615e0048af88d73f619d39f9e22a8ce6c1a41515",
+        "symbol": "XXH64_mergeAccs",
+        "source_site": 16,
+        "predicate": "0 != 0",
+        "certificate": "b0cbed6eb0ea3c0a57a4e0a027a89dddc089ee26b2cca5b89719994ee0ec943d"
+      }
+    ]
+  },
+  {
+    "candidate_id": "fc074d42f8ca8093102591b44d62b67db3f698920adf46e127cd0c81da9ebd56",
+    "recipe": {
+      "encoding": "literal-branch-v1",
+      "source": {
+        "kind": "conditional_branch",
+        "condition": 1
+      },
+      "target": {
+        "kind": "unconditional_branch",
+        "target_port": 0
+      },
+      "guards": [
+        "same live branch, typed nonpoison literal condition",
+        "first target is nonzero edge, second target zero edge",
+        "valid CFG and PHI dependencies"
+      ]
+    },
+    "proof": "(set-logic QF_BV)\n(declare-fun true_edge () (_ BitVec 64))\n(declare-fun false_edge () (_ BitVec 64))\n(assert (not (= (ite (= (_ bv1 1) (_ bv1 1)) true_edge false_edge) true_edge)))\n(check-sat)\n",
+    "proof_sha256": "02b53bb9f1a972d9e216990d85066158d5361008c9b55b065f23bd9a519c8588",
+    "observations": [
+      {
+        "record_id": "4192036cb28bc7ab4a540e3c03bbababa31c876181864476a45e1c5fb4a40c74",
+        "symbol": "XXH32_finalize",
+        "source_site": 3,
+        "predicate": "1 != 0",
+        "certificate": "037dc23d6ad5955b12c27503343b6eacbcface20595d0b7319af4e0d63d3ceee"
+      },
+      {
+        "record_id": "f139ab1df567b44cf32eed21c3530c60d7f6ee49b01769e58604e895342cccd9",
+        "symbol": "XXH32_canonicalFromHash",
+        "source_site": 0,
+        "predicate": "1 != 0",
+        "certificate": "a036980d7d8e2f3ddcf848262000e94b906342f8dea2e271c775ff8972220da7"
+      },
+      {
+        "record_id": "cb0fafa186fd2d4232b3c826f454e65f8b29c8c541f1afc393cb6ded7a341f4f",
+        "symbol": "XXH64_canonicalFromHash",
+        "source_site": 0,
+        "predicate": "1 != 0",
+        "certificate": "e69633178eb4e0e2fbc608f2d2f7a9beb56cb1a99d804f0870d54823cf9611b0"
+      }
+    ]
+  }
+]

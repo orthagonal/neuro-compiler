@@ -1,0 +1,36 @@
+{
+  "source_checkpoint_sha256": "3da1705dbe48d4fab703dcefefbb810bc2cdbc964ea072d9a1402454a540c408",
+  "source_bank_sha256": "9a027dd3acfe6e0f6fabe258f64897d4189c25cb8deb5fde6ab7cc870cdf455a",
+  "cfg_ids": [
+    "d9071f04d191d196a18db96882f464083cf903ec5d4a7b78985f698cc78e8ed1",
+    "fc074d42f8ca8093102591b44d62b67db3f698920adf46e127cd0c81da9ebd56"
+  ],
+  "fp32_bits": {
+    "locator": [
+      1080845749,
+      1079708596,
+      3226364670,
+      3190136676
+    ],
+    "selector": [
+      1072707847,
+      3223662903,
+      3197378764,
+      3221462743,
+      1074367861,
+      3198761902,
+      1059826821,
+      1049362982
+    ]
+  },
+  "table": [
+    0,
+    1,
+    1,
+    0
+  ],
+  "proof_sha256": [
+    "cdf42ae8bda25298624e58cba49e63a7c0a3dac3b6dfde570b08fda61e6fefca",
+    "02b53bb9f1a972d9e216990d85066158d5361008c9b55b065f23bd9a519c8588"
+  ]
+}

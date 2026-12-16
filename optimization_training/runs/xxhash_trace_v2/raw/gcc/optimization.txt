@@ -1,0 +1,1041 @@
+/mnt/data/v2input/xxhash.h:2864:36: note: Considering inline candidate XXH_read32/8.
+/mnt/data/v2input/xxhash.h:2864:36: optimized:  Inlining XXH_read32/8 into XXH_readLE32/9.
+/mnt/data/v2input/xxhash.h:2877:16: note: Considering inline candidate XXH_readLE32/9.
+/mnt/data/v2input/xxhash.h:2877:16: optimized:  Inlining XXH_readLE32/9 into XXH_readLE32_align/11.
+/mnt/data/v2input/xxhash.h:3425:36: note: Considering inline candidate XXH_read64/29.
+/mnt/data/v2input/xxhash.h:3425:36: optimized:  Inlining XXH_read64/29 into XXH_readLE64/30.
+/mnt/data/v2input/xxhash.h:3438:16: note: Considering inline candidate XXH_readLE64/30.
+/mnt/data/v2input/xxhash.h:3438:16: optimized:  Inlining XXH_readLE64/30 into XXH_readLE64_align/32.
+/mnt/data/v2input/xxhash.h:3496:12: note: Considering inline candidate XXH64_round/33.
+/mnt/data/v2input/xxhash.h:3496:12: optimized:  Inlining XXH64_round/33 into XXH64_mergeRound/34.
+/mnt/data/v2input/xxhash.h:3034:18: note: Considering inline candidate XXH32_round/13.
+/mnt/data/v2input/xxhash.h:3034:18: optimized:  Inlining XXH32_round/13 into XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3034:18: note: Considering inline candidate XXH_readLE32_align/11.
+/mnt/data/v2input/xxhash.h:3034:18: optimized:  Inlining XXH_readLE32_align/11 into XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3033:18: note: Considering inline candidate XXH32_round/13.
+/mnt/data/v2input/xxhash.h:3033:18: optimized:  Inlining XXH32_round/13 into XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3033:18: note: Considering inline candidate XXH_readLE32_align/11.
+/mnt/data/v2input/xxhash.h:3033:18: optimized:  Inlining XXH_readLE32_align/11 into XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3032:18: note: Considering inline candidate XXH32_round/13.
+/mnt/data/v2input/xxhash.h:3032:18: optimized:  Inlining XXH32_round/13 into XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3032:18: note: Considering inline candidate XXH_readLE32_align/11.
+/mnt/data/v2input/xxhash.h:3032:18: optimized:  Inlining XXH_readLE32_align/11 into XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3031:18: note: Considering inline candidate XXH32_round/13.
+/mnt/data/v2input/xxhash.h:3031:18: optimized:  Inlining XXH32_round/13 into XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3031:18: note: Considering inline candidate XXH_readLE32_align/11.
+/mnt/data/v2input/xxhash.h:3031:18: optimized:  Inlining XXH_readLE32_align/11 into XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3094:16: note: Considering inline candidate XXH32_avalanche/14.
+/mnt/data/v2input/xxhash.h:3094:16: optimized:  Inlining XXH32_avalanche/14 into XXH32_finalize/18.
+/mnt/data/v2input/xxhash.h:3087:13: note: Considering inline candidate XXH_readLE32_align/11.
+/mnt/data/v2input/xxhash.h:3087:13: optimized:  Inlining XXH_readLE32_align/11 into XXH32_finalize/18.
+/mnt/data/v2input/xxhash.h:3176:12: note: Considering inline candidate XXH32_finalize/18.
+/mnt/data/v2input/xxhash.h:3176:12: missed:   will not early inline: XXH32_endian_align/19->XXH32_finalize/18, growth 28 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3169:15: note: Considering inline candidate XXH32_mergeAccs/17.
+/mnt/data/v2input/xxhash.h:3169:15: optimized:  Inlining XXH32_mergeAccs/17 into XXH32_endian_align/19.
+/mnt/data/v2input/xxhash.h:3167:17: note: Considering inline candidate XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3167:17: missed:   will not early inline: XXH32_endian_align/19->XXH32_consumeLong/16, growth 39 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3165:9: note: Considering inline candidate XXH32_initAccs/15.
+/mnt/data/v2input/xxhash.h:3165:9: optimized:  Inlining XXH32_initAccs/15 into XXH32_endian_align/19.
+/mnt/data/v2input/xxhash.h:3561:22: note: Considering inline candidate XXH64_round/33.
+/mnt/data/v2input/xxhash.h:3561:22: optimized:  Inlining XXH64_round/33 into XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3561:22: note: Considering inline candidate XXH_readLE64_align/32.
+/mnt/data/v2input/xxhash.h:3561:22: optimized:  Inlining XXH_readLE64_align/32 into XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3560:22: note: Considering inline candidate XXH64_round/33.
+/mnt/data/v2input/xxhash.h:3560:22: optimized:  Inlining XXH64_round/33 into XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3560:22: note: Considering inline candidate XXH_readLE64_align/32.
+/mnt/data/v2input/xxhash.h:3560:22: optimized:  Inlining XXH_readLE64_align/32 into XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3559:22: note: Considering inline candidate XXH64_round/33.
+/mnt/data/v2input/xxhash.h:3559:22: optimized:  Inlining XXH64_round/33 into XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3559:22: note: Considering inline candidate XXH_readLE64_align/32.
+/mnt/data/v2input/xxhash.h:3559:22: optimized:  Inlining XXH_readLE64_align/32 into XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3558:22: note: Considering inline candidate XXH64_round/33.
+/mnt/data/v2input/xxhash.h:3558:22: optimized:  Inlining XXH64_round/33 into XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3558:22: note: Considering inline candidate XXH_readLE64_align/32.
+/mnt/data/v2input/xxhash.h:3558:22: optimized:  Inlining XXH_readLE64_align/32 into XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3589:19: note: Considering inline candidate XXH64_mergeRound/34.
+/mnt/data/v2input/xxhash.h:3589:19: optimized:  Inlining XXH64_mergeRound/34 into XXH64_mergeAccs/38.
+/mnt/data/v2input/xxhash.h:3588:19: note: Considering inline candidate XXH64_mergeRound/34.
+/mnt/data/v2input/xxhash.h:3588:19: optimized:  Inlining XXH64_mergeRound/34 into XXH64_mergeAccs/38.
+/mnt/data/v2input/xxhash.h:3587:19: note: Considering inline candidate XXH64_mergeRound/34.
+/mnt/data/v2input/xxhash.h:3587:19: optimized:  Inlining XXH64_mergeRound/34 into XXH64_mergeAccs/38.
+/mnt/data/v2input/xxhash.h:3586:19: note: Considering inline candidate XXH64_mergeRound/34.
+/mnt/data/v2input/xxhash.h:3586:19: optimized:  Inlining XXH64_mergeRound/34 into XXH64_mergeAccs/38.
+/mnt/data/v2input/xxhash.h:3633:13: note: Considering inline candidate XXH64_avalanche/35.
+/mnt/data/v2input/xxhash.h:3633:13: optimized:  Inlining XXH64_avalanche/35 into XXH64_finalize/39.
+/mnt/data/v2input/xxhash.h:3623:27: note: Considering inline candidate XXH_readLE32_align/11.
+/mnt/data/v2input/xxhash.h:3623:27: optimized:  Inlining XXH_readLE32_align/11 into XXH64_finalize/39.
+/mnt/data/v2input/xxhash.h:3616:28: note: Considering inline candidate XXH64_round/33.
+/mnt/data/v2input/xxhash.h:3616:28: optimized:  Inlining XXH64_round/33 into XXH64_finalize/39.
+/mnt/data/v2input/xxhash.h:3616:28: note: Considering inline candidate XXH_readLE64_align/32.
+/mnt/data/v2input/xxhash.h:3616:28: optimized:  Inlining XXH_readLE64_align/32 into XXH64_finalize/39.
+/mnt/data/v2input/xxhash.h:3673:12: note: Considering inline candidate XXH64_finalize/39.
+/mnt/data/v2input/xxhash.h:3673:12: missed:   will not early inline: XXH64_endian_align/40->XXH64_finalize/39, growth 44 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3666:15: note: Considering inline candidate XXH64_mergeAccs/38.
+/mnt/data/v2input/xxhash.h:3666:15: missed:   will not early inline: XXH64_endian_align/40->XXH64_mergeAccs/38, growth 30 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3664:17: note: Considering inline candidate XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3664:17: missed:   will not early inline: XXH64_endian_align/40->XXH64_consumeLong/37, growth 39 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3662:9: note: Considering inline candidate XXH64_initAccs/36.
+/mnt/data/v2input/xxhash.h:3662:9: optimized:  Inlining XXH64_initAccs/36 into XXH64_endian_align/40.
+/mnt/data/v2input/xxhash.h:2869:64: note: Considering inline candidate XXH_read32/8.
+/mnt/data/v2input/xxhash.h:2869:64: optimized:  Inlining XXH_read32/8 into XXH_readBE32/10.
+/mnt/data/v2input/xxhash.h:3430:64: note: Considering inline candidate XXH_read64/29.
+/mnt/data/v2input/xxhash.h:3430:64: optimized:  Inlining XXH_read64/29 into XXH_readBE64/31.
+/mnt/data/v2input/xxhash.h:3194:12: note: Considering inline candidate XXH32_endian_align/19.
+/mnt/data/v2input/xxhash.h:3194:12: missed:   will not early inline: XXH32/20->XXH32_endian_align/19, growth 33 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3205:28: note: Considering inline candidate XXH_malloc/5.
+/mnt/data/v2input/xxhash.h:3205:28: optimized:  Inlining XXH_malloc/5 into XXH32_createState/21.
+/mnt/data/v2input/xxhash.h:3210:5: note: Considering inline candidate XXH_free/6.
+/mnt/data/v2input/xxhash.h:3210:5: optimized:  Inlining XXH_free/6 into XXH32_freeState/22.
+/mnt/data/v2input/xxhash.h:3217:5: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3217:5: optimized:  Inlining XXH_memcpy/7 into XXH32_copyState/23.
+/mnt/data/v2input/xxhash.h:3225:5: note: Considering inline candidate XXH32_initAccs/15.
+/mnt/data/v2input/xxhash.h:3225:5: optimized:  Inlining XXH32_initAccs/15 into XXH32_reset/24.
+/mnt/data/v2input/xxhash.h:3268:13: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3268:13: optimized:  Inlining XXH_memcpy/7 into XXH32_update/25.
+/mnt/data/v2input/xxhash.h:3263:22: note: Considering inline candidate XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3263:22: missed:   will not early inline: XXH32_update/25->XXH32_consumeLong/16, growth 29 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3256:19: note: Considering inline candidate XXH32_consumeLong/16.
+/mnt/data/v2input/xxhash.h:3256:19: missed:   will not early inline: XXH32_update/25->XXH32_consumeLong/16, growth 27 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3253:13: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3253:13: optimized:  Inlining XXH_memcpy/7 into XXH32_update/25.
+/mnt/data/v2input/xxhash.h:3244:9: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3244:9: optimized:  Inlining XXH_memcpy/7 into XXH32_update/25.
+/mnt/data/v2input/xxhash.h:3290:12: note: Considering inline candidate XXH32_finalize/18.
+/mnt/data/v2input/xxhash.h:3290:12: missed:   will not early inline: XXH32_digest/26->XXH32_finalize/18, growth 25 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3283:15: note: Considering inline candidate XXH32_mergeAccs/17.
+/mnt/data/v2input/xxhash.h:3283:15: missed:   will not early inline: XXH32_digest/26->XXH32_mergeAccs/17, growth 8 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3301:5: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3301:5: optimized:  Inlining XXH_memcpy/7 into XXH32_canonicalFromHash/27.
+/mnt/data/v2input/xxhash.h:3306:12: note: Considering inline candidate XXH_readBE32/10.
+/mnt/data/v2input/xxhash.h:3306:12: optimized:  Inlining XXH_readBE32/10 into XXH32_hashFromCanonical/28.
+/mnt/data/v2input/xxhash.h:3692:12: note: Considering inline candidate XXH64_endian_align/40.
+/mnt/data/v2input/xxhash.h:3692:12: missed:   will not early inline: XXH64/41->XXH64_endian_align/40, growth 24 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3702:28: note: Considering inline candidate XXH_malloc/5.
+/mnt/data/v2input/xxhash.h:3702:28: optimized:  Inlining XXH_malloc/5 into XXH64_createState/42.
+/mnt/data/v2input/xxhash.h:3707:5: note: Considering inline candidate XXH_free/6.
+/mnt/data/v2input/xxhash.h:3707:5: optimized:  Inlining XXH_free/6 into XXH64_freeState/43.
+/mnt/data/v2input/xxhash.h:3714:5: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3714:5: optimized:  Inlining XXH_memcpy/7 into XXH64_copyState/44.
+/mnt/data/v2input/xxhash.h:3722:5: note: Considering inline candidate XXH64_initAccs/36.
+/mnt/data/v2input/xxhash.h:3722:5: optimized:  Inlining XXH64_initAccs/36 into XXH64_reset/45.
+/mnt/data/v2input/xxhash.h:3763:13: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3763:13: optimized:  Inlining XXH_memcpy/7 into XXH64_update/46.
+/mnt/data/v2input/xxhash.h:3758:22: note: Considering inline candidate XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3758:22: missed:   will not early inline: XXH64_update/46->XXH64_consumeLong/37, growth 29 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3751:19: note: Considering inline candidate XXH64_consumeLong/37.
+/mnt/data/v2input/xxhash.h:3751:19: missed:   will not early inline: XXH64_update/46->XXH64_consumeLong/37, growth 27 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3748:13: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3748:13: optimized:  Inlining XXH_memcpy/7 into XXH64_update/46.
+/mnt/data/v2input/xxhash.h:3739:9: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3739:9: optimized:  Inlining XXH_memcpy/7 into XXH64_update/46.
+/mnt/data/v2input/xxhash.h:3785:12: note: Considering inline candidate XXH64_finalize/39.
+/mnt/data/v2input/xxhash.h:3785:12: missed:   will not early inline: XXH64_digest/47->XXH64_finalize/39, growth 38 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3778:15: note: Considering inline candidate XXH64_mergeAccs/38.
+/mnt/data/v2input/xxhash.h:3778:15: missed:   will not early inline: XXH64_digest/47->XXH64_mergeAccs/38, growth 32 exceeds --param early-inlining-insns
+/mnt/data/v2input/xxhash.h:3796:5: note: Considering inline candidate XXH_memcpy/7.
+/mnt/data/v2input/xxhash.h:3796:5: optimized:  Inlining XXH_memcpy/7 into XXH64_canonicalFromHash/48.
+/mnt/data/v2input/xxhash.h:3802:12: note: Considering inline candidate XXH_readBE64/31.
+/mnt/data/v2input/xxhash.h:3802:12: optimized:  Inlining XXH_readBE64/31 into XXH64_hashFromCanonical/49.
+/mnt/data/v2input/xxhash.h:3800:29: missed: Node XXH64_hashFromCanonical/49 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3792:21: missed: Node XXH64_canonicalFromHash/48 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3773:29: missed: Node XXH64_digest/47 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3728:1: missed: Node XXH64_update/46 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3718:30: missed: Node XXH64_reset/45 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3712:21: missed: Node XXH64_copyState/44 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3705:30: missed: Node XXH64_freeState/43 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3700:31: missed: Node XXH64_createState/42 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3678:29: missed: Node XXH64/41 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3655:1: missed: Node XXH64_endian_align/40 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3611:1: missed: Node XXH64_finalize/39 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3573:1: missed: Node XXH64_mergeAccs/38 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3537:1: missed: Node XXH64_consumeLong/37 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3304:29: missed: Node XXH32_hashFromCanonical/28 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3297:21: missed: Node XXH32_canonicalFromHash/27 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3278:29: missed: Node XXH32_digest/26 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3232:1: missed: Node XXH32_update/25 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3221:30: missed: Node XXH32_reset/24 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3215:21: missed: Node XXH32_copyState/23 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3208:30: missed: Node XXH32_freeState/22 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3203:31: missed: Node XXH32_createState/21 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3180:29: missed: Node XXH32/20 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3157:1: missed: Node XXH32_endian_align/19 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3068:1: missed: Node XXH32_finalize/18 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3045:1: missed: Node XXH32_mergeAccs/17 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3018:1: missed: Node XXH32_consumeLong/16 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:2888:25: missed: Node XXH_versionNumber/12 has no profile-id (profile feedback missing?)
+/mnt/data/v2input/xxhash.h:3208:30: optimized: Semantic equality hit:XXH32_freeState/22->XXH64_freeState/43
+/mnt/data/v2input/xxhash.h:3208:30: optimized: Assembler symbol names:XXH32_freeState/22->XXH64_freeState/43
+/mnt/data/v2input/xxhash.h:3161:22: missed:   not inlinable: XXH32_endian_align.constprop/94 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3176:12: missed:   not inlinable: XXH32_endian_align.constprop/94 -> XXH32_finalize/18, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:3658:22: missed:   not inlinable: XXH64_endian_align.constprop/93 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3666:15: missed:   not inlinable: XXH64_endian_align.constprop/93 -> XXH64_mergeAccs/38, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:3673:12: missed:   not inlinable: XXH64_endian_align.constprop/93 -> XXH64_finalize/39, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:3430:64: missed:   not inlinable: XXH64_hashFromCanonical/49 -> __builtin_bswap64/56, function body not available
+/mnt/data/v2input/xxhash.h:3795:39: missed:   not inlinable: XXH64_canonicalFromHash/48 -> __builtin_bswap64/56, function body not available
+/mnt/data/v2input/xxhash.h:3785:12: missed:   not inlinable: XXH64_digest/47 -> XXH64_finalize/39, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:3778:15: missed:   not inlinable: XXH64_digest/47 -> XXH64_mergeAccs/38, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:2402:12: missed:   not inlinable: XXH64_update/46 -> memcpy/53, function body not available
+/mnt/data/v2input/xxhash.h:3758:22: missed:   not inlinable: XXH64_update/46 -> XXH64_consumeLong/37, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:3755:9: missed:   not inlinable: XXH64_update/46 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3751:19: missed:   not inlinable: XXH64_update/46 -> XXH64_consumeLong/37, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:2402:12: missed:   not inlinable: XXH64_update/46 -> memcpy/53, function body not available
+/mnt/data/v2input/xxhash.h:2402:12: missed:   not inlinable: XXH64_update/46 -> memcpy/53, function body not available
+/mnt/data/v2input/xxhash.h:3737:5: missed:   not inlinable: XXH64_update/46 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3731:9: missed:   not inlinable: XXH64_update/46 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3721:5: missed:   not inlinable: XXH64_reset/45 -> memset/54, function body not available
+/mnt/data/v2input/xxhash.h:3720:5: missed:   not inlinable: XXH64_reset/45 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:2402:12: missed:   not inlinable: XXH64_copyState/44 -> memcpy/53, function body not available
+/mnt/data/v2input/xxhash.h:2384:56: missed:   not inlinable: XXH64_createState/42 -> malloc/51, function body not available
+/mnt/data/v2input/xxhash.h:3613:20: missed:   not inlinable: XXH64_finalize/39 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3575:5: missed:   not inlinable: XXH64_mergeAccs/38 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3548:5: missed:   not inlinable: XXH64_consumeLong/37 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3547:5: missed:   not inlinable: XXH64_consumeLong/37 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3546:5: missed:   not inlinable: XXH64_consumeLong/37 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:2869:64: missed:   not inlinable: XXH32_hashFromCanonical/28 -> __builtin_bswap32/55, function body not available
+/mnt/data/v2input/xxhash.h:3300:39: missed:   not inlinable: XXH32_canonicalFromHash/27 -> __builtin_bswap32/55, function body not available
+/mnt/data/v2input/xxhash.h:3290:12: missed:   not inlinable: XXH32_digest/26 -> XXH32_finalize/18, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:2402:12: missed:   not inlinable: XXH32_update/25 -> memcpy/53, function body not available
+/mnt/data/v2input/xxhash.h:3263:22: missed:   not inlinable: XXH32_update/25 -> XXH32_consumeLong/16, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:3260:9: missed:   not inlinable: XXH32_update/25 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3256:19: missed:   not inlinable: XXH32_update/25 -> XXH32_consumeLong/16, --param max-inline-insns-auto limit reached
+/mnt/data/v2input/xxhash.h:2402:12: missed:   not inlinable: XXH32_update/25 -> memcpy/53, function body not available
+/mnt/data/v2input/xxhash.h:2402:12: missed:   not inlinable: XXH32_update/25 -> memcpy/53, function body not available
+/mnt/data/v2input/xxhash.h:3242:5: missed:   not inlinable: XXH32_update/25 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3235:9: missed:   not inlinable: XXH32_update/25 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3224:5: missed:   not inlinable: XXH32_reset/24 -> memset/54, function body not available
+/mnt/data/v2input/xxhash.h:3223:5: missed:   not inlinable: XXH32_reset/24 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:2402:12: missed:   not inlinable: XXH32_copyState/23 -> memcpy/53, function body not available
+/mnt/data/v2input/xxhash.h:2390:33: missed:   not inlinable: XXH32_freeState/22 -> free/52, function body not available
+/mnt/data/v2input/xxhash.h:2384:56: missed:   not inlinable: XXH32_createState/21 -> malloc/51, function body not available
+/mnt/data/v2input/xxhash.h:3081:20: missed:   not inlinable: XXH32_finalize/18 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3047:5: missed:   not inlinable: XXH32_mergeAccs/17 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3029:5: missed:   not inlinable: XXH32_consumeLong/16 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3028:5: missed:   not inlinable: XXH32_consumeLong/16 -> __builtin_unreachable/50, function body not available
+/mnt/data/v2input/xxhash.h:3027:5: missed:   not inlinable: XXH32_consumeLong/16 -> __builtin_unreachable/50, function body not available
+optimized:  Inlined XXH32_freeState/95 into XXH64_freeState/43 which now has time 13.000000 and size 5, net change of -1.
+/mnt/data/v2input/xxhash.h:3283:15: optimized:  Inlined XXH32_mergeAccs/17 into XXH32_digest/26 which now has time 29.500000 and size 28, net change of -8.
+/mnt/data/v2input/xxhash.h:3692:12: optimized:  Inlined XXH64_endian_align.constprop/93 into XXH64/41 which now has time 30.623000 and size 33, net change of -9.
+/mnt/data/v2input/xxhash.h:3194:12: optimized:  Inlined XXH32_endian_align.constprop/94 into XXH32/20 which now has time 31.392000 and size 42, net change of -9.
+/mnt/data/v2input/xxhash.h:3664:17: optimized:  Inlined XXH64_consumeLong/96 into XXH64_endian_align.constprop/93 which now has time 71.300000 and size 33, net change of +23.
+/mnt/data/v2input/xxhash.h:3167:17: optimized:  Inlined XXH32_consumeLong/97 into XXH32_endian_align.constprop/94 which now has time 72.069000 and size 42, net change of +23.
+Unit growth for small function inlining: 603->622 (3%)
+
+Inlined 60 calls, eliminated 21 functions
+
+BB 9 is always executed in loop 1
+BB 6 is always executed in loop 1
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+consider run-time aliasing test between *acc_10(D) and *acc_10(D)
+consider run-time aliasing test between MEM[(xxh_u32 *)acc_10(D) + 4B] and MEM[(xxh_u32 *)acc_10(D) + 4B]
+consider run-time aliasing test between MEM[(xxh_u32 *)acc_10(D) + 8B] and MEM[(xxh_u32 *)acc_10(D) + 8B]
+/mnt/data/v2input/xxhash.h:3035:20: missed: couldn't vectorize loop
+/mnt/data/v2input/xxhash.h:3031:16: missed: not vectorized: complicated access pattern.
+/mnt/data/v2input/xxhash.h:3018:1: note: vectorized 0 loops in function.
+/mnt/data/v2input/xxhash.h:3031:16: note: ***** Analysis succeeded with vector mode V4SI
+/mnt/data/v2input/xxhash.h:3031:16: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3031:16: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f578 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: *acc_10(D) = _128;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 *acc_10(D) = _128;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 MEM[(xxh_u32 *)acc_10(D) + 4B] = _123;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f5f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node (external) 0x6f5f5f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 _128 = _127 * 2654435761;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 _123 = _122 * 2654435761;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f678 0x6f5fb78
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f678 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_99 = patt_95 | patt_96;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_99 = patt_95 | patt_96;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_40 = patt_38 | patt_39;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f6f8 0x6f5fa78
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f6f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_95 = _126 >> 19;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_95 = _126 >> 19;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_38 = _121 >> 19;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f778 0x6f5f9f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f778 (max_nunits=2, refcnt=2) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: _126 = pretmp_124 + _125;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 _126 = pretmp_124 + _125;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 _121 = pretmp_119 + _120;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f7f8 0x6f5f878
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f7f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: pretmp_124 = *acc_10(D);
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 pretmp_124 = *acc_10(D);
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 pretmp_119 = MEM[(xxh_u32 *)acc_10(D) + 4B];
+/mnt/data/v2input/xxhash.h:3031:16: note: node (external) 0x6f5f878 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 _125 = pretmp_113 * 2246822519;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 _120 = pretmp_112 * 2246822519;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f8f8 0x6f5f978
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f8f8 (max_nunits=2, refcnt=1) const vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: pretmp_113 = MEM[(const xxh_u32 *)input_5];
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 pretmp_113 = MEM[(const xxh_u32 *)input_5];
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 pretmp_112 = MEM[(const xxh_u32 *)input_5 + 4B];
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f5f978 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 2246822519, 2246822519 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f5f9f8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 19, 19 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fa78 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_96 = _126 << 13;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_96 = _126 << 13;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_39 = _121 << 13;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f778 0x6f5faf8
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f5faf8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 13, 13 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f5fb78 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 2654435761, 2654435761 }
+/mnt/data/v2input/xxhash.h:3031:16: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3031:16: note: Cost model analysis for part in loop 1:
+  Vector cost: 28
+  Scalar cost: 24
+/mnt/data/v2input/xxhash.h:3031:16: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3031:16: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3031:16: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3031:16: note: ***** Analysis succeeded with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3031:16: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3031:16: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f5f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: *acc_10(D) = _128;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 *acc_10(D) = _128;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 MEM[(xxh_u32 *)acc_10(D) + 4B] = _123;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fb78
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fb78 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_174 = patt_173 + _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_174 = patt_173 + _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_139 = patt_138 + _122;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f678 0x6f5f4f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f678 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_173 = patt_171 << 4;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_173 = patt_171 << 4;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_138 = patt_136 << 4;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fa78 0x6f61178
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fa78 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_171 = patt_172 - patt_169;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_171 = patt_172 - patt_169;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_136 = patt_137 - patt_134;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5faf8 0x6f5f778
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5faf8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_172 = patt_169 << 8;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_172 = patt_169 << 8;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_137 = patt_134 << 8;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f778 0x6f610f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f778 (max_nunits=2, refcnt=2) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_169 = patt_170 - patt_168;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_169 = patt_170 - patt_168;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_134 = patt_135 - patt_133;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f878 0x6f5f978
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f878 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_170 = patt_168 << 5;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_170 = patt_168 << 5;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_135 = patt_133 << 5;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f978 0x6f61078
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f978 (max_nunits=2, refcnt=2) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_168 = patt_167 - _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_168 = patt_167 - _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_133 = patt_132 - _122;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f8f8 0x6f5f4f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f8f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_167 = patt_166 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_167 = patt_166 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_132 = patt_131 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f7f8 0x6f60ff8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f7f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_166 = patt_165 - _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_166 = patt_165 - _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_131 = patt_130 - _122;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f6f8 0x6f5f4f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f6f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_165 = patt_164 << 7;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_165 = patt_164 << 7;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_130 = patt_129 << 7;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f9f8 0x6f60f78
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f9f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_164 = patt_163 + _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_164 = patt_163 + _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_129 = patt_84 + _122;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fbf8 0x6f5f4f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fbf8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_163 = patt_162 << 3;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_163 = patt_162 << 3;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_84 = patt_77 << 3;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fc78 0x6f60ef8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fc78 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_162 = patt_161 + _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_162 = patt_161 + _127;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_77 = patt_56 + _122;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fcf8 0x6f5f4f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fcf8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_161 = _127 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_161 = _127 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_56 = _122 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5f4f8 0x6f60e78
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f4f8 (max_nunits=2, refcnt=6) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_160 = patt_158 | patt_159;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_160 = patt_158 | patt_159;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_4 = patt_17 | patt_14;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fd78 0x6f60d78
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fd78 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_158 = _126 >> 19;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_158 = _126 >> 19;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_17 = _121 >> 19;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fdf8 0x6f60cf8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fdf8 (max_nunits=2, refcnt=2) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: _126 = pretmp_124 + _125;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 _126 = pretmp_124 + _125;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 _121 = pretmp_119 + _120;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fe78 0x6f5fef8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fe78 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: pretmp_124 = *acc_10(D);
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 pretmp_124 = *acc_10(D);
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 pretmp_119 = MEM[(xxh_u32 *)acc_10(D) + 4B];
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fef8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_157 = patt_156 - pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_157 = patt_156 - pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_61 = patt_60 - pretmp_112;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5ff78 0x6f607f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5ff78 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_156 = patt_154 << 3;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_156 = patt_154 << 3;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_60 = patt_58 << 3;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fff8 0x6f60c78
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5fff8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_154 = patt_155 - patt_153;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_154 = patt_155 - patt_153;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_58 = patt_59 - patt_57;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f60078 0x6f600f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f60078 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_155 = patt_153 << 4;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_155 = patt_153 << 4;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_59 = patt_57 << 4;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f600f8 0x6f60bf8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f600f8 (max_nunits=2, refcnt=2) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_153 = patt_152 + pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_153 = patt_152 + pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_57 = patt_29 + pretmp_112;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f60178 0x6f607f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f60178 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_152 = patt_151 << 6;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_152 = patt_151 << 6;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_29 = patt_75 << 6;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f601f8 0x6f60b78
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f601f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_151 = patt_150 - pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_151 = patt_150 - pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_75 = patt_74 - pretmp_112;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f60278 0x6f607f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f60278 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_150 = patt_149 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_150 = patt_149 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_74 = patt_73 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f602f8 0x6f60af8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f602f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_149 = patt_148 - pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_149 = patt_148 - pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_73 = patt_72 - pretmp_112;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f60378 0x6f607f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f60378 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_148 = patt_147 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_148 = patt_147 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_72 = patt_71 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f603f8 0x6f60a78
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f603f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_147 = patt_146 + pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_147 = patt_146 + pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_71 = patt_36 + pretmp_112;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f60478 0x6f607f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f60478 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_146 = patt_145 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_146 = patt_145 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_36 = patt_89 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f604f8 0x6f609f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f604f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_145 = patt_144 - pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_145 = patt_144 - pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_89 = patt_88 - pretmp_112;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f60578 0x6f607f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f60578 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_144 = patt_142 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_144 = patt_142 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_88 = patt_86 << 2;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f605f8 0x6f60978
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f605f8 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_142 = patt_143 - patt_141;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_142 = patt_143 - patt_141;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_86 = patt_87 - patt_85;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f60678 0x6f606f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f60678 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_143 = patt_141 << 7;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_143 = patt_141 << 7;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_87 = patt_85 << 7;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f606f8 0x6f608f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f606f8 (max_nunits=2, refcnt=2) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_141 = patt_140 + pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_141 = patt_140 + pretmp_113;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_85 = patt_43 + pretmp_112;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f60778 0x6f607f8
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f60778 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_140 = pretmp_113 << 3;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_140 = pretmp_113 << 3;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_43 = pretmp_112 << 3;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f607f8 0x6f60878
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f607f8 (max_nunits=2, refcnt=8) const vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: pretmp_113 = MEM[(const xxh_u32 *)input_5];
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 pretmp_113 = MEM[(const xxh_u32 *)input_5];
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 pretmp_112 = MEM[(const xxh_u32 *)input_5 + 4B];
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60878 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 3, 3 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f608f8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 7, 7 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60978 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 2, 2 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f609f8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 2, 2 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60a78 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 2, 2 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60af8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 2, 2 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60b78 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 6, 6 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60bf8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 4, 4 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60c78 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 3, 3 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60cf8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 19, 19 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f60d78 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: patt_159 = _126 << 13;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 patt_159 = _126 << 13;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 patt_14 = _121 << 13;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fdf8 0x6f60df8
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60df8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 13, 13 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60e78 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 2, 2 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60ef8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 3, 3 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60f78 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 7, 7 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60ff8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 2, 2 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f61078 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 5, 5 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f610f8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 8, 8 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f61178 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 4, 4 }
+/mnt/data/v2input/xxhash.h:3031:16: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3031:16: note: Cost model analysis for part in loop 1:
+  Vector cost: 180
+  Scalar cost: 136
+/mnt/data/v2input/xxhash.h:3031:16: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3031:16: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3031:16: note: ***** Analysis succeeded with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3031:16: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3031:16: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3031:16: note: node 0x6f5f5f8 (max_nunits=1, refcnt=1) vector(1) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: op template: *acc_10(D) = _128;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 *acc_10(D) = _128;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 MEM[(xxh_u32 *)acc_10(D) + 4B] = _123;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 2 MEM[(xxh_u32 *)acc_10(D) + 8B] = _118;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f5fb78
+/mnt/data/v2input/xxhash.h:3031:16: note: node (external) 0x6f5fb78 (max_nunits=1, refcnt=1) vector(1) unsigned int
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 0 _128 = _127 * 2654435761;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 1 _123 = _122 * 2654435761;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	stmt 2 _118 = _117 * 2654435761;
+/mnt/data/v2input/xxhash.h:3031:16: note: 	children 0x6f60d78 0x6f60df8
+/mnt/data/v2input/xxhash.h:3031:16: note: node (external) 0x6f60d78 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ _127, _122, _117 }
+/mnt/data/v2input/xxhash.h:3031:16: note: node (constant) 0x6f60df8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3031:16: note: 	{ 2654435761, 2654435761, 2654435761 }
+/mnt/data/v2input/xxhash.h:3031:16: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3031:16: note: Cost model analysis for part in loop 1:
+  Vector cost: 66
+  Scalar cost: 36
+/mnt/data/v2input/xxhash.h:3031:16: missed: not vectorized: vectorization is not profitable.
+BB 6 is always executed in loop 1
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3035:20: note: considering unrolling loop 1 at BB 3
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+BB 8 is always executed in loop 2
+BB 6 is always executed in loop 1
+BB 3 is always executed in loop 1
+loop 2's coldest_outermost_loop is 2, hotter_than_inner_loop is NULL
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3090:20: missed: couldn't vectorize loop
+/mnt/data/v2input/xxhash.h:3091:13: missed: not vectorized: unsupported use in stmt.
+/mnt/data/v2input/xxhash.h:3086:20: missed: couldn't vectorize loop
+/mnt/data/v2input/xxhash.h:3087:13: missed: not vectorized: unsupported use in stmt.
+/mnt/data/v2input/xxhash.h:3068:1: note: vectorized 0 loops in function.
+/mnt/data/v2input/xxhash.h:2991:10: note: ***** Analysis failed with vector mode V4SI
+/mnt/data/v2input/xxhash.h:2991:10: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:2991:10: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:2991:10: note: ***** Analysis failed with vector mode V8QI
+/mnt/data/v2input/xxhash.h:2991:10: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:2991:10: note: ***** Analysis failed with vector mode V4QI
+BB 5 is always executed in loop 2
+BB 3 is always executed in loop 1
+loop 2's coldest_outermost_loop is 2, hotter_than_inner_loop is NULL
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3090:20: note: considering unrolling loop 2 at BB 8
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+/mnt/data/v2input/xxhash.h:3086:20: note: considering unrolling loop 1 at BB 4
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+BB 9 is always executed in loop 1
+BB 6 is always executed in loop 1
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+consider run-time aliasing test between *acc_6(D) and *acc_6(D)
+consider run-time aliasing test between MEM[(xxh_u64 *)acc_6(D) + 8B] and MEM[(xxh_u64 *)acc_6(D) + 8B]
+consider run-time aliasing test between MEM[(xxh_u64 *)acc_6(D) + 16B] and MEM[(xxh_u64 *)acc_6(D) + 16B]
+/mnt/data/v2input/xxhash.h:3563:20: missed: couldn't vectorize loop
+/mnt/data/v2input/xxhash.h:3558:20: missed: not vectorized: complicated access pattern.
+/mnt/data/v2input/xxhash.h:3537:1: note: vectorized 0 loops in function.
+/mnt/data/v2input/xxhash.h:3558:20: note: ***** Analysis succeeded with vector mode V2DI
+/mnt/data/v2input/xxhash.h:3558:20: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3558:20: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa30c8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: *acc_6(D) = _128;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 *acc_6(D) = _128;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 MEM[(xxh_u64 *)acc_6(D) + 8B] = _123;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	children 0x6fa3148
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa3148 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: _128 = _127 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 _128 = _127 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 _123 = _122 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	children 0x6fa31c8 0x6fa36c8
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa31c8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: patt_99 = patt_95 | patt_96;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 patt_99 = patt_95 | patt_96;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 patt_40 = patt_38 | patt_39;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	children 0x6fa3248 0x6fa35c8
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa3248 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: patt_95 = _126 >> 33;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 patt_95 = _126 >> 33;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 patt_38 = _121 >> 33;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	children 0x6fa32c8 0x6fa3548
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa32c8 (max_nunits=2, refcnt=2) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: _126 = pretmp_124 + _125;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 _126 = pretmp_124 + _125;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 _121 = pretmp_119 + _120;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	children 0x6fa3348 0x6fa33c8
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa3348 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: pretmp_124 = *acc_6(D);
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 pretmp_124 = *acc_6(D);
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 pretmp_119 = MEM[(xxh_u64 *)acc_6(D) + 8B];
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa33c8 (max_nunits=2, refcnt=1) vector(2) long long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: _125 = pretmp_113 * 14029467366897019727;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 _125 = pretmp_113 * 14029467366897019727;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 _120 = pretmp_112 * 14029467366897019727;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	children 0x6fa3448 0x6fa34c8
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa3448 (max_nunits=2, refcnt=1) const vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: pretmp_113 = MEM[(const xxh_u64 *)input_1];
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 pretmp_113 = MEM[(const xxh_u64 *)input_1];
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 pretmp_112 = MEM[(const xxh_u64 *)input_1 + 8B];
+/mnt/data/v2input/xxhash.h:3558:20: note: node (constant) 0x6fa34c8 (max_nunits=1, refcnt=1) const vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: 	{ 14029467366897019727, 14029467366897019727 }
+/mnt/data/v2input/xxhash.h:3558:20: note: node (constant) 0x6fa3548 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3558:20: note: 	{ 33, 33 }
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa35c8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: patt_96 = _126 << 31;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 patt_96 = _126 << 31;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 patt_39 = _121 << 31;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	children 0x6fa32c8 0x6fa3648
+/mnt/data/v2input/xxhash.h:3558:20: note: node (constant) 0x6fa3648 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3558:20: note: 	{ 31, 31 }
+/mnt/data/v2input/xxhash.h:3558:20: note: node (constant) 0x6fa36c8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: 	{ 11400714785074694791, 11400714785074694791 }
+/mnt/data/v2input/xxhash.h:3558:20: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3558:20: note: Cost model analysis for part in loop 1:
+  Vector cost: 212
+  Scalar cost: 152
+/mnt/data/v2input/xxhash.h:3558:20: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3558:20: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3558:20: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3558:20: note: ***** Analysis succeeded with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3558:20: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3558:20: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3558:20: note: node 0x6fa30c8 (max_nunits=1, refcnt=1) vector(1) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: op template: *acc_6(D) = _128;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 *acc_6(D) = _128;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 MEM[(xxh_u64 *)acc_6(D) + 8B] = _123;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 2 MEM[(xxh_u64 *)acc_6(D) + 16B] = _118;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	children 0x6fa3148
+/mnt/data/v2input/xxhash.h:3558:20: note: node (external) 0x6fa3148 (max_nunits=1, refcnt=1) vector(1) long unsigned int
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 0 _128 = _127 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 1 _123 = _122 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	stmt 2 _118 = _117 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3558:20: note: 	children 0x6fa31c8 0x6fa35c8
+/mnt/data/v2input/xxhash.h:3558:20: note: node (external) 0x6fa31c8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3558:20: note: 	{ _127, _122, _117 }
+/mnt/data/v2input/xxhash.h:3558:20: note: node (constant) 0x6fa35c8 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3558:20: note: 	{ 11400714785074694791, 11400714785074694791, 11400714785074694791 }
+/mnt/data/v2input/xxhash.h:3558:20: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3558:20: note: Cost model analysis for part in loop 1:
+  Vector cost: 66
+  Scalar cost: 36
+/mnt/data/v2input/xxhash.h:3558:20: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3558:20: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3471:9: note: ***** Analysis failed with vector mode V4QI
+BB 6 is always executed in loop 1
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3563:20: note: considering unrolling loop 1 at BB 3
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+/mnt/data/v2input/xxhash.h:3497:9: note: ***** Analysis failed with vector mode V2DI
+/mnt/data/v2input/xxhash.h:3497:9: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3497:9: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3497:9: note: ***** Analysis failed with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3497:9: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3497:9: note: ***** Analysis failed with vector mode V4QI
+BB 13 is always executed in loop 2
+BB 6 is always executed in loop 1
+BB 3 is always executed in loop 1
+loop 2's coldest_outermost_loop is 2, hotter_than_inner_loop is NULL
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3628:16: missed: couldn't vectorize loop
+/mnt/data/v2input/xxhash.h:3629:14: missed: not vectorized: unsupported use in stmt.
+/mnt/data/v2input/xxhash.h:3615:16: missed: couldn't vectorize loop
+/mnt/data/v2input/xxhash.h:3618:14: missed: not vectorized: unsupported use in stmt.
+/mnt/data/v2input/xxhash.h:3611:1: note: vectorized 0 loops in function.
+/mnt/data/v2input/xxhash.h:3509:10: note: ***** Analysis failed with vector mode V2DI
+/mnt/data/v2input/xxhash.h:3509:10: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3509:10: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3509:10: note: ***** Analysis failed with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3509:10: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3509:10: note: ***** Analysis failed with vector mode V4QI
+BB 7 is always executed in loop 2
+BB 3 is always executed in loop 1
+loop 2's coldest_outermost_loop is 2, hotter_than_inner_loop is NULL
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3628:16: note: considering unrolling loop 2 at BB 10
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+/mnt/data/v2input/xxhash.h:3615:16: note: considering unrolling loop 1 at BB 4
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+/mnt/data/v2input/xxhash.h:2888:59: note: ***** Analysis failed with vector mode VOID
+BB 7 is always executed in loop 1
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3035:20: missed: couldn't vectorize loop
+/mnt/data/v2input/xxhash.h:2930:9: missed: not vectorized: unsupported use in stmt.
+/mnt/data/v2input/xxhash.h:3180:29: note: vectorized 0 loops in function.
+/mnt/data/v2input/xxhash.h:3176:12: missed: statement clobbers memory: _27 = XXH32_finalize (h32_24, input_26, _25, 1);
+/mnt/data/v2input/xxhash.h:3174:9: note: ***** Analysis failed with vector mode V4SI
+/mnt/data/v2input/xxhash.h:3174:9: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3174:9: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3174:9: note: ***** Analysis failed with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3174:9: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3174:9: note: ***** Analysis failed with vector mode V4QI
+BB 7 is always executed in loop 1
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3035:20: note: considering unrolling loop 1 at BB 5
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+/mnt/data/v2input/xxhash.h:2384:56: missed: statement clobbers memory: _2 = malloc (48);
+/mnt/data/v2input/xxhash.h:3205:12: note: ***** Analysis failed with vector mode VOID
+/mnt/data/v2input/xxhash.h:2390:33: missed: statement clobbers memory: free (statePtr_2(D));
+/mnt/data/v2input/xxhash.h:3211:12: note: ***** Analysis failed with vector mode VOID
+/mnt/data/v2input/xxhash.h:2402:12: missed: statement clobbers memory: memcpy (dstState_2(D), srcState_3(D), 48);
+/mnt/data/v2input/xxhash.h:3218:1: note: ***** Analysis failed with vector mode VOID
+/mnt/data/v2input/xxhash.h:3224:5: missed: statement clobbers memory: memset (statePtr_1(D), 0, 48);
+/mnt/data/v2input/xxhash.h:3005:12: note: ***** Analysis succeeded with vector mode V4SI
+/mnt/data/v2input/xxhash.h:3005:12: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3005:12: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3005:12: note: node 0x70d7408 (max_nunits=4, refcnt=1) vector(4) unsigned int
+/mnt/data/v2input/xxhash.h:3005:12: note: op template: MEM[(xxh_u32 *)statePtr_1(D) + 8B] = _5;
+/mnt/data/v2input/xxhash.h:3005:12: note: 	stmt 0 MEM[(xxh_u32 *)statePtr_1(D) + 8B] = _5;
+/mnt/data/v2input/xxhash.h:3005:12: note: 	stmt 1 MEM[(xxh_u32 *)statePtr_1(D) + 12B] = _6;
+/mnt/data/v2input/xxhash.h:3005:12: note: 	stmt 2 MEM[(xxh_u32 *)statePtr_1(D) + 16B] = seed_4(D);
+/mnt/data/v2input/xxhash.h:3005:12: note: 	stmt 3 MEM[(xxh_u32 *)statePtr_1(D) + 20B] = _7;
+/mnt/data/v2input/xxhash.h:3005:12: note: 	children 0x70d7488
+/mnt/data/v2input/xxhash.h:3005:12: note: node (external) 0x70d7488 (max_nunits=1, refcnt=1) vector(4) unsigned int
+/mnt/data/v2input/xxhash.h:3005:12: note: 	{ _5, _6, seed_4(D), _7 }
+/mnt/data/v2input/xxhash.h:3005:12: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3005:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 48
+  Scalar cost: 48
+/mnt/data/v2input/xxhash.h:3005:12: note: Basic block will be vectorized using SLP
+/mnt/data/v2input/xxhash.h:3005:12: optimized: basic block part vectorized using 16 byte vectors
+/mnt/data/v2input/xxhash.h:3005:12: note: Vectorizing SLP tree:
+/mnt/data/v2input/xxhash.h:3005:12: note: node 0x70d7408 (max_nunits=4, refcnt=1) vector(4) unsigned int
+/mnt/data/v2input/xxhash.h:3005:12: note: op template: MEM[(xxh_u32 *)statePtr_1(D) + 8B] = _5;
+/mnt/data/v2input/xxhash.h:3005:12: note: 	stmt 0 MEM[(xxh_u32 *)statePtr_1(D) + 8B] = _5;
+/mnt/data/v2input/xxhash.h:3005:12: note: 	stmt 1 MEM[(xxh_u32 *)statePtr_1(D) + 12B] = _6;
+/mnt/data/v2input/xxhash.h:3005:12: note: 	stmt 2 MEM[(xxh_u32 *)statePtr_1(D) + 16B] = seed_4(D);
+/mnt/data/v2input/xxhash.h:3005:12: note: 	stmt 3 MEM[(xxh_u32 *)statePtr_1(D) + 20B] = _7;
+/mnt/data/v2input/xxhash.h:3005:12: note: 	children 0x70d7488
+/mnt/data/v2input/xxhash.h:3005:12: note: node (external) 0x70d7488 (max_nunits=1, refcnt=1) vector(4) unsigned int
+/mnt/data/v2input/xxhash.h:3005:12: note: 	{ _5, _6, seed_4(D), _7 }
+/mnt/data/v2input/xxhash.h:3005:12: note: ------>vectorizing SLP node starting from: MEM[(xxh_u32 *)statePtr_1(D) + 8B] = _5;
+/mnt/data/v2input/xxhash.h:3005:12: note: vect_is_simple_use: operand seed_4(D) + 2246822519, type of def: internal
+/mnt/data/v2input/xxhash.h:3005:12: note: vect_is_simple_use: operand seed_4(D), type of def: external
+/mnt/data/v2input/xxhash.h:3005:12: note: vect_is_simple_use: operand seed_4(D) + 1640531535, type of def: internal
+/mnt/data/v2input/xxhash.h:3005:12: note: transform store. ncopies = 1
+/mnt/data/v2input/xxhash.h:3005:12: note: create vector_type-pointer variable to type: vector(4) unsigned int  vectorizing a pointer ref: MEM[(xxh_u32 *)statePtr_1(D) + 8B]
+/mnt/data/v2input/xxhash.h:3005:12: note: created vectp.153_13
+/mnt/data/v2input/xxhash.h:3005:12: note: add new stmt: MEM <vector(4) unsigned int> [(xxh_u32 *)vectp.153_13] = _12;
+/mnt/data/v2input/xxhash.h:3005:12: note: vectorizing stmts using SLP.
+/mnt/data/v2input/xxhash.h:3005:12: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:2402:12: missed: statement clobbers memory: memcpy (_18, input_35(D), _12);
+/mnt/data/v2input/xxhash.h:3256:19: missed: statement clobbers memory: XXH32_consumeLong (_22, _17, 16, 0);
+/mnt/data/v2input/xxhash.h:3263:22: missed: statement clobbers memory: xinput_46 = XXH32_consumeLong (_25, xinput_30, _24, 1);
+/mnt/data/v2input/xxhash.h:2402:12: missed: statement clobbers memory: memcpy (_28, xinput_31, _27);
+/mnt/data/v2input/xxhash.h:2402:12: missed: statement clobbers memory: memcpy (_14, input_35(D), len_38(D));
+/mnt/data/v2input/xxhash.h:3239:25: note: ***** Analysis succeeded with vector mode V4SI
+/mnt/data/v2input/xxhash.h:3239:25: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3239:25: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3239:25: note: node 0x70d7408 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3239:25: note: op template: state_37(D)->total_len_32 = _3;
+/mnt/data/v2input/xxhash.h:3239:25: note: 	stmt 0 state_37(D)->total_len_32 = _3;
+/mnt/data/v2input/xxhash.h:3239:25: note: 	stmt 1 state_37(D)->large_len = _9;
+/mnt/data/v2input/xxhash.h:3239:25: note: 	children 0x70d7508
+/mnt/data/v2input/xxhash.h:3239:25: note: node (external) 0x70d7508 (max_nunits=1, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3239:25: note: 	{ _3, _9 }
+/mnt/data/v2input/xxhash.h:3239:25: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3239:25: note: Cost model analysis for part in loop 0:
+  Vector cost: 28
+  Scalar cost: 24
+/mnt/data/v2input/xxhash.h:3239:25: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3239:25: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3239:25: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3239:25: note: ***** Analysis succeeded with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3239:25: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3239:25: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3239:25: note: node 0x70d7408 (max_nunits=2, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3239:25: note: op template: state_37(D)->total_len_32 = _3;
+/mnt/data/v2input/xxhash.h:3239:25: note: 	stmt 0 state_37(D)->total_len_32 = _3;
+/mnt/data/v2input/xxhash.h:3239:25: note: 	stmt 1 state_37(D)->large_len = _9;
+/mnt/data/v2input/xxhash.h:3239:25: note: 	children 0x70d7688
+/mnt/data/v2input/xxhash.h:3239:25: note: node (external) 0x70d7688 (max_nunits=1, refcnt=1) vector(2) unsigned int
+/mnt/data/v2input/xxhash.h:3239:25: note: 	{ _3, _9 }
+/mnt/data/v2input/xxhash.h:3239:25: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3239:25: note: Cost model analysis for part in loop 0:
+  Vector cost: 28
+  Scalar cost: 24
+/mnt/data/v2input/xxhash.h:3239:25: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3239:25: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3245:29: note: ***** Analysis failed with vector mode V4QI
+/mnt/data/v2input/xxhash.h:2402:12: note: considering unrolling loop 1 at BB 14
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+/mnt/data/v2input/xxhash.h:3290:12: missed: statement clobbers memory: _14 = XXH32_finalize (h32_13, _7, _6, 0);
+/mnt/data/v2input/xxhash.h:3288:9: note: ***** Analysis failed with vector mode V4SI
+/mnt/data/v2input/xxhash.h:3288:9: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3288:9: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3288:9: note: ***** Analysis failed with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3288:9: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3288:9: note: ***** Analysis failed with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3302:1: note: ***** Analysis failed with vector mode V4SI
+/mnt/data/v2input/xxhash.h:3302:1: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+/mnt/data/v2input/xxhash.h:3306:12: note: ***** Analysis failed with vector mode V4SI
+/mnt/data/v2input/xxhash.h:3306:12: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+BB 7 is always executed in loop 1
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3563:20: missed: couldn't vectorize loop
+/mnt/data/v2input/xxhash.h:3471:9: missed: not vectorized: unsupported use in stmt.
+/mnt/data/v2input/xxhash.h:3678:29: note: vectorized 0 loops in function.
+/mnt/data/v2input/xxhash.h:3666:15: missed: statement clobbers memory: h64_10 = XXH64_mergeAccs (&acc);
+/mnt/data/v2input/xxhash.h:3673:12: missed: statement clobbers memory: _15 = XXH64_finalize (h64_13, input_14, len_3(D), 1);
+/mnt/data/v2input/xxhash.h:3666:15: note: ***** Analysis succeeded with vector mode V2DI
+/mnt/data/v2input/xxhash.h:3666:15: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3666:15: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7408 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: MEM <xxh_u64> [(xxh_u64[4] *)&acc] = acc_86;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 MEM <xxh_u64> [(xxh_u64[4] *)&acc] = acc_86;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 MEM <xxh_u64> [(xxh_u64[4] *)&acc + 8B] = acc_85;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 MEM <xxh_u64> [(xxh_u64[4] *)&acc + 16B] = acc_84;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 MEM <xxh_u64> [(xxh_u64[4] *)&acc + 24B] = acc_83;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7488
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7488 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: acc_86 = PHI <acc_26(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 acc_86 = PHI <acc_26(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 acc_85 = PHI <acc_34(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 acc_84 = PHI <acc_42(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 acc_83 = PHI <acc_50(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7508
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7508 (max_nunits=2, refcnt=2) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: acc_26 = acc_25 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 acc_26 = acc_25 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 acc_34 = acc_33 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 acc_42 = acc_41 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 acc_50 = acc_49 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7588 0x70d7b88
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7588 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: patt_37 = patt_30 | patt_36;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 patt_37 = patt_30 | patt_36;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 patt_45 = patt_38 | patt_44;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 patt_63 = patt_58 | patt_59;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 patt_80 = patt_70 | patt_71;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7608 0x70d7a88
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7608 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: patt_30 = acc_24 >> 33;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 patt_30 = acc_24 >> 33;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 patt_38 = acc_32 >> 33;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 patt_58 = acc_40 >> 33;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 patt_70 = acc_48 >> 33;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7688 0x70d7a08
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7688 (max_nunits=2, refcnt=2) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: acc_24 = _23 + acc_64;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 acc_24 = _23 + acc_64;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 acc_32 = _31 + acc$8_62;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 acc_40 = acc$16_9 + _39;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 acc_48 = acc$24_5 + _47;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7788 0x70d7908
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7788 (max_nunits=2, refcnt=1) vector(2) long long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: _23 = _19 * 14029467366897019727;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 _23 = _19 * 14029467366897019727;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 _31 = _27 * 14029467366897019727;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 _39 = _35 * 14029467366897019727;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 _47 = _43 * 14029467366897019727;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7808 0x70d7888
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7808 (max_nunits=2, refcnt=1) const vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: _19 = MEM[(const xxh_unalign64 *)input_18];
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 _19 = MEM[(const xxh_unalign64 *)input_18];
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 _27 = MEM[(const xxh_unalign64 *)input_18 + 8B];
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 _35 = MEM[(const xxh_unalign64 *)input_18 + 16B];
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 _43 = MEM[(const xxh_unalign64 *)input_18 + 24B];
+/mnt/data/v2input/xxhash.h:3666:15: note: node (constant) 0x70d7888 (max_nunits=1, refcnt=1) const vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: 	{ 14029467366897019727, 14029467366897019727, 14029467366897019727, 14029467366897019727 }
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7908 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: acc_64 = PHI <_6(6), acc_26(11)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 acc_64 = PHI <_6(6), acc_26(11)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 acc$8_62 = PHI <_7(6), acc_34(11)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 acc$16_9 = PHI <seed_4(D)(6), acc_42(11)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 acc$24_5 = PHI <_8(6), acc_50(11)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7988 0x70d7508
+/mnt/data/v2input/xxhash.h:3666:15: note: node (external) 0x70d7988 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: 	{ _6, _7, seed_4(D), _8 }
+/mnt/data/v2input/xxhash.h:3666:15: note: node (constant) 0x70d7a08 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3666:15: note: 	{ 33, 33, 33, 33 }
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7a88 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: patt_36 = acc_24 << 31;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 patt_36 = acc_24 << 31;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 patt_44 = acc_32 << 31;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 patt_59 = acc_40 << 31;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 patt_71 = acc_48 << 31;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7688 0x70d7b08
+/mnt/data/v2input/xxhash.h:3666:15: note: node (constant) 0x70d7b08 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3666:15: note: 	{ 31, 31, 31, 31 }
+/mnt/data/v2input/xxhash.h:3666:15: note: node (constant) 0x70d7b88 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: 	{ 11400714785074694791, 11400714785074694791, 11400714785074694791, 11400714785074694791 }
+/mnt/data/v2input/xxhash.h:3666:15: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3666:15: note: Cost model analysis for part in loop 0:
+  Vector cost: 24
+  Scalar cost: 48
+/mnt/data/v2input/xxhash.h:3666:15: note: Cost model analysis for part in loop 1:
+  Vector cost: 392
+  Scalar cost: 224
+/mnt/data/v2input/xxhash.h:3666:15: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3666:15: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3666:15: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3666:15: note: ***** Analysis succeeded with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3666:15: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3666:15: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7408 (max_nunits=1, refcnt=1) vector(1) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: MEM <xxh_u64> [(xxh_u64[4] *)&acc] = acc_86;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 MEM <xxh_u64> [(xxh_u64[4] *)&acc] = acc_86;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 MEM <xxh_u64> [(xxh_u64[4] *)&acc + 8B] = acc_85;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 MEM <xxh_u64> [(xxh_u64[4] *)&acc + 16B] = acc_84;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 MEM <xxh_u64> [(xxh_u64[4] *)&acc + 24B] = acc_83;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7488
+/mnt/data/v2input/xxhash.h:3666:15: note: node 0x70d7488 (max_nunits=1, refcnt=1) vector(1) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: op template: acc_86 = PHI <acc_26(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 acc_86 = PHI <acc_26(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 acc_85 = PHI <acc_34(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 acc_84 = PHI <acc_42(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 acc_83 = PHI <acc_50(7)>
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7d88
+/mnt/data/v2input/xxhash.h:3666:15: note: node (external) 0x70d7d88 (max_nunits=1, refcnt=1) vector(1) long unsigned int
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 0 acc_26 = acc_25 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 1 acc_34 = acc_33 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 2 acc_42 = acc_41 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	stmt 3 acc_50 = acc_49 * 11400714785074694791;
+/mnt/data/v2input/xxhash.h:3666:15: note: 	children 0x70d7d08 0x70d7708
+/mnt/data/v2input/xxhash.h:3666:15: note: node (external) 0x70d7d08 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3666:15: note: 	{ acc_25, acc_33, acc_41, acc_49 }
+/mnt/data/v2input/xxhash.h:3666:15: note: node (constant) 0x70d7708 (max_nunits=1, refcnt=1)
+/mnt/data/v2input/xxhash.h:3666:15: note: 	{ 11400714785074694791, 11400714785074694791, 11400714785074694791, 11400714785074694791 }
+/mnt/data/v2input/xxhash.h:3666:15: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3666:15: note: Cost model analysis for part in loop 0:
+  Vector cost: 88
+  Scalar cost: 48
+/mnt/data/v2input/xxhash.h:3666:15: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3666:15: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3471:9: note: ***** Analysis failed with vector mode V4QI
+BB 7 is always executed in loop 1
+loop 1's coldest_outermost_loop is 1, hotter_than_inner_loop is NULL
+/mnt/data/v2input/xxhash.h:3563:20: note: considering unrolling loop 1 at BB 5
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+/mnt/data/v2input/xxhash.h:2384:56: missed: statement clobbers memory: _2 = malloc (88);
+/mnt/data/v2input/xxhash.h:3702:12: note: ***** Analysis failed with vector mode VOID
+/mnt/data/v2input/xxhash.h:2390:33: missed: statement clobbers memory: free (statePtr_2(D));
+/mnt/data/v2input/xxhash.h:2390:33: note: ***** Analysis failed with vector mode VOID
+/mnt/data/v2input/xxhash.h:2402:12: missed: statement clobbers memory: memcpy (dstState_2(D), srcState_3(D), 88);
+/mnt/data/v2input/xxhash.h:3715:1: note: ***** Analysis failed with vector mode VOID
+/mnt/data/v2input/xxhash.h:3721:5: missed: statement clobbers memory: memset (statePtr_1(D), 0, 88);
+/mnt/data/v2input/xxhash.h:3524:12: note: ***** Analysis succeeded with vector mode V2DI
+/mnt/data/v2input/xxhash.h:3524:12: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3524:12: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3524:12: note: node 0x70873b8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3524:12: note: op template: MEM[(xxh_u64 *)statePtr_1(D) + 8B] = _5;
+/mnt/data/v2input/xxhash.h:3524:12: note: 	stmt 0 MEM[(xxh_u64 *)statePtr_1(D) + 8B] = _5;
+/mnt/data/v2input/xxhash.h:3524:12: note: 	stmt 1 MEM[(xxh_u64 *)statePtr_1(D) + 16B] = _6;
+/mnt/data/v2input/xxhash.h:3524:12: note: 	stmt 2 MEM[(xxh_u64 *)statePtr_1(D) + 24B] = seed_4(D);
+/mnt/data/v2input/xxhash.h:3524:12: note: 	stmt 3 MEM[(xxh_u64 *)statePtr_1(D) + 32B] = _7;
+/mnt/data/v2input/xxhash.h:3524:12: note: 	children 0x7087438
+/mnt/data/v2input/xxhash.h:3524:12: note: node (external) 0x7087438 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/mnt/data/v2input/xxhash.h:3524:12: note: 	{ _5, _6, seed_4(D), _7 }
+/mnt/data/v2input/xxhash.h:3524:12: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3524:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 56
+  Scalar cost: 48
+/mnt/data/v2input/xxhash.h:3524:12: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3524:12: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3524:12: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3524:12: note: ***** Analysis succeeded with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3524:12: note: SLPing BB part
+/mnt/data/v2input/xxhash.h:3524:12: note: Costing subgraph: 
+/mnt/data/v2input/xxhash.h:3524:12: note: node 0x70873b8 (max_nunits=1, refcnt=1) vector(1) long unsigned int
+/mnt/data/v2input/xxhash.h:3524:12: note: op template: MEM[(xxh_u64 *)statePtr_1(D) + 8B] = _5;
+/mnt/data/v2input/xxhash.h:3524:12: note: 	stmt 0 MEM[(xxh_u64 *)statePtr_1(D) + 8B] = _5;
+/mnt/data/v2input/xxhash.h:3524:12: note: 	stmt 1 MEM[(xxh_u64 *)statePtr_1(D) + 16B] = _6;
+/mnt/data/v2input/xxhash.h:3524:12: note: 	stmt 2 MEM[(xxh_u64 *)statePtr_1(D) + 24B] = seed_4(D);
+/mnt/data/v2input/xxhash.h:3524:12: note: 	stmt 3 MEM[(xxh_u64 *)statePtr_1(D) + 32B] = _7;
+/mnt/data/v2input/xxhash.h:3524:12: note: 	children 0x7087438
+/mnt/data/v2input/xxhash.h:3524:12: note: node (external) 0x7087438 (max_nunits=1, refcnt=1) vector(1) long unsigned int
+/mnt/data/v2input/xxhash.h:3524:12: note: 	{ _5, _6, seed_4(D), _7 }
+/mnt/data/v2input/xxhash.h:3524:12: note: Cost model analysis: 
+/mnt/data/v2input/xxhash.h:3524:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 88
+  Scalar cost: 48
+/mnt/data/v2input/xxhash.h:3524:12: missed: not vectorized: vectorization is not profitable.
+/mnt/data/v2input/xxhash.h:3524:12: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3524:12: note: ***** Analysis failed with vector mode V4QI
+/mnt/data/v2input/xxhash.h:2402:12: missed: statement clobbers memory: memcpy (_12, input_29(D), _5);
+/mnt/data/v2input/xxhash.h:3751:19: missed: statement clobbers memory: XXH64_consumeLong (_16, _11, 32, 0);
+/mnt/data/v2input/xxhash.h:3758:22: missed: statement clobbers memory: xinput_39 = XXH64_consumeLong (_19, xinput_24, _18, 1);
+/mnt/data/v2input/xxhash.h:2402:12: missed: statement clobbers memory: memcpy (_22, xinput_25, _21);
+/mnt/data/v2input/xxhash.h:2402:12: missed: statement clobbers memory: memcpy (_7, input_29(D), len_32(D));
+/mnt/data/v2input/xxhash.h:3740:29: note: ***** Analysis failed with vector mode V2DI
+/mnt/data/v2input/xxhash.h:3740:29: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3740:29: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3740:29: note: ***** Analysis failed with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3740:29: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3740:29: note: ***** Analysis failed with vector mode V4QI
+/mnt/data/v2input/xxhash.h:2402:12: note: considering unrolling loop 1 at BB 14
+considering unrolling loop with constant number of iterations
+considering unrolling loop with runtime-computable number of iterations
+/mnt/data/v2input/xxhash.h:3778:15: missed: statement clobbers memory: h64_9 = XXH64_mergeAccs (_2);
+/mnt/data/v2input/xxhash.h:3785:12: missed: statement clobbers memory: _11 = XXH64_finalize (h64_10, _4, _1, 0);
+/mnt/data/v2input/xxhash.h:3783:9: note: ***** Analysis failed with vector mode V2DI
+/mnt/data/v2input/xxhash.h:3783:9: note: ***** The result for vector mode V16QI would be the same
+/mnt/data/v2input/xxhash.h:3783:9: note: ***** Re-trying analysis with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3783:9: note: ***** Analysis failed with vector mode V8QI
+/mnt/data/v2input/xxhash.h:3783:9: note: ***** Re-trying analysis with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3783:9: note: ***** Analysis failed with vector mode V4QI
+/mnt/data/v2input/xxhash.h:3797:1: note: ***** Analysis failed with vector mode V2DI
+/mnt/data/v2input/xxhash.h:3797:1: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V2DI
+/mnt/data/v2input/xxhash.h:3802:12: note: ***** Analysis failed with vector mode V2DI
+/mnt/data/v2input/xxhash.h:3802:12: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V2DI

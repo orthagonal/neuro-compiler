@@ -1,0 +1,4 @@
+PASS: every R2 tensor and scalar ID preserved exactly
+PASS: wrong constant replacement rejected
+PASS: SysV register recipe rejected under Win64 ABI
+PASS: all 20 replay proof/domain pairs rechecked

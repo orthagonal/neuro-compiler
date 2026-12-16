@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/bin/gcc",
+    "-std=c17",
+    "-O2",
+    "-E",
+    "/mnt/data/v2input/xxhash64.c",
+    "-o",
+    "preprocessed.i"
+  ],
+  "cwd": "/mnt/data/trace-v2-final/raw/gcc",
+  "returncode": 0
+}

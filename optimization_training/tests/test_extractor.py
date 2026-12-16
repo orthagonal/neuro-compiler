@@ -1,4 +1,6 @@
 import copy, json, pathlib, shutil, subprocess, sys, tempfile, unittest
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from graphs import Graph, Unsupported, llvm_graph, gcc_graph
 from verify import verify
 from jsonschema import Draft202012Validator

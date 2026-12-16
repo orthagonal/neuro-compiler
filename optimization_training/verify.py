@@ -33,7 +33,10 @@ def smt(before,after):
     lines.extend([f'(assert (not (= {a} {b})))','(check-sat)'])
     return '\n'.join(lines)+'\n'
 
-def solve(query):
+def solve(query,timeout_ms=5000):
+    if not isinstance(timeout_ms,int) or timeout_ms<1:raise ValueError("positive solver timeout required")
+    import re
+    query=re.sub(r"\(set-option :timeout \d+\)",f"(set-option :timeout {timeout_ms})",query)
     try:
         import z3
     except ImportError:
@@ -46,7 +49,7 @@ def solve(query):
         cfg=lib.Z3_mk_config(); ctx=lib.Z3_mk_context(cfg); lib.Z3_del_config(cfg)
         try: return lib.Z3_eval_smtlib2_string(ctx,query.encode()).decode().strip(),lib.Z3_get_full_version().decode()
         finally: lib.Z3_del_context(ctx)
-    solver=z3.Solver(); solver.set(timeout=5000); solver.from_string('\n'.join(l for l in query.splitlines() if not l.startswith('(check-sat') and not l.startswith('(set-option'))); return str(solver.check()),z3.get_version_string()
+    solver=z3.Solver(); solver.set(timeout=timeout_ms); solver.from_string('\n'.join(l for l in query.splitlines() if not l.startswith('(check-sat') and not l.startswith('(set-option'))); return str(solver.check()),z3.get_version_string()
 
 def verify(before,after,proof_dir):
     result=dict(status='unknown',method='smt-qf-bv',semantic_scope='total pure scalar graph; no memory, CFG, flags or ABI proof',proof_sha256=None,solver=None,reason=None)

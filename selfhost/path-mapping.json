@@ -2927,8 +2927,8 @@
       "old_path": "selfhost/r20_native/native_e17aw/preview.c",
       "new_path": "selfhost/compiler/cli/native_e17aw/preview.c",
       "kind": "production",
-      "size": 67714,
-      "sha256": "13e9fe14ba91ce6c8a4d70b493297acff99530fc422be9ee46398fd4902f4217"
+      "size": 69676,
+      "sha256": "8bfb828d4d6f7aed04906f50e47971ad92c175b0f8a9ceecd66d1415efcc6789"
     },
     {
       "old_path": "selfhost/r20_native/native_e17aw/ssa_trace.h",
@@ -3151,8 +3151,8 @@
       "old_path": "selfhost/r20_native/native_e15/pipeline_e15.c",
       "new_path": "selfhost/compiler/middleend/native_e15/pipeline_e15.c",
       "kind": "production",
-      "size": 62147,
-      "sha256": "4445390c2a3141fbd80a52135659d0a0d86915ce8371a2cf294abfe214f3992b"
+      "size": 62769,
+      "sha256": "954c72607a47ee44dc916303d90941fcef48c7650fbb7d4fe1e3e95dd4b45323"
     },
     {
       "old_path": "selfhost/r20_native/native_e15/runtime.c",

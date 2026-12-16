@@ -1,0 +1,20 @@
+PASS native C17 launcher case 0 launches 26
+PASS native C17 launcher case 1 launches 26
+PASS native C17 launcher case 2 launches 26
+PASS native C17 launcher case 3 launches 26
+PASS native C17 launcher case 4 launches 26
+PASS native C17 launcher case 5 launches 26
+PASS native C17 launcher case 6 launches 26
+PASS native C17 launcher case 7 launches 26
+PASS native C17 launcher case 8 launches 26
+PASS native C17 launcher case 9 launches 26
+XR5 CFG: status=0 eligible=105 neural=34 rejected_id=0 committed=15 dead_blocks=105 dead_rows=647 edges_removed=150 phi_removed=348
+XR5 CFG: status=0 eligible=105 neural=34 rejected_id=0 committed=15 dead_blocks=105 dead_rows=647 edges_removed=150 phi_removed=348
+XR5 CFG: status=0 eligible=53 neural=0 rejected_id=0 committed=0 dead_blocks=0 dead_rows=0 edges_removed=0 phi_removed=0
+XR5 CFG: status=8 eligible=0 neural=0 rejected_id=0 committed=0 dead_blocks=0 dead_rows=0 edges_removed=0 phi_removed=0
+XR5 CFG: status=8 eligible=105 neural=34 rejected_id=0 committed=0 dead_blocks=0 dead_rows=0 edges_removed=0 phi_removed=0
+XR5 CFG: status=64 eligible=105 neural=34 rejected_id=0 committed=0 dead_blocks=0 dead_rows=0 edges_removed=0 phi_removed=0
+XR5 CFG: status=2 eligible=0 neural=0 rejected_id=0 committed=0 dead_blocks=0 dead_rows=0 edges_removed=0 phi_removed=0
+XR5 CFG: status=32 eligible=105 neural=34 rejected_id=0 committed=0 dead_blocks=0 dead_rows=0 edges_removed=0 phi_removed=0
+XR5 CFG: status=1 eligible=0 neural=0 rejected_id=0 committed=0 dead_blocks=0 dead_rows=0 edges_removed=0 phi_removed=0
+XR5 CFG: status=128 eligible=0 neural=0 rejected_id=0 committed=0 dead_blocks=0 dead_rows=0 edges_removed=0 phi_removed=0

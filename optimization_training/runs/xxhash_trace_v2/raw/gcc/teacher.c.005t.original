@@ -1,0 +1,998 @@
+
+;; Function atoi (null)
+;; enabled by -tree-original
+
+
+{
+  return (int) strtol (__nptr, 0B, 10);
+}
+
+
+;; Function atol (null)
+;; enabled by -tree-original
+
+
+{
+  return strtol (__nptr, 0B, 10);
+}
+
+
+;; Function atoll (null)
+;; enabled by -tree-original
+
+
+{
+  return strtoll (__nptr, 0B, 10);
+}
+
+
+;; Function bsearch (null)
+;; enabled by -tree-original
+
+
+{
+  const void * __p;
+  int __comparison;
+
+    const void * __p;
+    int __comparison;
+  goto <D.2461>;
+  <D.2462>:;
+  __p = __base + (sizetype) ((__nmemb >> 1) * __size);
+  __comparison = __compar (__key, __p);
+  if (__comparison == 0)
+    {
+      return (void *) __p;
+    }
+  if (__comparison > 0)
+    {
+      __base = __p + (sizetype) __size;
+       --__nmemb;
+    }
+  __nmemb = __nmemb >> 1;
+  <D.2461>:;
+  if (__nmemb != 0) goto <D.2462>; else goto <D.2460>;
+  <D.2460>:;
+  return 0B;
+}
+
+
+;; Function atof (null)
+;; enabled by -tree-original
+
+
+{
+  return strtod (__nptr, 0B);
+}
+
+
+;; Function XXH_malloc (null)
+;; enabled by -tree-original
+
+
+{
+  return malloc (s);
+}
+
+
+;; Function XXH_free (null)
+;; enabled by -tree-original
+
+
+{
+  free (p);
+}
+
+
+;; Function XXH_memcpy (null)
+;; enabled by -tree-original
+
+
+{
+  return memcpy (dest, src, size);
+}
+
+
+;; Function XXH_read32 (null)
+;; enabled by -tree-original
+
+
+{
+  typedef xxh_unalign32 xxh_unalign32;
+
+  return (xxh_u32) *(const xxh_unalign32 *) ptr;
+}
+
+
+;; Function XXH_readLE32 (null)
+;; enabled by -tree-original
+
+
+{
+  return XXH_read32 (ptr);
+}
+
+
+;; Function XXH_readBE32 (null)
+;; enabled by -tree-original
+
+
+{
+  return (xxh_u32) __builtin_bswap32 (XXH_read32 (ptr));
+}
+
+
+;; Function XXH_readLE32_align (null)
+;; enabled by -tree-original
+
+
+{
+  if (align == 1)
+    {
+      return XXH_readLE32 (ptr);
+    }
+  else
+    {
+      return (xxh_u32) *(const xxh_u32 *) ptr;
+    }
+}
+
+
+;; Function XXH_versionNumber (null)
+;; enabled by -tree-original
+
+
+{
+  return 803;
+}
+
+
+;; Function XXH32_round (null)
+;; enabled by -tree-original
+
+
+{
+  acc = input * 2246822519 + acc;
+  acc = acc r<< 13;
+  acc = acc * 2654435761;
+  return acc;
+}
+
+
+;; Function XXH32_avalanche (null)
+;; enabled by -tree-original
+
+
+{
+  hash = hash >> 15 ^ hash;
+  hash = hash * 2246822519;
+  hash = hash >> 13 ^ hash;
+  hash = hash * 3266489917;
+  hash = hash >> 16 ^ hash;
+  return hash;
+}
+
+
+;; Function XXH32_initAccs (null)
+;; enabled by -tree-original
+
+
+{
+  if (acc == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  *acc = seed + 606290984;
+  *(acc + 4) = seed + 2246822519;
+  *(acc + 8) = seed;
+  *(acc + 12) = seed + 1640531535;
+}
+
+
+;; Function XXH32_consumeLong (null)
+;; enabled by -tree-original
+
+
+{
+  const xxh_u8 * const bEnd = (const xxh_u8 *) input + (sizetype) len;
+  const xxh_u8 * const limit = (const xxh_u8 *) bEnd + 18446744073709551601;
+
+    const xxh_u8 * const bEnd = (const xxh_u8 *) input + (sizetype) len;
+    const xxh_u8 * const limit = (const xxh_u8 *) bEnd + 18446744073709551601;
+  if ((xxh_u32 *) acc == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  if ((const xxh_u8 *) input == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  if (len <= 15)
+    {
+      __builtin_unreachable ();
+    }
+  <D.2640>:;
+  *acc = XXH32_round (*acc, XXH_readLE32_align ((const void *) input, align));
+  input = input + 4;
+  *(acc + 4) = XXH32_round (*(acc + 4), XXH_readLE32_align ((const void *) input, align));
+  input = input + 4;
+  *(acc + 8) = XXH32_round (*(acc + 8), XXH_readLE32_align ((const void *) input, align));
+  input = input + 4;
+  *(acc + 12) = XXH32_round (*(acc + 12), XXH_readLE32_align ((const void *) input, align));
+  input = input + 4;
+  if ((const xxh_u8 *) input < (const xxh_u8 *) limit) goto <D.2640>; else goto <D.2638>;
+  <D.2638>:;
+  return (const xxh_u8 *) input;
+}
+
+
+;; Function XXH32_mergeAccs (null)
+;; enabled by -tree-original
+
+
+{
+  if (acc == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  return ((((xxh_u32) *acc r<< 1) + ((xxh_u32) *(acc + 4) r<< 7)) + ((xxh_u32) *(acc + 8) r<< 12)) + ((xxh_u32) *(acc + 12) r<< 18);
+}
+
+
+;; Function XXH32_finalize (null)
+;; enabled by -tree-original
+
+
+{
+  if (ptr == 0B)
+    {
+      if (len != 0)
+        {
+          __builtin_unreachable ();
+        }
+    }
+  if (1)
+    {
+      len = len & 15;
+      goto <D.2667>;
+      <D.2670>:;
+      SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+      ptr = ptr + 4;
+      hash = (hash r<< 17) * 668265263;
+      len = len + 18446744073709551612;
+      <D.2667>:;
+      if (len > 3) goto <D.2670>; else goto <D.2666>;
+      <D.2666>:;
+      goto <D.2672>;
+      <D.2675>:;
+      SAVE_EXPR <(unsigned int) *ptr++  * 374761393>;, hash = (xxh_u32) (SAVE_EXPR <(unsigned int) *ptr++  * 374761393>) + hash;;
+      hash = (hash r<< 11) * 2654435761;
+       --len;
+      <D.2672>:;
+      if (len != 0) goto <D.2675>; else goto <D.2671>;
+      <D.2671>:;
+      return XXH32_avalanche (hash);
+    }
+  else
+    {
+      switch (len & 15)
+        {
+          case 12:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          .FALLTHROUGH ();
+          case 8:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          .FALLTHROUGH ();
+          case 4:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          return XXH32_avalanche (hash);
+          case 13:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          .FALLTHROUGH ();
+          case 9:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          .FALLTHROUGH ();
+          case 5:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          SAVE_EXPR <(unsigned int) *ptr++  * 374761393>;, hash = (xxh_u32) (SAVE_EXPR <(unsigned int) *ptr++  * 374761393>) + hash;;
+          hash = (hash r<< 11) * 2654435761;
+          return XXH32_avalanche (hash);
+          case 14:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          .FALLTHROUGH ();
+          case 10:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          .FALLTHROUGH ();
+          case 6:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          SAVE_EXPR <(unsigned int) *ptr++  * 374761393>;, hash = (xxh_u32) (SAVE_EXPR <(unsigned int) *ptr++  * 374761393>) + hash;;
+          hash = (hash r<< 11) * 2654435761;
+          SAVE_EXPR <(unsigned int) *ptr++  * 374761393>;, hash = (xxh_u32) (SAVE_EXPR <(unsigned int) *ptr++  * 374761393>) + hash;;
+          hash = (hash r<< 11) * 2654435761;
+          return XXH32_avalanche (hash);
+          case 15:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          .FALLTHROUGH ();
+          case 11:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          .FALLTHROUGH ();
+          case 7:;
+          SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917>;, hash = SAVE_EXPR <XXH_readLE32_align ((const void *) ptr, align) * 3266489917> + hash;;
+          ptr = ptr + 4;
+          hash = (hash r<< 17) * 668265263;
+          .FALLTHROUGH ();
+          case 3:;
+          SAVE_EXPR <(unsigned int) *ptr++  * 374761393>;, hash = (xxh_u32) (SAVE_EXPR <(unsigned int) *ptr++  * 374761393>) + hash;;
+          hash = (hash r<< 11) * 2654435761;
+          .FALLTHROUGH ();
+          case 2:;
+          SAVE_EXPR <(unsigned int) *ptr++  * 374761393>;, hash = (xxh_u32) (SAVE_EXPR <(unsigned int) *ptr++  * 374761393>) + hash;;
+          hash = (hash r<< 11) * 2654435761;
+          .FALLTHROUGH ();
+          case 1:;
+          SAVE_EXPR <(unsigned int) *ptr++  * 374761393>;, hash = (xxh_u32) (SAVE_EXPR <(unsigned int) *ptr++  * 374761393>) + hash;;
+          hash = (hash r<< 11) * 2654435761;
+          .FALLTHROUGH ();
+          case 0:;
+          return XXH32_avalanche (hash);
+        }
+      if (1)
+        {
+          __builtin_unreachable ();
+        }
+      return hash;
+    }
+}
+
+
+;; Function XXH32_endian_align (null)
+;; enabled by -tree-original
+
+
+{
+  xxh_u32 h32;
+
+    xxh_u32 h32;
+  if (input == 0B)
+    {
+      if (len != 0)
+        {
+          __builtin_unreachable ();
+        }
+    }
+  if (len > 15)
+    {
+      {
+        xxh_u32 acc[4];
+
+                xxh_u32 acc[4];
+        XXH32_initAccs ((xxh_u32 *) &acc, seed);
+        input = XXH32_consumeLong ((xxh_u32 *) &acc, input, len, align);
+        h32 = XXH32_mergeAccs ((const xxh_u32 *) &acc);
+      }
+    }
+  else
+    {
+      h32 = seed + 374761393;
+    }
+  h32 = (xxh_u32) len + h32;
+  return XXH32_finalize (h32, input, len & 15, align);
+}
+
+
+;; Function XXH32 (null)
+;; enabled by -tree-original
+
+
+{
+  if (0)
+    {
+      if (((long unsigned int) input & 3) == 0)
+        {
+          return (XXH32_hash_t) XXH32_endian_align ((const xxh_u8 *) input, len, seed, 0);
+        }
+    }
+  return (XXH32_hash_t) XXH32_endian_align ((const xxh_u8 *) input, len, seed, 1);
+}
+
+
+;; Function XXH32_createState (null)
+;; enabled by -tree-original
+
+
+{
+  return (struct XXH32_state_t *) XXH_malloc (48);
+}
+
+
+;; Function XXH32_freeState (null)
+;; enabled by -tree-original
+
+
+{
+  XXH_free ((void *) statePtr);
+  return 0;
+}
+
+
+;; Function XXH32_copyState (null)
+;; enabled by -tree-original
+
+
+{
+  XXH_memcpy ((void *) dstState, (const void *) srcState, 48);
+}
+
+
+;; Function XXH32_reset (null)
+;; enabled by -tree-original
+
+
+{
+  if (statePtr == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  memset ((void *) statePtr, 0, 48);
+  XXH32_initAccs ((xxh_u32 *) &statePtr->acc, seed);
+  return 0;
+}
+
+
+;; Function XXH32_update (null)
+;; enabled by -tree-original
+
+
+{
+  if (input == 0B)
+    {
+      if (len != 0)
+        {
+          __builtin_unreachable ();
+        }
+      return 0;
+    }
+  state->total_len_32 = state->total_len_32 + (XXH32_hash_t) len;
+  state->large_len = state->large_len | (XXH32_hash_t) (len > 15 || state->total_len_32 > 15);
+  if (state->bufferedSize > 15)
+    {
+      __builtin_unreachable ();
+    }
+  if (16 - (long unsigned int) state->bufferedSize > (long unsigned int) len)
+    {
+      XXH_memcpy ((void *) &state->buffer + (sizetype) state->bufferedSize, input, len);
+      state->bufferedSize = state->bufferedSize + (XXH32_hash_t) len;
+      return 0;
+    }
+  {
+    const xxh_u8 * xinput = (const xxh_u8 *) input;
+    const xxh_u8 * const bEnd = xinput + (sizetype) len;
+
+        const xxh_u8 * xinput = (const xxh_u8 *) input;
+        const xxh_u8 * const bEnd = xinput + (sizetype) len;
+    if (state->bufferedSize != 0)
+      {
+        XXH_memcpy ((void *) &state->buffer + (sizetype) state->bufferedSize, (const void *) xinput, 16 - (long unsigned int) state->bufferedSize);
+        xinput = xinput + (sizetype) (16 - (long unsigned int) state->bufferedSize);
+        (void) XXH32_consumeLong ((xxh_u32 * restrict) &state->acc, (const xxh_u8 * restrict) &state->buffer, 16, 0);
+        state->bufferedSize = 0;
+      }
+    if (xinput > (const xxh_u8 *) bEnd)
+      {
+        __builtin_unreachable ();
+      }
+    if ((long unsigned int) ((const xxh_u8 *) bEnd - xinput) > 15)
+      {
+        xinput = XXH32_consumeLong ((xxh_u32 * restrict) &state->acc, xinput, (long unsigned int) ((const xxh_u8 *) bEnd - xinput), 1);
+      }
+    if (xinput < (const xxh_u8 *) bEnd)
+      {
+        XXH_memcpy ((void *) &state->buffer, (const void *) xinput, (long unsigned int) ((const xxh_u8 *) bEnd - xinput));
+        state->bufferedSize = (unsigned int) ((const xxh_u8 *) bEnd - xinput);
+      }
+  }
+  return 0;
+}
+
+
+;; Function XXH32_digest (null)
+;; enabled by -tree-original
+
+
+{
+  xxh_u32 h32;
+
+    xxh_u32 h32;
+  if (state->large_len != 0)
+    {
+      h32 = XXH32_mergeAccs ((const xxh_u32 *) &state->acc);
+    }
+  else
+    {
+      h32 = (XXH32_hash_t) state->acc[2] + 374761393;
+    }
+  h32 = (xxh_u32) state->total_len_32 + h32;
+  return (XXH32_hash_t) XXH32_finalize (h32, (const xxh_u8 *) &state->buffer, (size_t) state->bufferedSize, 0);
+}
+
+
+;; Function XXH32_canonicalFromHash (null)
+;; enabled by -tree-original
+
+
+{
+  (void) 0;
+  if (1)
+    {
+      hash = __builtin_bswap32 (hash);
+    }
+  XXH_memcpy ((void *) dst, (const void *) &hash, 4);
+}
+
+
+;; Function XXH32_hashFromCanonical (null)
+;; enabled by -tree-original
+
+
+{
+  return (XXH32_hash_t) XXH_readBE32 ((const void *) src);
+}
+
+
+;; Function XXH_read64 (null)
+;; enabled by -tree-original
+
+
+{
+  typedef xxh_unalign64 xxh_unalign64;
+
+  return (xxh_u64) *(const xxh_unalign64 *) ptr;
+}
+
+
+;; Function XXH_readLE64 (null)
+;; enabled by -tree-original
+
+
+{
+  return XXH_read64 (ptr);
+}
+
+
+;; Function XXH_readBE64 (null)
+;; enabled by -tree-original
+
+
+{
+  return (xxh_u64) __builtin_bswap64 (XXH_read64 (ptr));
+}
+
+
+;; Function XXH_readLE64_align (null)
+;; enabled by -tree-original
+
+
+{
+  if (align == 1)
+    {
+      return XXH_readLE64 (ptr);
+    }
+  else
+    {
+      return (xxh_u64) *(const xxh_u64 *) ptr;
+    }
+}
+
+
+;; Function XXH64_round (null)
+;; enabled by -tree-original
+
+
+{
+  acc = (xxh_u64) ((long long unsigned int) input * 14029467366897019727 + (long long unsigned int) acc);
+  acc = acc r<< 31;
+  acc = (xxh_u64) ((long long unsigned int) acc * 11400714785074694791);
+  return acc;
+}
+
+
+;; Function XXH64_mergeRound (null)
+;; enabled by -tree-original
+
+
+{
+  val = XXH64_round (0, val);
+  acc = acc ^ val;
+  acc = (xxh_u64) ((long long unsigned int) acc * 11400714785074694791 + 9650029242287828579);
+  return acc;
+}
+
+
+;; Function XXH64_avalanche (null)
+;; enabled by -tree-original
+
+
+{
+  hash = hash >> 33 ^ hash;
+  hash = (xxh_u64) ((long long unsigned int) hash * 14029467366897019727);
+  hash = hash >> 29 ^ hash;
+  hash = (xxh_u64) ((long long unsigned int) hash * 1609587929392839161);
+  hash = hash >> 32 ^ hash;
+  return hash;
+}
+
+
+;; Function XXH64_initAccs (null)
+;; enabled by -tree-original
+
+
+{
+  if (acc == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  *acc = (xxh_u64) ((long long unsigned int) seed + 6983438078262162902);
+  *(acc + 8) = (xxh_u64) ((long long unsigned int) seed + 14029467366897019727);
+  *(acc + 16) = seed;
+  *(acc + 24) = (xxh_u64) ((long long unsigned int) seed + 7046029288634856825);
+}
+
+
+;; Function XXH64_consumeLong (null)
+;; enabled by -tree-original
+
+
+{
+  const xxh_u8 * const bEnd = (const xxh_u8 *) input + (sizetype) len;
+  const xxh_u8 * const limit = (const xxh_u8 *) bEnd + 18446744073709551585;
+
+    const xxh_u8 * const bEnd = (const xxh_u8 *) input + (sizetype) len;
+    const xxh_u8 * const limit = (const xxh_u8 *) bEnd + 18446744073709551585;
+  if ((xxh_u64 *) acc == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  if ((const xxh_u8 *) input == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  if (len <= 31)
+    {
+      __builtin_unreachable ();
+    }
+  <D.2805>:;
+  if (0)
+    {
+      {
+        size_t i;
+
+                size_t i;
+        i = 0;
+        goto <D.2804>;
+        <D.2803>:;
+        *(acc + (sizetype) (i * 8)) = XXH64_round (*(acc + (sizetype) (i * 8)), XXH_readLE64_align ((const void *) input, align));
+        input = input + 8;
+        i++ ;
+        <D.2804>:;
+        if (i <= 3) goto <D.2803>; else goto <D.2801>;
+        <D.2801>:;
+      }
+    }
+  else
+    {
+      *acc = XXH64_round (*acc, XXH_readLE64_align ((const void *) input, align));
+      input = input + 8;
+      *(acc + 8) = XXH64_round (*(acc + 8), XXH_readLE64_align ((const void *) input, align));
+      input = input + 8;
+      *(acc + 16) = XXH64_round (*(acc + 16), XXH_readLE64_align ((const void *) input, align));
+      input = input + 8;
+      *(acc + 24) = XXH64_round (*(acc + 24), XXH_readLE64_align ((const void *) input, align));
+      input = input + 8;
+    }
+  if ((const xxh_u8 *) input < (const xxh_u8 *) limit) goto <D.2805>; else goto <D.2799>;
+  <D.2799>:;
+  return (const xxh_u8 *) input;
+}
+
+
+;; Function XXH64_mergeAccs (null)
+;; enabled by -tree-original
+
+
+{
+  if (acc == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  {
+    xxh_u64 h64 = ((((xxh_u64) *acc r<< 1) + ((xxh_u64) *(acc + 8) r<< 7)) + ((xxh_u64) *(acc + 16) r<< 12)) + ((xxh_u64) *(acc + 24) r<< 18);
+
+        xxh_u64 h64 = ((((xxh_u64) *acc r<< 1) + ((xxh_u64) *(acc + 8) r<< 7)) + ((xxh_u64) *(acc + 16) r<< 12)) + ((xxh_u64) *(acc + 24) r<< 18);
+    if (0)
+      {
+        {
+          size_t i;
+
+                    size_t i;
+          i = 0;
+          goto <D.2814>;
+          <D.2813>:;
+          h64 = XXH64_mergeRound (h64, (xxh_u64) *(acc + (sizetype) (i * 8)));
+          i++ ;
+          <D.2814>:;
+          if (i <= 3) goto <D.2813>; else goto <D.2811>;
+          <D.2811>:;
+        }
+      }
+    else
+      {
+        h64 = XXH64_mergeRound (h64, (xxh_u64) *acc);
+        h64 = XXH64_mergeRound (h64, (xxh_u64) *(acc + 8));
+        h64 = XXH64_mergeRound (h64, (xxh_u64) *(acc + 16));
+        h64 = XXH64_mergeRound (h64, (xxh_u64) *(acc + 24));
+      }
+    return h64;
+  }
+}
+
+
+;; Function XXH64_finalize (null)
+;; enabled by -tree-original
+
+
+{
+  if (ptr == 0B)
+    {
+      if (len != 0)
+        {
+          __builtin_unreachable ();
+        }
+    }
+  len = len & 31;
+  goto <D.2823>;
+  <D.2824>:;
+  {
+    const xxh_u64 k1 = XXH64_round (0, XXH_readLE64_align ((const void *) ptr, align));
+
+        const xxh_u64 k1 = XXH64_round (0, XXH_readLE64_align ((const void *) ptr, align));
+    ptr = ptr + 8;
+    hash = hash ^ (xxh_u64) k1;
+    hash = (xxh_u64) ((long long unsigned int) (hash r<< 27) * 11400714785074694791 + 9650029242287828579);
+    len = len + 18446744073709551608;
+  }
+  <D.2823>:;
+  if (len > 7) goto <D.2824>; else goto <D.2822>;
+  <D.2822>:;
+  if (len > 3)
+    {
+      SAVE_EXPR <(long long unsigned int) XXH_readLE32_align ((const void *) ptr, align) * 11400714785074694791>;, hash = (xxh_u64) (SAVE_EXPR <(long long unsigned int) XXH_readLE32_align ((const void *) ptr, align) * 11400714785074694791> ^ (long long unsigned int) hash);;
+      ptr = ptr + 4;
+      hash = (xxh_u64) ((long long unsigned int) (hash r<< 23) * 14029467366897019727 + 1609587929392839161);
+      len = len + 18446744073709551612;
+    }
+  goto <D.2826>;
+  <D.2827>:;
+  SAVE_EXPR <(long long unsigned int) *ptr++  * 2870177450012600261>;, hash = (xxh_u64) (SAVE_EXPR <(long long unsigned int) *ptr++  * 2870177450012600261> ^ (long long unsigned int) hash);;
+  hash = (xxh_u64) ((long long unsigned int) (hash r<< 11) * 11400714785074694791);
+   --len;
+  <D.2826>:;
+  if (len != 0) goto <D.2827>; else goto <D.2825>;
+  <D.2825>:;
+  return XXH64_avalanche (hash);
+}
+
+
+;; Function XXH64_endian_align (null)
+;; enabled by -tree-original
+
+
+{
+  xxh_u64 h64;
+
+    xxh_u64 h64;
+  if (input == 0B)
+    {
+      if (len != 0)
+        {
+          __builtin_unreachable ();
+        }
+    }
+  if (len > 31)
+    {
+      {
+        xxh_u64 acc[4];
+
+                xxh_u64 acc[4];
+        XXH64_initAccs ((xxh_u64 *) &acc, seed);
+        input = XXH64_consumeLong ((xxh_u64 *) &acc, input, len, align);
+        h64 = XXH64_mergeAccs ((const xxh_u64 *) &acc);
+      }
+    }
+  else
+    {
+      h64 = (xxh_u64) ((long long unsigned int) seed + 2870177450012600261);
+    }
+  h64 = (long unsigned int) h64 + (long unsigned int) len;
+  return XXH64_finalize (h64, input, len, align);
+}
+
+
+;; Function XXH64 (null)
+;; enabled by -tree-original
+
+
+{
+  if (0)
+    {
+      if (((long unsigned int) input & 7) == 0)
+        {
+          return (XXH64_hash_t) XXH64_endian_align ((const xxh_u8 *) input, len, seed, 0);
+        }
+    }
+  return (XXH64_hash_t) XXH64_endian_align ((const xxh_u8 *) input, len, seed, 1);
+}
+
+
+;; Function XXH64_createState (null)
+;; enabled by -tree-original
+
+
+{
+  return (struct XXH64_state_t *) XXH_malloc (88);
+}
+
+
+;; Function XXH64_freeState (null)
+;; enabled by -tree-original
+
+
+{
+  XXH_free ((void *) statePtr);
+  return 0;
+}
+
+
+;; Function XXH64_copyState (null)
+;; enabled by -tree-original
+
+
+{
+  XXH_memcpy ((void *) dstState, (const void *) srcState, 88);
+}
+
+
+;; Function XXH64_reset (null)
+;; enabled by -tree-original
+
+
+{
+  if (statePtr == 0B)
+    {
+      __builtin_unreachable ();
+    }
+  memset ((void *) statePtr, 0, 88);
+  XXH64_initAccs ((xxh_u64 *) &statePtr->acc, seed);
+  return 0;
+}
+
+
+;; Function XXH64_update (null)
+;; enabled by -tree-original
+
+
+{
+  if (input == 0B)
+    {
+      if (len != 0)
+        {
+          __builtin_unreachable ();
+        }
+      return 0;
+    }
+  state->total_len = (long unsigned int) state->total_len + (long unsigned int) len;
+  if (state->bufferedSize > 32)
+    {
+      __builtin_unreachable ();
+    }
+  if (32 - (long unsigned int) state->bufferedSize > (long unsigned int) len)
+    {
+      XXH_memcpy ((void *) &state->buffer + (sizetype) state->bufferedSize, input, len);
+      state->bufferedSize = state->bufferedSize + (XXH32_hash_t) len;
+      return 0;
+    }
+  {
+    const xxh_u8 * xinput = (const xxh_u8 *) input;
+    const xxh_u8 * const bEnd = xinput + (sizetype) len;
+
+        const xxh_u8 * xinput = (const xxh_u8 *) input;
+        const xxh_u8 * const bEnd = xinput + (sizetype) len;
+    if (state->bufferedSize != 0)
+      {
+        XXH_memcpy ((void *) &state->buffer + (sizetype) state->bufferedSize, (const void *) xinput, 32 - (long unsigned int) state->bufferedSize);
+        xinput = xinput + (sizetype) (32 - (long unsigned int) state->bufferedSize);
+        (void) XXH64_consumeLong ((xxh_u64 * restrict) &state->acc, (const xxh_u8 * restrict) &state->buffer, 32, 0);
+        state->bufferedSize = 0;
+      }
+    if (xinput > (const xxh_u8 *) bEnd)
+      {
+        __builtin_unreachable ();
+      }
+    if ((long unsigned int) ((const xxh_u8 *) bEnd - xinput) > 31)
+      {
+        xinput = XXH64_consumeLong ((xxh_u64 * restrict) &state->acc, xinput, (long unsigned int) ((const xxh_u8 *) bEnd - xinput), 1);
+      }
+    if (xinput < (const xxh_u8 *) bEnd)
+      {
+        XXH_memcpy ((void *) &state->buffer, (const void *) xinput, (long unsigned int) ((const xxh_u8 *) bEnd - xinput));
+        state->bufferedSize = (unsigned int) ((const xxh_u8 *) bEnd - xinput);
+      }
+  }
+  return 0;
+}
+
+
+;; Function XXH64_digest (null)
+;; enabled by -tree-original
+
+
+{
+  xxh_u64 h64;
+
+    xxh_u64 h64;
+  if (state->total_len > 31)
+    {
+      h64 = XXH64_mergeAccs ((const xxh_u64 *) &state->acc);
+    }
+  else
+    {
+      h64 = (xxh_u64) ((long long unsigned int) state->acc[2] + 2870177450012600261);
+    }
+  h64 = (long unsigned int) state->total_len + (long unsigned int) h64;
+  return (XXH64_hash_t) XXH64_finalize (h64, (const xxh_u8 *) &state->buffer, (long unsigned int) state->total_len, 0);
+}
+
+
+;; Function XXH64_canonicalFromHash (null)
+;; enabled by -tree-original
+
+
+{
+  (void) 0;
+  if (1)
+    {
+      hash = __builtin_bswap64 (hash);
+    }
+  XXH_memcpy ((void *) dst, (const void *) &hash, 8);
+}
+
+
+;; Function XXH64_hashFromCanonical (null)
+;; enabled by -tree-original
+
+
+{
+  return (XXH64_hash_t) XXH_readBE64 ((const void *) src);
+}
+

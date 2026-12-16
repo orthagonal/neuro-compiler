@@ -1,0 +1,30 @@
+{
+  "selfhost/compiler/middleend/native_e15/pipeline_e15.c": {
+    "before": "c40fd2219eb7ec9f3523a13fa018c95dd1f2b145dc88ba75b89eccdce55866e1",
+    "after": "954c72607a47ee44dc916303d90941fcef48c7650fbb7d4fe1e3e95dd4b45323"
+  },
+  "selfhost/compiler/cli/native_e17aw/preview.c": {
+    "before": "826fac1d8ff8597b69f3e354e2888ef9ec3d8012d447e26dde0c23dc60a293c0",
+    "after": "8bfb828d4d6f7aed04906f50e47971ad92c175b0f8a9ceecd66d1415efcc6789"
+  },
+  "selfhost/path-mapping.json": {
+    "before": "064f3f7a4e5ca44f89f366e11e50259341da71226884c4c0da7b4caf930e92ab",
+    "after": "8c6e550f869eb30c9a3a7fae6b0c56f519c208628f7e2e85381a47a05e764570"
+  },
+  "selfhost/compiler/optimizer/native_xr5/launcher.h": {
+    "before": null,
+    "after": "54c6125a4132fbc6d70220443eb4bc250f02105e1fff33714620ebf09e60fbba"
+  },
+  "selfhost/compiler/optimizer/native_xr5/module.h": {
+    "before": null,
+    "after": "0f79ba89de0171bf491e4d04295ed28762af31900d9a5a2a6dfdf994460a5038"
+  },
+  "selfhost/assets/ptx_cubin/native_xr5/device.sm75.cubin": {
+    "before": null,
+    "after": "01bac545cd42ba40e24d2439ec8f52c0593cb90f10923f3f3ac25b63b0e8b79a"
+  },
+  "selfhost/assets/manifests/native_xr5/manifest.json": {
+    "before": null,
+    "after": "a755ebdca5a80f5f0dfc7dcceee70402ec300287d633fd757c61a3c1582f66e1"
+  }
+}

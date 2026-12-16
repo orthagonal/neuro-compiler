@@ -1,0 +1,9 @@
+#define XXH_STATIC_LINKING_ONLY 1
+#define NDEBUG 1
+#define XXH_CPU_LITTLE_ENDIAN 1
+#define XXH_FORCE_ALIGN_CHECK 0
+#define XXH_NO_INLINE_HINTS 1
+#define __STDC_VERSION__ 201710L
+#define XXH_IMPLEMENTATION
+#define XXH_NO_XXH3
+#include "xxhash.h"

@@ -1,0 +1,167 @@
+{
+  "variants": 20,
+  "native_admitted": 0,
+  "reason": "R3 backend branches consume Linux teacher snapshot n-grams and exact symbol/signature/ABI; no native Win64 MIR edit-point mapping. Do not apply.",
+  "ledger": [
+    {
+      "family": "backend-19387fa5ee63d68d555ea376",
+      "kind": "mir",
+      "symbol": "XXH_versionNumber",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "d86936f6b6afca95ae89fe0baa97fd81945f9855b6b0473c83b9b86916ffd391"
+    },
+    {
+      "family": "backend-28fe5e5b61d8c89fd3e3ee52",
+      "kind": "mir",
+      "symbol": "XXH32_hashFromCanonical",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "67c8370515688e06379e55e22a4ee5c15f20d291baae4a0d0f6f4bbc4a5c3dc1"
+    },
+    {
+      "family": "backend-28fe5e5b61d8c89fd3e3ee52",
+      "kind": "mir",
+      "symbol": "XXH64_hashFromCanonical",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "85b57ae57e2a07889955b1bbf822e1e8c1e5d21bf88e34ee7d46d61b9be490e8"
+    },
+    {
+      "family": "backend-2d6d6162c7cdbcdf5ace7988",
+      "kind": "isel",
+      "symbol": "XXH32_hashFromCanonical",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "fdb89d9e9e581b01e70b807124095a353eabe8676560913c96dbe8b9a2e92c67"
+    },
+    {
+      "family": "backend-2d6d6162c7cdbcdf5ace7988",
+      "kind": "isel",
+      "symbol": "XXH64_hashFromCanonical",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "457301d02fa54dcb20290ec94ef71b7779cc82a0576188623e2db688d272b58d"
+    },
+    {
+      "family": "backend-2fb5060b0215af785f5425b2",
+      "kind": "mir",
+      "symbol": "XXH32_canonicalFromHash",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "a398b43e695980ecb2c4349fdb17ee5ca88c21d2c44501730c5782cb888653f8"
+    },
+    {
+      "family": "backend-2fb5060b0215af785f5425b2",
+      "kind": "mir",
+      "symbol": "XXH64_canonicalFromHash",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "b6c137f994f0809e4cf73b24dedf1f758b056cea0dddc6f75598d281030ffd6b"
+    },
+    {
+      "family": "backend-485ce0c06a4e657d417a0e89",
+      "kind": "isel",
+      "symbol": "XXH_versionNumber",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "95aea8547798fb3016fb5d76232d69e2ca43b81a948d0487e60cdb40d4c261da"
+    },
+    {
+      "family": "backend-567e02e7888440081ffff7e1",
+      "kind": "mir",
+      "symbol": "XXH32_copyState",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "25605e9c7f8b1bb7f65d987658fe2b6149f4134bc277e81ec7eb2aee31fe8293"
+    },
+    {
+      "family": "backend-56f49f8fc23372ab839da560",
+      "kind": "mir",
+      "symbol": "XXH32_canonicalFromHash",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "9104a58fb12d4635669aab34e6e691c619515315a614ba88e8d8f22099d2d0e2"
+    },
+    {
+      "family": "backend-56f49f8fc23372ab839da560",
+      "kind": "mir",
+      "symbol": "XXH64_canonicalFromHash",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "54541bb4477d0121a0eb40cd27c046f69897656c138172743071ab123e510ce7"
+    },
+    {
+      "family": "backend-75e61ffb1b311d397bf4d2cf",
+      "kind": "rtl",
+      "symbol": "XXH32_hashFromCanonical",
+      "target": "x86_64-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "d2f5ac672c364e46db5b6716d0f3fb9f64cfba5b235bc93f64d72ad0814f5ae3"
+    },
+    {
+      "family": "backend-75e61ffb1b311d397bf4d2cf",
+      "kind": "rtl",
+      "symbol": "XXH64_hashFromCanonical",
+      "target": "x86_64-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "9915d2aa03cfa1b9e15c805a2a31de692e701519a076441bbb5063a79a6a8bc8"
+    },
+    {
+      "family": "backend-7a904b2d80a026761b0988ea",
+      "kind": "rtl",
+      "symbol": "XXH32_canonicalFromHash",
+      "target": "x86_64-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "51be945917f965373fa1881f6970e925145e6d3783d688ecb535e637216600f3"
+    },
+    {
+      "family": "backend-7a904b2d80a026761b0988ea",
+      "kind": "rtl",
+      "symbol": "XXH64_canonicalFromHash",
+      "target": "x86_64-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "1173bf46822ea2943b29aaacbe0057305b3bd6296d02b6789c657bdd1998e76b"
+    },
+    {
+      "family": "backend-99e110f97276ffd27b60ec9f",
+      "kind": "isel",
+      "symbol": "XXH32_canonicalFromHash",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "5f66dfcd59d427fd34f5a5cb37202347881f9d83b988f7eb50a3f5c30a562d1b"
+    },
+    {
+      "family": "backend-99e110f97276ffd27b60ec9f",
+      "kind": "isel",
+      "symbol": "XXH64_canonicalFromHash",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "a6398480c22f4aa9aa6ae83c13e2f335192c9388c21961c9b4a22c6397bd5a98"
+    },
+    {
+      "family": "backend-b81a5bfae42f0b3e1da01997",
+      "kind": "mir",
+      "symbol": "XXH32_hashFromCanonical",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "0d9b9a079f20021863a02a4dcc58ebb2c3549f43e969161f66406ae6f90b65f1"
+    },
+    {
+      "family": "backend-b81a5bfae42f0b3e1da01997",
+      "kind": "mir",
+      "symbol": "XXH64_hashFromCanonical",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "108a05c259dc082e4b282bb183a9f4fb0842dd451c170a3be28269f8d81a2cc1"
+    },
+    {
+      "family": "backend-c2d37161b17a0b8c48e1ad89",
+      "kind": "mir",
+      "symbol": "XXH64_copyState",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "not admitted: no Win64/native MIR binding or proof",
+      "candidate_id": "73a1e1c6e350a8b7780d451b79d219e53d4c9c90183418345f6b6da8bc8f8b58"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+
+;; Function XXH64_freeState (XXH64_freeState, funcdef_no=51, decl_uid=2318, cgraph_uid=44, symbol_order=43)
+
+XXH_errorcode XXH64_freeState (struct XXH64_state_t * statePtr)
+{
+  XXH_errorcode D.3601;
+  XXH_errorcode retval.57;
+  XXH_errorcode _6;
+
+  <bb 2> [local count: 1073741824]:
+  free (statePtr_2(D));
+  _6 = 0;
+  retval.57_4 = _6;
+  return retval.57_4;
+
+}
+
+

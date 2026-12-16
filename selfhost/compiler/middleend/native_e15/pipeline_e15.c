@@ -1,5 +1,7 @@
 /* E6 source SHA256 d16bb6458905263a8974ab927b3169b94024142f4219f6ea4d33e3c0c4c5d258; new entry generated, original functions retained. */
 #include "compiler/middleend/native_e6/runtime.h"
+#include "compiler/optimizer/native_xr4/launcher.h"
+#include "compiler/optimizer/native_xr5/launcher.h"
 #include "compiler/middleend/native_e10/runtime.h"
 #include "compiler/middleend/native_e12/runtime.h"
 #include "compiler/middleend/native_e17bn/runtime.h"
@@ -327,6 +329,12 @@ static int e15_lower_ready(const E2Runtime*rt,const E2Runtime*region,const E2Run
  if((rc=diagnostic_stage(rt,"SSA rewrite")))goto fail;
  E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
  if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){rc=e17bp_live(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);if(rc)goto fail;}
+ /* NCC_XR4_BEGIN: root-preserving learned SSA transaction. */
+ rc=xr4_run(rt,&c->final);if(rc)goto fail;
+ /* NCC_XR4_END */
+ /* NCC_XR5_BEGIN: proof-linked learned CFG transaction before ISEL. */
+ rc=xr5_run(rt,&c->final);if(rc)goto fail;
+ /* NCC_XR5_END */
 
  /* Generate the original R19 candidates before allocation if R11 may
   * remove MIR values. Both passes remain enabled; only SSA identities consumed by generated R19 regions are
@@ -361,6 +369,12 @@ static int ba_lower_ready(const E2Runtime*rt,const E2SymbolInput*in,I n,I m,I te
  stage="SSA rewrite";if((rc=diagnostic_stage(rt,stage)))goto fail;E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;
  rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
  stage="K5 live";if((rc=diagnostic_stage(rt,stage)))goto fail;if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){rc=e17bp_live(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);if(rc)goto fail;}
+ /* NCC_XR4_BEGIN: root-preserving learned SSA transaction. */
+ rc=xr4_run(rt,&c->final);if(rc)goto fail;
+ /* NCC_XR4_END */
+ /* NCC_XR5_BEGIN: proof-linked learned CFG transaction before ISEL. */
+ rc=xr5_run(rt,&c->final);if(rc)goto fail;
+ /* NCC_XR5_END */
 
  stage="regional candidate preparation";if((rc=diagnostic_stage(rt,stage)))goto fail;E17BBSchedule guarded={0};
  /* Large fixed/whole-region transaction bundles use a different MIR contract;

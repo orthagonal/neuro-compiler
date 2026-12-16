@@ -1,0 +1,370 @@
+{
+  "scope": "offline research: teacher graph training, native archived structural root evaluation, not compiler execution; same library, not independent holdout",
+  "candidate_counts": {
+    "verified_scalar_patterns": 234,
+    "admitted": 21,
+    "rejected": {
+      "no_abstract_op_reduction": 211,
+      "outside_k5_opcode_subset": 2
+    }
+  },
+  "train_observations": 21,
+  "initial": {
+    "teacher_train": {
+      "roots": 227,
+      "positive_roots": 110,
+      "locator_true_positive": 95,
+      "locator_false_positive": 109,
+      "selector_top1_on_positive": 2,
+      "selector_top4_on_positive": 11,
+      "joint_top1_valid": 2,
+      "joint_rejected_proposals": 202
+    },
+    "native_before": {
+      "roots": 290,
+      "positive_roots": 12,
+      "locator_true_positive": 11,
+      "locator_false_positive": 268,
+      "selector_top1_on_positive": 0,
+      "selector_top4_on_positive": 2,
+      "joint_top1_valid": 0,
+      "joint_rejected_proposals": 279
+    },
+    "native_after": {
+      "roots": 288,
+      "positive_roots": 10,
+      "locator_true_positive": 10,
+      "locator_false_positive": 269,
+      "selector_top1_on_positive": 0,
+      "selector_top4_on_positive": 1,
+      "joint_top1_valid": 0,
+      "joint_rejected_proposals": 279
+    }
+  },
+  "trained": {
+    "teacher_train": {
+      "roots": 227,
+      "positive_roots": 110,
+      "locator_true_positive": 110,
+      "locator_false_positive": 3,
+      "selector_top1_on_positive": 110,
+      "selector_top4_on_positive": 110,
+      "joint_top1_valid": 110,
+      "joint_rejected_proposals": 3
+    },
+    "native_before": {
+      "roots": 290,
+      "positive_roots": 12,
+      "locator_true_positive": 12,
+      "locator_false_positive": 121,
+      "selector_top1_on_positive": 12,
+      "selector_top4_on_positive": 12,
+      "joint_top1_valid": 12,
+      "joint_rejected_proposals": 121
+    },
+    "native_after": {
+      "roots": 288,
+      "positive_roots": 10,
+      "locator_true_positive": 10,
+      "locator_false_positive": 133,
+      "selector_top1_on_positive": 10,
+      "selector_top4_on_positive": 10,
+      "joint_top1_valid": 10,
+      "joint_rejected_proposals": 133
+    }
+  },
+  "original_weights_sha256": {
+    "net.0.weight": "4c150600f115ea1c86880e1cbce58c17a7271bb4dad6751f616fa71b6dac99c4",
+    "net.0.bias": "e13df3a415a417fdeea8d4ba87ad67f32461303dc3ecb2e621a5237749832e4d",
+    "net.1.weight": "ee7aa1d1272d41beed4a76b4282ac06569c4bb9ad7056a03ae25aac930b02cc5",
+    "net.1.bias": "6b837ded6fc9f6d0972f5838cff02c8e4ed0f3b29875a2e6ee1819b6e1d7f589",
+    "net.3.weight": "7df1542157155aab52ddf73f96eb5036ff6f0d4b943000d78bf517ad3d88079d",
+    "net.3.bias": "7ad55ebb5ef7c2fc289a32acaf15868a3cf7a0c08b63e79927a57f43966e4389",
+    "net.5.weight": "da3a4dabed9c725f70f5e15d1b63c675b78e7b8544b0a8de94bc7ecde41577ec",
+    "net.5.bias": "5950700ac59696482012a56096dce55af2dd34a0aaa00527c6165e2720a2245a"
+  },
+  "calibration": {
+    "training_negative_roots": 197,
+    "training_function_ids": [
+      "8",
+      "10",
+      "13",
+      "14",
+      "16",
+      "22",
+      "31",
+      "32",
+      "34",
+      "35",
+      "37",
+      "38",
+      "43",
+      "44"
+    ],
+    "held_out_function_ids": [
+      "4",
+      "9",
+      "11",
+      "15",
+      "21",
+      "26",
+      "30",
+      "33",
+      "36"
+    ],
+    "before_calibration": {
+      "held_native_before": {
+        "roots": 93,
+        "positive_roots": 12,
+        "locator_true_positive": 12,
+        "locator_false_positive": 27,
+        "selector_top1_on_positive": 12,
+        "selector_top4_on_positive": 12,
+        "joint_top1_valid": 12,
+        "joint_rejected_proposals": 27
+      },
+      "held_native_after": {
+        "roots": 91,
+        "positive_roots": 10,
+        "locator_true_positive": 10,
+        "locator_false_positive": 26,
+        "selector_top1_on_positive": 10,
+        "selector_top4_on_positive": 10,
+        "joint_top1_valid": 10,
+        "joint_rejected_proposals": 26
+      }
+    },
+    "after_calibration": {
+      "held_native_before": {
+        "roots": 93,
+        "positive_roots": 12,
+        "locator_true_positive": 7,
+        "locator_false_positive": 6,
+        "selector_top1_on_positive": 12,
+        "selector_top4_on_positive": 12,
+        "joint_top1_valid": 7,
+        "joint_rejected_proposals": 6
+      },
+      "held_native_after": {
+        "roots": 91,
+        "positive_roots": 10,
+        "locator_true_positive": 7,
+        "locator_false_positive": 5,
+        "selector_top1_on_positive": 10,
+        "selector_top4_on_positive": 10,
+        "joint_top1_valid": 7,
+        "joint_rejected_proposals": 5
+      },
+      "teacher_train": {
+        "roots": 227,
+        "positive_roots": 110,
+        "locator_true_positive": 97,
+        "locator_false_positive": 5,
+        "selector_top1_on_positive": 110,
+        "selector_top4_on_positive": 110,
+        "joint_top1_valid": 97,
+        "joint_rejected_proposals": 5
+      }
+    }
+  },
+  "native_bank_additions": 0,
+  "native_weights_changed": false,
+  "machine_code_benchmarked": false,
+  "native_feature_parity_proved": false,
+  "native_legality_proved": false,
+  "native_matches": {
+    "before": [
+      {
+        "row": 1781,
+        "function_id": 4,
+        "width": 32,
+        "matches": [
+          2
+        ]
+      },
+      {
+        "row": 1789,
+        "function_id": 4,
+        "width": 32,
+        "matches": [
+          3,
+          14
+        ]
+      },
+      {
+        "row": 1797,
+        "function_id": 4,
+        "width": 32,
+        "matches": [
+          4,
+          15
+        ]
+      },
+      {
+        "row": 1804,
+        "function_id": 4,
+        "width": 32,
+        "matches": [
+          5
+        ]
+      },
+      {
+        "row": 1805,
+        "function_id": 4,
+        "width": 32,
+        "matches": [
+          6,
+          16
+        ]
+      },
+      {
+        "row": 1992,
+        "function_id": 11,
+        "width": 32,
+        "matches": [
+          12
+        ]
+      },
+      {
+        "row": 3738,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          7
+        ]
+      },
+      {
+        "row": 3745,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          8,
+          17
+        ]
+      },
+      {
+        "row": 3752,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          9,
+          18
+        ]
+      },
+      {
+        "row": 3759,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          10,
+          19
+        ]
+      },
+      {
+        "row": 3766,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          11,
+          20
+        ]
+      },
+      {
+        "row": 3984,
+        "function_id": 33,
+        "width": 64,
+        "matches": [
+          13
+        ]
+      }
+    ],
+    "after": [
+      {
+        "row": 1781,
+        "function_id": 4,
+        "width": 32,
+        "matches": [
+          2
+        ]
+      },
+      {
+        "row": 1789,
+        "function_id": 4,
+        "width": 32,
+        "matches": [
+          3,
+          14
+        ]
+      },
+      {
+        "row": 1797,
+        "function_id": 4,
+        "width": 32,
+        "matches": [
+          4,
+          15
+        ]
+      },
+      {
+        "row": 1992,
+        "function_id": 11,
+        "width": 32,
+        "matches": [
+          12
+        ]
+      },
+      {
+        "row": 3738,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          7
+        ]
+      },
+      {
+        "row": 3745,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          8,
+          17
+        ]
+      },
+      {
+        "row": 3752,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          9,
+          18
+        ]
+      },
+      {
+        "row": 3759,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          10,
+          19
+        ]
+      },
+      {
+        "row": 3766,
+        "function_id": 26,
+        "width": 64,
+        "matches": [
+          11,
+          20
+        ]
+      },
+      {
+        "row": 3984,
+        "function_id": 33,
+        "width": 64,
+        "matches": [
+          13
+        ]
+      }
+    ]
+  }
+}

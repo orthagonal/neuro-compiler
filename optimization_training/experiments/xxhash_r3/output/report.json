@@ -1,0 +1,67 @@
+{
+  "scope": "teacher snapshot replay, not native training or executable integration; same-library heldout functions; bank includes independently verified heldout variants; no native bytes/runtime claims",
+  "bank_families": 12,
+  "bank_variants": 20,
+  "variants_by_kind": {
+    "rtl": 4,
+    "isel": 5,
+    "mir": 11
+  },
+  "proof_obligations_replayed": 40,
+  "excluded": {},
+  "train_seen_ids": 12,
+  "held_unseen_positive_ids": [],
+  "held_symbols": [
+    "XXH64_canonicalFromHash",
+    "XXH64_hashFromCanonical"
+  ],
+  "initial": {
+    "train": {
+      "rows": 26,
+      "positives": 12,
+      "negatives": 14,
+      "locator_tp": 0,
+      "locator_fp": 0,
+      "selector_correct": 1,
+      "joint_correct": 0
+    },
+    "held": {
+      "rows": 16,
+      "positives": 8,
+      "negatives": 8,
+      "locator_tp": 0,
+      "locator_fp": 0,
+      "selector_correct": 0,
+      "joint_correct": 0
+    }
+  },
+  "trained": {
+    "train": {
+      "rows": 26,
+      "positives": 12,
+      "negatives": 14,
+      "locator_tp": 12,
+      "locator_fp": 0,
+      "selector_correct": 12,
+      "joint_correct": 12
+    },
+    "held": {
+      "rows": 16,
+      "positives": 8,
+      "negatives": 8,
+      "locator_tp": 8,
+      "locator_fp": 0,
+      "selector_correct": 8,
+      "joint_correct": 8
+    }
+  },
+  "replay_counts": {
+    "train:conditional_replay": 2,
+    "train:verified_replay": 10,
+    "held:conditional_replay": 2,
+    "held:verified_replay": 6
+  },
+  "r2_checkpoint_sha256": "109c1a1eabb7e8db8d2a4c233903ea84af8e6a93fa4568a478a088c5cedb24eb",
+  "native_weights_changed": false,
+  "native_bank_additions": 0
+}

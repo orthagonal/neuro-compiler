@@ -1,0 +1,866 @@
+
+;; Function XXH64_mergeAccs (XXH64_mergeAccs, funcdef_no=38, decl_uid=2807, cgraph_uid=39, symbol_order=38)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+__attribute__((pure, unused))
+xxh_u64 XXH64_mergeAccs (const xxh_u64 * acc)
+{
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 acc;
+  xxh_u64 h64;
+  long unsigned int _1;
+  long unsigned int _2;
+  long unsigned int _3;
+  long unsigned int _4;
+  long unsigned int _5;
+  long unsigned int _6;
+  long unsigned int _7;
+  long unsigned int _8;
+  long unsigned int _9;
+  long unsigned int _10;
+  long long unsigned int _17;
+  long long unsigned int _18;
+  long long unsigned int _20;
+  long long unsigned int _24;
+  long long unsigned int _26;
+  long long unsigned int _30;
+  long long unsigned int _32;
+  long long unsigned int _36;
+
+  <bb 2> [local count: 1073741824]:
+  _1 = *acc_11(D);
+  _2 = _1 r>> 63;
+  _3 = MEM[(const xxh_u64 *)acc_11(D) + 8B];
+  _4 = _3 r>> 57;
+  _5 = _2 + _4;
+  _6 = MEM[(const xxh_u64 *)acc_11(D) + 16B];
+  _7 = _6 r>> 52;
+  _8 = _5 + _7;
+  _9 = MEM[(const xxh_u64 *)acc_11(D) + 24B];
+  _10 = _9 r>> 46;
+  h64_13 = _8 + _10;
+  _32 = _1 * 14029467366897019727;
+  acc_33 = _32 r>> 33;
+  acc_34 = acc_33 * 11400714785074694791;
+  acc_35 = h64_13 ^ acc_34;
+  _36 = acc_35 * 11400714785074694791;
+  acc_37 = _36 + 9650029242287828579;
+  _26 = _3 * 14029467366897019727;
+  acc_27 = _26 r>> 33;
+  acc_28 = acc_27 * 11400714785074694791;
+  acc_29 = acc_28 ^ acc_37;
+  _30 = acc_29 * 11400714785074694791;
+  acc_31 = _30 + 9650029242287828579;
+  _20 = _6 * 14029467366897019727;
+  acc_21 = _20 r>> 33;
+  acc_22 = acc_21 * 11400714785074694791;
+  acc_23 = acc_22 ^ acc_31;
+  _24 = acc_23 * 11400714785074694791;
+  acc_25 = _24 + 9650029242287828579;
+  _17 = _9 * 14029467366897019727;
+  acc_16 = _17 r>> 33;
+  acc_15 = acc_16 * 11400714785074694791;
+  acc_14 = acc_15 ^ acc_25;
+  _18 = acc_14 * 11400714785074694791;
+  acc_19 = _18 + 9650029242287828579;
+  return acc_19;
+
+}
+
+
+
+;; Function XXH_versionNumber (XXH_versionNumber, funcdef_no=12, decl_uid=2172, cgraph_uid=13, symbol_order=12)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+__attribute__((const))
+unsigned int XXH_versionNumber ()
+{
+  <bb 2> [local count: 1073741824]:
+  return 803;
+
+}
+
+
+
+;; Function XXH32_createState (XXH32_createState, funcdef_no=21, decl_uid=2285, cgraph_uid=22, symbol_order=21)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+__attribute__((malloc))
+struct XXH32_state_t * XXH32_createState ()
+{
+  void * _2;
+
+  <bb 2> [local count: 1073741824]:
+  _2 = malloc (48);
+  return _2;
+
+}
+
+
+
+;; Function XXH32_freeState (XXH32_freeState, funcdef_no=22, decl_uid=2287, cgraph_uid=23, symbol_order=22)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+XXH_errorcode XXH32_freeState (struct XXH32_state_t * statePtr)
+{
+  <bb 2> [local count: 1073741824]:
+  free (statePtr_2(D));
+  return 0;
+
+}
+
+
+
+;; Function XXH32_copyState (XXH32_copyState, funcdef_no=23, decl_uid=2290, cgraph_uid=24, symbol_order=23)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+void XXH32_copyState (struct XXH32_state_t * dstState, const struct XXH32_state_t * srcState)
+{
+  <bb 2> [local count: 1073741824]:
+  memcpy (dstState_2(D), srcState_3(D), 48);
+  return;
+
+}
+
+
+
+;; Function XXH32_reset (XXH32_reset, funcdef_no=24, decl_uid=2293, cgraph_uid=25, symbol_order=24)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+XXH_errorcode XXH32_reset (struct XXH32_state_t * statePtr, XXH32_hash_t seed)
+{
+  xxh_u32 * vectp.153;
+  vector(4) unsigned int * vectp_statePtr.152;
+  unsigned int _5;
+  unsigned int _6;
+  unsigned int _7;
+  vector(4) unsigned int _12;
+
+  <bb 2> [local count: 1073741824]:
+  memset (statePtr_1(D), 0, 48);
+  _5 = seed_4(D) + 606290984;
+  _6 = seed_4(D) + 2246822519;
+  _7 = seed_4(D) + 1640531535;
+  _12 = {_5, _6, seed_4(D), _7};
+  vectp.153_13 = statePtr_1(D) + 8;
+  MEM <vector(4) unsigned int> [(xxh_u32 *)vectp.153_13] = _12;
+  return 0;
+
+}
+
+
+
+;; Function XXH32_update (XXH32_update, funcdef_no=25, decl_uid=2297, cgraph_uid=26, symbol_order=25)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2 3 21 16 20 4 5 6 7 17 8 9 22 11 18 12 13 23 14 15
+;; 2 succs { 3 5 }
+;; 3 succs { 20 21 }
+;; 21 succs { 16 }
+;; 16 succs { 15 }
+;; 20 succs { 4 }
+;; 4 succs { }
+;; 5 succs { 6 7 }
+;; 6 succs { 15 }
+;; 7 succs { 8 17 }
+;; 17 succs { 9 }
+;; 8 succs { 9 }
+;; 9 succs { 22 11 }
+;; 22 succs { 4 }
+;; 11 succs { 12 18 }
+;; 18 succs { 13 }
+;; 12 succs { 13 }
+;; 13 succs { 14 23 }
+;; 23 succs { 16 }
+;; 14 succs { 15 }
+;; 15 succs { 1 }
+XXH_errorcode XXH32_update (struct XXH32_state_t * state, const void * input, size_t len)
+{
+  const xxh_u8 * const bEnd;
+  const xxh_u8 * xinput;
+  unsigned int _1;
+  unsigned int _2;
+  unsigned int _3;
+  unsigned int _4;
+  _Bool _5;
+  _Bool _6;
+  _Bool _7;
+  unsigned int _8;
+  unsigned int _9;
+  unsigned int _10;
+  long unsigned int _11;
+  long unsigned int _12;
+  unsigned char[16] * _13;
+  void * _14;
+  unsigned int _15;
+  unsigned int _16;
+  unsigned char[16] * _17;
+  void * _18;
+  unsigned int _19;
+  long unsigned int _20;
+  long unsigned int _21;
+  XXH32_hash_t[4] * _22;
+  long int _23;
+  long unsigned int _24;
+  XXH32_hash_t[4] * _25;
+  long int _26;
+  long unsigned int _27;
+  unsigned char[16] * _28;
+  unsigned int _29;
+
+  <bb 2> [local count: 1073741822]:
+  if (input_35(D) == 0B)
+    goto <bb 3>; [18.09%]
+  else
+    goto <bb 5>; [81.91%]
+
+  <bb 3> [local count: 194239896]:
+  if (len_38(D) != 0)
+    goto <bb 20>; [0.00%]
+  else
+    goto <bb 21>; [100.00%]
+
+  <bb 21> [local count: 194239896]:
+
+  <bb 16> [local count: 664238692]:
+  goto <bb 15>; [100.00%]
+
+  <bb 20> [count: 0]:
+
+  <bb 4> [count: 0]:
+  __builtin_unreachable ();
+
+  <bb 5> [local count: 879501926]:
+  _1 = state_37(D)->total_len_32;
+  _2 = (unsigned int) len_38(D);
+  _3 = _1 + _2;
+  state_37(D)->total_len_32 = _3;
+  _4 = state_37(D)->large_len;
+  _5 = len_38(D) > 15;
+  _6 = _3 > 15;
+  _7 = _5 | _6;
+  _8 = (unsigned int) _7;
+  _9 = _4 | _8;
+  state_37(D)->large_len = _9;
+  _10 = state_37(D)->bufferedSize;
+  _11 = (long unsigned int) _10;
+  _12 = 16 - _11;
+  if (_12 > len_38(D))
+    goto <bb 6>; [20.24%]
+  else
+    goto <bb 7>; [79.76%]
+
+  <bb 6> [local count: 178011189]:
+  _13 = &state_37(D)->buffer;
+  _14 = _13 + _11;
+  memcpy (_14, input_35(D), len_38(D));
+  _15 = state_37(D)->bufferedSize;
+  _16 = _2 + _15;
+  state_37(D)->bufferedSize = _16;
+  goto <bb 15>; [100.00%]
+
+  <bb 7> [local count: 701490738]:
+  bEnd_41 = input_35(D) + len_38(D);
+  if (_10 != 0)
+    goto <bb 8>; [33.00%]
+  else
+    goto <bb 17>; [67.00%]
+
+  <bb 17> [local count: 469998796]:
+  goto <bb 9>; [100.00%]
+
+  <bb 8> [local count: 231491942]:
+  _17 = &state_37(D)->buffer;
+  _18 = _17 + _11;
+  memcpy (_18, input_35(D), _12);
+  _19 = state_37(D)->bufferedSize;
+  _20 = (long unsigned int) _19;
+  _21 = 16 - _20;
+  xinput_42 = input_35(D) + _21;
+  _22 = &state_37(D)->acc;
+  XXH32_consumeLong (_22, _17, 16, 0);
+  state_37(D)->bufferedSize = 0;
+
+  <bb 9> [local count: 701490738]:
+  # xinput_30 = PHI <input_35(D)(17), xinput_42(8)>
+  if (xinput_30 > bEnd_41)
+    goto <bb 22>; [0.00%]
+  else
+    goto <bb 11>; [100.00%]
+
+  <bb 22> [count: 0]:
+  goto <bb 4>; [100.00%]
+
+  <bb 11> [local count: 701490738]:
+  _23 = bEnd_41 - xinput_30;
+  if (_23 > 15)
+    goto <bb 12>; [33.00%]
+  else
+    goto <bb 18>; [67.00%]
+
+  <bb 18> [local count: 469998796]:
+  goto <bb 13>; [100.00%]
+
+  <bb 12> [local count: 231491942]:
+  _25 = &state_37(D)->acc;
+  _24 = (long unsigned int) _23;
+  xinput_46 = XXH32_consumeLong (_25, xinput_30, _24, 1);
+
+  <bb 13> [local count: 701490738]:
+  # xinput_31 = PHI <xinput_30(18), xinput_46(12)>
+  if (xinput_31 < bEnd_41)
+    goto <bb 14>; [33.00%]
+  else
+    goto <bb 23>; [67.00%]
+
+  <bb 23> [local count: 469998796]:
+  goto <bb 16>; [100.00%]
+
+  <bb 14> [local count: 231491942]:
+  _26 = bEnd_41 - xinput_31;
+  _27 = (long unsigned int) _26;
+  _28 = &state_37(D)->buffer;
+  memcpy (_28, xinput_31, _27);
+  _29 = (unsigned int) _26;
+  state_37(D)->bufferedSize = _29;
+
+  <bb 15> [local count: 1073741824]:
+  return 0;
+
+}
+
+
+
+;; Function XXH32_digest (XXH32_digest, funcdef_no=26, decl_uid=2299, cgraph_uid=27, symbol_order=26)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2 3 4 5
+;; 2 succs { 3 4 }
+;; 3 succs { 5 }
+;; 4 succs { 5 }
+;; 5 succs { 1 }
+__attribute__((pure))
+XXH32_hash_t XXH32_digest (const struct XXH32_state_t * state)
+{
+  xxh_u32 h32;
+  unsigned int _1;
+  unsigned int _3;
+  unsigned int _4;
+  unsigned int _5;
+  long unsigned int _6;
+  const unsigned char[16] * _7;
+  XXH32_hash_t _14;
+  unsigned int _15;
+  unsigned int _16;
+  unsigned int _17;
+  unsigned int _18;
+  unsigned int _19;
+  unsigned int _20;
+  unsigned int _21;
+  unsigned int _22;
+  unsigned int _23;
+  unsigned int _24;
+  unsigned int _25;
+
+  <bb 2> [local count: 1073741824]:
+  _1 = state_10(D)->large_len;
+  if (_1 != 0)
+    goto <bb 3>; [50.00%]
+  else
+    goto <bb 4>; [50.00%]
+
+  <bb 3> [local count: 536870912]:
+  _15 = MEM[(const xxh_u32 *)state_10(D) + 8B];
+  _16 = _15 r>> 31;
+  _17 = MEM[(const xxh_u32 *)state_10(D) + 12B];
+  _18 = _17 r>> 25;
+  _19 = _16 + _18;
+  _20 = MEM[(const xxh_u32 *)state_10(D) + 16B];
+  _21 = _20 r>> 20;
+  _22 = _19 + _21;
+  _23 = MEM[(const xxh_u32 *)state_10(D) + 20B];
+  _24 = _23 r>> 14;
+  _25 = _22 + _24;
+  goto <bb 5>; [100.00%]
+
+  <bb 4> [local count: 536870912]:
+  _3 = state_10(D)->acc[2];
+  h32_11 = _3 + 374761393;
+
+  <bb 5> [local count: 1073741824]:
+  # h32_8 = PHI <_25(3), h32_11(4)>
+  _4 = state_10(D)->total_len_32;
+  h32_13 = _4 + h32_8;
+  _5 = state_10(D)->bufferedSize;
+  _6 = (long unsigned int) _5;
+  _7 = &state_10(D)->buffer;
+  _14 = XXH32_finalize (h32_13, _7, _6, 0);
+  return _14;
+
+}
+
+
+
+;; Function XXH32_canonicalFromHash (XXH32_canonicalFromHash, funcdef_no=27, decl_uid=2305, cgraph_uid=28, symbol_order=27)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+void XXH32_canonicalFromHash (struct XXH32_canonical_t * dst, XXH32_hash_t hash)
+{
+  unsigned int _1;
+
+  <bb 2> [local count: 1073741824]:
+  _1 = __builtin_bswap32 (hash_5(D));
+  MEM <unsigned int> [(char * {ref-all})dst_3(D)] = _1;
+  return;
+
+}
+
+
+
+;; Function XXH32_hashFromCanonical (XXH32_hashFromCanonical, funcdef_no=28, decl_uid=2307, cgraph_uid=29, symbol_order=28)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+__attribute__((pure))
+XXH32_hash_t XXH32_hashFromCanonical (const struct XXH32_canonical_t * src)
+{
+  unsigned int _3;
+  unsigned int _4;
+
+  <bb 2> [local count: 1073741824]:
+  _3 = MEM[(const xxh_unalign32 *)src_2(D)];
+  _4 = __builtin_bswap32 (_3);
+  return _4;
+
+}
+
+
+
+;; Function XXH64_createState (XXH64_createState, funcdef_no=42, decl_uid=2316, cgraph_uid=43, symbol_order=42)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+__attribute__((malloc))
+struct XXH64_state_t * XXH64_createState ()
+{
+  void * _2;
+
+  <bb 2> [local count: 1073741824]:
+  _2 = malloc (88);
+  return _2;
+
+}
+
+
+
+;; Function XXH64_freeState (XXH64_freeState, funcdef_no=51, decl_uid=2318, cgraph_uid=44, symbol_order=43)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+XXH_errorcode XXH64_freeState (struct XXH64_state_t * statePtr)
+{
+  <bb 2> [local count: 1073741824]:
+  free (statePtr_2(D));
+  return 0;
+
+}
+
+
+
+;; Function XXH64_copyState (XXH64_copyState, funcdef_no=44, decl_uid=2321, cgraph_uid=45, symbol_order=44)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+void XXH64_copyState (struct XXH64_state_t * dstState, const struct XXH64_state_t * srcState)
+{
+  <bb 2> [local count: 1073741824]:
+  memcpy (dstState_2(D), srcState_3(D), 88);
+  return;
+
+}
+
+
+
+;; Function XXH64_reset (XXH64_reset, funcdef_no=45, decl_uid=2324, cgraph_uid=46, symbol_order=45)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+XXH_errorcode XXH64_reset (struct XXH64_state_t * statePtr, XXH64_hash_t seed)
+{
+  long long unsigned int _5;
+  long long unsigned int _6;
+  long long unsigned int _7;
+
+  <bb 2> [local count: 1073741824]:
+  memset (statePtr_1(D), 0, 88);
+  _5 = seed_4(D) + 6983438078262162902;
+  MEM[(xxh_u64 *)statePtr_1(D) + 8B] = _5;
+  _6 = seed_4(D) + 14029467366897019727;
+  MEM[(xxh_u64 *)statePtr_1(D) + 16B] = _6;
+  MEM[(xxh_u64 *)statePtr_1(D) + 24B] = seed_4(D);
+  _7 = seed_4(D) + 7046029288634856825;
+  MEM[(xxh_u64 *)statePtr_1(D) + 32B] = _7;
+  return 0;
+
+}
+
+
+
+;; Function XXH64_update (XXH64_update, funcdef_no=46, decl_uid=2328, cgraph_uid=47, symbol_order=46)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2 3 23 18 22 4 5 24 7 8 9 19 10 11 25 13 20 14 15 26 16 17
+;; 2 succs { 3 5 }
+;; 3 succs { 22 23 }
+;; 23 succs { 18 }
+;; 18 succs { 17 }
+;; 22 succs { 4 }
+;; 4 succs { }
+;; 5 succs { 24 7 }
+;; 24 succs { 4 }
+;; 7 succs { 8 9 }
+;; 8 succs { 17 }
+;; 9 succs { 10 19 }
+;; 19 succs { 11 }
+;; 10 succs { 11 }
+;; 11 succs { 25 13 }
+;; 25 succs { 4 }
+;; 13 succs { 14 20 }
+;; 20 succs { 15 }
+;; 14 succs { 15 }
+;; 15 succs { 16 26 }
+;; 26 succs { 18 }
+;; 16 succs { 17 }
+;; 17 succs { 1 }
+XXH_errorcode XXH64_update (struct XXH64_state_t * state, const void * input, size_t len)
+{
+  const xxh_u8 * const bEnd;
+  const xxh_u8 * xinput;
+  long unsigned int _1;
+  long unsigned int _2;
+  unsigned int _3;
+  long unsigned int _4;
+  long unsigned int _5;
+  unsigned char[32] * _6;
+  void * _7;
+  unsigned int _8;
+  unsigned int _9;
+  unsigned int _10;
+  unsigned char[32] * _11;
+  void * _12;
+  unsigned int _13;
+  long unsigned int _14;
+  long unsigned int _15;
+  XXH64_hash_t[4] * _16;
+  long int _17;
+  long unsigned int _18;
+  XXH64_hash_t[4] * _19;
+  long int _20;
+  long unsigned int _21;
+  unsigned char[32] * _22;
+  unsigned int _23;
+
+  <bb 2> [local count: 1073741822]:
+  if (input_29(D) == 0B)
+    goto <bb 3>; [18.09%]
+  else
+    goto <bb 5>; [81.91%]
+
+  <bb 3> [local count: 194239896]:
+  if (len_32(D) != 0)
+    goto <bb 22>; [0.00%]
+  else
+    goto <bb 23>; [100.00%]
+
+  <bb 23> [local count: 194239896]:
+
+  <bb 18> [local count: 664238692]:
+  goto <bb 17>; [100.00%]
+
+  <bb 22> [count: 0]:
+
+  <bb 4> [count: 0]:
+  __builtin_unreachable ();
+
+  <bb 5> [local count: 879501926]:
+  _1 = state_31(D)->total_len;
+  _2 = _1 + len_32(D);
+  state_31(D)->total_len = _2;
+  _3 = state_31(D)->bufferedSize;
+  if (_3 > 32)
+    goto <bb 24>; [0.00%]
+  else
+    goto <bb 7>; [100.00%]
+
+  <bb 24> [count: 0]:
+  goto <bb 4>; [100.00%]
+
+  <bb 7> [local count: 879501926]:
+  _4 = (long unsigned int) _3;
+  _5 = 32 - _4;
+  if (_5 > len_32(D))
+    goto <bb 8>; [20.24%]
+  else
+    goto <bb 9>; [79.76%]
+
+  <bb 8> [local count: 178011189]:
+  _6 = &state_31(D)->buffer;
+  _7 = _6 + _4;
+  memcpy (_7, input_29(D), len_32(D));
+  _8 = state_31(D)->bufferedSize;
+  _9 = (unsigned int) len_32(D);
+  _10 = _8 + _9;
+  state_31(D)->bufferedSize = _10;
+  goto <bb 17>; [100.00%]
+
+  <bb 9> [local count: 701490738]:
+  bEnd_34 = input_29(D) + len_32(D);
+  if (_3 != 0)
+    goto <bb 10>; [33.00%]
+  else
+    goto <bb 19>; [67.00%]
+
+  <bb 19> [local count: 469998796]:
+  goto <bb 11>; [100.00%]
+
+  <bb 10> [local count: 231491942]:
+  _11 = &state_31(D)->buffer;
+  _12 = _11 + _4;
+  memcpy (_12, input_29(D), _5);
+  _13 = state_31(D)->bufferedSize;
+  _14 = (long unsigned int) _13;
+  _15 = 32 - _14;
+  xinput_35 = input_29(D) + _15;
+  _16 = &state_31(D)->acc;
+  XXH64_consumeLong (_16, _11, 32, 0);
+  state_31(D)->bufferedSize = 0;
+
+  <bb 11> [local count: 701490738]:
+  # xinput_24 = PHI <input_29(D)(19), xinput_35(10)>
+  if (xinput_24 > bEnd_34)
+    goto <bb 25>; [0.00%]
+  else
+    goto <bb 13>; [100.00%]
+
+  <bb 25> [count: 0]:
+  goto <bb 4>; [100.00%]
+
+  <bb 13> [local count: 701490738]:
+  _17 = bEnd_34 - xinput_24;
+  if (_17 > 31)
+    goto <bb 14>; [33.00%]
+  else
+    goto <bb 20>; [67.00%]
+
+  <bb 20> [local count: 469998796]:
+  goto <bb 15>; [100.00%]
+
+  <bb 14> [local count: 231491942]:
+  _19 = &state_31(D)->acc;
+  _18 = (long unsigned int) _17;
+  xinput_39 = XXH64_consumeLong (_19, xinput_24, _18, 1);
+
+  <bb 15> [local count: 701490738]:
+  # xinput_25 = PHI <xinput_24(20), xinput_39(14)>
+  if (xinput_25 < bEnd_34)
+    goto <bb 16>; [33.00%]
+  else
+    goto <bb 26>; [67.00%]
+
+  <bb 26> [local count: 469998796]:
+  goto <bb 18>; [100.00%]
+
+  <bb 16> [local count: 231491942]:
+  _20 = bEnd_34 - xinput_25;
+  _21 = (long unsigned int) _20;
+  _22 = &state_31(D)->buffer;
+  memcpy (_22, xinput_25, _21);
+  _23 = (unsigned int) _20;
+  state_31(D)->bufferedSize = _23;
+
+  <bb 17> [local count: 1073741824]:
+  return 0;
+
+}
+
+
+
+;; Function XXH64_digest (XXH64_digest, funcdef_no=47, decl_uid=2330, cgraph_uid=48, symbol_order=47)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2 3 4 5
+;; 2 succs { 3 4 }
+;; 3 succs { 5 }
+;; 4 succs { 5 }
+;; 5 succs { 1 }
+__attribute__((pure))
+XXH64_hash_t XXH64_digest (const struct XXH64_state_t * state)
+{
+  xxh_u64 h64;
+  long unsigned int _1;
+  const XXH64_hash_t[4] * _2;
+  long unsigned int _3;
+  const unsigned char[32] * _4;
+  XXH64_hash_t _11;
+
+  <bb 2> [local count: 1073741824]:
+  _1 = state_7(D)->total_len;
+  if (_1 > 31)
+    goto <bb 3>; [50.00%]
+  else
+    goto <bb 4>; [50.00%]
+
+  <bb 3> [local count: 536870912]:
+  _2 = &state_7(D)->acc;
+  h64_9 = XXH64_mergeAccs (_2);
+  goto <bb 5>; [100.00%]
+
+  <bb 4> [local count: 536870912]:
+  _3 = state_7(D)->acc[2];
+  h64_8 = _3 + 2870177450012600261;
+
+  <bb 5> [local count: 1073741824]:
+  # h64_5 = PHI <h64_9(3), h64_8(4)>
+  h64_10 = _1 + h64_5;
+  _4 = &state_7(D)->buffer;
+  _11 = XXH64_finalize (h64_10, _4, _1, 0);
+  return _11;
+
+}
+
+
+
+;; Function XXH64_canonicalFromHash (XXH64_canonicalFromHash, funcdef_no=48, decl_uid=2336, cgraph_uid=49, symbol_order=48)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+void XXH64_canonicalFromHash (struct XXH64_canonical_t * dst, XXH64_hash_t hash)
+{
+  long unsigned int _1;
+
+  <bb 2> [local count: 1073741824]:
+  _1 = __builtin_bswap64 (hash_5(D));
+  MEM <unsigned long> [(char * {ref-all})dst_3(D)] = _1;
+  return;
+
+}
+
+
+
+;; Function XXH64_hashFromCanonical (XXH64_hashFromCanonical, funcdef_no=49, decl_uid=2338, cgraph_uid=50, symbol_order=49)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+__attribute__((pure))
+XXH64_hash_t XXH64_hashFromCanonical (const struct XXH64_canonical_t * src)
+{
+  long unsigned int _3;
+  long unsigned int _4;
+
+  <bb 2> [local count: 1073741824]:
+  _3 = MEM[(const xxh_unalign64 *)src_2(D)];
+  _4 = __builtin_bswap64 (_3);
+  return _4;
+
+}
+
+

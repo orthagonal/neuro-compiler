@@ -1,0 +1,4 @@
+/mnt/data/v2input/xxhash64.c:6:9: warning: "__STDC_VERSION__" redefined
+    6 | #define __STDC_VERSION__ 201710L
+      |         ^~~~~~~~~~~~~~~~
+<built-in>: note: this is the location of the previous definition

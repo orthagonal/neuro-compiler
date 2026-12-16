@@ -1,0 +1,1560 @@
+27 ssa "unused VAR_DECLs removed" "XXH_readLE32" 1
+27 ssa "unused VAR_DECLs removed" "XXH_readLE32_align" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_round" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_avalanche" 1
+27 ssa "unused VAR_DECLs removed" "XXH_read64" 1
+27 ssa "unused VAR_DECLs removed" "XXH_readLE64" 1
+27 ssa "unused VAR_DECLs removed" "XXH_readLE64_align" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_round" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_mergeRound" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_avalanche" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_initAccs" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_mergeAccs" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_finalize" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_endian_align" 21
+27 ssa "unused VAR_DECLs removed" "XXH64_initAccs" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_mergeAccs" 2
+27 ssa "unused VAR_DECLs removed" "XXH64_finalize" 2
+27 ssa "unused VAR_DECLs removed" "XXH64_endian_align" 3
+27 ssa "unused VAR_DECLs removed" "XXH_malloc" 1
+27 ssa "unused VAR_DECLs removed" "XXH_free" 1
+27 ssa "unused VAR_DECLs removed" "XXH_readBE32" 1
+27 ssa "unused VAR_DECLs removed" "XXH_readBE64" 1
+27 ssa "unused VAR_DECLs removed" "XXH_versionNumber" 1
+27 ssa "unused VAR_DECLs removed" "XXH32" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_createState" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_freeState" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_copyState" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_update" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_digest" 1
+27 ssa "unused VAR_DECLs removed" "XXH32_canonicalFromHash" 1
+27 ssa "unused VAR_DECLs removed" "XXH64" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_createState" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_freeState" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_copyState" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_update" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_digest" 1
+27 ssa "unused VAR_DECLs removed" "XXH64_canonicalFromHash" 1
+46 fre "RPO num values == 2" "XXH_read32" 1
+46 fre "RPO blocks" "XXH_read32" 1
+46 fre "RPO iterations == 10" "XXH_read32" 1
+46 fre "RPO blocks visited" "XXH_read32" 1
+46 fre "RPO blocks executable" "XXH_read32" 1
+46 fre "RPO block visited times == 1" "XXH_read32" 1
+46 fre "RPO num avail == 1" "XXH_read32" 1
+46 fre "RPO num lattice == 2" "XXH_read32" 1
+40 ccp "Statements removed" "XXH_readLE32" 2
+40 ccp "Copies propagated" "XXH_readLE32" 1
+46 fre "RPO num values == 2" "XXH_readLE32" 1
+46 fre "RPO blocks" "XXH_readLE32" 1
+46 fre "RPO iterations == 10" "XXH_readLE32" 1
+46 fre "RPO blocks visited" "XXH_readLE32" 1
+46 fre "RPO blocks executable" "XXH_readLE32" 1
+46 fre "RPO block visited times == 1" "XXH_readLE32" 1
+46 fre "RPO num avail == 1" "XXH_readLE32" 1
+46 fre "RPO num lattice == 2" "XXH_readLE32" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH_readLE32" 1
+61 release_ssa "SSA names released" "XXH_readLE32" 2
+61 release_ssa "SSA name holes removed" "XXH_readLE32" 2
+37 einline "unused VAR_DECLs removed" "XXH_readLE32_align" 1
+37 einline "Symbol to SSA rewrite" "XXH_readLE32_align" 1
+40 ccp "Statements removed" "XXH_readLE32_align" 2
+40 ccp "Copies propagated" "XXH_readLE32_align" 1
+46 fre "RPO blocks" "XXH_readLE32_align" 4
+46 fre "RPO iterations == 10" "XXH_readLE32_align" 1
+46 fre "RPO num values == 6" "XXH_readLE32_align" 1
+46 fre "RPO blocks visited" "XXH_readLE32_align" 4
+46 fre "RPO blocks executable" "XXH_readLE32_align" 4
+46 fre "RPO block visited times == 1" "XXH_readLE32_align" 4
+46 fre "RPO num avail == 3" "XXH_readLE32_align" 1
+46 fre "RPO num lattice == 6" "XXH_readLE32_align" 1
+50 cddce "PHI nodes deleted" "XXH_readLE32_align" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH_readLE32_align" 1
+61 release_ssa "SSA names released" "XXH_readLE32_align" 3
+61 release_ssa "SSA name holes removed" "XXH_readLE32_align" 3
+37 einline "unused VAR_DECLs removed" "XXH32_round" 1
+37 einline "Symbol to SSA rewrite" "XXH32_round" 1
+40 ccp "Statements removed" "XXH32_round" 1
+40 ccp "Copies propagated" "XXH32_round" 1
+46 fre "RPO blocks" "XXH32_round" 1
+46 fre "RPO iterations == 10" "XXH32_round" 1
+46 fre "RPO num values == 6" "XXH32_round" 1
+46 fre "RPO blocks visited" "XXH32_round" 1
+46 fre "RPO blocks executable" "XXH32_round" 1
+46 fre "RPO block visited times == 1" "XXH32_round" 1
+46 fre "RPO num avail == 4" "XXH32_round" 1
+46 fre "RPO num lattice == 6" "XXH32_round" 1
+61 release_ssa "SSA names released" "XXH32_round" 1
+61 release_ssa "SSA name holes removed" "XXH32_round" 1
+40 ccp "Statements removed" "XXH32_avalanche" 1
+40 ccp "Copies propagated" "XXH32_avalanche" 1
+46 fre "RPO num lattice == 9" "XXH32_avalanche" 1
+46 fre "RPO blocks" "XXH32_avalanche" 1
+46 fre "RPO iterations == 10" "XXH32_avalanche" 1
+46 fre "RPO blocks visited" "XXH32_avalanche" 1
+46 fre "RPO num avail == 8" "XXH32_avalanche" 1
+46 fre "RPO blocks executable" "XXH32_avalanche" 1
+46 fre "RPO block visited times == 1" "XXH32_avalanche" 1
+46 fre "RPO num values == 9" "XXH32_avalanche" 1
+61 release_ssa "SSA names released" "XXH32_avalanche" 1
+61 release_ssa "SSA name holes removed" "XXH32_avalanche" 1
+46 fre "RPO num values == 2" "XXH_read64" 1
+46 fre "RPO blocks" "XXH_read64" 1
+46 fre "RPO iterations == 10" "XXH_read64" 1
+46 fre "RPO blocks visited" "XXH_read64" 1
+46 fre "RPO blocks executable" "XXH_read64" 1
+46 fre "RPO block visited times == 1" "XXH_read64" 1
+46 fre "RPO num avail == 1" "XXH_read64" 1
+46 fre "RPO num lattice == 2" "XXH_read64" 1
+40 ccp "Statements removed" "XXH_readLE64" 2
+40 ccp "Copies propagated" "XXH_readLE64" 1
+46 fre "RPO num values == 2" "XXH_readLE64" 1
+46 fre "RPO blocks" "XXH_readLE64" 1
+46 fre "RPO iterations == 10" "XXH_readLE64" 1
+46 fre "RPO blocks visited" "XXH_readLE64" 1
+46 fre "RPO blocks executable" "XXH_readLE64" 1
+46 fre "RPO block visited times == 1" "XXH_readLE64" 1
+46 fre "RPO num avail == 1" "XXH_readLE64" 1
+46 fre "RPO num lattice == 2" "XXH_readLE64" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH_readLE64" 1
+61 release_ssa "SSA names released" "XXH_readLE64" 2
+61 release_ssa "SSA name holes removed" "XXH_readLE64" 2
+37 einline "unused VAR_DECLs removed" "XXH_readLE64_align" 1
+37 einline "Symbol to SSA rewrite" "XXH_readLE64_align" 1
+40 ccp "Statements removed" "XXH_readLE64_align" 2
+40 ccp "Copies propagated" "XXH_readLE64_align" 1
+46 fre "RPO blocks" "XXH_readLE64_align" 4
+46 fre "RPO iterations == 10" "XXH_readLE64_align" 1
+46 fre "RPO num values == 6" "XXH_readLE64_align" 1
+46 fre "RPO blocks visited" "XXH_readLE64_align" 4
+46 fre "RPO blocks executable" "XXH_readLE64_align" 4
+46 fre "RPO block visited times == 1" "XXH_readLE64_align" 4
+46 fre "RPO num avail == 3" "XXH_readLE64_align" 1
+46 fre "RPO num lattice == 6" "XXH_readLE64_align" 1
+50 cddce "PHI nodes deleted" "XXH_readLE64_align" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH_readLE64_align" 1
+61 release_ssa "SSA names released" "XXH_readLE64_align" 3
+61 release_ssa "SSA name holes removed" "XXH_readLE64_align" 3
+37 einline "unused VAR_DECLs removed" "XXH64_round" 1
+37 einline "Symbol to SSA rewrite" "XXH64_round" 1
+40 ccp "Statements removed" "XXH64_round" 1
+40 ccp "Copies propagated" "XXH64_round" 1
+46 fre "RPO blocks" "XXH64_round" 1
+46 fre "RPO iterations == 10" "XXH64_round" 1
+46 fre "RPO num values == 6" "XXH64_round" 1
+46 fre "RPO blocks visited" "XXH64_round" 1
+46 fre "RPO blocks executable" "XXH64_round" 1
+46 fre "RPO block visited times == 1" "XXH64_round" 1
+46 fre "RPO num avail == 4" "XXH64_round" 1
+46 fre "RPO num lattice == 6" "XXH64_round" 1
+61 release_ssa "SSA names released" "XXH64_round" 1
+61 release_ssa "SSA name holes removed" "XXH64_round" 1
+40 ccp "Statements removed" "XXH64_mergeRound" 4
+40 ccp "Copies propagated" "XXH64_mergeRound" 3
+46 fre "RPO blocks" "XXH64_mergeRound" 1
+46 fre "RPO iterations == 10" "XXH64_mergeRound" 1
+46 fre "RPO num values == 8" "XXH64_mergeRound" 1
+46 fre "RPO blocks visited" "XXH64_mergeRound" 1
+46 fre "RPO num avail == 6" "XXH64_mergeRound" 1
+46 fre "RPO num lattice == 8" "XXH64_mergeRound" 1
+46 fre "RPO blocks executable" "XXH64_mergeRound" 1
+46 fre "RPO block visited times == 1" "XXH64_mergeRound" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH64_mergeRound" 1
+61 release_ssa "SSA names released" "XXH64_mergeRound" 4
+61 release_ssa "SSA name holes removed" "XXH64_mergeRound" 4
+37 einline "unused VAR_DECLs removed" "XXH64_avalanche" 1
+37 einline "Symbol to SSA rewrite" "XXH64_avalanche" 1
+40 ccp "Statements removed" "XXH64_avalanche" 1
+40 ccp "Copies propagated" "XXH64_avalanche" 1
+46 fre "RPO num lattice == 9" "XXH64_avalanche" 1
+46 fre "RPO blocks" "XXH64_avalanche" 1
+46 fre "RPO iterations == 10" "XXH64_avalanche" 1
+46 fre "RPO blocks visited" "XXH64_avalanche" 1
+46 fre "RPO num avail == 8" "XXH64_avalanche" 1
+46 fre "RPO blocks executable" "XXH64_avalanche" 1
+46 fre "RPO block visited times == 1" "XXH64_avalanche" 1
+46 fre "RPO num values == 9" "XXH64_avalanche" 1
+61 release_ssa "SSA names released" "XXH64_avalanche" 1
+61 release_ssa "SSA name holes removed" "XXH64_avalanche" 1
+46 fre "RPO num lattice == 9" "XXH32_initAccs" 1
+46 fre "RPO blocks" "XXH32_initAccs" 3
+46 fre "RPO iterations == 10" "XXH32_initAccs" 1
+46 fre "RPO blocks visited" "XXH32_initAccs" 3
+46 fre "RPO blocks executable" "XXH32_initAccs" 3
+46 fre "RPO block visited times == 1" "XXH32_initAccs" 3
+46 fre "RPO num avail == 3" "XXH32_initAccs" 1
+46 fre "RPO num values == 9" "XXH32_initAccs" 1
+61 release_ssa "SSA names released" "XXH32_initAccs" 3
+61 release_ssa "SSA name holes removed" "XXH32_initAccs" 3
+40 ccp "Statements removed" "XXH32_consumeLong" 17
+40 ccp "Copies propagated" "XXH32_consumeLong" 9
+41 forwprop "Statements removed" "XXH32_consumeLong" 1
+46 fre "RPO blocks" "XXH32_consumeLong" 20
+46 fre "RPO blocks visited" "XXH32_consumeLong" 33
+46 fre "RPO iterations == 16" "XXH32_consumeLong" 1
+46 fre "RPO num values == 45" "XXH32_consumeLong" 1
+46 fre "RPO num lattice == 45" "XXH32_consumeLong" 1
+46 fre "RPO blocks executable" "XXH32_consumeLong" 20
+46 fre "RPO block visited times == 1" "XXH32_consumeLong" 7
+46 fre "RPO block visited times == 2" "XXH32_consumeLong" 13
+46 fre "RPO num avail == 36" "XXH32_consumeLong" 1
+47 evrp "Incremental SSA update" "XXH32_consumeLong" 1
+50 cddce "PHI nodes deleted" "XXH32_consumeLong" 1
+56 sccopy "PHIs removed" "XXH32_consumeLong" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH32_consumeLong" 9
+61 release_ssa "SSA names released" "XXH32_consumeLong" 26
+61 release_ssa "SSA name holes removed" "XXH32_consumeLong" 26
+37 einline "unused VAR_DECLs removed" "XXH32_mergeAccs" 12
+37 einline "Symbol to SSA rewrite" "XXH32_mergeAccs" 1
+46 fre "RPO num values == 12" "XXH32_mergeAccs" 1
+46 fre "RPO iterations == 10" "XXH32_mergeAccs" 1
+46 fre "RPO block visited times == 1" "XXH32_mergeAccs" 3
+46 fre "RPO num avail == 11" "XXH32_mergeAccs" 1
+46 fre "RPO blocks visited" "XXH32_mergeAccs" 3
+46 fre "RPO blocks" "XXH32_mergeAccs" 3
+46 fre "RPO blocks executable" "XXH32_mergeAccs" 3
+46 fre "RPO num lattice == 12" "XXH32_mergeAccs" 1
+61 release_ssa "SSA names released" "XXH32_mergeAccs" 3
+61 release_ssa "SSA name holes removed" "XXH32_mergeAccs" 3
+40 ccp "Statements removed" "XXH32_finalize" 4
+40 ccp "Copies propagated" "XXH32_finalize" 2
+41 forwprop "Statements removed" "XXH32_finalize" 1
+46 fre "RPO num lattice == 37" "XXH32_finalize" 1
+46 fre "RPO block visited times == 1" "XXH32_finalize" 5
+46 fre "RPO block visited times == 2" "XXH32_finalize" 7
+46 fre "RPO blocks visited" "XXH32_finalize" 19
+46 fre "RPO blocks" "XXH32_finalize" 12
+46 fre "RPO num values == 37" "XXH32_finalize" 1
+46 fre "RPO blocks executable" "XXH32_finalize" 12
+46 fre "RPO iterations == 15" "XXH32_finalize" 1
+46 fre "RPO num avail == 32" "XXH32_finalize" 1
+47 evrp "Incremental SSA update" "XXH32_finalize" 1
+47 evrp "Statements folded" "XXH32_finalize" 1
+50 cddce "PHI nodes deleted" "XXH32_finalize" 1
+56 sccopy "PHIs removed" "XXH32_finalize" 5
+61 release_ssa "unused VAR_DECLs removed" "XXH32_finalize" 2
+61 release_ssa "SSA names released" "XXH32_finalize" 18
+61 release_ssa "SSA name holes removed" "XXH32_finalize" 18
+37 einline "unused VAR_DECLs removed" "XXH32_endian_align" 2
+37 einline "Symbol to SSA rewrite" "XXH32_endian_align" 1
+40 ccp "Statements removed" "XXH32_endian_align" 2
+40 ccp "Copies propagated" "XXH32_endian_align" 1
+42 ethread "Jumps threaded" "XXH32_endian_align" 1
+46 fre "RPO num lattice == 32" "XXH32_endian_align" 1
+46 fre "RPO num values == 32" "XXH32_endian_align" 1
+46 fre "RPO iterations == 10" "XXH32_endian_align" 1
+46 fre "RPO block visited times == 1" "XXH32_endian_align" 7
+46 fre "RPO blocks visited" "XXH32_endian_align" 7
+46 fre "RPO blocks" "XXH32_endian_align" 7
+46 fre "RPO num avail == 22" "XXH32_endian_align" 1
+46 fre "RPO blocks executable" "XXH32_endian_align" 7
+61 release_ssa "unused VAR_DECLs removed" "XXH32_endian_align" 1
+61 release_ssa "SSA names released" "XXH32_endian_align" 3
+61 release_ssa "SSA name holes removed" "XXH32_endian_align" 3
+37 einline "unused VAR_DECLs removed" "XXH64_initAccs" 3
+37 einline "Symbol to SSA rewrite" "XXH64_initAccs" 1
+46 fre "RPO num values == 9" "XXH64_initAccs" 1
+46 fre "RPO iterations == 10" "XXH64_initAccs" 1
+46 fre "RPO block visited times == 1" "XXH64_initAccs" 3
+46 fre "RPO num avail == 3" "XXH64_initAccs" 1
+46 fre "RPO blocks visited" "XXH64_initAccs" 3
+46 fre "RPO blocks" "XXH64_initAccs" 3
+46 fre "RPO num lattice == 9" "XXH64_initAccs" 1
+46 fre "RPO blocks executable" "XXH64_initAccs" 3
+61 release_ssa "SSA names released" "XXH64_initAccs" 3
+61 release_ssa "SSA name holes removed" "XXH64_initAccs" 3
+40 ccp "Statements removed" "XXH64_consumeLong" 17
+40 ccp "Copies propagated" "XXH64_consumeLong" 9
+41 forwprop "Statements removed" "XXH64_consumeLong" 1
+46 fre "RPO block visited times == 1" "XXH64_consumeLong" 7
+46 fre "RPO block visited times == 2" "XXH64_consumeLong" 13
+46 fre "RPO num lattice == 45" "XXH64_consumeLong" 1
+46 fre "RPO num avail == 36" "XXH64_consumeLong" 1
+46 fre "RPO blocks visited" "XXH64_consumeLong" 33
+46 fre "RPO num values == 45" "XXH64_consumeLong" 1
+46 fre "RPO blocks" "XXH64_consumeLong" 20
+46 fre "RPO blocks executable" "XXH64_consumeLong" 20
+46 fre "RPO iterations == 16" "XXH64_consumeLong" 1
+47 evrp "Incremental SSA update" "XXH64_consumeLong" 1
+50 cddce "PHI nodes deleted" "XXH64_consumeLong" 1
+56 sccopy "PHIs removed" "XXH64_consumeLong" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH64_consumeLong" 9
+61 release_ssa "SSA names released" "XXH64_consumeLong" 26
+61 release_ssa "SSA name holes removed" "XXH64_consumeLong" 26
+37 einline "unused VAR_DECLs removed" "XXH64_mergeAccs" 12
+37 einline "Symbol to SSA rewrite" "XXH64_mergeAccs" 1
+40 ccp "Statements removed" "XXH64_mergeAccs" 9
+40 ccp "Copies propagated" "XXH64_mergeAccs" 4
+46 fre "RPO num avail == 35" "XXH64_mergeAccs" 1
+46 fre "RPO num lattice == 40" "XXH64_mergeAccs" 1
+46 fre "Eliminated" "XXH64_mergeAccs" 4
+46 fre "RPO iterations == 10" "XXH64_mergeAccs" 1
+46 fre "RPO block visited times == 1" "XXH64_mergeAccs" 3
+46 fre "RPO blocks visited" "XXH64_mergeAccs" 3
+46 fre "RPO blocks" "XXH64_mergeAccs" 3
+46 fre "RPO num values == 40" "XXH64_mergeAccs" 1
+46 fre "RPO blocks executable" "XXH64_mergeAccs" 3
+61 release_ssa "unused VAR_DECLs removed" "XXH64_mergeAccs" 4
+61 release_ssa "SSA names released" "XXH64_mergeAccs" 19
+61 release_ssa "SSA name holes removed" "XXH64_mergeAccs" 19
+37 einline "unused VAR_DECLs removed" "XXH64_finalize" 4
+37 einline "Symbol to SSA rewrite" "XXH64_finalize" 1
+40 ccp "Statements removed" "XXH64_finalize" 9
+40 ccp "Copies propagated" "XXH64_finalize" 5
+41 forwprop "Statements removed" "XXH64_finalize" 1
+46 fre "RPO iterations == 13" "XXH64_finalize" 1
+46 fre "RPO num avail == 49" "XXH64_finalize" 1
+46 fre "RPO num values == 56" "XXH64_finalize" 1
+46 fre "RPO num lattice == 56" "XXH64_finalize" 1
+46 fre "RPO block visited times == 1" "XXH64_finalize" 11
+46 fre "RPO block visited times == 2" "XXH64_finalize" 7
+46 fre "RPO blocks visited" "XXH64_finalize" 25
+46 fre "RPO blocks" "XXH64_finalize" 18
+46 fre "RPO blocks executable" "XXH64_finalize" 18
+47 evrp "Incremental SSA update" "XXH64_finalize" 1
+47 evrp "Statements folded" "XXH64_finalize" 1
+50 cddce "PHI nodes deleted" "XXH64_finalize" 3
+56 sccopy "PHIs removed" "XXH64_finalize" 6
+61 release_ssa "unused VAR_DECLs removed" "XXH64_finalize" 5
+61 release_ssa "SSA names released" "XXH64_finalize" 13
+61 release_ssa "SSA name holes removed" "XXH64_finalize" 13
+37 einline "unused VAR_DECLs removed" "XXH64_endian_align" 5
+37 einline "Symbol to SSA rewrite" "XXH64_endian_align" 1
+42 ethread "Jumps threaded" "XXH64_endian_align" 1
+46 fre "RPO num avail == 10" "XXH64_endian_align" 1
+46 fre "RPO iterations == 10" "XXH64_endian_align" 1
+46 fre "RPO block visited times == 1" "XXH64_endian_align" 7
+46 fre "RPO blocks visited" "XXH64_endian_align" 7
+46 fre "RPO num lattice == 20" "XXH64_endian_align" 1
+46 fre "RPO blocks" "XXH64_endian_align" 7
+46 fre "RPO num values == 20" "XXH64_endian_align" 1
+46 fre "RPO blocks executable" "XXH64_endian_align" 7
+61 release_ssa "SSA names released" "XXH64_endian_align" 1
+61 release_ssa "SSA name holes removed" "XXH64_endian_align" 1
+37 einline "unused VAR_DECLs removed" "XXH_malloc" 2
+37 einline "Symbol to SSA rewrite" "XXH_malloc" 1
+46 fre "RPO num lattice == 3" "XXH_malloc" 1
+46 fre "RPO iterations == 10" "XXH_malloc" 1
+46 fre "RPO block visited times == 1" "XXH_malloc" 1
+46 fre "RPO num avail == 1" "XXH_malloc" 1
+46 fre "RPO blocks visited" "XXH_malloc" 1
+46 fre "RPO blocks" "XXH_malloc" 1
+46 fre "RPO num values == 3" "XXH_malloc" 1
+46 fre "RPO blocks executable" "XXH_malloc" 1
+46 fre "RPO block visited times == 1" "XXH_free" 1
+46 fre "RPO iterations == 10" "XXH_free" 1
+46 fre "RPO num values == 1" "XXH_free" 1
+46 fre "RPO blocks" "XXH_free" 1
+46 fre "RPO num avail == 0" "XXH_free" 1
+46 fre "RPO blocks executable" "XXH_free" 1
+46 fre "RPO num lattice == 1" "XXH_free" 1
+46 fre "RPO blocks visited" "XXH_free" 1
+46 fre "RPO block visited times == 1" "XXH_memcpy" 1
+46 fre "RPO iterations == 10" "XXH_memcpy" 1
+46 fre "RPO num values == 5" "XXH_memcpy" 1
+46 fre "RPO blocks" "XXH_memcpy" 1
+46 fre "RPO num avail == 1" "XXH_memcpy" 1
+46 fre "RPO blocks executable" "XXH_memcpy" 1
+46 fre "RPO num lattice == 5" "XXH_memcpy" 1
+46 fre "RPO blocks visited" "XXH_memcpy" 1
+40 ccp "Statements removed" "XXH_readBE32" 2
+40 ccp "Copies propagated" "XXH_readBE32" 1
+46 fre "RPO num avail == 2" "XXH_readBE32" 1
+46 fre "RPO block visited times == 1" "XXH_readBE32" 1
+46 fre "RPO num values == 3" "XXH_readBE32" 1
+46 fre "RPO iterations == 10" "XXH_readBE32" 1
+46 fre "RPO blocks" "XXH_readBE32" 1
+46 fre "RPO blocks executable" "XXH_readBE32" 1
+46 fre "RPO num lattice == 3" "XXH_readBE32" 1
+46 fre "RPO blocks visited" "XXH_readBE32" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH_readBE32" 1
+61 release_ssa "SSA names released" "XXH_readBE32" 2
+61 release_ssa "SSA name holes removed" "XXH_readBE32" 2
+37 einline "unused VAR_DECLs removed" "XXH_readBE64" 1
+37 einline "Symbol to SSA rewrite" "XXH_readBE64" 1
+40 ccp "Statements removed" "XXH_readBE64" 2
+40 ccp "Copies propagated" "XXH_readBE64" 1
+46 fre "RPO num avail == 2" "XXH_readBE64" 1
+46 fre "RPO block visited times == 1" "XXH_readBE64" 1
+46 fre "RPO num values == 3" "XXH_readBE64" 1
+46 fre "RPO iterations == 10" "XXH_readBE64" 1
+46 fre "RPO blocks" "XXH_readBE64" 1
+46 fre "RPO blocks executable" "XXH_readBE64" 1
+46 fre "RPO num lattice == 3" "XXH_readBE64" 1
+46 fre "RPO blocks visited" "XXH_readBE64" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH_readBE64" 1
+61 release_ssa "SSA names released" "XXH_readBE64" 2
+61 release_ssa "SSA name holes removed" "XXH_readBE64" 2
+37 einline "unused VAR_DECLs removed" "XXH_versionNumber" 1
+37 einline "Symbol to SSA rewrite" "XXH_versionNumber" 1
+40 ccp "Statements removed" "XXH_versionNumber" 1
+40 ccp "Constants propagated" "XXH_versionNumber" 1
+46 fre "RPO block visited times == 1" "XXH_versionNumber" 1
+46 fre "RPO iterations == 10" "XXH_versionNumber" 1
+46 fre "RPO num values == 0" "XXH_versionNumber" 1
+46 fre "RPO blocks" "XXH_versionNumber" 1
+46 fre "RPO num avail == 0" "XXH_versionNumber" 1
+46 fre "RPO blocks executable" "XXH_versionNumber" 1
+46 fre "RPO num lattice == 0" "XXH_versionNumber" 1
+46 fre "RPO blocks visited" "XXH_versionNumber" 1
+61 release_ssa "SSA names released" "XXH_versionNumber" 1
+61 release_ssa "SSA name holes removed" "XXH_versionNumber" 1
+46 fre "RPO block visited times == 1" "XXH32" 1
+46 fre "RPO iterations == 10" "XXH32" 1
+46 fre "RPO num values == 1" "XXH32" 1
+46 fre "RPO blocks" "XXH32" 1
+46 fre "RPO num avail == 1" "XXH32" 1
+46 fre "RPO blocks executable" "XXH32" 1
+46 fre "RPO num lattice == 1" "XXH32" 1
+46 fre "RPO blocks visited" "XXH32" 1
+41 forwprop "Statements removed" "XXH32_createState" 2
+46 fre "RPO block visited times == 1" "XXH32_createState" 1
+46 fre "RPO iterations == 10" "XXH32_createState" 1
+46 fre "RPO num values == 2" "XXH32_createState" 1
+46 fre "RPO blocks" "XXH32_createState" 1
+46 fre "RPO num avail == 1" "XXH32_createState" 1
+46 fre "RPO blocks executable" "XXH32_createState" 1
+46 fre "RPO num lattice == 2" "XXH32_createState" 1
+46 fre "RPO blocks visited" "XXH32_createState" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH32_createState" 1
+61 release_ssa "SSA names released" "XXH32_createState" 3
+61 release_ssa "SSA name holes removed" "XXH32_createState" 3
+37 einline "unused VAR_DECLs removed" "XXH32_freeState" 1
+37 einline "Symbol to SSA rewrite" "XXH32_freeState" 1
+40 ccp "Statements removed" "XXH32_freeState" 1
+40 ccp "Constants propagated" "XXH32_freeState" 1
+46 fre "RPO block visited times == 1" "XXH32_freeState" 1
+46 fre "RPO iterations == 10" "XXH32_freeState" 1
+46 fre "RPO num values == 1" "XXH32_freeState" 1
+46 fre "RPO blocks" "XXH32_freeState" 1
+46 fre "RPO num avail == 0" "XXH32_freeState" 1
+46 fre "RPO blocks executable" "XXH32_freeState" 1
+46 fre "RPO num lattice == 1" "XXH32_freeState" 1
+46 fre "RPO blocks visited" "XXH32_freeState" 1
+61 release_ssa "SSA names released" "XXH32_freeState" 2
+61 release_ssa "SSA name holes removed" "XXH32_freeState" 2
+37 einline "unused VAR_DECLs removed" "XXH32_copyState" 1
+37 einline "Symbol to SSA rewrite" "XXH32_copyState" 1
+46 fre "RPO block visited times == 1" "XXH32_copyState" 1
+46 fre "RPO num values == 4" "XXH32_copyState" 1
+46 fre "RPO iterations == 10" "XXH32_copyState" 1
+46 fre "RPO blocks" "XXH32_copyState" 1
+46 fre "RPO num avail == 0" "XXH32_copyState" 1
+46 fre "RPO blocks executable" "XXH32_copyState" 1
+46 fre "RPO num lattice == 4" "XXH32_copyState" 1
+46 fre "RPO blocks visited" "XXH32_copyState" 1
+61 release_ssa "SSA names released" "XXH32_copyState" 2
+61 release_ssa "SSA name holes removed" "XXH32_copyState" 2
+37 einline "unused VAR_DECLs removed" "XXH32_reset" 4
+37 einline "Symbol to SSA rewrite" "XXH32_reset" 1
+40 ccp "Statements removed" "XXH32_reset" 1
+40 ccp "Constants propagated" "XXH32_reset" 1
+46 fre "RPO block visited times == 1" "XXH32_reset" 5
+46 fre "RPO iterations == 10" "XXH32_reset" 1
+46 fre "RPO num values == 11" "XXH32_reset" 1
+46 fre "RPO blocks" "XXH32_reset" 5
+46 fre "RPO num avail == 4" "XXH32_reset" 1
+46 fre "RPO blocks executable" "XXH32_reset" 5
+46 fre "RPO blocks visited" "XXH32_reset" 5
+46 fre "RPO num lattice == 11" "XXH32_reset" 1
+47 evrp "Statements folded" "XXH32_reset" 1
+61 release_ssa "SSA names released" "XXH32_reset" 3
+61 release_ssa "SSA name holes removed" "XXH32_reset" 3
+37 einline "unused VAR_DECLs removed" "XXH32_update" 2
+37 einline "Symbol to SSA rewrite" "XXH32_update" 1
+40 ccp "Statements removed" "XXH32_update" 4
+40 ccp "Copies propagated" "XXH32_update" 4
+40 ccp "PHIs removed" "XXH32_update" 1
+40 ccp "Constants propagated" "XXH32_update" 1
+46 fre "RPO block visited times == 1" "XXH32_update" 18
+46 fre "RPO iterations == 10" "XXH32_update" 1
+46 fre "Eliminated" "XXH32_update" 15
+46 fre "RPO num values == 69" "XXH32_update" 1
+46 fre "RPO num avail == 34" "XXH32_update" 1
+46 fre "RPO blocks" "XXH32_update" 18
+46 fre "RPO blocks executable" "XXH32_update" 18
+46 fre "RPO num lattice == 69" "XXH32_update" 1
+46 fre "RPO blocks visited" "XXH32_update" 18
+47 evrp "Statements folded" "XXH32_update" 1
+61 release_ssa "SSA names released" "XXH32_update" 27
+61 release_ssa "SSA name holes removed" "XXH32_update" 27
+37 einline "unused VAR_DECLs removed" "XXH32_digest" 12
+37 einline "Symbol to SSA rewrite" "XXH32_digest" 1
+46 fre "RPO num lattice == 13" "XXH32_digest" 1
+46 fre "RPO block visited times == 1" "XXH32_digest" 4
+46 fre "RPO iterations == 10" "XXH32_digest" 1
+46 fre "RPO num values == 13" "XXH32_digest" 1
+46 fre "RPO blocks" "XXH32_digest" 4
+46 fre "RPO num avail == 12" "XXH32_digest" 1
+46 fre "RPO blocks executable" "XXH32_digest" 4
+46 fre "RPO blocks visited" "XXH32_digest" 4
+40 ccp "Statements removed" "XXH32_canonicalFromHash" 4
+40 ccp "Copies propagated" "XXH32_canonicalFromHash" 2
+46 fre "RPO block visited times == 1" "XXH32_canonicalFromHash" 1
+46 fre "RPO num values == 3" "XXH32_canonicalFromHash" 1
+46 fre "RPO iterations == 10" "XXH32_canonicalFromHash" 1
+46 fre "RPO blocks" "XXH32_canonicalFromHash" 1
+46 fre "RPO num avail == 1" "XXH32_canonicalFromHash" 1
+46 fre "RPO blocks executable" "XXH32_canonicalFromHash" 1
+46 fre "RPO num lattice == 3" "XXH32_canonicalFromHash" 1
+46 fre "RPO blocks visited" "XXH32_canonicalFromHash" 1
+61 release_ssa "SSA names released" "XXH32_canonicalFromHash" 6
+61 release_ssa "SSA name holes removed" "XXH32_canonicalFromHash" 6
+37 einline "unused VAR_DECLs removed" "XXH32_hashFromCanonical" 4
+37 einline "Symbol to SSA rewrite" "XXH32_hashFromCanonical" 2
+40 ccp "Statements removed" "XXH32_hashFromCanonical" 2
+40 ccp "Copies propagated" "XXH32_hashFromCanonical" 1
+46 fre "RPO num avail == 2" "XXH32_hashFromCanonical" 1
+46 fre "RPO block visited times == 1" "XXH32_hashFromCanonical" 1
+46 fre "RPO num values == 3" "XXH32_hashFromCanonical" 1
+46 fre "RPO iterations == 10" "XXH32_hashFromCanonical" 1
+46 fre "RPO blocks" "XXH32_hashFromCanonical" 1
+46 fre "RPO blocks executable" "XXH32_hashFromCanonical" 1
+46 fre "RPO num lattice == 3" "XXH32_hashFromCanonical" 1
+46 fre "RPO blocks visited" "XXH32_hashFromCanonical" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH32_hashFromCanonical" 1
+61 release_ssa "SSA names released" "XXH32_hashFromCanonical" 2
+61 release_ssa "SSA name holes removed" "XXH32_hashFromCanonical" 2
+37 einline "unused VAR_DECLs removed" "XXH64" 1
+37 einline "Symbol to SSA rewrite" "XXH64" 1
+46 fre "RPO block visited times == 1" "XXH64" 1
+46 fre "RPO iterations == 10" "XXH64" 1
+46 fre "RPO num values == 1" "XXH64" 1
+46 fre "RPO blocks" "XXH64" 1
+46 fre "RPO num avail == 1" "XXH64" 1
+46 fre "RPO blocks executable" "XXH64" 1
+46 fre "RPO num lattice == 1" "XXH64" 1
+46 fre "RPO blocks visited" "XXH64" 1
+41 forwprop "Statements removed" "XXH64_createState" 2
+46 fre "RPO block visited times == 1" "XXH64_createState" 1
+46 fre "RPO iterations == 10" "XXH64_createState" 1
+46 fre "RPO num values == 2" "XXH64_createState" 1
+46 fre "RPO blocks" "XXH64_createState" 1
+46 fre "RPO num avail == 1" "XXH64_createState" 1
+46 fre "RPO blocks executable" "XXH64_createState" 1
+46 fre "RPO num lattice == 2" "XXH64_createState" 1
+46 fre "RPO blocks visited" "XXH64_createState" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH64_createState" 1
+61 release_ssa "SSA names released" "XXH64_createState" 3
+61 release_ssa "SSA name holes removed" "XXH64_createState" 3
+37 einline "unused VAR_DECLs removed" "XXH64_freeState" 1
+37 einline "Symbol to SSA rewrite" "XXH64_freeState" 1
+40 ccp "Statements removed" "XXH64_freeState" 1
+40 ccp "Constants propagated" "XXH64_freeState" 1
+46 fre "RPO block visited times == 1" "XXH64_freeState" 1
+46 fre "RPO iterations == 10" "XXH64_freeState" 1
+46 fre "RPO num values == 1" "XXH64_freeState" 1
+46 fre "RPO blocks" "XXH64_freeState" 1
+46 fre "RPO num avail == 0" "XXH64_freeState" 1
+46 fre "RPO blocks executable" "XXH64_freeState" 1
+46 fre "RPO num lattice == 1" "XXH64_freeState" 1
+46 fre "RPO blocks visited" "XXH64_freeState" 1
+61 release_ssa "SSA names released" "XXH64_freeState" 2
+61 release_ssa "SSA name holes removed" "XXH64_freeState" 2
+37 einline "unused VAR_DECLs removed" "XXH64_copyState" 1
+37 einline "Symbol to SSA rewrite" "XXH64_copyState" 1
+46 fre "RPO block visited times == 1" "XXH64_copyState" 1
+46 fre "RPO num values == 4" "XXH64_copyState" 1
+46 fre "RPO iterations == 10" "XXH64_copyState" 1
+46 fre "RPO blocks" "XXH64_copyState" 1
+46 fre "RPO num avail == 0" "XXH64_copyState" 1
+46 fre "RPO blocks executable" "XXH64_copyState" 1
+46 fre "RPO num lattice == 4" "XXH64_copyState" 1
+46 fre "RPO blocks visited" "XXH64_copyState" 1
+61 release_ssa "SSA names released" "XXH64_copyState" 2
+61 release_ssa "SSA name holes removed" "XXH64_copyState" 2
+37 einline "unused VAR_DECLs removed" "XXH64_reset" 4
+37 einline "Symbol to SSA rewrite" "XXH64_reset" 1
+40 ccp "Statements removed" "XXH64_reset" 1
+40 ccp "Constants propagated" "XXH64_reset" 1
+46 fre "RPO block visited times == 1" "XXH64_reset" 5
+46 fre "RPO iterations == 10" "XXH64_reset" 1
+46 fre "RPO num values == 11" "XXH64_reset" 1
+46 fre "RPO blocks" "XXH64_reset" 5
+46 fre "RPO num avail == 4" "XXH64_reset" 1
+46 fre "RPO blocks executable" "XXH64_reset" 5
+46 fre "RPO blocks visited" "XXH64_reset" 5
+46 fre "RPO num lattice == 11" "XXH64_reset" 1
+47 evrp "Statements folded" "XXH64_reset" 1
+61 release_ssa "SSA names released" "XXH64_reset" 3
+61 release_ssa "SSA name holes removed" "XXH64_reset" 3
+37 einline "unused VAR_DECLs removed" "XXH64_update" 2
+37 einline "Symbol to SSA rewrite" "XXH64_update" 1
+40 ccp "Statements removed" "XXH64_update" 4
+40 ccp "Copies propagated" "XXH64_update" 4
+40 ccp "PHIs removed" "XXH64_update" 1
+40 ccp "Constants propagated" "XXH64_update" 1
+46 fre "RPO block visited times == 1" "XXH64_update" 18
+46 fre "RPO iterations == 10" "XXH64_update" 1
+46 fre "RPO num values == 60" "XXH64_update" 1
+46 fre "Eliminated" "XXH64_update" 13
+46 fre "RPO num lattice == 60" "XXH64_update" 1
+46 fre "RPO num avail == 28" "XXH64_update" 1
+46 fre "RPO blocks" "XXH64_update" 18
+46 fre "RPO blocks executable" "XXH64_update" 18
+46 fre "RPO blocks visited" "XXH64_update" 18
+47 evrp "Statements folded" "XXH64_update" 1
+61 release_ssa "SSA names released" "XXH64_update" 25
+61 release_ssa "SSA name holes removed" "XXH64_update" 25
+37 einline "unused VAR_DECLs removed" "XXH64_digest" 12
+37 einline "Symbol to SSA rewrite" "XXH64_digest" 1
+46 fre "RPO num lattice == 12" "XXH64_digest" 1
+46 fre "RPO block visited times == 1" "XXH64_digest" 4
+46 fre "RPO iterations == 10" "XXH64_digest" 1
+46 fre "RPO num values == 12" "XXH64_digest" 1
+46 fre "Eliminated" "XXH64_digest" 2
+46 fre "RPO blocks" "XXH64_digest" 4
+46 fre "RPO num avail == 9" "XXH64_digest" 1
+46 fre "RPO blocks executable" "XXH64_digest" 4
+46 fre "RPO blocks visited" "XXH64_digest" 4
+61 release_ssa "SSA names released" "XXH64_digest" 2
+61 release_ssa "SSA name holes removed" "XXH64_digest" 2
+40 ccp "Statements removed" "XXH64_canonicalFromHash" 4
+40 ccp "Copies propagated" "XXH64_canonicalFromHash" 2
+46 fre "RPO block visited times == 1" "XXH64_canonicalFromHash" 1
+46 fre "RPO num values == 3" "XXH64_canonicalFromHash" 1
+46 fre "RPO iterations == 10" "XXH64_canonicalFromHash" 1
+46 fre "RPO blocks" "XXH64_canonicalFromHash" 1
+46 fre "RPO num avail == 1" "XXH64_canonicalFromHash" 1
+46 fre "RPO blocks executable" "XXH64_canonicalFromHash" 1
+46 fre "RPO num lattice == 3" "XXH64_canonicalFromHash" 1
+46 fre "RPO blocks visited" "XXH64_canonicalFromHash" 1
+61 release_ssa "SSA names released" "XXH64_canonicalFromHash" 6
+61 release_ssa "SSA name holes removed" "XXH64_canonicalFromHash" 6
+37 einline "unused VAR_DECLs removed" "XXH64_hashFromCanonical" 4
+37 einline "Symbol to SSA rewrite" "XXH64_hashFromCanonical" 2
+40 ccp "Statements removed" "XXH64_hashFromCanonical" 2
+40 ccp "Copies propagated" "XXH64_hashFromCanonical" 1
+46 fre "RPO num avail == 2" "XXH64_hashFromCanonical" 1
+46 fre "RPO block visited times == 1" "XXH64_hashFromCanonical" 1
+46 fre "RPO num values == 3" "XXH64_hashFromCanonical" 1
+46 fre "RPO iterations == 10" "XXH64_hashFromCanonical" 1
+46 fre "RPO blocks" "XXH64_hashFromCanonical" 1
+46 fre "RPO blocks executable" "XXH64_hashFromCanonical" 1
+46 fre "RPO num lattice == 3" "XXH64_hashFromCanonical" 1
+46 fre "RPO blocks visited" "XXH64_hashFromCanonical" 1
+61 release_ssa "unused VAR_DECLs removed" "XXH64_hashFromCanonical" 1
+61 release_ssa "SSA names released" "XXH64_hashFromCanonical" 2
+61 release_ssa "SSA name holes removed" "XXH64_hashFromCanonical" 2
+88 icf "Symbol to SSA rewrite" "(nofn)" 1
+94 inline "Symbol to SSA rewrite" "XXH32_consumeLong" 1
+123 fre "RPO blocks" "XXH32_consumeLong" 22
+123 fre "RPO num lattice == 45" "XXH32_consumeLong" 1
+123 fre "RPO blocks visited" "XXH32_consumeLong" 36
+123 fre "RPO iterations == 16" "XXH32_consumeLong" 1
+123 fre "RPO num values == 45" "XXH32_consumeLong" 1
+123 fre "RPO blocks executable" "XXH32_consumeLong" 22
+123 fre "RPO block visited times == 1" "XXH32_consumeLong" 8
+123 fre "RPO block visited times == 2" "XXH32_consumeLong" 14
+123 fre "RPO num avail == 36" "XXH32_consumeLong" 1
+125 threadfull "Jumps threaded" "XXH32_consumeLong" 7
+126 vrp "Incremental SSA update" "XXH32_consumeLong" 1
+126 vrp "Statements folded" "XXH32_consumeLong" 1
+128 dce "PHI nodes deleted" "XXH32_consumeLong" 1
+132 copyprop "Copies propagated" "XXH32_consumeLong" 1
+132 copyprop "PHIs removed" "XXH32_consumeLong" 1
+153 lim "Incremental SSA update" "XXH32_consumeLong" 1
+153 lim "Symbol to SSA rewrite" "XXH32_consumeLong" 1
+155 pre "RPO blocks" "XXH32_consumeLong" 12
+155 pre "RPO num values == 67" "XXH32_consumeLong" 1
+155 pre "compute_antic iterations == 2" "XXH32_consumeLong" 1
+155 pre "RPO blocks visited" "XXH32_consumeLong" 17
+155 pre "RPO num avail == 49" "XXH32_consumeLong" 1
+155 pre "Insertions" "XXH32_consumeLong" 19
+155 pre "RPO iterations == 14" "XXH32_consumeLong" 1
+155 pre "RPO blocks executable" "XXH32_consumeLong" 12
+155 pre "RPO block visited times == 1" "XXH32_consumeLong" 7
+155 pre "RPO block visited times == 2" "XXH32_consumeLong" 5
+155 pre "HOIST inserted" "XXH32_consumeLong" 19
+155 pre "insert iterations == 1" "XXH32_consumeLong" 1
+155 pre "RPO num lattice == 67" "XXH32_consumeLong" 1
+155 pre "Symbol to SSA rewrite" "XXH32_consumeLong" 1
+155 pre "Eliminated" "XXH32_consumeLong" 41
+161 dce "PHI nodes deleted" "XXH32_consumeLong" 1
+164 loopinit "Incremental SSA update" "XXH32_consumeLong" 1
+174 copyprop "Statements removed" "XXH32_consumeLong" 6
+174 copyprop "Copies propagated" "XXH32_consumeLong" 6
+193 lim "Incremental SSA update" "XXH32_consumeLong" 1
+193 lim "Symbol to SSA rewrite" "XXH32_consumeLong" 1
+206 fre "RPO blocks" "XXH32_consumeLong" 6
+206 fre "RPO num avail == 43" "XXH32_consumeLong" 1
+206 fre "RPO iterations == 10" "XXH32_consumeLong" 1
+206 fre "RPO blocks visited" "XXH32_consumeLong" 6
+206 fre "RPO blocks executable" "XXH32_consumeLong" 6
+206 fre "RPO block visited times == 1" "XXH32_consumeLong" 6
+206 fre "RPO num lattice == 62" "XXH32_consumeLong" 1
+206 fre "Eliminated" "XXH32_consumeLong" 4
+206 fre "RPO num values == 62" "XXH32_consumeLong" 1
+211 vrp "Incremental SSA update" "XXH32_consumeLong" 1
+211 vrp "Statements folded" "XXH32_consumeLong" 2
+212 ccp "Copies propagated" "XXH32_consumeLong" 4
+212 ccp "PHIs removed" "XXH32_consumeLong" 4
+303 combine "successes" "XXH32_consumeLong" 7
+303 combine "merges" "XXH32_consumeLong" 65
+303 combine "extras" "XXH32_consumeLong" 8
+303 combine "two-insn combine" "XXH32_consumeLong" 7
+303 combine "attempts" "XXH32_consumeLong" 66
+123 fre "RPO blocks" "XXH32_finalize" 13
+123 fre "RPO num values == 36" "XXH32_finalize" 1
+123 fre "RPO blocks visited" "XXH32_finalize" 20
+123 fre "RPO iterations == 15" "XXH32_finalize" 1
+123 fre "RPO num lattice == 36" "XXH32_finalize" 1
+123 fre "RPO blocks executable" "XXH32_finalize" 13
+123 fre "RPO block visited times == 1" "XXH32_finalize" 6
+123 fre "RPO block visited times == 2" "XXH32_finalize" 7
+123 fre "RPO num avail == 32" "XXH32_finalize" 1
+125 threadfull "Incremental SSA update" "XXH32_finalize" 1
+126 vrp "Incremental SSA update" "XXH32_finalize" 1
+132 copyprop "Copies propagated" "XXH32_finalize" 5
+132 copyprop "PHIs removed" "XXH32_finalize" 4
+137 ch "RPO blocks" "XXH32_finalize" 2
+137 ch "RPO iterations == 10" "XXH32_finalize" 2
+137 ch "RPO num values == 6" "XXH32_finalize" 2
+137 ch "Incremental SSA update" "XXH32_finalize" 1
+137 ch "RPO blocks visited" "XXH32_finalize" 2
+137 ch "RPO blocks executable" "XXH32_finalize" 2
+137 ch "RPO block visited times == 1" "XXH32_finalize" 2
+137 ch "RPO num avail == 0" "XXH32_finalize" 2
+137 ch "RPO num lattice == 6" "XXH32_finalize" 2
+137 ch "Eliminated" "XXH32_finalize" 6
+149 ccp "Statements folded" "XXH32_finalize" 1
+149 ccp "Statements removed" "XXH32_finalize" 3
+149 ccp "Constants propagated" "XXH32_finalize" 1
+155 pre "RPO num lattice == 41" "XXH32_finalize" 1
+155 pre "RPO blocks" "XXH32_finalize" 16
+155 pre "compute_antic iterations == 3" "XXH32_finalize" 1
+155 pre "RPO blocks visited" "XXH32_finalize" 23
+155 pre "RPO num values == 41" "XXH32_finalize" 1
+155 pre "Insertions" "XXH32_finalize" 1
+155 pre "RPO num avail == 37" "XXH32_finalize" 1
+155 pre "RPO iterations == 14" "XXH32_finalize" 1
+155 pre "RPO blocks executable" "XXH32_finalize" 16
+155 pre "RPO block visited times == 1" "XXH32_finalize" 9
+155 pre "RPO block visited times == 2" "XXH32_finalize" 7
+155 pre "HOIST inserted" "XXH32_finalize" 1
+155 pre "insert iterations == 1" "XXH32_finalize" 1
+155 pre "Eliminated" "XXH32_finalize" 3
+164 loopinit "Incremental SSA update" "XXH32_finalize" 1
+206 fre "RPO blocks" "XXH32_finalize" 8
+206 fre "RPO num avail == 43" "XXH32_finalize" 1
+206 fre "RPO iterations == 10" "XXH32_finalize" 1
+206 fre "RPO num lattice == 47" "XXH32_finalize" 1
+206 fre "RPO blocks visited" "XXH32_finalize" 8
+206 fre "RPO num values == 47" "XXH32_finalize" 1
+206 fre "RPO blocks executable" "XXH32_finalize" 8
+206 fre "RPO block visited times == 1" "XXH32_finalize" 8
+206 fre "Eliminated" "XXH32_finalize" 2
+211 vrp "Incremental SSA update" "XXH32_finalize" 1
+211 vrp "Statements folded" "XXH32_finalize" 5
+212 ccp "Copies propagated" "XXH32_finalize" 1
+212 ccp "PHIs removed" "XXH32_finalize" 1
+270 optimized "unused VAR_DECLs removed" "XXH32_finalize" 3
+303 combine "successes" "XXH32_finalize" 6
+303 combine "merges" "XXH32_finalize" 57
+303 combine "extras" "XXH32_finalize" 16
+303 combine "two-insn combine" "XXH32_finalize" 6
+303 combine "attempts" "XXH32_finalize" 59
+94 inline "Symbol to SSA rewrite" "XXH64_consumeLong" 1
+123 fre "RPO blocks" "XXH64_consumeLong" 22
+123 fre "RPO num lattice == 45" "XXH64_consumeLong" 1
+123 fre "RPO blocks visited" "XXH64_consumeLong" 36
+123 fre "RPO iterations == 16" "XXH64_consumeLong" 1
+123 fre "RPO num values == 45" "XXH64_consumeLong" 1
+123 fre "RPO blocks executable" "XXH64_consumeLong" 22
+123 fre "RPO block visited times == 1" "XXH64_consumeLong" 8
+123 fre "RPO block visited times == 2" "XXH64_consumeLong" 14
+123 fre "RPO num avail == 36" "XXH64_consumeLong" 1
+125 threadfull "Jumps threaded" "XXH64_consumeLong" 7
+126 vrp "Incremental SSA update" "XXH64_consumeLong" 1
+126 vrp "Statements folded" "XXH64_consumeLong" 1
+128 dce "PHI nodes deleted" "XXH64_consumeLong" 1
+132 copyprop "Copies propagated" "XXH64_consumeLong" 1
+132 copyprop "PHIs removed" "XXH64_consumeLong" 1
+153 lim "Incremental SSA update" "XXH64_consumeLong" 1
+153 lim "Symbol to SSA rewrite" "XXH64_consumeLong" 1
+155 pre "RPO blocks" "XXH64_consumeLong" 12
+155 pre "RPO num values == 67" "XXH64_consumeLong" 1
+155 pre "compute_antic iterations == 2" "XXH64_consumeLong" 1
+155 pre "RPO blocks visited" "XXH64_consumeLong" 17
+155 pre "RPO num avail == 49" "XXH64_consumeLong" 1
+155 pre "Insertions" "XXH64_consumeLong" 19
+155 pre "RPO iterations == 14" "XXH64_consumeLong" 1
+155 pre "RPO blocks executable" "XXH64_consumeLong" 12
+155 pre "RPO block visited times == 1" "XXH64_consumeLong" 7
+155 pre "RPO block visited times == 2" "XXH64_consumeLong" 5
+155 pre "HOIST inserted" "XXH64_consumeLong" 19
+155 pre "insert iterations == 1" "XXH64_consumeLong" 1
+155 pre "RPO num lattice == 67" "XXH64_consumeLong" 1
+155 pre "Symbol to SSA rewrite" "XXH64_consumeLong" 1
+155 pre "Eliminated" "XXH64_consumeLong" 41
+161 dce "PHI nodes deleted" "XXH64_consumeLong" 1
+164 loopinit "Incremental SSA update" "XXH64_consumeLong" 1
+174 copyprop "Statements removed" "XXH64_consumeLong" 6
+174 copyprop "Copies propagated" "XXH64_consumeLong" 6
+193 lim "Incremental SSA update" "XXH64_consumeLong" 1
+193 lim "Symbol to SSA rewrite" "XXH64_consumeLong" 1
+206 fre "RPO blocks" "XXH64_consumeLong" 6
+206 fre "RPO num avail == 43" "XXH64_consumeLong" 1
+206 fre "RPO iterations == 10" "XXH64_consumeLong" 1
+206 fre "RPO blocks visited" "XXH64_consumeLong" 6
+206 fre "RPO blocks executable" "XXH64_consumeLong" 6
+206 fre "RPO block visited times == 1" "XXH64_consumeLong" 6
+206 fre "RPO num lattice == 62" "XXH64_consumeLong" 1
+206 fre "Eliminated" "XXH64_consumeLong" 4
+206 fre "RPO num values == 62" "XXH64_consumeLong" 1
+211 vrp "Incremental SSA update" "XXH64_consumeLong" 1
+211 vrp "Statements folded" "XXH64_consumeLong" 2
+212 ccp "Copies propagated" "XXH64_consumeLong" 4
+212 ccp "PHIs removed" "XXH64_consumeLong" 4
+303 combine "successes" "XXH64_consumeLong" 7
+303 combine "merges" "XXH64_consumeLong" 61
+303 combine "extras" "XXH64_consumeLong" 8
+303 combine "two-insn combine" "XXH64_consumeLong" 7
+303 combine "attempts" "XXH64_consumeLong" 62
+123 fre "RPO blocks" "XXH64_mergeAccs" 3
+123 fre "RPO num values == 36" "XXH64_mergeAccs" 1
+123 fre "RPO blocks visited" "XXH64_mergeAccs" 3
+123 fre "RPO num lattice == 36" "XXH64_mergeAccs" 1
+123 fre "RPO blocks executable" "XXH64_mergeAccs" 3
+123 fre "RPO block visited times == 1" "XXH64_mergeAccs" 3
+123 fre "RPO iterations == 10" "XXH64_mergeAccs" 1
+123 fre "RPO num avail == 35" "XXH64_mergeAccs" 1
+125 threadfull "Incremental SSA update" "XXH64_mergeAccs" 1
+125 threadfull "Jumps threaded" "XXH64_mergeAccs" 1
+155 pre "RPO blocks" "XXH64_mergeAccs" 1
+155 pre "compute_antic iterations == 2" "XXH64_mergeAccs" 1
+155 pre "RPO blocks visited" "XXH64_mergeAccs" 1
+155 pre "RPO num avail == 35" "XXH64_mergeAccs" 1
+155 pre "RPO num lattice == 36" "XXH64_mergeAccs" 1
+155 pre "RPO blocks executable" "XXH64_mergeAccs" 1
+155 pre "RPO block visited times == 1" "XXH64_mergeAccs" 1
+155 pre "RPO iterations == 10" "XXH64_mergeAccs" 1
+155 pre "insert iterations == 1" "XXH64_mergeAccs" 1
+155 pre "RPO num values == 36" "XXH64_mergeAccs" 1
+206 fre "RPO blocks" "XXH64_mergeAccs" 1
+206 fre "RPO iterations == 10" "XXH64_mergeAccs" 1
+206 fre "RPO blocks visited" "XXH64_mergeAccs" 1
+206 fre "RPO blocks executable" "XXH64_mergeAccs" 1
+206 fre "RPO block visited times == 1" "XXH64_mergeAccs" 1
+206 fre "RPO num values == 36" "XXH64_mergeAccs" 1
+206 fre "RPO num avail == 35" "XXH64_mergeAccs" 1
+206 fre "RPO num lattice == 36" "XXH64_mergeAccs" 1
+211 vrp "Statements folded" "XXH64_mergeAccs" 4
+270 optimized "unused VAR_DECLs removed" "XXH64_mergeAccs" 3
+303 combine "merges" "XXH64_mergeAccs" 114
+303 combine "extras" "XXH64_mergeAccs" 29
+303 combine "attempts" "XXH64_mergeAccs" 116
+123 fre "RPO blocks" "XXH64_finalize" 18
+123 fre "RPO num avail == 49" "XXH64_finalize" 1
+123 fre "RPO iterations == 13" "XXH64_finalize" 1
+123 fre "RPO blocks visited" "XXH64_finalize" 25
+123 fre "RPO num values == 53" "XXH64_finalize" 1
+123 fre "RPO blocks executable" "XXH64_finalize" 18
+123 fre "RPO block visited times == 1" "XXH64_finalize" 11
+123 fre "RPO block visited times == 2" "XXH64_finalize" 7
+123 fre "RPO num lattice == 53" "XXH64_finalize" 1
+126 vrp "Incremental SSA update" "XXH64_finalize" 1
+126 vrp "Statements folded" "XXH64_finalize" 2
+132 copyprop "Copies propagated" "XXH64_finalize" 11
+132 copyprop "PHIs removed" "XXH64_finalize" 4
+137 ch "RPO blocks" "XXH64_finalize" 2
+137 ch "RPO iterations == 10" "XXH64_finalize" 2
+137 ch "RPO num values == 6" "XXH64_finalize" 2
+137 ch "Incremental SSA update" "XXH64_finalize" 1
+137 ch "RPO blocks visited" "XXH64_finalize" 2
+137 ch "RPO blocks executable" "XXH64_finalize" 2
+137 ch "RPO block visited times == 1" "XXH64_finalize" 2
+137 ch "RPO num avail == 0" "XXH64_finalize" 2
+137 ch "RPO num lattice == 6" "XXH64_finalize" 2
+137 ch "Eliminated" "XXH64_finalize" 6
+149 ccp "Statements folded" "XXH64_finalize" 1
+149 ccp "Statements removed" "XXH64_finalize" 3
+149 ccp "Constants propagated" "XXH64_finalize" 1
+155 pre "RPO num lattice == 58" "XXH64_finalize" 1
+155 pre "Eliminated" "XXH64_finalize" 6
+155 pre "RPO num avail == 54" "XXH64_finalize" 1
+155 pre "RPO num values == 58" "XXH64_finalize" 1
+155 pre "insert iterations == 1" "XXH64_finalize" 1
+155 pre "RPO block visited times == 2" "XXH64_finalize" 7
+155 pre "Insertions" "XXH64_finalize" 2
+155 pre "compute_antic iterations == 3" "XXH64_finalize" 1
+155 pre "RPO blocks visited" "XXH64_finalize" 29
+155 pre "RPO blocks" "XXH64_finalize" 22
+155 pre "HOIST inserted" "XXH64_finalize" 2
+155 pre "RPO block visited times == 1" "XXH64_finalize" 15
+155 pre "RPO blocks executable" "XXH64_finalize" 22
+155 pre "RPO iterations == 13" "XXH64_finalize" 1
+164 loopinit "Incremental SSA update" "XXH64_finalize" 1
+206 fre "RPO blocks" "XXH64_finalize" 10
+206 fre "RPO iterations == 10" "XXH64_finalize" 1
+206 fre "RPO blocks visited" "XXH64_finalize" 10
+206 fre "RPO num avail == 58" "XXH64_finalize" 1
+206 fre "RPO blocks executable" "XXH64_finalize" 10
+206 fre "RPO block visited times == 1" "XXH64_finalize" 10
+206 fre "RPO num lattice == 62" "XXH64_finalize" 1
+206 fre "Eliminated" "XXH64_finalize" 2
+206 fre "RPO num values == 62" "XXH64_finalize" 1
+211 vrp "Incremental SSA update" "XXH64_finalize" 1
+211 vrp "Statements folded" "XXH64_finalize" 6
+212 ccp "Copies propagated" "XXH64_finalize" 1
+212 ccp "PHIs removed" "XXH64_finalize" 1
+303 combine "successes" "XXH64_finalize" 6
+303 combine "merges" "XXH64_finalize" 101
+303 combine "extras" "XXH64_finalize" 21
+303 combine "two-insn combine" "XXH64_finalize" 6
+303 combine "attempts" "XXH64_finalize" 102
+123 fre "RPO blocks" "XXH_versionNumber" 1
+123 fre "RPO blocks visited" "XXH_versionNumber" 1
+123 fre "RPO num lattice == 0" "XXH_versionNumber" 1
+123 fre "RPO blocks executable" "XXH_versionNumber" 1
+123 fre "RPO block visited times == 1" "XXH_versionNumber" 1
+123 fre "RPO num avail == 0" "XXH_versionNumber" 1
+123 fre "RPO iterations == 10" "XXH_versionNumber" 1
+123 fre "RPO num values == 0" "XXH_versionNumber" 1
+155 pre "RPO num values == 0" "XXH_versionNumber" 1
+155 pre "insert iterations == 1" "XXH_versionNumber" 1
+155 pre "RPO num avail == 0" "XXH_versionNumber" 1
+155 pre "compute_antic iterations == 2" "XXH_versionNumber" 1
+155 pre "RPO blocks visited" "XXH_versionNumber" 1
+155 pre "RPO blocks" "XXH_versionNumber" 1
+155 pre "RPO block visited times == 1" "XXH_versionNumber" 1
+155 pre "RPO iterations == 10" "XXH_versionNumber" 1
+155 pre "RPO blocks executable" "XXH_versionNumber" 1
+155 pre "RPO num lattice == 0" "XXH_versionNumber" 1
+206 fre "RPO num avail == 0" "XXH_versionNumber" 1
+206 fre "RPO blocks" "XXH_versionNumber" 1
+206 fre "RPO iterations == 10" "XXH_versionNumber" 1
+206 fre "RPO num values == 0" "XXH_versionNumber" 1
+206 fre "RPO blocks visited" "XXH_versionNumber" 1
+206 fre "RPO num lattice == 0" "XXH_versionNumber" 1
+206 fre "RPO blocks executable" "XXH_versionNumber" 1
+206 fre "RPO block visited times == 1" "XXH_versionNumber" 1
+303 combine "merges" "XXH_versionNumber" 1
+303 combine "extras" "XXH_versionNumber" 1
+303 combine "attempts" "XXH_versionNumber" 1
+94 inline "Symbol to SSA rewrite" "XXH32" 1
+112 ccp "Statements removed" "XXH32" 4
+112 ccp "Copies propagated" "XXH32" 2
+123 fre "RPO num avail == 45" "XXH32" 1
+123 fre "Eliminated" "XXH32" 4
+123 fre "RPO block visited times == 0" "XXH32" 2
+123 fre "RPO block visited times == 1" "XXH32" 10
+123 fre "RPO block visited times == 2" "XXH32" 2
+123 fre "RPO blocks visited" "XXH32" 14
+123 fre "RPO blocks" "XXH32" 14
+123 fre "RPO num lattice == 63" "XXH32" 1
+123 fre "RPO iterations == 11" "XXH32" 1
+123 fre "RPO blocks executable" "XXH32" 12
+123 fre "RPO num values == 63" "XXH32" 1
+126 vrp "Incremental SSA update" "XXH32" 1
+128 dce "PHI nodes deleted" "XXH32" 1
+129 stdarg "unused VAR_DECLs removed" "XXH32" 2
+132 copyprop "Copies propagated" "XXH32" 5
+132 copyprop "PHIs removed" "XXH32" 5
+140 sra "Scalarized aggregates" "XXH32" 1
+140 sra "Modified expressions" "XXH32" 12
+140 sra "Separate LHS and RHS handling" "XXH32" 12
+140 sra "Scalar replacements created" "XXH32" 4
+142 dom "Copies propagated" "XXH32" 4
+143 copyprop "Statements removed" "XXH32" 12
+155 pre "RPO num avail == 45" "XXH32" 1
+155 pre "insert iterations == 1" "XXH32" 1
+155 pre "RPO block visited times == 2" "XXH32" 2
+155 pre "RPO num lattice == 50" "XXH32" 1
+155 pre "compute_antic iterations == 3" "XXH32" 1
+155 pre "RPO blocks visited" "XXH32" 14
+155 pre "RPO blocks" "XXH32" 12
+155 pre "Symbol to SSA rewrite" "XXH32" 1
+155 pre "RPO block visited times == 1" "XXH32" 10
+155 pre "RPO iterations == 11" "XXH32" 1
+155 pre "RPO blocks executable" "XXH32" 12
+155 pre "RPO num values == 50" "XXH32" 1
+164 loopinit "Incremental SSA update" "XXH32" 1
+174 copyprop "Statements removed" "XXH32" 6
+174 copyprop "Copies propagated" "XXH32" 6
+206 fre "RPO blocks" "XXH32" 9
+206 fre "RPO iterations == 10" "XXH32" 1
+206 fre "RPO blocks visited" "XXH32" 9
+206 fre "RPO num values == 66" "XXH32" 1
+206 fre "RPO num avail == 56" "XXH32" 1
+206 fre "RPO blocks executable" "XXH32" 9
+206 fre "RPO block visited times == 1" "XXH32" 9
+206 fre "RPO num lattice == 66" "XXH32" 1
+206 fre "Eliminated" "XXH32" 4
+211 vrp "Incremental SSA update" "XXH32" 1
+211 vrp "Statements folded" "XXH32" 5
+212 ccp "Copies propagated" "XXH32" 4
+212 ccp "PHIs removed" "XXH32" 4
+303 combine "successes" "XXH32" 7
+303 combine "merges" "XXH32" 80
+303 combine "extras" "XXH32" 4
+303 combine "two-insn combine" "XXH32" 7
+303 combine "attempts" "XXH32" 82
+94 inline "unused VAR_DECLs removed" "XXH32_createState" 6
+94 inline "Symbol to SSA rewrite" "XXH32_createState" 1
+123 fre "RPO num lattice == 2" "XXH32_createState" 1
+123 fre "RPO num values == 2" "XXH32_createState" 1
+123 fre "RPO block visited times == 1" "XXH32_createState" 1
+123 fre "RPO num avail == 1" "XXH32_createState" 1
+123 fre "RPO blocks visited" "XXH32_createState" 1
+123 fre "RPO blocks" "XXH32_createState" 1
+123 fre "RPO iterations == 10" "XXH32_createState" 1
+123 fre "RPO blocks executable" "XXH32_createState" 1
+140 sra "Symbol to SSA rewrite" "XXH32_createState" 1
+155 pre "insert iterations == 1" "XXH32_createState" 1
+155 pre "RPO num values == 2" "XXH32_createState" 1
+155 pre "RPO num avail == 1" "XXH32_createState" 1
+155 pre "compute_antic iterations == 2" "XXH32_createState" 1
+155 pre "RPO blocks visited" "XXH32_createState" 1
+155 pre "RPO blocks" "XXH32_createState" 1
+155 pre "RPO num lattice == 2" "XXH32_createState" 1
+155 pre "RPO block visited times == 1" "XXH32_createState" 1
+155 pre "RPO iterations == 10" "XXH32_createState" 1
+155 pre "RPO blocks executable" "XXH32_createState" 1
+206 fre "RPO num values == 2" "XXH32_createState" 1
+206 fre "RPO blocks" "XXH32_createState" 1
+206 fre "RPO iterations == 10" "XXH32_createState" 1
+206 fre "RPO blocks visited" "XXH32_createState" 1
+206 fre "RPO blocks executable" "XXH32_createState" 1
+206 fre "RPO block visited times == 1" "XXH32_createState" 1
+206 fre "RPO num avail == 1" "XXH32_createState" 1
+206 fre "RPO num lattice == 2" "XXH32_createState" 1
+270 optimized "unused VAR_DECLs removed" "XXH32_createState" 1
+303 combine "attempts" "XXH32_createState" 1
+94 inline "Symbol to SSA rewrite" "XXH32_freeState" 1
+123 fre "RPO block visited times == 1" "XXH32_freeState" 1
+123 fre "RPO num avail == 0" "XXH32_freeState" 1
+123 fre "RPO blocks visited" "XXH32_freeState" 1
+123 fre "RPO blocks" "XXH32_freeState" 1
+123 fre "RPO num lattice == 1" "XXH32_freeState" 1
+123 fre "RPO num values == 1" "XXH32_freeState" 1
+123 fre "RPO iterations == 10" "XXH32_freeState" 1
+123 fre "RPO blocks executable" "XXH32_freeState" 1
+155 pre "insert iterations == 1" "XXH32_freeState" 1
+155 pre "RPO num avail == 0" "XXH32_freeState" 1
+155 pre "RPO num lattice == 1" "XXH32_freeState" 1
+155 pre "compute_antic iterations == 2" "XXH32_freeState" 1
+155 pre "RPO blocks visited" "XXH32_freeState" 1
+155 pre "RPO blocks" "XXH32_freeState" 1
+155 pre "RPO num values == 1" "XXH32_freeState" 1
+155 pre "RPO block visited times == 1" "XXH32_freeState" 1
+155 pre "RPO iterations == 10" "XXH32_freeState" 1
+155 pre "RPO blocks executable" "XXH32_freeState" 1
+206 fre "RPO num avail == 0" "XXH32_freeState" 1
+206 fre "RPO block visited times == 1" "XXH32_freeState" 1
+206 fre "RPO blocks visited" "XXH32_freeState" 1
+206 fre "RPO blocks" "XXH32_freeState" 1
+206 fre "RPO blocks executable" "XXH32_freeState" 1
+206 fre "RPO num values == 1" "XXH32_freeState" 1
+206 fre "RPO iterations == 10" "XXH32_freeState" 1
+206 fre "RPO num lattice == 1" "XXH32_freeState" 1
+303 combine "merges" "XXH32_freeState" 1
+303 combine "extras" "XXH32_freeState" 1
+303 combine "attempts" "XXH32_freeState" 1
+123 fre "RPO block visited times == 1" "XXH32_copyState" 1
+123 fre "RPO num avail == 0" "XXH32_copyState" 1
+123 fre "RPO blocks visited" "XXH32_copyState" 1
+123 fre "RPO blocks" "XXH32_copyState" 1
+123 fre "RPO num lattice == 1" "XXH32_copyState" 1
+123 fre "RPO num values == 1" "XXH32_copyState" 1
+123 fre "RPO iterations == 10" "XXH32_copyState" 1
+123 fre "RPO blocks executable" "XXH32_copyState" 1
+155 pre "insert iterations == 1" "XXH32_copyState" 1
+155 pre "RPO num avail == 0" "XXH32_copyState" 1
+155 pre "RPO num lattice == 1" "XXH32_copyState" 1
+155 pre "compute_antic iterations == 2" "XXH32_copyState" 1
+155 pre "RPO blocks visited" "XXH32_copyState" 1
+155 pre "RPO blocks" "XXH32_copyState" 1
+155 pre "RPO num values == 1" "XXH32_copyState" 1
+155 pre "RPO block visited times == 1" "XXH32_copyState" 1
+155 pre "RPO iterations == 10" "XXH32_copyState" 1
+155 pre "RPO blocks executable" "XXH32_copyState" 1
+206 fre "RPO num avail == 0" "XXH32_copyState" 1
+206 fre "RPO block visited times == 1" "XXH32_copyState" 1
+206 fre "RPO blocks visited" "XXH32_copyState" 1
+206 fre "RPO blocks" "XXH32_copyState" 1
+206 fre "RPO blocks executable" "XXH32_copyState" 1
+206 fre "RPO num values == 1" "XXH32_copyState" 1
+206 fre "RPO iterations == 10" "XXH32_copyState" 1
+206 fre "RPO num lattice == 1" "XXH32_copyState" 1
+303 combine "merges" "XXH32_copyState" 7
+303 combine "extras" "XXH32_copyState" 4
+303 combine "attempts" "XXH32_copyState" 7
+123 fre "RPO num values == 10" "XXH32_reset" 1
+123 fre "RPO num lattice == 10" "XXH32_reset" 1
+123 fre "RPO block visited times == 1" "XXH32_reset" 3
+123 fre "RPO num avail == 3" "XXH32_reset" 1
+123 fre "RPO blocks visited" "XXH32_reset" 3
+123 fre "RPO blocks" "XXH32_reset" 3
+123 fre "RPO iterations == 10" "XXH32_reset" 1
+123 fre "RPO blocks executable" "XXH32_reset" 3
+126 vrp "Statements folded" "XXH32_reset" 1
+155 pre "RPO num values == 9" "XXH32_reset" 1
+155 pre "insert iterations == 1" "XXH32_reset" 1
+155 pre "RPO num avail == 3" "XXH32_reset" 1
+155 pre "compute_antic iterations == 2" "XXH32_reset" 1
+155 pre "RPO blocks visited" "XXH32_reset" 1
+155 pre "RPO num lattice == 9" "XXH32_reset" 1
+155 pre "RPO blocks" "XXH32_reset" 1
+155 pre "RPO block visited times == 1" "XXH32_reset" 1
+155 pre "RPO iterations == 10" "XXH32_reset" 1
+155 pre "RPO blocks executable" "XXH32_reset" 1
+206 fre "RPO num values == 10" "XXH32_reset" 1
+206 fre "RPO block visited times == 1" "XXH32_reset" 1
+206 fre "RPO num avail == 3" "XXH32_reset" 1
+206 fre "RPO blocks visited" "XXH32_reset" 1
+206 fre "RPO blocks" "XXH32_reset" 1
+206 fre "RPO blocks executable" "XXH32_reset" 1
+206 fre "RPO iterations == 10" "XXH32_reset" 1
+206 fre "RPO num lattice == 10" "XXH32_reset" 1
+303 combine "successes" "XXH32_reset" 1
+303 combine "merges" "XXH32_reset" 12
+303 combine "extras" "XXH32_reset" 4
+303 combine "two-insn combine" "XXH32_reset" 1
+303 combine "attempts" "XXH32_reset" 12
+123 fre "RPO num lattice == 50" "XXH32_update" 1
+123 fre "RPO num values == 50" "XXH32_update" 1
+123 fre "RPO block visited times == 1" "XXH32_update" 16
+123 fre "RPO num avail == 34" "XXH32_update" 1
+123 fre "RPO blocks visited" "XXH32_update" 16
+123 fre "RPO blocks" "XXH32_update" 16
+123 fre "RPO iterations == 10" "XXH32_update" 1
+123 fre "RPO blocks executable" "XXH32_update" 16
+149 ccp "Statements folded" "XXH32_update" 1
+155 pre "insert iterations == 1" "XXH32_update" 1
+155 pre "RPO num lattice == 50" "XXH32_update" 1
+155 pre "compute_antic iterations == 2" "XXH32_update" 1
+155 pre "RPO blocks visited" "XXH32_update" 18
+155 pre "RPO blocks" "XXH32_update" 18
+155 pre "RPO num avail == 34" "XXH32_update" 1
+155 pre "Symbol to SSA rewrite" "XXH32_update" 1
+155 pre "RPO block visited times == 1" "XXH32_update" 18
+155 pre "RPO iterations == 10" "XXH32_update" 1
+155 pre "RPO blocks executable" "XXH32_update" 18
+155 pre "RPO num values == 50" "XXH32_update" 1
+156 sink "Sunk statements" "XXH32_update" 1
+206 fre "RPO num values == 51" "XXH32_update" 1
+206 fre "RPO block visited times == 1" "XXH32_update" 14
+206 fre "RPO num avail == 34" "XXH32_update" 1
+206 fre "RPO blocks visited" "XXH32_update" 14
+206 fre "RPO blocks" "XXH32_update" 14
+206 fre "RPO blocks executable" "XXH32_update" 14
+206 fre "RPO num lattice == 51" "XXH32_update" 1
+206 fre "RPO iterations == 10" "XXH32_update" 1
+211 vrp "Statements folded" "XXH32_update" 3
+270 optimized "unused VAR_DECLs removed" "XXH32_update" 2
+303 combine "successes" "XXH32_update" 15
+303 combine "three-insn combine" "XXH32_update" 1
+303 combine "merges" "XXH32_update" 96
+303 combine "extras" "XXH32_update" 39
+303 combine "two-insn combine" "XXH32_update" 14
+303 combine "attempts" "XXH32_update" 108
+112 ccp "Statements removed" "XXH32_digest" 2
+112 ccp "Copies propagated" "XXH32_digest" 1
+123 fre "RPO num lattice == 23" "XXH32_digest" 1
+123 fre "RPO num values == 23" "XXH32_digest" 1
+123 fre "RPO block visited times == 1" "XXH32_digest" 6
+123 fre "RPO blocks visited" "XXH32_digest" 6
+123 fre "RPO blocks" "XXH32_digest" 6
+123 fre "RPO num avail == 22" "XXH32_digest" 1
+123 fre "RPO iterations == 10" "XXH32_digest" 1
+123 fre "RPO blocks executable" "XXH32_digest" 6
+125 threadfull "Jumps threaded" "XXH32_digest" 1
+129 stdarg "unused VAR_DECLs removed" "XXH32_digest" 1
+155 pre "RPO num lattice == 22" "XXH32_digest" 1
+155 pre "RPO block visited times == 1" "XXH32_digest" 4
+155 pre "RPO iterations == 10" "XXH32_digest" 1
+155 pre "RPO num values == 22" "XXH32_digest" 1
+155 pre "compute_antic iterations == 2" "XXH32_digest" 1
+155 pre "RPO blocks" "XXH32_digest" 4
+155 pre "RPO blocks executable" "XXH32_digest" 4
+155 pre "RPO num avail == 21" "XXH32_digest" 1
+155 pre "insert iterations == 1" "XXH32_digest" 1
+155 pre "RPO blocks visited" "XXH32_digest" 4
+206 fre "RPO num avail == 21" "XXH32_digest" 1
+206 fre "RPO num values == 22" "XXH32_digest" 1
+206 fre "RPO block visited times == 1" "XXH32_digest" 4
+206 fre "RPO num lattice == 22" "XXH32_digest" 1
+206 fre "RPO blocks visited" "XXH32_digest" 4
+206 fre "RPO blocks" "XXH32_digest" 4
+206 fre "RPO blocks executable" "XXH32_digest" 4
+206 fre "RPO iterations == 10" "XXH32_digest" 1
+211 vrp "Statements folded" "XXH32_digest" 2
+303 combine "successes" "XXH32_digest" 1
+303 combine "merges" "XXH32_digest" 32
+303 combine "extras" "XXH32_digest" 2
+303 combine "two-insn combine" "XXH32_digest" 1
+303 combine "attempts" "XXH32_digest" 33
+94 inline "unused VAR_DECLs removed" "XXH32_canonicalFromHash" 1
+94 inline "Symbol to SSA rewrite" "XXH32_canonicalFromHash" 1
+123 fre "RPO block visited times == 1" "XXH32_canonicalFromHash" 1
+123 fre "RPO num avail == 1" "XXH32_canonicalFromHash" 1
+123 fre "RPO blocks visited" "XXH32_canonicalFromHash" 1
+123 fre "RPO num lattice == 3" "XXH32_canonicalFromHash" 1
+123 fre "RPO blocks" "XXH32_canonicalFromHash" 1
+123 fre "RPO num values == 3" "XXH32_canonicalFromHash" 1
+123 fre "RPO iterations == 10" "XXH32_canonicalFromHash" 1
+123 fre "RPO blocks executable" "XXH32_canonicalFromHash" 1
+125 threadfull "Incremental SSA update" "XXH32_canonicalFromHash" 1
+155 pre "RPO block visited times == 1" "XXH32_canonicalFromHash" 1
+155 pre "RPO iterations == 10" "XXH32_canonicalFromHash" 1
+155 pre "RPO num values == 3" "XXH32_canonicalFromHash" 1
+155 pre "compute_antic iterations == 2" "XXH32_canonicalFromHash" 1
+155 pre "RPO blocks" "XXH32_canonicalFromHash" 1
+155 pre "RPO num avail == 1" "XXH32_canonicalFromHash" 1
+155 pre "RPO blocks executable" "XXH32_canonicalFromHash" 1
+155 pre "insert iterations == 1" "XXH32_canonicalFromHash" 1
+155 pre "RPO num lattice == 3" "XXH32_canonicalFromHash" 1
+155 pre "RPO blocks visited" "XXH32_canonicalFromHash" 1
+206 fre "RPO num values == 3" "XXH32_canonicalFromHash" 1
+206 fre "RPO block visited times == 1" "XXH32_canonicalFromHash" 1
+206 fre "RPO num avail == 1" "XXH32_canonicalFromHash" 1
+206 fre "RPO blocks visited" "XXH32_canonicalFromHash" 1
+206 fre "RPO blocks" "XXH32_canonicalFromHash" 1
+206 fre "RPO blocks executable" "XXH32_canonicalFromHash" 1
+206 fre "RPO num lattice == 3" "XXH32_canonicalFromHash" 1
+206 fre "RPO iterations == 10" "XXH32_canonicalFromHash" 1
+303 combine "successes" "XXH32_canonicalFromHash" 2
+303 combine "merges" "XXH32_canonicalFromHash" 3
+303 combine "two-insn combine" "XXH32_canonicalFromHash" 2
+303 combine "attempts" "XXH32_canonicalFromHash" 3
+123 fre "RPO block visited times == 1" "XXH32_hashFromCanonical" 1
+123 fre "RPO num avail == 2" "XXH32_hashFromCanonical" 1
+123 fre "RPO blocks visited" "XXH32_hashFromCanonical" 1
+123 fre "RPO num lattice == 3" "XXH32_hashFromCanonical" 1
+123 fre "RPO blocks" "XXH32_hashFromCanonical" 1
+123 fre "RPO num values == 3" "XXH32_hashFromCanonical" 1
+123 fre "RPO iterations == 10" "XXH32_hashFromCanonical" 1
+123 fre "RPO blocks executable" "XXH32_hashFromCanonical" 1
+155 pre "RPO block visited times == 1" "XXH32_hashFromCanonical" 1
+155 pre "RPO iterations == 10" "XXH32_hashFromCanonical" 1
+155 pre "RPO num values == 3" "XXH32_hashFromCanonical" 1
+155 pre "compute_antic iterations == 2" "XXH32_hashFromCanonical" 1
+155 pre "RPO blocks" "XXH32_hashFromCanonical" 1
+155 pre "RPO num avail == 2" "XXH32_hashFromCanonical" 1
+155 pre "RPO blocks executable" "XXH32_hashFromCanonical" 1
+155 pre "insert iterations == 1" "XXH32_hashFromCanonical" 1
+155 pre "RPO num lattice == 3" "XXH32_hashFromCanonical" 1
+155 pre "RPO blocks visited" "XXH32_hashFromCanonical" 1
+206 fre "RPO num values == 3" "XXH32_hashFromCanonical" 1
+206 fre "RPO block visited times == 1" "XXH32_hashFromCanonical" 1
+206 fre "RPO num avail == 2" "XXH32_hashFromCanonical" 1
+206 fre "RPO blocks visited" "XXH32_hashFromCanonical" 1
+206 fre "RPO blocks" "XXH32_hashFromCanonical" 1
+206 fre "RPO blocks executable" "XXH32_hashFromCanonical" 1
+206 fre "RPO num lattice == 3" "XXH32_hashFromCanonical" 1
+206 fre "RPO iterations == 10" "XXH32_hashFromCanonical" 1
+303 combine "successes" "XXH32_hashFromCanonical" 1
+303 combine "merges" "XXH32_hashFromCanonical" 2
+303 combine "two-insn combine" "XXH32_hashFromCanonical" 1
+303 combine "attempts" "XXH32_hashFromCanonical" 2
+94 inline "Symbol to SSA rewrite" "XXH64" 1
+112 ccp "Statements removed" "XXH64" 4
+112 ccp "Copies propagated" "XXH64" 2
+123 fre "RPO block visited times == 0" "XXH64" 2
+123 fre "RPO block visited times == 1" "XXH64" 10
+123 fre "RPO block visited times == 2" "XXH64" 2
+123 fre "RPO iterations == 11" "XXH64" 1
+123 fre "RPO num lattice == 51" "XXH64" 1
+123 fre "RPO blocks visited" "XXH64" 14
+123 fre "RPO num values == 51" "XXH64" 1
+123 fre "RPO blocks" "XXH64" 14
+123 fre "RPO blocks executable" "XXH64" 12
+123 fre "RPO num avail == 37" "XXH64" 1
+126 vrp "Incremental SSA update" "XXH64" 1
+128 dce "PHI nodes deleted" "XXH64" 1
+129 stdarg "unused VAR_DECLs removed" "XXH64" 2
+132 copyprop "Copies propagated" "XXH64" 1
+132 copyprop "PHIs removed" "XXH64" 1
+140 sra "Scalarized aggregates" "XXH64" 1
+140 sra "Modified expressions" "XXH64" 12
+140 sra "Separate LHS and RHS handling" "XXH64" 12
+140 sra "Subtree copy stmts" "XXH64" 8
+140 sra "Scalar replacements created" "XXH64" 4
+142 dom "Copies propagated" "XXH64" 8
+142 dom "Redundant expressions eliminated" "XXH64" 4
+143 copyprop "Statements removed" "XXH64" 16
+155 pre "RPO block visited times == 1" "XXH64" 10
+155 pre "RPO block visited times == 2" "XXH64" 2
+155 pre "RPO iterations == 11" "XXH64" 1
+155 pre "RPO num lattice == 45" "XXH64" 1
+155 pre "compute_antic iterations == 3" "XXH64" 1
+155 pre "RPO num values == 45" "XXH64" 1
+155 pre "Symbol to SSA rewrite" "XXH64" 1
+155 pre "RPO blocks" "XXH64" 12
+155 pre "RPO blocks executable" "XXH64" 12
+155 pre "insert iterations == 1" "XXH64" 1
+155 pre "RPO blocks visited" "XXH64" 14
+155 pre "RPO num avail == 37" "XXH64" 1
+164 loopinit "Incremental SSA update" "XXH64" 1
+174 copyprop "Statements removed" "XXH64" 6
+174 copyprop "Copies propagated" "XXH64" 6
+206 fre "Eliminated" "XXH64" 4
+206 fre "RPO num lattice == 61" "XXH64" 1
+206 fre "RPO block visited times == 1" "XXH64" 9
+206 fre "RPO blocks visited" "XXH64" 9
+206 fre "RPO num avail == 48" "XXH64" 1
+206 fre "RPO blocks" "XXH64" 9
+206 fre "RPO blocks executable" "XXH64" 9
+206 fre "RPO num values == 61" "XXH64" 1
+206 fre "RPO iterations == 10" "XXH64" 1
+211 vrp "Incremental SSA update" "XXH64" 1
+211 vrp "Statements folded" "XXH64" 5
+212 ccp "Copies propagated" "XXH64" 4
+212 ccp "PHIs removed" "XXH64" 4
+303 combine "successes" "XXH64" 7
+303 combine "merges" "XXH64" 63
+303 combine "extras" "XXH64" 5
+303 combine "two-insn combine" "XXH64" 7
+303 combine "attempts" "XXH64" 65
+94 inline "unused VAR_DECLs removed" "XXH64_createState" 6
+94 inline "Symbol to SSA rewrite" "XXH64_createState" 1
+123 fre "RPO num values == 2" "XXH64_createState" 1
+123 fre "RPO block visited times == 1" "XXH64_createState" 1
+123 fre "RPO iterations == 10" "XXH64_createState" 1
+123 fre "RPO blocks visited" "XXH64_createState" 1
+123 fre "RPO blocks" "XXH64_createState" 1
+123 fre "RPO num avail == 1" "XXH64_createState" 1
+123 fre "RPO blocks executable" "XXH64_createState" 1
+123 fre "RPO num lattice == 2" "XXH64_createState" 1
+140 sra "Symbol to SSA rewrite" "XXH64_createState" 1
+155 pre "RPO num values == 2" "XXH64_createState" 1
+155 pre "RPO block visited times == 1" "XXH64_createState" 1
+155 pre "RPO iterations == 10" "XXH64_createState" 1
+155 pre "compute_antic iterations == 2" "XXH64_createState" 1
+155 pre "RPO blocks" "XXH64_createState" 1
+155 pre "RPO num avail == 1" "XXH64_createState" 1
+155 pre "RPO blocks executable" "XXH64_createState" 1
+155 pre "insert iterations == 1" "XXH64_createState" 1
+155 pre "RPO num lattice == 2" "XXH64_createState" 1
+155 pre "RPO blocks visited" "XXH64_createState" 1
+206 fre "RPO block visited times == 1" "XXH64_createState" 1
+206 fre "RPO num avail == 1" "XXH64_createState" 1
+206 fre "RPO blocks visited" "XXH64_createState" 1
+206 fre "RPO blocks" "XXH64_createState" 1
+206 fre "RPO blocks executable" "XXH64_createState" 1
+206 fre "RPO num lattice == 2" "XXH64_createState" 1
+206 fre "RPO iterations == 10" "XXH64_createState" 1
+206 fre "RPO num values == 2" "XXH64_createState" 1
+303 combine "attempts" "XXH64_createState" 1
+112 ccp "Statements removed" "XXH64_freeState" 2
+112 ccp "Constants propagated" "XXH64_freeState" 1
+123 fre "RPO block visited times == 1" "XXH64_freeState" 1
+123 fre "RPO iterations == 10" "XXH64_freeState" 1
+123 fre "RPO num values == 1" "XXH64_freeState" 1
+123 fre "RPO blocks visited" "XXH64_freeState" 1
+123 fre "RPO blocks" "XXH64_freeState" 1
+123 fre "RPO num avail == 0" "XXH64_freeState" 1
+123 fre "RPO blocks executable" "XXH64_freeState" 1
+123 fre "RPO num lattice == 1" "XXH64_freeState" 1
+129 stdarg "unused VAR_DECLs removed" "XXH64_freeState" 2
+155 pre "RPO num values == 1" "XXH64_freeState" 1
+155 pre "RPO block visited times == 1" "XXH64_freeState" 1
+155 pre "RPO iterations == 10" "XXH64_freeState" 1
+155 pre "compute_antic iterations == 2" "XXH64_freeState" 1
+155 pre "RPO blocks" "XXH64_freeState" 1
+155 pre "RPO num avail == 0" "XXH64_freeState" 1
+155 pre "RPO blocks executable" "XXH64_freeState" 1
+155 pre "insert iterations == 1" "XXH64_freeState" 1
+155 pre "RPO num lattice == 1" "XXH64_freeState" 1
+155 pre "RPO blocks visited" "XXH64_freeState" 1
+206 fre "RPO num avail == 0" "XXH64_freeState" 1
+206 fre "RPO block visited times == 1" "XXH64_freeState" 1
+206 fre "RPO blocks visited" "XXH64_freeState" 1
+206 fre "RPO blocks" "XXH64_freeState" 1
+206 fre "RPO blocks executable" "XXH64_freeState" 1
+206 fre "RPO num values == 1" "XXH64_freeState" 1
+206 fre "RPO iterations == 10" "XXH64_freeState" 1
+206 fre "RPO num lattice == 1" "XXH64_freeState" 1
+303 combine "merges" "XXH64_freeState" 1
+303 combine "extras" "XXH64_freeState" 1
+303 combine "attempts" "XXH64_freeState" 1
+94 inline "unused VAR_DECLs removed" "XXH64_copyState" 1
+94 inline "Symbol to SSA rewrite" "XXH64_copyState" 1
+123 fre "RPO block visited times == 1" "XXH64_copyState" 1
+123 fre "RPO iterations == 10" "XXH64_copyState" 1
+123 fre "RPO num values == 1" "XXH64_copyState" 1
+123 fre "RPO blocks visited" "XXH64_copyState" 1
+123 fre "RPO blocks" "XXH64_copyState" 1
+123 fre "RPO num avail == 0" "XXH64_copyState" 1
+123 fre "RPO blocks executable" "XXH64_copyState" 1
+123 fre "RPO num lattice == 1" "XXH64_copyState" 1
+155 pre "RPO num values == 1" "XXH64_copyState" 1
+155 pre "RPO block visited times == 1" "XXH64_copyState" 1
+155 pre "RPO iterations == 10" "XXH64_copyState" 1
+155 pre "compute_antic iterations == 2" "XXH64_copyState" 1
+155 pre "RPO blocks" "XXH64_copyState" 1
+155 pre "RPO num avail == 0" "XXH64_copyState" 1
+155 pre "RPO blocks executable" "XXH64_copyState" 1
+155 pre "insert iterations == 1" "XXH64_copyState" 1
+155 pre "RPO num lattice == 1" "XXH64_copyState" 1
+155 pre "RPO blocks visited" "XXH64_copyState" 1
+206 fre "RPO num avail == 0" "XXH64_copyState" 1
+206 fre "RPO block visited times == 1" "XXH64_copyState" 1
+206 fre "RPO blocks visited" "XXH64_copyState" 1
+206 fre "RPO blocks" "XXH64_copyState" 1
+206 fre "RPO blocks executable" "XXH64_copyState" 1
+206 fre "RPO num values == 1" "XXH64_copyState" 1
+206 fre "RPO iterations == 10" "XXH64_copyState" 1
+206 fre "RPO num lattice == 1" "XXH64_copyState" 1
+303 combine "merges" "XXH64_copyState" 10
+303 combine "extras" "XXH64_copyState" 4
+303 combine "attempts" "XXH64_copyState" 10
+123 fre "RPO block visited times == 1" "XXH64_reset" 3
+123 fre "RPO iterations == 10" "XXH64_reset" 1
+123 fre "RPO num values == 10" "XXH64_reset" 1
+123 fre "RPO num lattice == 10" "XXH64_reset" 1
+123 fre "RPO blocks visited" "XXH64_reset" 3
+123 fre "RPO blocks" "XXH64_reset" 3
+123 fre "RPO num avail == 3" "XXH64_reset" 1
+123 fre "RPO blocks executable" "XXH64_reset" 3
+126 vrp "Statements folded" "XXH64_reset" 1
+155 pre "RPO block visited times == 1" "XXH64_reset" 1
+155 pre "RPO iterations == 10" "XXH64_reset" 1
+155 pre "RPO num values == 9" "XXH64_reset" 1
+155 pre "compute_antic iterations == 2" "XXH64_reset" 1
+155 pre "RPO blocks" "XXH64_reset" 1
+155 pre "RPO num avail == 3" "XXH64_reset" 1
+155 pre "RPO blocks executable" "XXH64_reset" 1
+155 pre "insert iterations == 1" "XXH64_reset" 1
+155 pre "RPO blocks visited" "XXH64_reset" 1
+155 pre "RPO num lattice == 9" "XXH64_reset" 1
+206 fre "RPO num values == 10" "XXH64_reset" 1
+206 fre "RPO block visited times == 1" "XXH64_reset" 1
+206 fre "RPO num avail == 3" "XXH64_reset" 1
+206 fre "RPO blocks visited" "XXH64_reset" 1
+206 fre "RPO blocks" "XXH64_reset" 1
+206 fre "RPO blocks executable" "XXH64_reset" 1
+206 fre "RPO iterations == 10" "XXH64_reset" 1
+206 fre "RPO num lattice == 10" "XXH64_reset" 1
+303 combine "successes" "XXH64_reset" 2
+303 combine "merges" "XXH64_reset" 35
+303 combine "extras" "XXH64_reset" 12
+303 combine "two-insn combine" "XXH64_reset" 2
+303 combine "attempts" "XXH64_reset" 41
+123 fre "RPO block visited times == 1" "XXH64_update" 16
+123 fre "RPO iterations == 10" "XXH64_update" 1
+123 fre "RPO num values == 43" "XXH64_update" 1
+123 fre "RPO blocks visited" "XXH64_update" 16
+123 fre "RPO num avail == 28" "XXH64_update" 1
+123 fre "RPO blocks" "XXH64_update" 16
+123 fre "RPO num lattice == 43" "XXH64_update" 1
+123 fre "RPO blocks executable" "XXH64_update" 16
+155 pre "RPO block visited times == 1" "XXH64_update" 20
+155 pre "RPO iterations == 10" "XXH64_update" 1
+155 pre "compute_antic iterations == 2" "XXH64_update" 1
+155 pre "RPO num values == 43" "XXH64_update" 1
+155 pre "RPO num avail == 28" "XXH64_update" 1
+155 pre "Symbol to SSA rewrite" "XXH64_update" 1
+155 pre "RPO blocks" "XXH64_update" 20
+155 pre "RPO num lattice == 43" "XXH64_update" 1
+155 pre "RPO blocks executable" "XXH64_update" 20
+155 pre "insert iterations == 1" "XXH64_update" 1
+155 pre "RPO blocks visited" "XXH64_update" 20
+156 sink "Sunk statements" "XXH64_update" 1
+206 fre "RPO num avail == 28" "XXH64_update" 1
+206 fre "RPO num lattice == 44" "XXH64_update" 1
+206 fre "RPO block visited times == 1" "XXH64_update" 15
+206 fre "RPO blocks visited" "XXH64_update" 15
+206 fre "RPO blocks" "XXH64_update" 15
+206 fre "RPO blocks executable" "XXH64_update" 15
+206 fre "RPO num values == 44" "XXH64_update" 1
+206 fre "RPO iterations == 10" "XXH64_update" 1
+303 combine "successes" "XXH64_update" 14
+303 combine "three-insn combine" "XXH64_update" 1
+303 combine "merges" "XXH64_update" 85
+303 combine "extras" "XXH64_update" 38
+303 combine "two-insn combine" "XXH64_update" 13
+303 combine "attempts" "XXH64_update" 89
+123 fre "RPO block visited times == 1" "XXH64_digest" 4
+123 fre "RPO iterations == 10" "XXH64_digest" 1
+123 fre "RPO num values == 10" "XXH64_digest" 1
+123 fre "RPO num lattice == 10" "XXH64_digest" 1
+123 fre "RPO blocks visited" "XXH64_digest" 4
+123 fre "RPO blocks" "XXH64_digest" 4
+123 fre "RPO num avail == 9" "XXH64_digest" 1
+123 fre "RPO blocks executable" "XXH64_digest" 4
+155 pre "RPO block visited times == 1" "XXH64_digest" 4
+155 pre "RPO iterations == 10" "XXH64_digest" 1
+155 pre "compute_antic iterations == 2" "XXH64_digest" 1
+155 pre "RPO num values == 10" "XXH64_digest" 1
+155 pre "RPO blocks" "XXH64_digest" 4
+155 pre "RPO num avail == 9" "XXH64_digest" 1
+155 pre "RPO blocks executable" "XXH64_digest" 4
+155 pre "insert iterations == 1" "XXH64_digest" 1
+155 pre "RPO blocks visited" "XXH64_digest" 4
+155 pre "RPO num lattice == 10" "XXH64_digest" 1
+206 fre "RPO num values == 10" "XXH64_digest" 1
+206 fre "RPO block visited times == 1" "XXH64_digest" 4
+206 fre "RPO blocks visited" "XXH64_digest" 4
+206 fre "RPO blocks" "XXH64_digest" 4
+206 fre "RPO blocks executable" "XXH64_digest" 4
+206 fre "RPO num avail == 9" "XXH64_digest" 1
+206 fre "RPO iterations == 10" "XXH64_digest" 1
+206 fre "RPO num lattice == 10" "XXH64_digest" 1
+211 vrp "Statements folded" "XXH64_digest" 1
+303 combine "successes" "XXH64_digest" 1
+303 combine "merges" "XXH64_digest" 8
+303 combine "extras" "XXH64_digest" 4
+303 combine "two-insn combine" "XXH64_digest" 1
+303 combine "attempts" "XXH64_digest" 9
+123 fre "RPO block visited times == 1" "XXH64_canonicalFromHash" 1
+123 fre "RPO iterations == 10" "XXH64_canonicalFromHash" 1
+123 fre "RPO num values == 3" "XXH64_canonicalFromHash" 1
+123 fre "RPO blocks visited" "XXH64_canonicalFromHash" 1
+123 fre "RPO blocks" "XXH64_canonicalFromHash" 1
+123 fre "RPO num avail == 1" "XXH64_canonicalFromHash" 1
+123 fre "RPO blocks executable" "XXH64_canonicalFromHash" 1
+123 fre "RPO num lattice == 3" "XXH64_canonicalFromHash" 1
+155 pre "RPO block visited times == 1" "XXH64_canonicalFromHash" 1
+155 pre "RPO iterations == 10" "XXH64_canonicalFromHash" 1
+155 pre "RPO num values == 3" "XXH64_canonicalFromHash" 1
+155 pre "compute_antic iterations == 2" "XXH64_canonicalFromHash" 1
+155 pre "RPO blocks" "XXH64_canonicalFromHash" 1
+155 pre "RPO num avail == 1" "XXH64_canonicalFromHash" 1
+155 pre "RPO blocks executable" "XXH64_canonicalFromHash" 1
+155 pre "insert iterations == 1" "XXH64_canonicalFromHash" 1
+155 pre "RPO num lattice == 3" "XXH64_canonicalFromHash" 1
+155 pre "RPO blocks visited" "XXH64_canonicalFromHash" 1
+206 fre "RPO num values == 3" "XXH64_canonicalFromHash" 1
+206 fre "RPO block visited times == 1" "XXH64_canonicalFromHash" 1
+206 fre "RPO num avail == 1" "XXH64_canonicalFromHash" 1
+206 fre "RPO blocks visited" "XXH64_canonicalFromHash" 1
+206 fre "RPO blocks" "XXH64_canonicalFromHash" 1
+206 fre "RPO blocks executable" "XXH64_canonicalFromHash" 1
+206 fre "RPO num lattice == 3" "XXH64_canonicalFromHash" 1
+206 fre "RPO iterations == 10" "XXH64_canonicalFromHash" 1
+303 combine "successes" "XXH64_canonicalFromHash" 2
+303 combine "merges" "XXH64_canonicalFromHash" 3
+303 combine "two-insn combine" "XXH64_canonicalFromHash" 2
+303 combine "attempts" "XXH64_canonicalFromHash" 3
+123 fre "RPO block visited times == 1" "XXH64_hashFromCanonical" 1
+123 fre "RPO iterations == 10" "XXH64_hashFromCanonical" 1
+123 fre "RPO num values == 3" "XXH64_hashFromCanonical" 1
+123 fre "RPO blocks visited" "XXH64_hashFromCanonical" 1
+123 fre "RPO blocks" "XXH64_hashFromCanonical" 1
+123 fre "RPO num avail == 2" "XXH64_hashFromCanonical" 1
+123 fre "RPO blocks executable" "XXH64_hashFromCanonical" 1
+123 fre "RPO num lattice == 3" "XXH64_hashFromCanonical" 1
+155 pre "RPO block visited times == 1" "XXH64_hashFromCanonical" 1
+155 pre "RPO iterations == 10" "XXH64_hashFromCanonical" 1
+155 pre "RPO num values == 3" "XXH64_hashFromCanonical" 1
+155 pre "compute_antic iterations == 2" "XXH64_hashFromCanonical" 1
+155 pre "RPO blocks" "XXH64_hashFromCanonical" 1
+155 pre "RPO num avail == 2" "XXH64_hashFromCanonical" 1
+155 pre "RPO blocks executable" "XXH64_hashFromCanonical" 1
+155 pre "insert iterations == 1" "XXH64_hashFromCanonical" 1
+155 pre "RPO num lattice == 3" "XXH64_hashFromCanonical" 1
+155 pre "RPO blocks visited" "XXH64_hashFromCanonical" 1
+206 fre "RPO num values == 3" "XXH64_hashFromCanonical" 1
+206 fre "RPO block visited times == 1" "XXH64_hashFromCanonical" 1
+206 fre "RPO num avail == 2" "XXH64_hashFromCanonical" 1
+206 fre "RPO blocks visited" "XXH64_hashFromCanonical" 1
+206 fre "RPO blocks" "XXH64_hashFromCanonical" 1
+206 fre "RPO blocks executable" "XXH64_hashFromCanonical" 1
+206 fre "RPO num lattice == 3" "XXH64_hashFromCanonical" 1
+206 fre "RPO iterations == 10" "XXH64_hashFromCanonical" 1
+303 combine "successes" "XXH64_hashFromCanonical" 1
+303 combine "merges" "XXH64_hashFromCanonical" 2
+303 combine "two-insn combine" "XXH64_hashFromCanonical" 1
+303 combine "attempts" "XXH64_hashFromCanonical" 2

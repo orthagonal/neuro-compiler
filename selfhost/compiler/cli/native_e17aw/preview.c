@@ -8,6 +8,8 @@
 #include "backend.h"
 #include "compiler/middleend/native_e17aj/source_e15.h"
 #include "frozen.h"
+#include "compiler/optimizer/native_xr4/module.h"
+#include "compiler/optimizer/native_xr5/module.h"
 #include "compiler/backend/coff_pe/native_e17ba/runtime.h"
 #include "compiler/backend/coff_pe/native_e17ba/frozen.h"
 #include "compiler/middleend/native_e17bb/frozen.h"
@@ -40,8 +42,12 @@
 typedef struct {char path[256];size_t bytes;void*data;} CachedAsset;
 typedef struct {E16Cuda*cuda;const E2Runtime*rt;void*owned[1024];size_t n;int persistent;size_t ncached;CachedAsset cache[256];int automatic,raw,headers,macro_source,links,imports,recover,profile,pool,k5win,k5live,graphs,large,k5regions,full_chart,cooperative,exclusive,chain_ssa,batch_lanes,optimizer_report,all_regions,diagnostic_no_cfg;E2I source_cap,token_cap,parser_window,region_tile,cst_cap,cfg_cap,ssa_local_cap;const char*header_name[64],*header_path[64],*link_path[8],*link_member[8],*import_dll[32],*import_name[32];} IO;
 static void*readfile(const char*path,size_t max,size_t*n){FILE*f=fopen(path,"rb");void*p=0;*n=0;if(!f)return 0;if(fseek(f,0,SEEK_END))goto done;long sz=ftell(f);if(sz<1||(unsigned long)sz>max||fseek(f,0,SEEK_SET))goto done;p=malloc((size_t)sz);if(!p||fread(p,1,(size_t)sz,f)!=(size_t)sz){free(p);p=0;goto done;}*n=(size_t)sz;done:fclose(f);return p;}
-static int verify(void){for(size_t i=0;i<LEN(ak_files);i++){char got[65];if(ak_sha256_file(ak_files[i].path,got)||strcmp(got,ak_files[i].sha)){fprintf(stderr,"missing or changed frozen file: %s\n",ak_files[i].path);return 1;}}printf("verified %zu frozen modules/assets/n",LEN(ak_files));return 0;}
-static int open_cuda(IO*x,const char*override,int win,int sched,int defuse,int pe){const char*modules[LEN(ak_modules)+LEN(ba_modules)+LEN(bb_modules)+LEN(bd_modules)+LEN(bg_modules)+LEN(bh_modules)+LEN(bi_modules)+LEN(bk_modules)+1];memcpy(modules,ak_modules,sizeof ak_modules);size_t nm=LEN(ak_modules);if(win){for(size_t k=0;k<LEN(ba_modules);k++){char sha[65];if(ak_sha256_file(ba_modules[k],sha)||strcmp(sha,ba_sha[k]))return 1;modules[nm++]=ba_modules[k];}}if(sched){for(size_t k=0;k<LEN(bb_modules);k++){char sha[65];if(ak_sha256_file(bb_modules[k],sha)||strcmp(sha,bb_sha[k]))return 1;modules[nm++]=bb_modules[k];}}if(defuse){for(size_t k=0;k<LEN(bd_modules);k++){char sha[65];if(ak_sha256_file(bd_modules[k],sha)||strcmp(sha,bd_sha[k]))return 1;modules[nm++]=bd_modules[k];}}if(pe==1){for(size_t k=0;k<LEN(bg_modules);k++){char sha[65];if(ak_sha256_file(bg_modules[k],sha)||strcmp(sha,bg_sha[k]))return 1;modules[nm++]=bg_modules[k];}}if(pe==2){for(size_t k=0;k<LEN(bh_modules);k++){char sha[65];if(ak_sha256_file(bh_modules[k],sha)||strcmp(sha,bh_sha[k]))return 1;modules[nm++]=bh_modules[k];}}if(x->raw){for(size_t k=0;k<LEN(bi_modules);k++){char sha[65];if(ak_sha256_file(bi_modules[k],sha)||strcmp(sha,bi_sha[k]))return 1;modules[nm++]=bi_modules[k];}}if(pe&&x->links){for(size_t k=0;k<LEN(bk_modules);k++){char sha[65];if(ak_sha256_file(bk_modules[k],sha)||strcmp(sha,bk_sha[k]))return 1;modules[nm++]=bk_modules[k];}}
+/* NCC_XR4_BEGIN */
+static int xr4_verify_module(void){char got[65];if(ak_sha256_file(XR4_MODULE,got)||strcmp(got,XR4_SHA)){fprintf(stderr,"missing or changed XR4 module: %s\n",XR4_MODULE);return 1;}return 0;}
+/* NCC_XR5_BEGIN */
+static int xr5_verify_module(void){char got[65];if(ak_sha256_file(XR5_MODULE,got)||strcmp(got,XR5_SHA)){fprintf(stderr,"missing or changed XR5 module: %s\n",XR5_MODULE);return 1;}return 0;}
+static int verify(void){if(xr4_verify_module()||xr5_verify_module())return 1;for(size_t i=0;i<LEN(ak_files);i++){char got[65];if(ak_sha256_file(ak_files[i].path,got)||strcmp(got,ak_files[i].sha)){fprintf(stderr,"missing or changed frozen file: %s\n",ak_files[i].path);return 1;}}printf("verified %zu frozen modules/assets/n",LEN(ak_files));return 0;}
+static int open_cuda(IO*x,const char*override,int win,int sched,int defuse,int pe){const char*modules[LEN(ak_modules)+LEN(ba_modules)+LEN(bb_modules)+LEN(bd_modules)+LEN(bg_modules)+LEN(bh_modules)+LEN(bi_modules)+LEN(bk_modules)+1+1+1];memcpy(modules,ak_modules,sizeof ak_modules);size_t nm=LEN(ak_modules);if(win){for(size_t k=0;k<LEN(ba_modules);k++){char sha[65];if(ak_sha256_file(ba_modules[k],sha)||strcmp(sha,ba_sha[k]))return 1;modules[nm++]=ba_modules[k];}}if(sched){for(size_t k=0;k<LEN(bb_modules);k++){char sha[65];if(ak_sha256_file(bb_modules[k],sha)||strcmp(sha,bb_sha[k]))return 1;modules[nm++]=bb_modules[k];}}if(defuse){for(size_t k=0;k<LEN(bd_modules);k++){char sha[65];if(ak_sha256_file(bd_modules[k],sha)||strcmp(sha,bd_sha[k]))return 1;modules[nm++]=bd_modules[k];}}if(pe==1){for(size_t k=0;k<LEN(bg_modules);k++){char sha[65];if(ak_sha256_file(bg_modules[k],sha)||strcmp(sha,bg_sha[k]))return 1;modules[nm++]=bg_modules[k];}}if(pe==2){for(size_t k=0;k<LEN(bh_modules);k++){char sha[65];if(ak_sha256_file(bh_modules[k],sha)||strcmp(sha,bh_sha[k]))return 1;modules[nm++]=bh_modules[k];}}if(x->raw){for(size_t k=0;k<LEN(bi_modules);k++){char sha[65];if(ak_sha256_file(bi_modules[k],sha)||strcmp(sha,bi_sha[k]))return 1;modules[nm++]=bi_modules[k];}}if(pe&&x->links){for(size_t k=0;k<LEN(bk_modules);k++){char sha[65];if(ak_sha256_file(bk_modules[k],sha)||strcmp(sha,bk_sha[k]))return 1;modules[nm++]=bk_modules[k];}}
  if(x->cooperative){
   char hash[65];
   const char *path="assets/ptx_cubin/native_e17ce/agenda.sm75.cubin";
@@ -51,7 +57,12 @@ static int open_cuda(IO*x,const char*override,int win,int sched,int defuse,int p
   }
   modules[nm++]=path;
  }
+ if(xr4_verify_module())return 1;modules[nm++]=XR4_MODULE;if(xr5_verify_module())return 1;modules[nm++]=XR5_MODULE;
  int rc=e16_cuda_open(&x->cuda,modules,nm,override,0);if(rc){fprintf(stderr,"CUDA module load failed: %d (no fallback)\n",rc);return rc;}x->rt=e16_cuda_runtime(x->cuda);
+ if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_init")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_context")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_propose")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_commit")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr4_report")))return rc;
+ if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_init")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_header")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_rank")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_index")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_edges")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_propose")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_reach")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_validate")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_flags")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_scan")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_clear_output")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_pack")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_commit_rows")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_commit_meta")))return rc;if((rc=e16_cuda_resolve(x->cuda,"ncc_xr5_report")))return rc;
+ /* NCC_XR5_END */
+ /* NCC_XR4_END */
  if(x->chain_ssa&&(rc=e16_cuda_enable_chain_ssa(x->cuda)))return rc;
  if(x->graphs&&(rc=e16_cuda_enable_graphs(x->cuda))){fprintf(stderr,"CUDA graph setup failed: %d (no fallback)\n",rc);return rc;}
  if(x->pool&&(rc=e16_cuda_enable_pool(x->cuda,128u*1024u*1024u)))return rc;

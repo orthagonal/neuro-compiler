@@ -1,0 +1,265 @@
+{
+  "additional_structural_conditional": 52,
+  "by_family": {
+    "cfg:proved": 3,
+    "cfg:proved_conditional": 10,
+    "cfg:unknown": 233,
+    "frame:proved_conditional": 5,
+    "frame:unknown": 52,
+    "inlining:proved_conditional": 9,
+    "inlining:unknown": 355,
+    "instruction_selection:proved": 6,
+    "instruction_selection:proved_conditional": 4,
+    "instruction_selection:unknown": 161,
+    "interprocedural:proved": 34,
+    "interprocedural:unknown": 183,
+    "loop:unknown": 462,
+    "memory:proved": 8,
+    "memory:proved_conditional": 13,
+    "memory:unknown": 132,
+    "other:proved": 55,
+    "other:proved_conditional": 5,
+    "other:unknown": 1748,
+    "register_allocation:proved": 33,
+    "register_allocation:proved_conditional": 9,
+    "register_allocation:unknown": 204,
+    "scalar:proved": 26,
+    "scalar:proved_conditional": 6,
+    "scalar:unknown": 528,
+    "scheduling:proved_conditional": 5,
+    "scheduling:unknown": 31
+  },
+  "cache_hits": 252,
+  "cache_namespace": "33baeba6b68a1c41f9e848e29a047d2bdcdb4757c60312c7d617968c501b8eae",
+  "counts": {
+    "proved": 165,
+    "proved_conditional": 66,
+    "unknown": 4089
+  },
+  "distinct_proved_snapshots": 231,
+  "distinct_structural_certificates": 52,
+  "evidence_records": 4320,
+  "jobs": 1,
+  "native_bank_additions": 0,
+  "native_training_rows": 0,
+  "paired_observations": 2148,
+  "paired_unknown": 1865,
+  "paired_unknown_reasons": [
+    [
+      "unsupported GIMPLE parameter",
+      272
+    ],
+    [
+      "unexpected RTL text",
+      233
+    ],
+    [
+      "unsupported GIMPLE signature",
+      212
+    ],
+    [
+      "unsupported RTL ABI signature",
+      194
+    ],
+    [
+      "unsupported RTL mode",
+      111
+    ],
+    [
+      "cyclic or missing MIR block",
+      96
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %0, i64 4",
+      64
+    ],
+    [
+      "unsupported frame/header: Constant Pool:",
+      50
+    ],
+    [
+      "unsupported instruction:trunc nuw i64 %1 to i32",
+      42
+    ],
+    [
+      "function interface changed",
+      28
+    ],
+    [
+      "unsupported SysV signature",
+      28
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %0, i64 24",
+      27
+    ],
+    [
+      "unsupported RTL instruction:call_insn",
+      26
+    ],
+    [
+      "unsupported RTL instruction:insn/f",
+      26
+    ],
+    [
+      "unsupported argument attributes",
+      26
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %1, i64 %2",
+      26
+    ],
+    [
+      "representation not supported",
+      24
+    ],
+    [
+      "unsupported MIR instruction:ADJCALLSTACKDOWN64 0, 0, 0, implicit-def dead $rsp, implicit-def dead $eflags, implicit-def ",
+      24
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %0, i64 72",
+      23
+    ],
+    [
+      "callee body unavailable:free",
+      20
+    ],
+    [
+      "unsupported RTL effect",
+      17
+    ],
+    [
+      "no blocks",
+      17
+    ],
+    [
+      "unsupported terminator",
+      15
+    ],
+    [
+      "local pointer passed to call",
+      12
+    ],
+    [
+      "unsupported MIR instruction:MOV64mi32 %0:gr64, 1, $noreg, 80, $noreg, 0",
+      12
+    ]
+  ],
+  "proof_requests": 462,
+  "scope": "v5 SMT semantics plus separate conditional GIMPLE trace bisimulation; SAT/UNSAT cache only; no native transactions",
+  "solver": "shared-library:4.13.3.0",
+  "solver_executions": 210,
+  "solver_queries": 210,
+  "solver_unknown": 0,
+  "structural_by_family": {
+    "cfg": 30,
+    "other": 22
+  },
+  "summed_solver_seconds": 1.776,
+  "timeout_ms": 5000,
+  "top_reasons": [
+    [
+      "not a paired transformation",
+      2172
+    ],
+    [
+      "unsupported GIMPLE parameter",
+      293
+    ],
+    [
+      "unsupported GIMPLE signature",
+      233
+    ],
+    [
+      "unexpected RTL text",
+      233
+    ],
+    [
+      "unsat",
+      231
+    ],
+    [
+      "unsupported RTL ABI signature",
+      194
+    ],
+    [
+      "unsupported RTL mode",
+      111
+    ],
+    [
+      "cyclic or missing MIR block",
+      96
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %0, i64 4",
+      64
+    ],
+    [
+      "unsupported frame/header: Constant Pool:",
+      50
+    ],
+    [
+      "unsupported instruction:trunc nuw i64 %1 to i32",
+      42
+    ],
+    [
+      "function interface changed",
+      28
+    ],
+    [
+      "unsupported SysV signature",
+      28
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %0, i64 24",
+      27
+    ],
+    [
+      "unsupported RTL instruction:call_insn",
+      26
+    ],
+    [
+      "unsupported RTL instruction:insn/f",
+      26
+    ],
+    [
+      "unsupported argument attributes",
+      26
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %1, i64 %2",
+      26
+    ],
+    [
+      "representation not supported",
+      24
+    ],
+    [
+      "unsupported MIR instruction:ADJCALLSTACKDOWN64 0, 0, 0, implicit-def dead $rsp, implicit-def dead $eflags, implicit-def ",
+      24
+    ],
+    [
+      "unsupported instruction:getelementptr inbounds i8, ptr %0, i64 72",
+      23
+    ],
+    [
+      "callee body unavailable:free",
+      20
+    ],
+    [
+      "unsupported RTL effect",
+      17
+    ],
+    [
+      "no blocks",
+      17
+    ],
+    [
+      "unsupported terminator",
+      15
+    ]
+  ],
+  "unpaired_records": 2172,
+  "wall_seconds": 6.098
+}

@@ -1,0 +1,5 @@
+(set-logic QF_BV)
+(declare-fun true_edge () (_ BitVec 64))
+(declare-fun false_edge () (_ BitVec 64))
+(assert (not (= (ite (= (_ bv1 1) (_ bv1 1)) true_edge false_edge) true_edge)))
+(check-sat)

@@ -1,0 +1,4 @@
+/mnt/data/v2input/xxhash64.c:6:9: warning: redefining builtin macro [-Wbuiltin-macro-redefined]
+    6 | #define __STDC_VERSION__ 201710L
+      |         ^
+1 warning generated.

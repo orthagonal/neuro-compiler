@@ -1,0 +1,27 @@
+{
+  "scope": "concrete value comparison of committed roots from archived native SSA; independent of model feature parity; not full-library executable validation",
+  "results": [
+    {
+      "root": 1781,
+      "width": 32,
+      "comparisons": 65536,
+      "exact": 65536,
+      "index": 2
+    },
+    {
+      "root": 1992,
+      "width": 32,
+      "comparisons": 65536,
+      "exact": 65536,
+      "index": 12
+    },
+    {
+      "root": 3738,
+      "width": 64,
+      "comparisons": 65536,
+      "exact": 65536,
+      "index": 7
+    }
+  ],
+  "comparisons": 196608
+}

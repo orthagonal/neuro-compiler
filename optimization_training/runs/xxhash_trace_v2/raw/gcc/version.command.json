@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "/usr/bin/gcc",
+    "--version"
+  ],
+  "cwd": "/mnt/data/trace-v2-final/raw/gcc",
+  "returncode": 0
+}

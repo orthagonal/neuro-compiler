@@ -47,3 +47,10 @@ GCC pairs are consecutive supported snapshots observed in tree dump order, not g
 ## Initial qualification (Linux x86-64)
 
 GCC 14.2.0, Clang 17.0.0, Z3: 3/3 regression tests passed. Scalar smoke: 1 GCC + 7 LLVM verified candidate observations. Real configured xxHash translation unit (XXH32/64, no XXH3; extracted from prior benchmark evidence), O2, Linux host target: 0 GCC + 8 LLVM verified scalar observations; 3,478 GCC and 6,889 LLVM unsupported snapshot/function occurrences (not unique functions). This is **not** Windows ABI qualification or a benchmark of performance, and is not a complete optimization dataset. See `qualification/` for summaries; full raw capture is separate. No native labels or production bank registrations were made.
+
+## Current cumulative release
+
+See `SEMANTIC_V5.md` for current proof contracts, qualification and Windows replay instructions. `SEMANTIC_V4.md` and earlier sections document historical scope.
+
+### V6 parallel verification
+See `PARALLEL_V6.md` for the one-command source-to-candidates pipeline, parallel replay, cache, retry ledger and qualification. This supersedes the v5 replay command for new runs.
