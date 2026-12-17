@@ -23,3 +23,5 @@ cmake-build*/
 /build_r20baseline_20261216-164607-061300
 /build_r20h2_20261216-144328-681068/cmake
 /r20_recovery2_candidate_20261216-190735-835009
+/runs
+*.trr

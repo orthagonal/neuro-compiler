@@ -15,12 +15,12 @@ void ncc_dev_e2_rw_put(const I *orig,I *oh,I *oa,I offset,I limit,I *wn,U *error
 }
 void ncc_dev_e2_rw_orig(I *oh,I *oa,I offset,I limit,I *wn,U *error,int emit,const I*z,const I*o){I j=offset+(*wn);(*wn)++;if(!emit)return;if(j>=limit){ncc_ptx_atomic_or_u32(error,16u);return;}for(int k=0;k<16;k++)oh[16*j+k]=z[k];for(int k=0;k<14;k++)oa[14*j+k]=o[k];}
 void ncc_dev_e2_rw_copy(const I*orig,I*oh,I*oa,I offset,I limit,I*wn,U*error,int emit,I w,I d,I v){if(d!=v)ncc_dev_e2_rw_put(orig,oh,oa,offset,limit,wn,error,emit,134,w,d,2,d,2,v,0,0);}
-void ncc_dev_e2_rw_reload(const I*orig,I*oh,I*oa,I offset,I limit,I*wn,U*error,int emit,I v,I r,const I*home,const I*width,const I*slot){if(home[v]<0)ncc_dev_e2_rw_put(orig,oh,oa,offset,limit,wn,error,emit,132,width[v],r,2,r,13,slot[v],0,0);}
+void ncc_dev_e2_rw_reload(const I*orig,I*oh,I*oa,I offset,I limit,I*wn,U*error,int emit,I v,I r,const I*home,const I*width,const I*slot,const I*rows){if(home[v]<0){if(slot[v]==-2)ncc_dev_e2_rw_put(orig,oh,oa,offset,limit,wn,error,emit,47,32,r,2,r,4,rows[7*v+5],0,0);else ncc_dev_e2_rw_put(orig,oh,oa,offset,limit,wn,error,emit,132,width[v],r,2,r,13,slot[v],0,0);}}
 void ncc_dev_e2_rw_save(const I*orig,I*oh,I*oa,I offset,I limit,I*wn,U*error,int emit,I v,I r,const I*home,const I*width,const I*slot){if(home[v]<0)ncc_dev_e2_rw_put(orig,oh,oa,offset,limit,wn,error,emit,133,width[v],-1,13,slot[v],2,r,0,0);else ncc_dev_e2_rw_copy(orig,oh,oa,offset,limit,wn,error,emit,width[v],home[v],r);}
 #define PUT(code,w,def,k0,v0,k1,v1,k2,v2) ncc_dev_e2_rw_put(orig,oh,oa,offset,limit,wn,error,emit,(I)(code),(I)(w),(I)(def),(I)(k0),(I)(v0),(I)(k1),(I)(v1),(I)(k2),(I)(v2))
 #define COPY(w,d,s) ncc_dev_e2_rw_copy(orig,oh,oa,offset,limit,wn,error,emit,(I)(w),(I)(d),(I)(s))
 #define ORIGINAL(h,a) ncc_dev_e2_rw_orig(oh,oa,offset,limit,wn,error,emit,h,a)
-#define RELOAD(v,r,home,width,slot) ncc_dev_e2_rw_reload(orig,oh,oa,offset,limit,wn,error,emit,(I)(v),(I)(r),home,width,slot)
+#define RELOAD(v,r,home,width,slot) ncc_dev_e2_rw_reload(orig,oh,oa,offset,limit,wn,error,emit,(I)(v),(I)(r),home,width,slot,rows)
 #define SAVE(v,r,home,width,slot) ncc_dev_e2_rw_save(orig,oh,oa,offset,limit,wn,error,emit,(I)(v),(I)(r),home,width,slot)
 static I ncc_dev_e2_rw_location(I v,const I*home,const I*bank,int which){return home[v]>=0?home[v]:(bank[v]?16+which:10+which);}
 static I ncc_dev_e2_rw_find_edge(I key,I G,const I*sorted,const I*permutation){I lo=0,hi=G;while(lo<hi){I mid=(lo+hi)/2;if(sorted[mid]<key)lo=mid+1;else hi=mid;}return lo<G&&sorted[lo]==key?permutation[lo]:-1;}
@@ -99,7 +99,7 @@ void ncc_dev_e2_rw_general(const I*orig,I*oh,I*oa,I offset,I limit,I*wn,U*error,
  if(code>=94&&code<=96){COPY(32,1,a[5]);a[5]=1;}
  if((z[10]&64)&&def>=0){COPY(z[1],dest,a[3]);a[3]=dest;}
  h[11]=dest;ORIGINAL(h,a);
- if(def>=0)SAVE(def,dest,home,width,record);
+ if(def>=0){if(record[def]==-2){if(!(code==47&&def<C&&rows[7*def]==3&&(source[2]==4)))ncc_ptx_atomic_or_u32(error,64u);}else SAVE(def,dest,home,width,record);}
 
 }
 void ncc_dev_e2_rw_body_recipe(const I*orig,I*oh,I*oa,I offset,I limit,I*wn,U*error,int emit,I*scratch,I C,I V,I K,I G,I R,const I*z,const I*source,

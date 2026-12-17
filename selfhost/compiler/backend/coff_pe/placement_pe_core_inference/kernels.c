@@ -25,7 +25,7 @@ void ncc_ba_source_gate(I T,I N,int long_bytes,const I*count,const I*terms,const
 }
 void ncc_ba_ssa_count(const I*counts,I*n){I b=batch_id();if(!lane_id())n[b]=counts[b*8];}
 /* AND, never resurrect an earlier invalid unit. Bound prologues before lowering. */
-void ncc_ba_frame_init(I F,const I*counts,const I*frame,const I*saved,const U*bad,U*status){I b=batch_id(),j=lane_id();if(!j&&bad[b])ncc_ptx_atomic_or_u32(status+b,1u<<22);if(j>=F||j>=counts[b*8+7])return;I s=saved[b*F+j],v=frame[b*F+j],n=0,x=0;for(int k=0;k<16;k++){n+=(s>>k)&1;x+=(s>>(k+16))&1;}if(v<0||v>65536||(s&~0xffc0f0c8LL)||(((x?(v+15)/16*16+16*x:v)+8*n+15)&~15LL)>65536)ncc_ptx_atomic_or_u32(status+b,1u<<22);}
+void ncc_ba_frame_init(I F,const I*counts,const I*frame,const I*saved,const U*bad,U*status){I b=batch_id(),j=lane_id();if(!j&&bad[b])ncc_ptx_atomic_or_u32(status+b,1u<<22);if(j>=F||j>=counts[b*8+7])return;I s=saved[b*F+j]&~((1LL<<8)|(1LL<<9)|(1LL<<20)|(1LL<<21));if(s!=saved[b*F+j])((I*)saved)[b*F+j]=s;I v=frame[b*F+j],n=0,x=0;for(int k=0;k<16;k++){n+=(s>>k)&1;x+=(s>>(k+16))&1;}if(v<0||v>65536||(s&~0xffc0f0c8LL)||(((x?(v+15)/16*16+16*x:v)+8*n+15)&~15LL)>65536)ncc_ptx_atomic_or_u32(status+b,1u<<22);}
 void ncc_ba_frame_finish(const U*status,B*valid,I*n){I b=batch_id();if(!lane_id()&&status[b]){valid[b]=0;n[b]=0;}}
 /* Direct view of E2 symbol and machine data as original ResidentObjectIR. */
 void ncc_ba_coff_view(I F,I S,I L,I N,I G,I R,I M,I D,const I*counts,const I*base,const I*sp,const I*rp,const I*head,const B*names,const I*map,const I*dr,const U*prod,const U*mir,const U*ra,const U*ms,const U*ss,const B*mv,const B*sv,const B*uv,I*ts,I*ds,I*nf,I*nt,I*nd,I*len,I*rel,U*status,B*valid){

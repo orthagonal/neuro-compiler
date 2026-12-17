@@ -1,4 +1,14 @@
 #include "legacy/e17_history/native_e2/device.h"
+static void ncc_bo_r3_min(I *p,I v){unsigned long long old=*(unsigned long long*)p;while((I)old>v){unsigned long long seen=ncc_ptx_atomic_cas_u64((unsigned long long*)p,old,(unsigned long long)v);if(seen==old)return;old=seen;}}
+static void ncc_bo_r3_max(I *p,I v){unsigned long long old=*(unsigned long long*)p;while((I)old<v){unsigned long long seen=ncc_ptx_atomic_cas_u64((unsigned long long*)p,old,(unsigned long long)v);if(seen==old)return;old=seen;}}
+/* Round-3 scalar-phi simplification. This is the device translation of
+ * windows_target.round3_ssa.simplify: propagate the external definition
+ * interval through the scalar-phi graph, then accept only singleton roots at
+ * a fixed point. */
+void ncc_bo_r3_init(I C,const I*c,const I*r,const unsigned char*live,unsigned char*candidate,I*lo,I*hi){I j=lane_id();if(j>=C)return;I n=c[0],is=j<n&&live[j]&&r[7*j]==6&&r[7*j+1]!=1;candidate[j]=(unsigned char)is;lo[j]=is?C:j;hi[j]=is?-1:j;}
+void ncc_bo_r3_prop(I P,const I*c,const I*phi,const unsigned char*candidate,const I*lo,const I*hi){I j=lane_id();if(j>=P||j>=c[4])return;I d=phi[3*j],s=phi[3*j+2],n=c[0];if(d<0||d>=n||s<0||s>=n||!candidate[d])return;ncc_bo_r3_min((I*)lo+d,lo[s]);ncc_bo_r3_max((I*)hi+d,hi[s]);}
+void ncc_bo_r3_check(I C,I P,const I*c,const I*phi,const unsigned char*candidate,const I*lo,const I*hi,U*bad){I j=lane_id();if(j)return;I n=c[0],p=c[4];for(I k=0;k<p&&k<P;k++){I d=phi[3*k],s=phi[3*k+2];if(d<0||d>=n||s<0||s>=n){*bad=1;continue;}if(candidate[d]&&!((lo[d]<=lo[s])&&(hi[d]>=hi[s]))) *bad=1;}for(I k=0;k<n&&k<C;k++)if(candidate[k]&&hi[k]<0)*bad=1;}
+void ncc_bo_r3_rep(I C,const I*c,const I*r,const unsigned char*live,const unsigned char*candidate,const I*lo,const I*hi,const U*bad,I*rep){I j=lane_id();if(j>=C)return;I n=c[0],q=lo[j];int use=j<n&&candidate[j]&&!*bad&&lo[j]==hi[j]&&q>=0&&q<n&&live[q]&&r[7*q]!=6&&r[7*q+1]==r[7*j+1]&&r[7*q+3]==r[7*j+3]&&r[7*q+2]!=r[7*j+2];rep[j]=use?q:j;}
 /* G2A identical-incoming scalar phi elimination. One lane per record/row;
  * no host-visible logical counts. Invalid input or cyclic chains decline. */
 void ncc_bo_phi_validate(I C,I K,I G,I P,const I*c,const I*edges,const I*phi,const U*producer,U*bad){I j=lane_id();if(producer[0]||c[0]<0||c[0]>C||c[2]<0||c[2]>K||c[4]<0||c[4]>P||c[5]<0||c[5]>G){if(!j)ncc_ptx_atomic_or_u32(bad,1);return;}if(j<c[4]){I d=phi[3*j],p=phi[3*j+1],s=phi[3*j+2];if(d<0||d>=c[0]||s<0||s>=c[0]||p<0||p>=c[2])ncc_ptx_atomic_or_u32(bad,2);}if(j<c[5]){I a=edges[2*j],b=edges[2*j+1];if(a<0||a>=c[2]||b<0||b>=c[2])ncc_ptx_atomic_or_u32(bad,4);}}

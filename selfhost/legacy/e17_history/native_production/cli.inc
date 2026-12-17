@@ -30,6 +30,7 @@ extern int lstat(const char *, struct stat *);
 static int prod_add_header(IO*x,const char*root,const char*name){
  size_t n=strlen(name);if(n<3||strcmp(name+n-2,".h"))return 0;
  if(n>=256){fprintf(stderr,"header logical path exceeds 255 bytes: %s\n",name);return 1;}
+ for(int j=0;j<x->headers;j++)if(!strcmp(x->header_name[j],name))return 0;
  if(x->headers>=64){fprintf(stderr,"local header catalog exceeds 64 entries\n");return 1;}
  size_t z=strlen(root)+n+2;char*p=malloc(z),*key=prod_dup(name);if(!p||!key){free(p);free(key);return 1;}
  snprintf(p,z,"%s/%s",root,name);x->header_name[x->headers]=key;x->header_path[x->headers++]=p;return 0;
@@ -94,6 +95,25 @@ static int prod_headers(IO*x,const char*path){
  if(strlen(dir)==2&&dir[1]==':'){dir[2]='\\';dir[3]=0;}
 #endif
  int rc=prod_header_walk(x,dir,"",0);if(rc)return rc;
+ /* Application sources commonly keep public headers in a sibling include/
+  * directory (for example MDAnalysis: mda/src + mda/include), while the
+  * qualified recovery source may live one level above mda/. Catalog those
+  * bounded project-local headers as part of the normal production route. */
+ char inc[32768];
+ int z=snprintf(inc,sizeof inc,"%s/../include",dir);
+ if(z<0||(size_t)z>=sizeof inc)return 1;
+#ifdef _WIN32
+ if(_access(inc,0)==0&&(rc=prod_header_walk(x,inc,"",0)))return rc;
+#else
+ {struct stat st;if(!stat(inc,&st)&&S_ISDIR(st.st_mode)&&(rc=prod_header_walk(x,inc,"",0)))return rc;}
+#endif
+ z=snprintf(inc,sizeof inc,"%s/mda/include",dir);
+ if(z<0||(size_t)z>=sizeof inc)return 1;
+#ifdef _WIN32
+ if(_access(inc,0)==0&&(rc=prod_header_walk(x,inc,"",0)))return rc;
+#else
+ {struct stat st;if(!stat(inc,&st)&&S_ISDIR(st.st_mode)&&(rc=prod_header_walk(x,inc,"",0)))return rc;}
+#endif
 #ifdef _WIN32
  /* System headers are host filesystem inputs; their preprocessing remains
   * entirely in the existing GPU catalog/flatten/expand pipeline. */

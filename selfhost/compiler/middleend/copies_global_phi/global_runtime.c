@@ -7,7 +7,7 @@ static int invoke(const E2Runtime*t,const char*n,I lanes,void**a){return t->laun
 #define FILL(p,N) do{I len=N,zero=0;RUN(ncc_e2_fill,len,&len,&zero,&p);}while(0)
 /* Each fixed round uses the existing device scan implementation. */
 static int scan(const E2Runtime*t,I V,int mode,const I*in,I*out,I*scratch){int rc=t->copy(t->user,out,in,(size_t)V*8);I*a=out,*b=scratch;for(I step=1;!rc&&step<V;step*=2){void*args[]={&V,&step,&mode,&a,&b};rc=invoke(t,"ncc_e2_scan",V,args);I*q=a;a=b;b=q;}if(!rc&&a!=out)rc=t->copy(t->user,out,a,(size_t)V*8);return rc;}
-int e17bo_global_refine_target(const E2Runtime*t,I V,I O,I F,int win,const I*owner,const I*begin,const I*end,const I*bank,const I*width,const I*uses,const I*protect,const float*net,I*home){if(!t||V<1||V>3000000||O<1||F<1||!net)return 1;
+int e17bo_global_refine_target(const E2Runtime*t,I V,I O,I F,int win,const I*owner,const I*begin,const I*end,const I*bank,const I*width,const I*uses,const I*protect,const float*net,I*home){if(!t||V<1||V>3000000||O<1||F<1)return 1;
  void*own[19];int n=0,rc=0;I *work=0,*keys=0,*perm=0,*tmp=0,*ptmp=0,*stop=0,*occ=0,*eligible=0,*prefix=0,*suffix=0,*scratch=0,*chosen=0,*used0=0,*used1=0,*cost0=0,*cost1=0;unsigned*bad=0;
  AL(work,V);AL(keys,V);AL(perm,V);AL(tmp,V);AL(ptmp,V);AL(stop,V);AL(occ,V);AL(eligible,V);AL(prefix,V);AL(suffix,V);AL(scratch,V);AL(chosen,V);AL(used0,F);AL(used1,F);AL(cost0,F);AL(cost1,F);AL(bad,1);FILL(used0,F);FILL(used1,F);FILL(cost0,F);FILL(cost1,F);I one=1;unsigned zero=0;RUN(ncc_e2_fill_u,1,&one,&zero,&bad);
  RUN(ncc_bo_global_init,V,&O,&F,&V,&win,&owner,&begin,&end,&bank,&width,&protect,&home,&work,&keys,&perm,&used0);
@@ -20,7 +20,7 @@ int e17bo_global_refine_target(const E2Runtime*t,I V,I O,I F,int win,const I*own
  done:{int x=t->sync(t->user);if(!rc)rc=x;while(n){x=t->release(t->user,own[--n]);if(!rc)rc=x;}}return rc;
 }
 int e17bo_global_refine(const E2Runtime*t,I V,I O,I F,const I*owner,const I*begin,const I*end,const I*bank,const I*width,const I*uses,const I*protect,const float*net,I*home){return e17bo_global_refine_target(t,V,O,F,0,owner,begin,end,bank,width,uses,protect,net,home);}
-int e17bo_global_live_target(const E2Runtime*t,const E2SSA*s,E2Result*r,const float*net,int win){if(s->B!=1||!net)return 1;I C=s->C,V=r->V,O=r->O,F=r->F,P=s->P;void*own[3];int n=0,rc=0;I *uses=0,*protect=0,*reserved=0;AL(uses,V);AL(protect,V);AL(reserved,F);FILL(reserved,F);
+int e17bo_global_live_target(const E2Runtime*t,const E2SSA*s,E2Result*r,const float*net,int win){if(s->B!=1)return 1;I C=s->C,V=r->V,O=r->O,F=r->F,P=s->P;void*own[3];int n=0,rc=0;I *uses=0,*protect=0,*reserved=0;AL(uses,V);AL(protect,V);AL(reserved,F);FILL(reserved,F);
  RUN(ncc_bo_global_use_init,V,&C,&V,&s->counts,&s->rows,&r->owner,&uses,&protect);
  RUN(ncc_bo_global_uses,O>P?O:P,&C,&V,&O,&F,&P,&win,&s->counts,&s->rows,&s->args,&s->phi,&r->headers,&r->operands,&r->count,&s->producer,&r->mir_status,&r->ra_status,&uses,&protect,&reserved);
  RUN(ncc_bo_global_protect,V,&V,&F,&r->owner,&reserved,&s->producer,&r->mir_status,&r->ra_status,&protect);

@@ -2,10 +2,28 @@
 #include "compiler/middleend/static/static.h"
 #include <string.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
 typedef E2I I;typedef unsigned U;
+static void stage_dump(const E2Runtime*rt,const char*name,const void*p,size_t n){
+ const char*d=getenv("NCC_PLAN_STAGE_DUMP_DIR");if(!d||!*d||!rt||!rt->read_bytes||!p||!n)return;
+ static unsigned seq;char path[4096];int z=snprintf(path,sizeof path,"%s/%04u_%s.bin",d,seq++,name);if(z<0||(size_t)z>=sizeof path)return;
+ void*h=malloc(n);if(!h)return;if(!rt->read_bytes(rt->user,h,p,n)){FILE*f=fopen(path,"wb");if(f){fwrite(h,1,n,f);fclose(f);}}free(h);
+}
+static void stage_hook(const E2Runtime*rt,const char*name,unsigned lanes,unsigned batch,void**a){
+ if(!getenv("NCC_PLAN_STAGE_DUMP_DIR"))return;
+ void*p;
+ if(!strcmp(name,"ncc_e17u_slots")||!strcmp(name,"ncc_e17ag_slots")){I e;memcpy(&e,a[1],sizeof e);int q=!strcmp(name,"ncc_e17u_slots")?19:10;memcpy(&p,a[q],sizeof p);stage_dump(rt,!strcmp(name,"ncc_e17u_slots")?"slots_after_u":"slots_after_ag",p,(size_t)e*batch*7*sizeof(I));}
+ if(!strcmp(name,"ncc_e17ad_plan_masks")){memcpy(&p,a[44],sizeof p);stage_dump(rt,"flags_after_plan_masks",p,(size_t)lanes*batch*sizeof(I));}
+ if(!strcmp(name,"ncc_e17i_block_rows")){memcpy(&p,a[5],sizeof p);stage_dump(rt,"blocks_after_rows",p,(size_t)lanes*batch*20*sizeof(I));}
+ if(!strcmp(name,"ncc_e17ae_emit")){size_t e=(size_t)lanes/2*batch,n=(e-384)/11;memcpy(&p,a[15],sizeof p);stage_dump(rt,"br_before_emit",p,n*5*sizeof(I));memcpy(&p,a[19],sizeof p);stage_dump(rt,"blocks_before_emit",p,n*5*4*sizeof(I));memcpy(&p,a[12],sizeof p);stage_dump(rt,"perm_before_emit",p,e*sizeof(I));memcpy(&p,a[13],sizeof p);stage_dump(rt,"rank_before_emit",p,e*sizeof(I));memcpy(&p,a[14],sizeof p);stage_dump(rt,"keys_before_emit",p,e*sizeof(I));memcpy(&p,a[16],sizeof p);stage_dump(rt,"mk_before_emit",p,n*4*sizeof(I));memcpy(&p,a[17],sizeof p);stage_dump(rt,"mp_before_emit",p,n*4*sizeof(I));memcpy(&p,a[18],sizeof p);stage_dump(rt,"mv_before_emit",p,n*4*sizeof(I));memcpy(&p,a[22],sizeof p);stage_dump(rt,"ev_after_emit",p,e*7*sizeof(I));memcpy(&p,a[23],sizeof p);stage_dump(rt,"args_after_emit",p,e*32*sizeof(I));}
+ if(!strcmp(name,"ncc_e17i_terminate")){size_t n=((size_t)lanes-384)/11;memcpy(&p,a[6],sizeof p);stage_dump(rt,"blocks_after_terminate",p,n*5*4*sizeof(I));}
+ if(!strcmp(name,"ncc_e17ae_direct_scatter")){size_t e=(size_t)lanes*batch;memcpy(&p,a[9],sizeof p);stage_dump(rt,"ev_after_direct",p,e*7*sizeof(I));memcpy(&p,a[10],sizeof p);stage_dump(rt,"args_after_direct",p,e*32*sizeof(I));}
+ if(!strcmp(name,"ncc_e17ae_scatter")){size_t e=(size_t)lanes*batch;memcpy(&p,a[9],sizeof p);stage_dump(rt,"ev_after_scatter",p,e*7*sizeof(I));memcpy(&p,a[10],sizeof p);stage_dump(rt,"args_after_scatter",p,e*32*sizeof(I));}
+}
 static void* reserve(const E2Runtime*rt,E2Result*r,size_t n,size_t s){void*p=0;if(r->error)return 0;if(!n||n>SIZE_MAX/s||r->allocation_count>=128){r->error=1;return 0;}int e=rt->alloc(rt->user,&p,n*s);if(e||!p){r->error=e?e:1;return 0;}r->allocations[r->allocation_count++]=p;r->allocated+=n*s;return p;}
 #define PTR(T,n) ((T*)reserve(rt,r,(size_t)(n),sizeof(T)))
-#define RUN(name,n,b,...) do{if(!r->error){void*argv[]={__VA_ARGS__};r->error=rt->launch(rt->user,#name,(unsigned)(n),(unsigned)(b),argv);r->launches++;}}while(0)
+#define RUN(name,n,b,...) do{if(!r->error){void*argv[]={__VA_ARGS__};r->error=rt->launch(rt->user,#name,(unsigned)(n),(unsigned)(b),argv);r->launches++;if(!r->error)stage_hook(rt,#name,(unsigned)(n),(unsigned)(b),argv);}}while(0)
 static void fill(const E2Runtime*rt,E2Result*r,I B,I N,I v,I*out){RUN(ncc_e2_fill,N,B,&N,&v,&out);}
 static void copy(const E2Runtime*rt,E2Result*r,I*d,const I*s,size_t n){if(!r->error)r->error=rt->copy(rt->user,d,s,n);}
 static void sort(const E2Runtime*rt,E2Result*r,I B,I N,const I*keys,I*sorted,I*perm,I*tmp,I*ptmp){I*a=sorted,*b=tmp,*p=perm,*q=ptmp;copy(rt,r,a,keys,(size_t)B*N*8);RUN(ncc_e2_iota,N,B,&N,&p);for(I w=1;w<N;w*=2){RUN(ncc_e2_merge,N,B,&N,&w,&a,&p,&b,&q);I*t=a;a=b;b=t;t=p;p=q;q=t;}if(a!=sorted){copy(rt,r,sorted,a,(size_t)B*N*8);copy(rt,r,perm,p,(size_t)B*N*8);}}

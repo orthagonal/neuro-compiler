@@ -120,9 +120,20 @@ if(NCC_K5_CUDA_GRAPH)
   add_executable(ncc_k5_queue_check "${ROOT}/runtime/gpu/native_k5_recovery/queue_check.c")
   target_link_libraries(ncc_k5_queue_check PRIVATE ncc_runtime)
 endif()
-if(MSVC)
-    target_compile_options(ncc_runtime PRIVATE
-        $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/Zc:preprocessor>
-    )
-endif()
 # K5_DEVICE_QUEUE_END
+
+# R20 candidate: same existing SSA locator/selector weights with native
+# scalar inlining bindings. Normal Windows CLI uses it without an opt-in flag.
+# Separate candidate tree only until end-to-end correctness and size/time pass.
+option(NCC_R20_INLINE "Build R20 live SSA inlining candidate" ON)
+if(NCC_R20_INLINE AND WIN32)
+  enable_language(CXX CUDA)
+  find_package(CUDAToolkit REQUIRED)
+  target_sources(ncc_runtime PRIVATE "${ROOT}/compiler/middleend/r20_live/source.c" "${ROOT}/compiler/middleend/r20_live/stage.cu" "${ROOT}/compiler/optimizer/g4b15_branch/branch.cu" "${ROOT}/compiler/optimizer/native_e7/ep_pack.cu" "${ROOT}/compiler/middleend/native_e15/r9_allocate.cu" "${ROOT}/compiler/optimizer/isel_ids_templates/g3c_compact.cu" "${ROOT}/compiler/optimizer/address_weights/g4b16c_core.cu")
+  target_compile_definitions(ncc_runtime PRIVATE NCC_R20_INLINE=1)
+  set_target_properties(ncc_runtime PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+  if(MSVC AND CMAKE_CUDA_COMPILER_ID STREQUAL "NVIDIA")
+    target_compile_options(ncc_runtime PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/Zc:preprocessor>)
+  endif()
+  target_link_libraries(ncc_runtime PUBLIC CUDA::cudart CUDA::cublas)
+endif()

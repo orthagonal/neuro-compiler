@@ -179,8 +179,8 @@
           "old_path": "selfhost/assets/ptx_cubin/native_e17ad/ptx/masks.ptx",
           "sha256": "ae550fdeb1f8950737d90ea8a638dfbe81a0f95878d96a04f4a9cfa8cc923ff5",
           "bytes": 118263,
-          "sha256_after": "ae550fdeb1f8950737d90ea8a638dfbe81a0f95878d96a04f4a9cfa8cc923ff5",
-          "content_changed": false
+          "sha256_after": "9d590c9396dff7e068ed44cca8f75e4ac9d86ad9fc072632e444fe17ff786a57",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/assets/ptx_cubin/native_e17ad/ptx/prepare.ptx",
@@ -214,8 +214,8 @@
           "old_path": "selfhost/assets/ptx_cubin/native_e17ae/ptx/emit.ptx",
           "sha256": "3d2749dc687379d67bcaa2ba4e5d6aed949df55fb6f01b20fdce899de0a4f8a8",
           "bytes": 18970,
-          "sha256_after": "3d2749dc687379d67bcaa2ba4e5d6aed949df55fb6f01b20fdce899de0a4f8a8",
-          "content_changed": false
+          "sha256_after": "46d41a51411b5af5d9926ac84c1b413cee43b263be8b38233101782c04c9931b",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/assets/ptx_cubin/native_e17ae/ptx/scatter.ptx",
@@ -809,15 +809,15 @@
           "old_path": "selfhost/assets/ptx_cubin/native_e17d/ptx/masks.ptx",
           "sha256": "863f46d979fe98f85d880c39c99f78b13f83190457316a62e1e11b59a9ff938e",
           "bytes": 1119285,
-          "sha256_after": "863f46d979fe98f85d880c39c99f78b13f83190457316a62e1e11b59a9ff938e",
-          "content_changed": false
+          "sha256_after": "9aa4b649c62faff6f349b37669fab15f9f7b27f29c24ef59baf74759661b06dd",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/assets/ptx_cubin/native_e17d/ptx/slots.ptx",
           "sha256": "1724357dc695ef75debf974e88d9ad9d4a8e2874f9fdcb9eef6ff3483fbf0ab3",
           "bytes": 197516,
-          "sha256_after": "1724357dc695ef75debf974e88d9ad9d4a8e2874f9fdcb9eef6ff3483fbf0ab3",
-          "content_changed": false
+          "sha256_after": "9aa4b649c62faff6f349b37669fab15f9f7b27f29c24ef59baf74759661b06dd",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/assets/ptx_cubin/native_e17d/ptx/symbols.ptx",
@@ -998,8 +998,8 @@
           "old_path": "selfhost/assets/ptx_cubin/native_e17s/ptx/emit.ptx",
           "sha256": "582af4025e921a51820548a87f1e9d3187f01420df8db75c53cccb6d2a004ed2",
           "bytes": 301164,
-          "sha256_after": "582af4025e921a51820548a87f1e9d3187f01420df8db75c53cccb6d2a004ed2",
-          "content_changed": false
+          "sha256_after": "15abcdff1c7632a69c721ddd58ca1725a8622a5932d6841bcd92f8bb55366240",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/assets/ptx_cubin/native_e17s/ptx/globals.ptx",
@@ -1054,8 +1054,8 @@
           "old_path": "selfhost/assets/ptx_cubin/native_e17u/ptx/slots.ptx",
           "sha256": "d594d09ebdf2ed5b84b831b164eaab3e059ae8f15afe2eee7014c6f30ba86228",
           "bytes": 904220,
-          "sha256_after": "d594d09ebdf2ed5b84b831b164eaab3e059ae8f15afe2eee7014c6f30ba86228",
-          "content_changed": false
+          "sha256_after": "cfad5d6bd1cb1d7597cbba30c1b5b2cfcb34b5c2e8246b982bf55094a6295e56",
+          "content_changed": true
         }
       ]
     },
@@ -1880,7 +1880,7 @@
           "old_path": "selfhost/compiler/cli/native_e17aw/frozen.h",
           "sha256": "1ebf960bf2599e56fed7f7be1bded9532745865958c155755e01fb8bdd5d23ba",
           "bytes": 58921,
-          "sha256_after": "bed24f529c74aa8f02710f97196da1ad348570d4c825dac1fb65e468ab1e6d49",
+          "sha256_after": "4f419b953002d464cbd29fbd7f360378586734c3041ddbd79fd3763681947d9a",
           "content_changed": true
         },
         {
@@ -1894,22 +1894,22 @@
           "old_path": "selfhost/compiler/cli/native_e17aw/plan_trace.h",
           "sha256": "b9ec0a20aa8c18ddbac3d0899ab7bcab5dcba3d6eab1881413ef344b75882b28",
           "bytes": 5219,
-          "sha256_after": "b9ec0a20aa8c18ddbac3d0899ab7bcab5dcba3d6eab1881413ef344b75882b28",
-          "content_changed": false
+          "sha256_after": "4e3747711d30994326062f366f71252406ba742872a179e2362906208d576821",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/cli/native_e17aw/preview.c",
           "sha256": "300765bb1816f9bfbe1de714475d7f76ee66ecdd944c34d93658b3529d64c30d",
           "bytes": 71580,
-          "sha256_after": "d72541cc6fabe0d957ce30e25a54c15e0db3733dcc7495745f422f1b9a547a9a",
+          "sha256_after": "df666944b2930e5d148df6685841f538af6c8fba62db49e906df92391117e56b",
           "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/cli/native_e17aw/ssa_trace.h",
           "sha256": "250273ec58c834cdaac1d206b0e1b188cacf284171cb1b04907796262699a92e",
           "bytes": 2177,
-          "sha256_after": "250273ec58c834cdaac1d206b0e1b188cacf284171cb1b04907796262699a92e",
-          "content_changed": false
+          "sha256_after": "95d505e1580b531e2a22f5f84128c7a354ff50b4badff473ab53f852de89bb3c",
+          "content_changed": true
         }
       ]
     },
@@ -2069,7 +2069,7 @@
           "old_path": "selfhost/compiler/middleend/native_e17ad/masks.c",
           "sha256": "4839989164131c82d548227e6ff3dd2c94617920de37bb3d7cd2813e4168fb72",
           "bytes": 14089,
-          "sha256_after": "de572b518bb329045a1f87233fc833ff1bdb2a67256af913635c80657b839322",
+          "sha256_after": "a66223b4e35c6cafea10055943116f08d5f09f4580bd6ef1600f0155720158fe",
           "content_changed": true
         },
         {
@@ -2090,7 +2090,7 @@
           "old_path": "selfhost/compiler/middleend/native_e17ad/runtime.c",
           "sha256": "758d4f8f12ad9fac3d6aa5978b1f684fb4c7cad5160b1dfd1896557c7c496c4c",
           "bytes": 16881,
-          "sha256_after": "64d07200d5165188c244d8dd6f11cb76dfcab637f17d9a5b6d584dd1d2c9d388",
+          "sha256_after": "34bc6312cf82867c28ac4f95919bbfc09698c7d4910151bc802e8add8dfb0992",
           "content_changed": true
         },
         {
@@ -2461,8 +2461,8 @@
           "old_path": "selfhost/compiler/middleend/native_e17bb/runtime.c",
           "sha256": "a4512b96b5ae2ef2305b1c93b64e5cd51ad55b20121dfcd72661c20fbb99f941",
           "bytes": 2204,
-          "sha256_after": "a4512b96b5ae2ef2305b1c93b64e5cd51ad55b20121dfcd72661c20fbb99f941",
-          "content_changed": false
+          "sha256_after": "642d7c1e0e86be2c6c6aaffe1b3512a622f647ee5404b9020c4f575299a6aad4",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/middleend/native_e17bb/runtime.h",
@@ -2538,8 +2538,8 @@
           "old_path": "selfhost/compiler/middleend/native_e17bd/runtime.c",
           "sha256": "826b1035344da7a5a37a0444c65c61dd3b45ab1e736716c2df54022a004260f5",
           "bytes": 4149,
-          "sha256_after": "826b1035344da7a5a37a0444c65c61dd3b45ab1e736716c2df54022a004260f5",
-          "content_changed": false
+          "sha256_after": "cfbf5f57e72f58cc23dc4780a8dbae0705704c07d8fab47d96bbfe40c1a511f4",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/middleend/native_e17bd/runtime.h",
@@ -2615,8 +2615,8 @@
           "old_path": "selfhost/compiler/middleend/native_e17bo/runtime.c",
           "sha256": "47c083eecbcf464022154645327e38dd74cb05ebfdde7cbd559a2ccea59ef0b5",
           "bytes": 4675,
-          "sha256_after": "47c083eecbcf464022154645327e38dd74cb05ebfdde7cbd559a2ccea59ef0b5",
-          "content_changed": false
+          "sha256_after": "cea59c49869e3104cad92bdf3f083e99a71d03c776c52bd2f6707dd2a2aa0571",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/middleend/native_e17bo/runtime.h",
@@ -2685,8 +2685,8 @@
           "old_path": "selfhost/compiler/middleend/native_e17bw/runtime.c",
           "sha256": "ce6b54730e3af56f67aa4dd706ba41feb01891015832852d499bde667e3808a2",
           "bytes": 7538,
-          "sha256_after": "ce6b54730e3af56f67aa4dd706ba41feb01891015832852d499bde667e3808a2",
-          "content_changed": false
+          "sha256_after": "412984f138c3c30493cf50cbe3d6bc7057a00a43468bfa0a22f5c6372144cacd",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/middleend/native_e17bw/runtime.h",
@@ -2790,7 +2790,7 @@
           "old_path": "selfhost/compiler/middleend/native_e17d/masks.c",
           "sha256": "eed29862b989d4d554fa0a10117ba2bf476ea49d2411532a9e135e6d7344a2c5",
           "bytes": 3218,
-          "sha256_after": "7d75de7d490ee0430e05540fb08a2ed1f2d244cf1570bd582250268f15dd86a1",
+          "sha256_after": "71d0bbb208223ad1047d802470f128e5a1c3d77fc2a15773566b72b7c9b8044a",
           "content_changed": true
         },
         {
@@ -2804,7 +2804,7 @@
           "old_path": "selfhost/compiler/middleend/native_e17d/slots.c",
           "sha256": "b3959a8ec8c57b3cf0deab91069f11ea37380e81d2ddd52ae783654cf1445926",
           "bytes": 2401,
-          "sha256_after": "082997b1b19e216f0a3ce59128b8c5545d7456fc9dddd828fff4498cb5661752",
+          "sha256_after": "da975b81358908aeb9e9b0563fc22f923469711306f089efe68293a7d8aaf0c8",
           "content_changed": true
         },
         {
@@ -3168,8 +3168,8 @@
           "old_path": "selfhost/compiler/optimizer/native_e17bq/runtime.c",
           "sha256": "759a9eb5061dbd3f46b9245aa5b19ab603c647f4ca79d4c9268363b119ed2bdb",
           "bytes": 2369,
-          "sha256_after": "759a9eb5061dbd3f46b9245aa5b19ab603c647f4ca79d4c9268363b119ed2bdb",
-          "content_changed": false
+          "sha256_after": "1b4b05a606956f8acbc9d05f393f79c45dcd32ff1ec672b630c1931864216106",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/optimizer/native_e17bq/runtime.h",
@@ -3196,8 +3196,8 @@
           "old_path": "selfhost/compiler/optimizer/native_e17br/runtime.c",
           "sha256": "eefa24b26a2f767df5680e5b82be44d8c8ac51773e98b69023a1d98e4023846b",
           "bytes": 1711,
-          "sha256_after": "eefa24b26a2f767df5680e5b82be44d8c8ac51773e98b69023a1d98e4023846b",
-          "content_changed": false
+          "sha256_after": "7e5abaa2b7767c438e4a31ad0cf22e9faec61925999483412e1bc5467697213b",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/optimizer/native_e17br/runtime.h",
@@ -3315,8 +3315,8 @@
           "old_path": "selfhost/compiler/optimizer/native_e17bu/runtime.c",
           "sha256": "a197d960def7f7f105ceab66e3fe47c808eab8e4e09d4b88c94a849d3654b610",
           "bytes": 4167,
-          "sha256_after": "a197d960def7f7f105ceab66e3fe47c808eab8e4e09d4b88c94a849d3654b610",
-          "content_changed": false
+          "sha256_after": "552c2dc0870960d4223b002e110696413e5663402821264c0dad2cc45e453532",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/optimizer/native_e17bu/runtime.h",
@@ -3364,8 +3364,8 @@
           "old_path": "selfhost/compiler/optimizer/native_e17bv/runtime.c",
           "sha256": "95aa5e4b118e149dee64e13c972c21683b325df50ee6037f4738914e42a92234",
           "bytes": 4229,
-          "sha256_after": "95aa5e4b118e149dee64e13c972c21683b325df50ee6037f4738914e42a92234",
-          "content_changed": false
+          "sha256_after": "736aca48b15224342fa58bf59162f2c19e6c5b69d35dcd5204ee786ede08b8b7",
+          "content_changed": true
         },
         {
           "old_path": "selfhost/compiler/optimizer/native_e17bv/runtime.h",
@@ -3399,7 +3399,7 @@
           "old_path": "selfhost/legacy/e17_history/native_e17ae/emit.c",
           "sha256": "d4b2031d2c7a25183fa5472aa1eb3802a45bdd81a07c0cb7f4eb9eb31e6c74fa",
           "bytes": 2493,
-          "sha256_after": "1a844ed92aed255b5cbbc0aad6d4e9acfd70bcbb5640b6fad19498796e08748e",
+          "sha256_after": "faefeb77914aa7bd3ebf91aa17d04ceab88df62c580810273615841e3903c3fe",
           "content_changed": true
         },
         {
@@ -3602,7 +3602,7 @@
           "old_path": "selfhost/legacy/e17_history/native_e17s/emit.c",
           "sha256": "b22bfdf06725c6e0f1a9f59397d945da59c13748de767280a74179faa5edf42f",
           "bytes": 2476,
-          "sha256_after": "0b1e6bf9251be08ded6fd895e6e60f6718e3c79a09656a7f527e038e95ec03ce",
+          "sha256_after": "af41e490f01d946a6e172bb0a133e6ae85da69d98386e306d025dc5cae58edcd",
           "content_changed": true
         },
         {

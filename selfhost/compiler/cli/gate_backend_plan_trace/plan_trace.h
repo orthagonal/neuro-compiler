@@ -47,7 +47,8 @@ static int pt_launch(void*u,const char*name,unsigned lanes,unsigned batch,void**
  int rc=t->base->launch(t->base->user,name,lanes,batch,args);if(rc)return rc;
  if(t->base->sync(t->base->user)||e16_cuda_download(t->io->cuda,&after,status,sizeof after)){t->failed=1;return rc;}
  fprintf(stderr,"Plan trace %s status 0x%x -> 0x%x\n",name,before,after);
- int key=(!strcmp(name,"ncc_e17ad_plan_masks")&&(after&8))||(!strcmp(name,"ncc_e17ae_emit")&&(after&128))||(!strcmp(name,"ncc_e17af_edges")&&(after&512))||(!strcmp(name,"ncc_e17b_sig_output")&&after);
+ int all=getenv("NCC_PLAN_TRACE_ALL")&&*getenv("NCC_PLAN_TRACE_ALL");
+ int key=all||(!strcmp(name,"ncc_e17ad_plan_masks")&&(after&8))||(!strcmp(name,"ncc_e17ae_emit")&&(after&128))||(!strcmp(name,"ncc_e17af_edges")&&(after&512))||(!strcmp(name,"ncc_e17b_sig_output")&&after);
  if((after&~before)||key)if(pt_dump(t,name,pt_kernels[i].sig,lanes,batch,args))t->failed=1;
  return rc;
 }
@@ -55,6 +56,6 @@ static int pt_launch(void*u,const char*name,unsigned lanes,unsigned batch,void**
 static int pt_front_plan(IO*x,const E17Input*i,const E2I*pow,E17ADCompilation*p){
  const char*dir=getenv("NCC_PLAN_TRACE_DIR");if(!dir||!*dir)return e17ad_front_plan(x->rt,i,pow,p);
  PlanTrace*t=calloc(1,sizeof *t);if(!t){fprintf(stderr,"Plan trace allocation unavailable; compiling normally\n");return e17ad_front_plan(x->rt,i,pow,p);}
- t->base=x->rt;t->io=x;t->dir=dir;E2Runtime proxy=*x->rt;proxy.user=t;proxy.alloc=pt_alloc;proxy.release=pt_release;proxy.copy=pt_copy;proxy.launch=pt_launch;proxy.sync=pt_sync;proxy.read_capacity=NULL;
+ t->base=x->rt;t->io=x;t->dir=dir;E2Runtime proxy=*x->rt;proxy.user=t;proxy.alloc=pt_alloc;proxy.release=pt_release;proxy.copy=pt_copy;proxy.launch=pt_launch;proxy.sync=pt_sync;proxy.read_capacity=NULL;proxy.read_bytes=NULL;
  int rc=e17ad_front_plan(&proxy,i,pow,p);fprintf(stderr,"Plan trace capture %s\n",t->failed?"incomplete":"complete");free(t);return rc;
 }

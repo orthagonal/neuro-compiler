@@ -4,8 +4,12 @@ static int net(const E17AYNet*n){return n->w0&&n->b0&&n->w1&&n->b1;}
 int e17bd_live_guarded_mode(const E2Runtime*t,const E2SSA*s,E2Result*r,const E17BCAssets*m,I*stats,int apply,const I*guard,int identity){
  if(!t||!t->alloc||!t->release||!t->launch||!t->sync||!s||!r||!m||!stats||!m->bank||!net(&m->locator)||!net(&m->selector)||!s->producer||!s->counts||!s->blocks||!r->headers||!r->operands||!r->count||!r->mir_status||!r->row_offsets||!r->block_offsets)return 1;
  I b=s->B,O=s->O,C=s->C,K=s->K,V=r->V,N=5,L=192,D=6,T=4;
- if(b<1||b>65535||O<1||O>65535/b||C<1||C>1000000||K<1||K>1000000||V<1||V>1000000||b*V>4000000||b*C>4000000||b*K>4000000||(apply!=0&&apply!=1)||r->B!=b||r->O!=O||r->C!=C||r->K!=K)return 1;
+ if(b<1||b>65535||O<1||O>1000000||C<1||C>1000000||K<1||K>1000000||V<1||V>1000000||b*V>4000000||b*C>4000000||b*K>4000000||(apply!=0&&apply!=1)||r->B!=b||r->O!=O||r->C!=C||r->K!=K)return 1;
  const I *counts=s->counts,*blocks=s->blocks,*bank=m->bank;const U*producer=s->producer;
+ /* Single-unit storage is a contiguous prefix. Freeze the initial live
+  * extent across both rounds; the second may reduce count by one. */
+ if(b==1&&t->read_capacity){I count=0;int e=t->read_capacity(t->user,&count,r->count);if(e)return e;if(count<0||count>O)return 1;O=count?count:1;}
+ if(O>65535/b)return 1;
  I S=b*O;int rc=0,n=0;void*owned[40];
  #define A(ty,name,size) ty*name=0;do{void*p=0;if((rc=t->alloc(t->user,&p,(size_t)(size)*sizeof(ty)))||!p){if(!rc)rc=1;goto done;}owned[n++]=p;name=p;}while(0)
  #define RUN(name,lanes,grid,...) do{void*args[]={__VA_ARGS__};if((rc=t->launch(t->user,#name,(unsigned)(lanes),(unsigned)(grid),args)))goto done;}while(0)

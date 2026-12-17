@@ -315,22 +315,30 @@ static void explain_rejection(IO *io,const E17AUSource *unit,unsigned status){
 #include "ssa_trace.h"
 /* Optional post-compilation research capture. Never supplies compilation input. */
 static int xxtrace_blob(IO*x,const char*dir,int unit,const char*name,const void*src,size_t n){
- char path[4096];int k=snprintf(path,sizeof path,"%s/unit%d_%s",dir,unit,name);if(k<0||(size_t)k>=sizeof path||n>128u*1024u*1024u||(!src&&n))return 1;
+ char path[4096];int k=snprintf(path,sizeof path,"%s/unit%d_%s",dir,unit,name);if(k<0||(size_t)k>=sizeof path||n>128u*1024u*1024u||(!src&&n)){fprintf(stderr,"xxhash blob rejected %s bytes=%llu src=%p\n",name,(unsigned long long)n,src);return 1;}
  unsigned char *buf=malloc(n?n:1);if(!buf)return 1;int rc=n?e16_cuda_download(x->cuda,buf,src,n):0;
- if(!rc){FILE*f=fopen(path,"wb");if(!f)rc=1;else{if(fwrite(buf,1,n,f)!=n)rc=1;if(fclose(f))rc=1;if(rc)remove(path);}}free(buf);return rc;
+ if(!rc){FILE*f=fopen(path,"wb");if(!f)rc=1;else{if(fwrite(buf,1,n,f)!=n)rc=1;if(fclose(f))rc=1;if(rc)remove(path);}}if(rc)fprintf(stderr,"xxhash blob failed %s bytes=%llu rc=%d\n",name,(unsigned long long)n,rc);free(buf);return rc;
 }
 static int xxtrace_ssa(IO*x,const char*dir,int unit,const char*prefix,const E2SSA*s){
  if(!s||s->B!=1||s->C<1||s->C>1000000||s->E<0||s->E>s->C||s->K<1||s->K>4096||s->P<0||s->P>1000000)return 1;
  E2I ct[8];if(e16_cuda_download(x->cuda,ct,s->counts,sizeof ct)||ct[0]<0||ct[0]>s->C)return 1;size_t n=(size_t)ct[0];char key[100];int rc=0;
  #define XXS(name,ptr,bytes) do{snprintf(key,sizeof key,"%s_%s",prefix,name);rc|=xxtrace_blob(x,dir,unit,key,ptr,bytes);}while(0)
- XXS("counts.i64",s->counts,64);XXS("rows.i64",s->rows,n*7*8);XXS("args.i64",s->args,n*32*8);XXS("live.u8",s->live,n);XXS("mem.i64",s->mem,n*8);XXS("call.i64",s->call,n*8);XXS("targets.i64",s->targets,n*2*8);XXS("blocks.i64",s->blocks,(size_t)s->K*4*8);XXS("order.i64",s->order,(size_t)s->E*8);XXS("phi.i64",s->phi,(size_t)s->P*3*8);
+ XXS("counts.i64",s->counts,64);XXS("rows.i64",s->rows,n*7*8);XXS("args.i64",s->args,n*32*8);XXS("live.u8",s->live,n);XXS("mem.i64",s->mem,n*8);XXS("call.i64",s->call,n*8);XXS("targets.i64",s->targets,n*2*8);XXS("blocks.i64",s->blocks,(size_t)s->K*4*8);XXS("edges.i64",s->edges,(size_t)s->G*2*8);XXS("order.i64",s->order,(size_t)s->E*8);XXS("phi.i64",s->phi,(size_t)s->P*3*8);
  #undef XXS
  return rc;
 }
 static void xxtrace_compilation(IO*x,int unit,const E2FinalSSA*before,const E2Compilation*c){
  const char*dir=getenv("NCC_XXHASH_TRACE_DIR");if(!dir||!*dir)return;int rc=0;const E2Result*r=&c->allocated;E2I m=0,p=0;
  if(r->B!=1||r->V<1||r->V>3000000||e16_cuda_download(x->cuda,&m,r->count,8)||e16_cuda_download(x->cuda,&p,r->phys_count,8)||m<0||m>r->O||p<0||p>r->H){fprintf(stderr,"xxhash diagnostic: invalid counts\n");return;}
+ E2I bc[8]={0},ac[8]={0};
+ if(before&&before->ssa.counts)e16_cuda_download(x->cuda,bc,before->ssa.counts,sizeof bc);
+ if(c->final.ssa.counts)e16_cuda_download(x->cuda,ac,c->final.ssa.counts,sizeof ac);
+ fprintf(stderr,"xxhash diagnostic counts: before C=%lld P=%lld V=%lld; after C=%lld P=%lld V=%lld; MIR=%lld physical=%lld\n",(long long)bc[0],(long long)bc[4],(long long)bc[2],(long long)ac[0],(long long)ac[4],(long long)ac[2],(long long)m,(long long)p);
  rc|=xxtrace_ssa(x,dir,unit,"before",before?&before->ssa:NULL);rc|=xxtrace_ssa(x,dir,unit,"after",&c->final.ssa);
+ if(before&&before->active)rc|=xxtrace_blob(x,dir,unit,"before_active.u8",before->active,(size_t)bc[0]);
+ if(c->final.active)rc|=xxtrace_blob(x,dir,unit,"after_active.u8",c->final.active,(size_t)ac[0]);
+ if(before&&before->lp)rc|=xxtrace_blob(x,dir,unit,"before_lp.i64",before->lp,(size_t)(before->ssa.K+1)*8);
+ if(before&&before->rep)rc|=xxtrace_blob(x,dir,unit,"before_rep.i64",before->rep,(size_t)bc[0]*8);
  #define XXM(name,ptr,bytes) rc|=xxtrace_blob(x,dir,unit,name,ptr,bytes)
  XXM("mir_headers.i64",r->headers,(size_t)m*16*8);XXM("mir_operands.i64",r->operands,(size_t)m*14*8);XXM("homes.i64",r->home,(size_t)r->V*8);XXM("owners.i64",r->owner,(size_t)r->V*8);XXM("width.i64",r->width,(size_t)r->V*8);XXM("bank.i64",r->bank,(size_t)r->V*8);XXM("begin.i64",r->begin,(size_t)r->V*8);XXM("end.i64",r->end,(size_t)r->V*8);XXM("frame.i64",r->frame,(size_t)r->F*8);XXM("saved.i64",r->saved,(size_t)r->F*8);XXM("physical_headers.i64",r->phys_headers,(size_t)p*16*8);XXM("physical_operands.i64",r->phys_operands,(size_t)p*14*8);XXM("machine_fn_size.i64",c->machine.fn_size,(size_t)r->F*8);XXM("machine_fn_offsets.i64",c->machine.fn_offsets,(size_t)(r->F+1)*8);
  #undef XXM
@@ -405,6 +413,13 @@ void*base=asset(x,"assets/transformation_banks/blocks_emit_masks/assets/frontend
  if(x->chain_ssa)printf("E37 functional-chain SSA closure enabled\n");
  int err=e17av_compile_prepared_batch(x->rt,0,0,inputs,caps,count,pow,256,128,live_rounds,packed,prepared,&batch);if(err){fprintf(stderr,"batch source failed %d\n",err);goto done;}
  if(profile_phase(x,"frontend_ssa",&phase))goto done;
+ /* Failure-only SSA snapshot for the migration audit. This is deliberately
+  * after the producer commit and before backend work; it never feeds a
+  * compiler decision and is enabled only by NCC_SSA_TRACE_DIR. */
+ if(getenv("NCC_SSA_TRACE_DIR"))for(int j=0;j<count;j++){
+  const E17AUSource*u=e17av_batch_source(batch,j);const E2FinalSSA*f=e17au_source_final(u);unsigned ss=0;E2I c[8]={0};
+  if(f&&!e16_cuda_download(x->cuda,&ss,f->ssa.producer,sizeof ss)&&ss&1024u&&!e16_cuda_download(x->cuda,c,f->ssa.counts,sizeof c))ssa_trace_failure(x,u,c);
+ }
  if(x->diagnostic_no_cfg){
   for(int j=0;j<count;j++){
    const E17AUSource *u=e17av_batch_source(batch,j);const E2FinalSSA *f=e17au_source_final(u);unsigned ss=0;E2I c[8]={0};
@@ -615,7 +630,7 @@ int main(int argc,char**argv){setvbuf(stdout,NULL,_IONBF,0);IO io={0};const char
  if(io.large&&!io.token_cap){fprintf(stderr,"large-unit requires explicit --token-capacity\n");return 2;}
  if(io.source_cap>512&&!io.token_cap){fprintf(stderr,"larger source capacity requires explicit --token-capacity\n");return 2;}
  if(argc==j+2&&!strcmp(argv[j],"--plan-only"))return plan_only(&io,override,argv[j+1]);
- if(argc==j+1&&!strcmp(argv[j],"--verify"))return verify();
+ if(argc==j+1&&!strcmp(argv[j],"--verify")){if(prod_assets()){fprintf(stderr,"cannot locate compiler runtime assets/n");return 1;}return verify();}
  if(argc>j&&(!strcmp(argv[j],"--persistent-win64")||!strcmp(argv[j],"--persistent-elf"))){
   if(argc!=j+3||io.links||io.imports)return 2;char*end;long tiles=strtol(argv[j+1],&end,10);if(*end||tiles<0||tiles>64)return 2;
   return persistent_compile(&io,override,!strcmp(argv[j],"--persistent-win64"),tiles,argv[j+2]);

@@ -6,12 +6,19 @@
 #include "compiler/middleend/native_e12/runtime.h"
 #include "compiler/middleend/core_4/runtime.h"
 #include "compiler/middleend/copies_global_phi/runtime.h"
+#include "compiler/middleend/native_e15/r9_allocate.h"
 #include "compiler/optimizer/fold_caller_frames/runtime.h"
 #include "compiler/backend/x86_64/abi_coff_unwind/abi.h"
 #include "compiler/backend/x86_64/abi_coff_unwind/coff.h"
 #include "compiler/backend/coff_pe/placement_pe_core_inference/runtime.h"
 #include "compiler/middleend/core_2/runtime.h"
 #include "compiler/middleend/adapters_prepare/adapters.h"
+#include <stdio.h>
+#ifdef NCC_R20_INLINE
+#include "compiler/middleend/r20_live/stage.h"
+#include "compiler/middleend/r20_live/region_compose.h"
+#include "compiler/optimizer/g4b15_branch/branch.h"
+#endif
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -41,8 +48,32 @@ static void sort(const E2Runtime *rt,E2Result *r,I B,I N,const I *keys,I *sorted
 static void scan(const E2Runtime *rt,E2Result *r,I B,I N,int mode,const I *input,I *out,I *scratch){I *a=out,*b=scratch;copy(rt,r,a,input,(size_t)B*N*8);for(I step=1;step<N;step*=2){RUN(ncc_e2_scan,N,B,&N,&step,&mode,&a,&b);I *t=a;a=b;b=t;}if(a!=out)copy(rt,r,out,a,(size_t)B*N*8);}
 static void exclusive(const E2Runtime *rt,E2Result *r,I B,I N,const I *in,I *out,I *tmp,I *scratch){scan(rt,r,B,N,0,in,tmp,scratch);RUN(ncc_e2_exclusive,N+1,B,&N,&tmp,&out);}
 int e2_release(const E2Runtime *rt,E2Result*r){int rc=rt->sync(rt->user);while(r->allocation_count){int x=rt->release(rt->user,r->allocations[--r->allocation_count]);if(!rc)rc=x;}return rc;}
+
+/* The original E3 optimizer ran immediately after plan construction.  The
+ * native E15 path retained its later SSA transactions but accidentally
+ * omitted this GPU-resident pass, leaving constant arithmetic in the packet
+ * presented to the Win64 backend.  Keep the recovered pass verbatim at the
+ * original boundary; all decisions and mutations remain device-side. */
+static int e15_ssa_optimize(const E2Runtime*rt,E2FinalSSA*f,E2Result*out){
+ if(!rt||!f||!out)return 1;memset(out,0,sizeof *out);E2Result*r=out;E2SSA*s=&f->ssa;I B=s->B,C=s->C,E=s->E,P=s->P;
+ I*rows=(I*)s->rows,*args=(I*)s->args,*mem=(I*)s->mem,*phi=(I*)s->phi;unsigned char*live=(unsigned char*)s->live,*active=f->active;U*status=(U*)s->producer;const I*counts=s->counts,*event=s->order;
+ I *value=PTR(I,B*C),*rank=PTR(I,B*C),*keys=PTR(I,B*C),*sorted=PTR(I,B*C),*perm=PTR(I,B*C),*tmp=PTR(I,B*C),*ptmp=PTR(I,B*C),*order=PTR(I,B*C),*order2=PTR(I,B*C),*heads=PTR(I,B*C),*rep=PTR(I,B*C),*rep2=PTR(I,B*C);unsigned char*good=PTR(unsigned char,B*C),*pure=PTR(unsigned char,B*C);U*seed=PTR(U,B*C),*next=PTR(U,B*C),*bad=PTR(U,B);
+ for(int k=0;k<3;k++){RUN(ncc_e2_opt_fold,C,B,&C,&counts,&rows,&args,&mem,&live,&status,&value,&good);RUN(ncc_e2_opt_fold_apply,C,B,&C,&good,&value,&rows,&args);}
+ fill(rt,out,B,C,C,rank);RUN(ncc_e2_opt_rank,E,B,&C,&E,&counts,&event,&rank,&status);RUN(ncc_e2_opt_pure,C,B,&C,&counts,&rows,&args,&mem,&live,&rank,&status,&pure);sort(rt,out,B,C,rank,sorted,order,tmp,ptmp);
+ for(I field=6;field>=0;field--){RUN(ncc_e2_opt_keys,C,B,&C,&field,&order,&rows,&args,&keys);sort(rt,out,B,C,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,C,B,&C,&order,&perm,&order2);I*t=order;order=order2;order2=t;}
+ RUN(ncc_e2_opt_heads,C,B,&C,&order,&rows,&args,&pure,&heads);scan(rt,out,B,C,1,heads,sorted,tmp);RUN(ncc_e2_opt_cse_rep,C,B,&C,&order,&sorted,&rep);
+ I L=C>P?C:P,remap_mem=1;RUN(ncc_e2_opt_apply,L,B,&C,&P,&remap_mem,&counts,&rep,&args,&mem,&phi,&f->rep,&active,&live,&status);
+ fill_u(rt,out,B,C,0,seed);fill_u(rt,out,B,1,0,bad);I M=C*32>P?C*32:P;RUN(ncc_e2_opt_seed,M,B,&C,&P,&counts,&args,&phi,&pure,&live,&seed,&status);
+ for(I i=0;i<C&&i<128;i++){copy(rt,out,next,seed,(size_t)B*C*4);RUN(ncc_e2_opt_dep,C*2,B,&C,&counts,&args,&pure,&live,&seed,&next,&status);U*t=seed;seed=next;next=t;}
+ RUN(ncc_e2_opt_residual,C*2,B,&C,&counts,&args,&pure,&live,&seed,&bad,&status);RUN(ncc_e2_opt_dead,C,B,&C,&pure,&seed,&bad,&live);
+ RUN(ncc_e2_opt_identity,C,B,&C,&counts,&rows,&args,&mem,&live,&status,&rep);for(I i=1;i<=C;i*=2){RUN(ncc_e2_ssa_jump,C,B,&C,&rep,&rep2,&status);U*t=rep;rep=rep2;rep2=t;}
+ RUN(ncc_e2_ssa_alias_check,C,B,&C,&rep,&status);remap_mem=0;RUN(ncc_e2_opt_apply,L,B,&C,&P,&remap_mem,&counts,&rep,&args,&mem,&phi,&f->rep,&active,&live,&status);RUN(ncc_e2_opt_verify,L,B,&C,&P,&counts,&rows,&args,&phi,&mem,&live,&status);
+ int rc=out->error;int x=e2_release(rt,out);return rc?rc:x;
+}
 static const E17APLeaf*ba_leaf(const E17APPacket*,const char*);
-static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result*r,const E6Assets*asset,int win64,const E17BBSchedule*schedule,const E17APPacket*original){
+static void e15_fixed_dump(const E2Runtime*t,const char*dir,int index,const E17APLeaf*l){if(!t||!t->read_bytes||!dir||!*dir||!l||!l->data||!l->storage_bytes)return;char path[1024];if(snprintf(path,sizeof path,"%s\\leaf_%02d.bin",dir,index)<0||strlen(path)>=sizeof path)return;void*b=malloc(l->storage_bytes);if(!b)return;if(!t->read_bytes(t->user,b,l->data,l->storage_bytes)){FILE*f=fopen(path,"wb");if(f){fwrite(b,1,l->storage_bytes,f);fclose(f);}}free(b);}
+static void e15_mir_stage_dump(const E2Runtime*t,const char*tag,const void*h,const void*o,const I*count,I cap){const char*dir=getenv("NCC_MIR_STAGE_DUMP_DIR");if(!t||!t->read_bytes||!dir||!*dir||!h||!o||!count||cap<1)return;if(t->sync(t->user))return;I n=0;if(t->read_bytes(t->user,&n,count,8)||n<0||n>cap)return;char hp[1024],op[1024],cp[1024];if(snprintf(hp,sizeof hp,"%s\\%s_headers.i64",dir,tag)<0||snprintf(op,sizeof op,"%s\\%s_operands.i64",dir,tag)<0||snprintf(cp,sizeof cp,"%s\\%s_count.i64",dir,tag)<0||strlen(hp)>=sizeof hp||strlen(op)>=sizeof op||strlen(cp)>=sizeof cp)return;size_t hb=(size_t)n*16*8,ob=(size_t)n*14*8;void*hh=malloc(hb?hb:1),*oo=malloc(ob?ob:1);if(!hh||!oo){free(hh);free(oo);return;}int ok=!t->read_bytes(t->user,hh,h,hb)&&!t->read_bytes(t->user,oo,o,ob);if(ok){FILE*f=fopen(hp,"wb");if(f){fwrite(hh,1,hb,f);fclose(f);}else ok=0;f=fopen(op,"wb");if(f){fwrite(oo,1,ob,f);fclose(f);}else ok=0;f=fopen(cp,"wb");if(f){fwrite(&n,1,8,f);fclose(f);}else ok=0;}free(hh);free(oo);if(ok)fprintf(stderr,"MIR stage %s count=%lld\\n",tag,(long long)n);}
+static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result*r,const E6Assets*asset,int win64,const E17BBSchedule*schedule,const E17APPacket*original,const E11Candidates*regional,E12Inline*region_work){
  if(!rt||!s||!r||!rt->alloc||!rt->release||!rt->copy||!rt->launch||!rt->sync)return 1;
  memset(r,0,sizeof *r);I B=s->B,C=s->C,E=s->E,K=s->K,F=s->F,G=s->G,P=s->P,O=s->O;
  if(B<1||B>65535||C<1||C>1000000||E<0||E>C||K<1||K>4096||F<1||F>C||G<0||G>1000000||P<0||P>1000000||O<1||O>4000000||passes<1||passes>8||!s->rows||!s->args||!s->counts||!s->targets||!s->mem||!s->call||!s->live||!s->producer||!s->blocks||(E&&!s->order)||(G&&!s->edges)||(P&&!s->phi))return 1;
@@ -72,13 +103,69 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
  RUN(ncc_e2_block_offsets,K+1,B,&C,&K,&sorted,&rowoff,&blockoff);
  RUN(ncc_e2_mir_expand_rows,C,B,&C,&E,&F,&O,&counts,&rows,&args,&live,&targets,&mem,&call,&perm,&rowoff,&param,&producer,&headers,&operands,&abi,&ms,&errors);
  RUN(ncc_e2_mir_finalize,B,1,&B,&C,&O,&rowoff,&producer,&ms,&errors,&total);
- /* Recovered original Win64 fixed-loop and exact whole-region transactions.
-  * A device rejection preserves the existing MIR. No host inspection. */
- if(win64&&asset&&asset->recovery&&!r->error){const E17BNAssets*ar=asset->recovery;
-  if(ar->fixed_good&&ar->fixed_bind&& !ar->k5_live_stats){I*st=PTR(I,1);if(!r->error)r->error=e17bu_fuse(rt,s,r,ar->fixed_good,ar->fixed_bind,st);}
-  if(ar->whole_region&&ar->rep&&ar->active&&C>=640&&!r->error&& !ar->k5_live_stats){I*st=PTR(I,2);if(!r->error)r->error=e17bv_regions(rt,s,ar->rep,ar->active,r,ar->whole_region,st);}
+ e15_mir_stage_dump(rt,"initial",headers,operands,total,O);
+ /* Restore original fixed-loop MIR fusion against the CURRENT MIR. Its
+  * device certificate checks every binding, exclusive use and shape before
+  * committing. G4B17F independently binds against this live MIR. */
+#ifdef NCC_R20_INLINE
+ E2Result before={0};E17BBSchedule composed={0};
+ I *old_h=NULL,*old_o=NULL,*old_ro=NULL,*old_order=NULL,*old_n=NULL;
+ if(regional&&region_work&&schedule&&win64&&!r->error){
+  old_h=reserve(rt,&before,O*16,8);old_o=reserve(rt,&before,O*14,8);
+  old_ro=reserve(rt,&before,C+1,8);old_order=reserve(rt,&before,C,8);old_n=reserve(rt,&before,1,8);
+  copy(rt,&before,old_h,headers,(size_t)O*16*8);copy(rt,&before,old_o,operands,(size_t)O*14*8);
+  copy(rt,&before,old_ro,rowoff,(size_t)(C+1)*8);copy(rt,&before,old_order,roworder,(size_t)C*8);copy(rt,&before,old_n,total,8);
+  if(before.error)r->error=before.error;
  }
+#else
+ (void)regional;(void)region_work;
+#endif
+ if(win64&&asset&&asset->recovery&&!r->error){const E17BNAssets*ar=asset->recovery;
+  /* The legacy pre-bound region path still excludes these passes. The new
+   * default path builds its guard after the live-MIR transactions below. */
+  if(ar->fixed_good&&ar->fixed_bind&&(!schedule||!schedule->region_guard)
+#ifndef NCC_R20_INLINE
+     &&!ar->k5_live_stats
+#endif
+  ){
+   I*st=PTR(I,1);const I*good=ar->fixed_good;
+#ifdef NCC_R20_INLINE
+   I*checked=PTR(I,1);if(!r->error)r->error=r20_fixed_gate(rt,s,good,ar->fixed_bind,checked);good=checked;
+#endif
+   if(!r->error)r->error=e17bu_fuse(rt,s,r,good,ar->fixed_bind,st);
+   if(!r->error&&getenv("NCC_DIAGNOSTIC_STAGES")&&rt->read_capacity){I hs=0,hc=0;int e=rt->read_capacity(rt->user,&hs,st);if(!e&&r->count)e=rt->read_capacity(rt->user,&hc,r->count);if(e)r->error=e;else fprintf(stderr,"fixed-loop fusion: stats=%lld mir_count=%lld\n",(long long)hs,(long long)hc);}
+  }
+  /* g4b17r-fixed stops after the qualified fixed-loop transaction here.
+   * The Python fixed mode does not apply the older R19 whole-region bank;
+   * fixed_good is populated only for that route. */
+  if(ar->whole_region&&!ar->fixed_good&&ar->rep&&ar->active&&!r->error&&(!schedule||!schedule->region_guard)){
+   I*st=PTR(I,2);if(!r->error)r->error=e17bv_regions(rt,s,ar->rep,ar->active,r,ar->whole_region,st);
+  }
+ }
+ e15_mir_stage_dump(rt,"post_fixed",headers,operands,total,O);
  if(asset&&!r->error){E6MIR m={B,O,K+1,C+1,headers,operands,total,blockoff,rowoff,ms};E2Result scratch;I*edits=0;int rc=e6_mir_run(rt,s,&m,asset->weights,asset->mir_program,asset->mir_drop,asset->lookup,&scratch,&edits);if(!rc)rc=e6_mir_release(rt,&scratch);if(rc)r->error=rc;}
+ e15_mir_stage_dump(rt,"post_e6",headers,operands,total,O);
+#ifdef NCC_R20_INLINE
+ if(regional&&region_work&&schedule&&win64&&!r->error){
+  /* Exclude entire functions touched by earlier MIR passes (including
+   * same-size edits). Rebuild the original identity guard from surviving
+   * R19 proposals; all filtering and guard decisions stay on the device. */
+  I Q=3*C,cap=regional->C,*guard=PTR(I,C);
+  if(!r->error)r->error=r20_region_prune(rt,s,r,old_n,old_order,old_ro,old_h,old_o,regional,region_work);
+  fill(rt,r,1,C,0,guard);RUN(ncc_bn_protect,Q,1,&C,&Q,&cap,&regional->reason,&regional->count,&regional->ids,&region_work->length,&guard);
+  composed=*schedule;composed.region_guard=guard;composed.identity_guard=1;schedule=&composed;
+ }
+ if(before.allocation_count){int e=e2_release(rt,&before);if(!r->error)r->error=e;}
+#endif
+#ifdef NCC_R20_INLINE
+ /* The Python learned MIR sequence runs before ABI adaptation and scheduling. */
+ if(asset&&asset->recovery&&asset->recovery->address&&!r->error&&(win64||(schedule&&schedule->region_guard&&schedule->identity_guard)))r->error=e17br_address(rt,s,r,asset->recovery->address,schedule?schedule->region_guard:NULL);
+ e15_mir_stage_dump(rt,"post_g4b16c",headers,operands,total,O);
+ if(asset&&asset->recovery&&asset->recovery->g3c&&!r->error&&(win64||(schedule&&schedule->region_guard&&schedule->identity_guard)))r->error=e17bq_isel(rt,s,r,asset->recovery->g3c,schedule?schedule->region_guard:NULL);
+ e15_mir_stage_dump(rt,"post_g3c",headers,operands,total,O);
+ if(win64&&B==1&&asset&&asset->recovery&&!r->error)r->error=g4b15_branch_run(rt,s,r,schedule?schedule->region_guard:NULL);
+ e15_mir_stage_dump(rt,"post_branch",headers,operands,total,O);
+#endif
  if(win64&&!r->error){
   I*wn=PTR(I,B),*outgoing=PTR(I,B*C);unsigned char*wv=PTR(unsigned char,B);
   RUN(ncc_ba_ssa_count,1,B,&counts,&wn);
@@ -87,6 +174,7 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
    if(decl&&vari&&fpv&&fpc&&decl->rank==2&&vari->rank==2&&fpv->rank==2&&fpc->rank==1&&decl->dim[0]==(size_t)B&&vari->dim[0]==(size_t)B&&fpv->dim[0]==(size_t)B&&fpc->dim[0]==(size_t)B&&decl->dim[1]==vari->dim[1]&&decl->dtype==E17AP_BOOL&&vari->dtype==E17AP_BOOL&&fpv->dtype==E17AP_I64&&fpc->dtype==E17AP_I64){E17AXCallMetadata meta={(I)decl->dim[1],(I)fpv->dim[1],decl->data,vari->data,fpv->data,fpc->data};I*flags=PTR(I,B*C);if(!r->error)r->error=e17ax_adapt_mir_extended(rt,B,C,O,wn,rows,args,live,abi,outgoing,total,headers,operands,ms,wv,&meta,flags);}
    else r->error=e17ax_adapt_mir(rt,B,C,O,wn,rows,args,live,abi,outgoing,total,headers,operands,ms,wv);
   }
+ e15_mir_stage_dump(rt,"post_adapt",headers,operands,total,O);
  }
  if(schedule&&!r->error)r->error=e17bb_schedule_live(rt,s,r,schedule);
  /* R19 consumes original SSA identities. E17bf supplies the device-side
@@ -95,10 +183,6 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
   if(schedule->defuse_apply&&!win64&&!schedule->region_guard)r->error=1;
   else r->error=e17bd_live_guarded_mode(rt,s,r,&schedule->defuse,schedule->defuse_stats,schedule->defuse_apply,schedule?schedule->region_guard:NULL,schedule->identity_guard);
  }
- /* Original learned G3C pass, after R11 and before allocation. Protect
-  * every SSA identity consumed by a previously prepared R19 transaction. */
- if(asset&&asset->recovery&&asset->recovery->g3c&&!r->error&&(win64||(schedule&&schedule->region_guard&&schedule->identity_guard)))r->error=e17bq_isel(rt,s,r,asset->recovery->g3c,schedule?schedule->region_guard:NULL);
- if(asset&&asset->recovery&&asset->recovery->address&&!r->error&&(win64||(schedule&&schedule->region_guard&&schedule->identity_guard)))r->error=e17br_address(rt,s,r,asset->recovery->address,schedule?schedule->region_guard:NULL);
  /* R16: learned ISEL proposals are certified and applied before liveness. */
  if(win64&&B==1&&asset&&!r->error){
   fill(rt,r,1,3,0,scanout);
@@ -106,6 +190,7 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
   RUN(ncc_r16_rotate_commit,C,1,&C,&rank,&length,&keys,&perm,&tmp,&headers,&operands,&scanout);
   RUN(ncc_r16_rotate_report,1,1,&scanout);
  }
+ e15_mir_stage_dump(rt,"pre_ra",headers,operands,total,O);
  /* RA counts are copied from the existing device AoS counts. */
  I *rcount=PTR(I,B*3);RUN(ncc_e2_ra_counts,B,1,&B,&counts,&rcount);
  I *begin=r->begin=PTR(I,B*V),*end=r->end=PTR(I,B*V),*owner=r->owner=PTR(I,B*V),*bank=r->bank=PTR(I,B*V),*width=r->width=PTR(I,B*V),*block=PTR(I,B*V),*defpos=PTR(I,B*V),*first=PTR(I,B*K),*last=PTR(I,B*K),*objsize=PTR(I,B*C),*objowner=PTR(I,B*C),*degrees=PTR(I,B*K),*cursor=PTR(I,B*K),*ptr=PTR(I,B*(K+1)),*succ=PTR(I,B*(G?G:1));
@@ -122,13 +207,27 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
  I *calls=PTR(I,B*(O+1)),*home=r->home=PTR(I,B*V),*endkeys=PTR(I,B*V),*candidate=PTR(I,B*V),*cross=PTR(I,B*V),*existing=PTR(I,B*V),*prefix=PTR(I,B*V),*suffix=PTR(I,B*V);
  RUN(ncc_e2_call_flags,O,B,&O,&total,&headers,&gather);exclusive(rt,r,B,O,gather,calls,scanout,scanbuf);fill(rt,r,B,V,-1,home);
  for(I i=0;i<passes;i++){RUN(ncc_e2_ra_candidates,V,B,&i,&O,&V,&begin,&end,&owner,&bank,&home,&calls,&producer,&ms,&status,&keys,&endkeys,&candidate,&cross,&existing);sort(rt,r,B,V,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,V,B,&V,&endkeys,&perm,&gather);scan(rt,r,B,V,1,gather,prefix,scanbuf);RUN(ncc_e2_gather,V,B,&V,&existing,&perm,&gather);scan(rt,r,B,V,2,gather,suffix,scanbuf);RUN(ncc_e2_ra_choose,V,B,&O,&V,&perm,&sorted,&prefix,&suffix,&endkeys,&begin,&owner,&candidate,&home);}
+ /* Python g4b17r uses the qualified R9/R10 hole transaction immediately
+  * after baseline homes and before affinity/global promotion. */
+ if(win64&&B==1&&asset&&asset->recovery&&!r->error){
+  int r9rc=rt->sync(rt->user);
+  if(r9rc)r->error=r9rc;
+  if(!r->error)
+  r9rc=e17_r9_allocate(rt,V,K,O,W,owner,block,begin,end,first,last,home,bank,(const I*)li,(const I*)lo,(const I*)use,(const I*)defs,(const I*)eu,phi,counts,headers,operands,total,F,rows,live,objowner,objsize,width,NULL,NULL);
+  if(r9rc)r->error=r9rc;
+ }
  if(asset&&asset->recovery&&asset->recovery->r6&&!r->error){I *stats=asset->recovery->r6_stats;if(!stats){stats=PTR(I,2);}if(!r->error){fill(rt,r,1,2,0,stats);if(!win64&&F<=8&&!r->error)r->error=e17bn_r6(rt,s,r,asset->recovery->r6,stats);if(!r->error)r->error=e17bw_r6(rt,s,r,asset->recovery->r6,stats,win64);}}
  if(asset&&asset->recovery&&!r->error)r->error=e17bo_g2b(rt,s,r,win64);
- if(asset&&asset->recovery&&asset->recovery->g4b12_cost&&!r->error)r->error=e17bo_global_live_target(rt,s,r,asset->recovery->g4b12_cost,win64);
+ if(asset&&asset->recovery&&!r->error){
+  /* g4b17r-fixed maps to Python g4b13-joint -> g4b12-repack.  Preserve
+   * that qualified static selector; learned G4B12 remains active elsewhere. */
+  const float *g4b12=(asset->recovery->fixed?NULL:asset->recovery->g4b12_cost);
+  if(g4b12||asset->recovery->fixed)r->error=e17bo_global_live_target(rt,s,r,g4b12,win64);
+ }
  /* R17 consolidated RegAlloc runs at the R6 transaction boundary. */
  I *sizes=PTR(I,B*R),*offset=PTR(I,B*(R+1)),*base=PTR(I,B*F),*objfirst=PTR(I,B*F),*record=r->record=PTR(I,B*R),*frame=r->frame=PTR(I,B*F),*saved=r->saved=PTR(I,B*F),*moves=r->moves=PTR(I,B*P*8);unsigned char *tied=r->tied=PTR(unsigned char,B*O),*mask=r->move_mask=PTR(unsigned char,B*P),*valid=r->valid=PTR(unsigned char,B);
  RUN(ncc_e2_ra_layout_records,R,B,&C,&V,&P,&F,&R,&owner,&home,&objsize,&objowner,&phi,&rows,&live,&rcount,&keys,&sizes);sort(rt,r,B,R,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,R,B,&R,&sizes,&perm,&gather);exclusive(rt,r,B,R,gather,offset,scanout,scanbuf);fill(rt,r,B,F,0,base);fill(rt,r,B,F,-1,objfirst);fill(rt,r,B,F,0,frame);fill(rt,r,B,F,0,saved);fill(rt,r,B,R,-1,record);
- RUN(ncc_e2_ra_group_starts,R,B,&C,&V,&R,&F,&sorted,&offset,&base,&objfirst);RUN(ncc_e2_ra_layout_finish,(R>O?R:O),B,&C,&V,&P,&F,&R,&O,&perm,&sorted,&offset,&base,&objfirst,&home,&owner,&headers,&operands,&total,&phi,&rows,&rcount,&producer,&ms,&status,&record,&frame,&saved,&tied,&moves,&mask);
+ RUN(ncc_e2_ra_group_starts,R,B,&C,&V,&R,&F,&sorted,&offset,&base,&objfirst);RUN(ncc_e2_ra_layout_finish,(R>O?R:O),B,&C,&V,&P,&F,&R,&O,&perm,&sorted,&offset,&base,&objfirst,&home,&owner,&headers,&operands,&total,&phi,&rows,&live,&rcount,&producer,&ms,&status,&record,&frame,&saved,&tied,&moves,&mask);
  if(!win64)RUN(ncc_bs_sysv_frame,F,B,&F,&saved);
  RUN(ncc_e2_ra_valid,B,1,&B,&producer,&ms,&status,&valid);
  /* Count / scan / write physical MIR. All phi snapshots and commits are
@@ -161,12 +260,13 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
  if(win64&&!r->error){
   I *res=PTR(I,B*F),*downs=PTR(I,B*F),*ups=PTR(I,B*F),*ncalls=PTR(I,B*F),*net=PTR(I,B*H),*ns=PTR(I,B*H);U*bad=PTR(U,B);
   if(!r->error)r->error=e17ax_outgoing(rt,B,F,H,pn,ph,pa,frame,pv,res,downs,ups,ncalls,net,ns,bad);
-  RUN(ncc_ba_frame_init,F,B,&F,&counts,&frame,&saved,&bad,&status);
+  RUN(ncc_ba_frame_init_fixed,F,B,&F,&counts,&frame,&saved,&bad,&status);
   RUN(ncc_ba_frame_finish,1,B,&status,&pv,&pn);
+  if(getenv("NCC_DIAGNOSTIC_STAGES")&&rt->read_bytes){rt->sync(rt->user);for(I q=0;q<F;q++){I fv=0,sv=0;unsigned av=0;rt->read_bytes(rt->user,&fv,frame+q,8);rt->read_bytes(rt->user,&sv,saved+q,8);rt->read_bytes(rt->user,&av,status,4);if(av){fprintf(stderr,"frame diagnostic f=%lld frame=%lld saved=0x%08x status=0x%08x\n",(long long)q,(long long)fv,(unsigned)sv,av);break;}}}
  }
  if(r->error){int err=r->error;e2_release(rt,r);return err;}return 0;
 }
-int e2_run(const E2Runtime*rt,const E2SSA*s,int passes,E2Result*r){return e6_run_internal(rt,s,passes,r,0,0,NULL,NULL);}
+int e2_run(const E2Runtime*rt,const E2SSA*s,int passes,E2Result*r){return e6_run_internal(rt,s,passes,r,0,0,NULL,NULL,NULL,NULL);}
 int e2_machine_release(const E2Runtime *rt,E2Machine*m){return e2_release(rt,&m->storage);}
 typedef struct {unsigned char*bytes,*valid;I stride;} BAUnwind;
 static int machine_run_mode(const E2Runtime*rt,const E2SSA*s,const E2Result*src,const E2MachineSymbols*sy,I N,I M,I TEXT,int rounds,E2Machine*m,BAUnwind*uw,const E6Assets*asset,I*changed,const E11Candidates*regional,E12Inline*work){
@@ -301,15 +401,7 @@ static int e15_plan_internal(const E2Runtime*rt,const E2Plan*p,int rr,int ur,int
  else{fill(rt,r,B,DN,0,depflags);RUN(ncc_e2_ssa_depflags,DN,B,&C,&K,&E,&c,&lp,&oa,&om,&active,&depflags,&err);exclusive(rt,r,B,DN,depflags,dp,scanout,scanbuf);RUN(ncc_e2_ssa_deppack,DN,B,&C,&K,&E,&D,&lp,&oa,&om,&depflags,&dp,&ds,&dd,&err);}
  reverse=1;old=flags;next=alt;
  if(rt->chain_ssa)e15_chain(rt,r,&chain,2,C,D+P,G,P,D,DN,c,edges,pp,phi,dp,ds,dd,active,flags,err,lr<C?lr:(int)C);
- else if(packed_deps&&B==1&&rt->cooperative){
-  U *control=PTR(U,2);
-  fill_u(rt,r,1,2,0,control);
-  for(I left=lr<C?lr:C;left>0&&!r->error;left-=64){
-   I steps=left<64?left:64;
-   RUN(ncc_live_chunk,1,1,&steps,&C,&E,&G,&dp,&pp,&ds,&dd,&phi,&active,
-       &flags,&alt,&control,&err);
-  }
- }else for(int i=0;i<lr&&i<C;i++){copy(rt,r,next,old,(size_t)B*C*4);if(packed_deps){RUN(ncc_e17as_ssa_closure,D,B,&C,&E,&D,&dp,&ds,&dd,&old,&next,&err);}else{RUN(ncc_e2_ssa_depclosure,D,B,&C,&E,&D,&dp,&ds,&dd,&old,&next,&err);}RUN(ncc_e2_ssa_phi_closure,P,B,&C,&P,&G,&pp,&phi,&old,&next,&active,&reverse,&err);U*t=old;old=next;next=t;}
+ else for(int i=0;i<lr&&i<C;i++){copy(rt,r,next,old,(size_t)B*C*4);if(packed_deps){RUN(ncc_e17as_ssa_closure,D,B,&C,&E,&D,&dp,&ds,&dd,&old,&next,&err);}else{RUN(ncc_e2_ssa_depclosure,D,B,&C,&E,&D,&dp,&ds,&dd,&old,&next,&err);}RUN(ncc_e2_ssa_phi_closure,P,B,&C,&P,&G,&pp,&phi,&old,&next,&active,&reverse,&err);U*t=old;old=next;next=t;}
  I *counts=PTR(I,B*8);fill(rt,r,B,8,0,counts);max=C;if(P>max)max=P;if(D>max)max=D;if(K>max)max=K;if(A>max)max=A;if(packed_deps){RUN(ncc_e17as_ssa_finish,max,B,&C,&K,&E,&G,&P,&A,&D,&c,&lp,&pp,&ep,&dp,&phi,&rows,&oa,&om,&ds,&dd,&reach,&accepted,&old,&outlive,&outreach,&outaccepted,&counts,&err);}else{RUN(ncc_e2_ssa_finish,max,B,&C,&K,&E,&G,&P,&A,&D,&c,&lp,&pp,&ep,&dp,&phi,&rows,&oa,&om,&ds,&dd,&reach,&accepted,&old,&outlive,&outreach,&outaccepted,&counts,&err);}
  E2SSA *z=&s->ssa;z->B=B;z->C=C;z->E=E;z->K=K;z->F=F;z->G=G;z->P=P;z->O=O;z->counts=counts;z->rows=rows;z->args=oa;z->targets=ot;z->mem=om;z->call=call;z->order=oo;z->edges=packed;z->blocks=blocks;z->phi=phi;z->live=outlive;z->producer=err;
  if(r->error){int e=r->error;e2_plan_release(rt,s);return e;}return 0;
@@ -324,7 +416,7 @@ int e2_compile_plan(const E2Runtime*rt,const E2Plan*p,const E2SymbolInput*in,I n
 int e6_compile_plan(const E2Runtime*rt,const E2Plan*p,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,E2Compilation*c){
  if(!c||!a||!a->ssa_program||!a->mir_program||!a->mir_drop||(!a->lookup&&!a->weights))return 1;memset(c,0,sizeof*c);int rc=e2_plan_run(rt,p,256,128,128,&c->final);if(rc)return rc;c->completed=1;
  E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
- rc=e6_run_internal(rt,s,8,&c->allocated,a,0,NULL,NULL);if(rc)goto fail;c->completed=2;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};rc=e2_machine_run(rt,s,&c->allocated,&sy,n,m,text,16,&c->machine);if(rc)goto fail;c->completed=4;rc=e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;return 0;fail:e2_compile_release(rt,c);return rc;
+ rc=e6_run_internal(rt,s,8,&c->allocated,a,0,NULL,NULL,NULL,NULL);if(rc)goto fail;c->completed=2;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};rc=e2_machine_run(rt,s,&c->allocated,&sy,n,m,text,16,&c->machine);if(rc)goto fail;c->completed=4;rc=e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;return 0;fail:e2_compile_release(rt,c);return rc;
 }
 
 #include "compiler/middleend/native_e12/runtime.h"
@@ -332,7 +424,7 @@ int e6_compile_plan(const E2Runtime*rt,const E2Plan*p,const E2SymbolInput*in,I n
 int e12_compile_plan(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2Plan*p,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,E11Candidates*cand,E12Inline*inline_work,int tile,I tiles,E2Compilation*c){
  if(!c||!p||p->B!=1||!region||!r19||!cand||!inline_work||!a||!a->ssa_program||!a->mir_program||!a->mir_drop||(!a->lookup&&!a->weights))return 1;memset(c,0,sizeof*c);int rc=e2_plan_run(rt,p,256,128,128,&c->final);if(rc)return rc;c->completed=1;
  E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
- rc=e6_run_internal(rt,s,8,&c->allocated,a,0,NULL,NULL);if(rc)goto fail;c->completed=2;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};rc=e11_discover(region,s,cand);if(rc)goto fail;rc=e12_prepare_tiles(rt,region,r19,3*s->C,cand,tile,tiles,inline_work);if(rc)goto fail;rc=e12_machine_run(rt,s,&c->allocated,&sy,n,m,text,16,cand,inline_work,&c->machine);if(rc)goto fail;c->completed=4;rc=e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;return 0;fail:e2_compile_release(rt,c);return rc;
+ rc=e6_run_internal(rt,s,8,&c->allocated,a,0,NULL,NULL,NULL,NULL);if(rc)goto fail;c->completed=2;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};rc=e11_discover(region,s,cand);if(rc)goto fail;rc=e12_prepare_tiles(rt,region,r19,3*s->C,cand,tile,tiles,inline_work);if(rc)goto fail;rc=e12_machine_run(rt,s,&c->allocated,&sy,n,m,text,16,cand,inline_work,&c->machine);if(rc)goto fail;c->completed=4;rc=e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;return 0;fail:e2_compile_release(rt,c);return rc;
 }
 
 static int e15_lower_ready(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*inline_work,int tile,I tiles,E2Compilation*c,const E17BBSchedule*schedule){
@@ -363,7 +455,7 @@ static int e15_lower_ready(const E2Runtime*rt,const E2Runtime*region,const E2Run
   if(r->error){rc=r->error;goto fail;}guarded=*schedule;guarded.region_guard=guard;guarded.identity_guard=1;schedule=&guarded;
  }
  if((rc=diagnostic_stage(rt,"register allocation")))goto fail;
- rc=e6_run_internal(rt,s,8,&c->allocated,a,0,schedule,NULL);if(rc)goto fail;c->completed=2;if((rc=diagnostic_stage(rt,"symbols")))goto fail;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};if((rc=diagnostic_stage(rt,"regional discovery and inference")))goto fail;if(!prepared){rc=e11_discover(region,s,cand);if(rc)goto fail;rc=e12_prepare_tiles_k5(rt,region,r19,3*s->C,cand,tile,tiles,inline_work,a->recovery?a->recovery->k5:NULL);if(rc)goto fail;}if((rc=diagnostic_stage(rt,"machine encoding")))goto fail;rc=e12_machine_run_post(rt,s,&c->allocated,&sy,n,m,text,16,cand,inline_work,&c->machine,a);if(rc)goto fail;c->completed=4;if((rc=diagnostic_stage(rt,"ELF emission")))goto fail;rc=(schedule&&schedule->defuse_apply)?e10_whole_object_k5_report(rt,r19,s,&c->machine,&c->symbols,in,obj,&c->object,a->recovery?a->recovery->k5:NULL,a->recovery?a->recovery->whole_used:NULL):e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;if((rc=diagnostic_stage(rt,"object complete")))goto fail;return 0;fail:e2_compile_release(rt,c);return rc;
+ rc=e6_run_internal(rt,s,8,&c->allocated,a,0,schedule,NULL,NULL,NULL);if(rc)goto fail;c->completed=2;if((rc=diagnostic_stage(rt,"symbols")))goto fail;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;E2MachineSymbols sy={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};if((rc=diagnostic_stage(rt,"regional discovery and inference")))goto fail;if(!prepared){rc=e11_discover(region,s,cand);if(rc)goto fail;rc=e12_prepare_tiles_k5(rt,region,r19,3*s->C,cand,tile,tiles,inline_work,a->recovery?a->recovery->k5:NULL);if(rc)goto fail;}if((rc=diagnostic_stage(rt,"machine encoding")))goto fail;rc=e12_machine_run_post(rt,s,&c->allocated,&sy,n,m,text,16,cand,inline_work,&c->machine,a);if(rc)goto fail;c->completed=4;if((rc=diagnostic_stage(rt,"ELF emission")))goto fail;rc=(schedule&&schedule->defuse_apply)?e10_whole_object_k5_report(rt,r19,s,&c->machine,&c->symbols,in,obj,&c->object,a->recovery?a->recovery->k5:NULL,a->recovery?a->recovery->whole_used:NULL):e2_object_run(rt,&c->machine,&c->symbols,in,obj,&c->object);if(rc)goto fail;c->completed=5;if((rc=diagnostic_stage(rt,"object complete")))goto fail;return 0;fail:e2_compile_release(rt,c);return rc;
 }
 
 static int e15_compile_plan_mode(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2Plan*p,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*inline_work,int tile,I tiles,E2Compilation*c,int packed_deps){
@@ -376,13 +468,44 @@ int e15_compile_plan_packed(const E2Runtime*rt,const E2Runtime*region,const E2Ru
 
 /* Win64 scalar route retains the original E6 and E15 neural passes. The
  * Win64 regional splicing is opt-in and restricted to certified register-only regions. */
-static int ba_lower_ready(const E2Runtime*rt,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E2Compilation*c,const E17BBSchedule*schedule,E11Candidates*cand,E12Inline*work,int tile,I tiles,const E17APPacket*original){
+static int e15_prepare_fixed_gate(const E2Runtime*rt,E2FinalSSA*f,E6Assets*assets,const E17APPacket*original){
+ if(!rt||!f||!assets||!assets->recovery||!assets->recovery->fixed||!original||!f->rep)return 0;
+ E17BNAssets*ar=(E17BNAssets*)assets->recovery;E2SSA*z=&f->ssa;I C=z->C,K=z->K,P=z->P,G=z->G,E=z->E,F=z->F;
+ if(C<11508||K<465||P<2844||G<556||E<2819||F<7)return 0;
+ static const char*const paths[]={"/rows","/args","/live","/metadata/targets","/metadata/mem","/metadata/rep","/metadata/call","/metadata/active","/metadata/phi","/metadata/edges","/metadata/order","/metadata/reach","/metadata/blocks","/metadata/lp","/metadata/origins","/metadata/accepted","/counts/n","/counts/nl","/counts/nb","/counts/ne","/counts/nphi","/counts/nedge","/counts/nu","/counts/nf","/producer_status"};
+ const void*ptrs[]={z->rows,z->args,z->live,z->targets,z->mem,f->rep,z->call,f->active,z->phi,z->edges,z->order,f->reach,z->blocks,NULL,NULL,NULL,z->counts,z->counts+1,z->counts+2,z->counts+3,z->counts+4,z->counts+5,z->counts+6,z->counts+7,z->producer};
+ size_t sizes[]={C*56,C*256,C,C*16,C*8,C*8,C*8,C,P*24,G*16,E*8,K,K*32,0,0,0,8,8,8,8,8,8,8,8,4};
+ E17APPacket packet=*original;E17APLeaf leaves[25];int ready=1;
+ for(int i=0;i<25;i++){const E17APLeaf*l=NULL;for(size_t j=0;j<original->leaf_count;j++)if(!strcmp(original->leaves[j].path,paths[i])){l=original->leaves+j;break;}if(!l){ready=0;break;}leaves[i]=*l;
+  if(ptrs[i]){size_t bytes=l->dtype==E17AP_I64?8:l->dtype==E17AP_U32?4:1;for(unsigned j=0;j<l->rank;j++){if(!l->dim[j]||bytes>SIZE_MAX/l->dim[j]){ready=0;break;}bytes*=l->dim[j];}if(bytes!=sizes[i]){ready=0;break;}leaves[i].data=(void*)ptrs[i];leaves[i].storage_base=ptrs[i];leaves[i].storage_bytes=bytes;}
+ }
+ if(!ready)return 0;packet.leaf_count=25;packet.leaves=leaves;I*good=(I*)reserve(rt,&f->storage,1,8),*bind=(I*)reserve(rt,&f->storage,72*6,8),*pred=(I*)reserve(rt,&f->storage,2560,8);if(f->storage.error)return f->storage.error;
+ if(getenv("NCC_FIXED_PACKET_DUMP_DIR")){for(int i=0;i<25;i++){fprintf(stderr,"fixed packet leaf %d %s bytes=%zu\\n",i,leaves[i].path,leaves[i].storage_bytes);e15_fixed_dump(rt,getenv("NCC_FIXED_PACKET_DUMP_DIR"),i,&leaves[i]);}}
+ int rc=e17bu_rewrite(rt,&packet,ar->fixed,BU_BYTES,good,bind,pred);if(rc)return rc;ar->fixed_good=good;ar->fixed_bind=bind;
+ if(getenv("NCC_DIAGNOSTIC_STAGES")&&rt->read_capacity){I hg=0;rc=rt->read_capacity(rt->user,&hg,good);if(!rc)fprintf(stderr,"fixed-loop selector: good=%lld\n",(long long)hg);}
+ return rc;
+}
+
+static int ba_lower_ready(const E2Runtime*rt,const E2SymbolInput*in,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E2Compilation*c,const E17BBSchedule*schedule,E11Candidates*cand,E12Inline*work,int tile,I tiles,const E17APPacket*original,const E17AUSource*source){
  const char*stage="R13";int rc=0;BAUnwind uw={0};E10Splice compact={0};
+ E2Result region_storage={0};E11Candidates auto_cand={0};E12Inline auto_work={0};int auto_region=0;
  if(a->recovery&&a->recovery->r13){rc=e17bw_r13_report(rt,&c->final,a->recovery->r13,a->recovery->r13_used);if(rc)goto fail;}
- stage="CFG";if((rc=diagnostic_stage(rt,stage)))goto fail;if(cfg){rc=e15_cfg_run(rt,&c->final,cfg,history);if(rc)goto fail;}
+ /* g4b17r-fixed's Python transaction does not include the older E14 CFG
+  * rewrite. Keep that learned transaction active for the standard native
+  * route and leave the fixed parity route at the qualified SSA packet. */
+ stage="CFG";if((rc=diagnostic_stage(rt,stage)))goto fail;if(cfg&&!(a->recovery&&a->recovery->fixed)){rc=e15_cfg_run(rt,&c->final,cfg,history);if(rc)goto fail;}
  stage="G2";if((rc=diagnostic_stage(rt,stage)))goto fail;if(a->recovery){rc=e17bo_g2a(rt,&c->final);if(rc)goto fail;}
  stage="SSA rewrite";if((rc=diagnostic_stage(rt,stage)))goto fail;E6SSA rewritten;rc=e6_ssa_run(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);if(rc)goto fail;E2SSA*s=&c->final.ssa;
  rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);{int x=e6_ssa_release(rt,&rewritten);if(!rc)rc=x;}if(rc)goto fail;
+ /* The qualified Python path performs its scalar-phi cleanup and integer
+  * optimizer after the learned SSA transaction. Reuse the existing GPU
+  * transactions at that same boundary; no host graph is inspected. */
+ if(a->recovery){rc=e17bo_r3(rt,&c->final);if(rc)goto fail;}
+ if(!getenv("NCC_SKIP_E15_OPT")){E2Result opt={0};rc=e15_ssa_optimize(rt,&c->final,&opt);if(rc)goto fail;}
+ /* The Python fixed-loop adapter observes the completed SSA optimizer before
+  * native backend-only CFG transactions. Keep that ordering exact. */
+ E6Assets fixed_assets={0};E17BNAssets fixed_recovery={0};
+ if(a->recovery&&a->recovery->fixed&&original){fixed_assets=*a;fixed_recovery=*a->recovery;fixed_assets.recovery=&fixed_recovery;a=&fixed_assets;rc=e15_prepare_fixed_gate(rt,&c->final,&fixed_assets,original);if(rc)goto fail;}
  stage="K5 live";if((rc=diagnostic_stage(rt,stage)))goto fail;if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){rc=e17bp_live(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);if(rc)goto fail;}
  /* NCC_XR4_BEGIN: root-preserving learned SSA transaction. */
  rc=xr4_run(rt,&c->final);if(rc)goto fail;
@@ -391,30 +514,72 @@ static int ba_lower_ready(const E2Runtime*rt,const E2SymbolInput*in,I n,I m,I te
  rc=xr5_run(rt,&c->final);if(rc)goto fail;
  /* NCC_XR5_END */
 
+ /* R19 whole-function proof uses the original monotonic SSA view. R20
+  * allocates new row/operand/order storage and retains the original arena
+  * in final.storage until compilation release. R19 admits only call-free
+  * pure bodies, so no admitted body contains an R20 replacement site.
+  * Preserve the existing proof and use the NEW machine for splice/unwind. */
+ E2SSA whole_ssa=*s;
+#ifdef NCC_R20_INLINE
+ /* Candidate build: ordinary Win64 source path with all original optimizers
+  * enabled. Advanced legacy region jobs retain their exact allocation contract. */
+ E6Assets r20_assets;E17BNAssets r20_recovery;
+ if(source&&a->recovery&&a->recovery->k5_live_stats&&(!cand&&!work)){
+  I delta=0;stage="R20 live scalar inlining";if((rc=diagnostic_stage(rt,stage)))goto fail;
+  rc=r20_live_source(rt,source,&c->final,&delta);if(rc)goto fail;s=&c->final.ssa;
+  r20_assets=*a;r20_recovery=*a->recovery;r20_recovery.rep=c->final.rep;r20_recovery.active=c->final.active;r20_assets.recovery=&r20_recovery;a=&r20_assets;
+  /* Host allocation extents only; no inspection of edits or graph rows. */
+  if(delta<0||delta>(2000000-m)/8||delta>(32000000-text)/120||delta>(4000000-n)/4){rc=1;goto fail;}
+  n+=4*delta;m+=8*delta;text+=120*delta;
+  if(delta>(32000000-obj)/240)obj=32000000;else obj+=240*delta;
+ }
+#else
+ (void)source;
+#endif
  stage="regional candidate preparation";if((rc=diagnostic_stage(rt,stage)))goto fail;E17BBSchedule guarded={0};
- /* Large fixed/whole-region transaction bundles use a different MIR contract;
-  * abstain until their overlap proof is recovered. Small scalar candidates
-  * protect all SSA identities against def-use and address rewrites. */
+#ifdef NCC_R20_INLINE
+ /* Ordinary Win64: allocate from the post-R20 SSA capacity, not the stale
+  * frontend extent. Schedule only the GPU-compacted, structurally eligible
+  * graph extent; all original R19 model/proof/splice steps remain unchanged. */
+ if(source&&!cand&&!work&&schedule&&a->recovery&&a->recovery->k5){
+  E2Result*r=&region_storage;I Q=3*s->C;int cap=12;auto_cand.C=cap;
+  auto_cand.op=PTR(int,Q*cap);auto_cand.width=PTR(int,Q*cap);auto_cand.value=PTR(I,Q*cap);auto_cand.ref=PTR(int,Q*cap*2);auto_cand.count=PTR(int,Q);
+  auto_cand.ids=PTR(I,Q*cap);auto_cand.leaf=PTR(I,Q*2);auto_cand.reason=PTR(I,Q);auto_cand.meta=PTR(I,Q*7);auto_cand.keep=PTR(I,Q*cap);auto_cand.prefix=PTR(I,Q);
+  auto_work.length=PTR(I,Q);auto_work.code=PTR(unsigned char,Q*cap*64);auto_work.proposal=PTR(I,Q*5);auto_work.chosen=PTR(I,Q);
+  if(r->error){rc=r->error;goto fail;}
+  rc=e11_discover(rt,s,&auto_cand);if(rc)goto fail;
+  rc=r20_region_filter(rt,s,&auto_cand);if(rc)goto fail;
+  I count=Q; /* scalar compacted allocation extent, never a graph or decision */
+  if(rt->read_capacity){rc=rt->read_capacity(rt->user,&count,auto_cand.prefix+Q-1);if(rc)goto fail;if(count<0||count>Q){rc=1;goto fail;}}
+  if(getenv("NCC_DIAGNOSTIC_STAGES"))fprintf(stderr,"R19 regional admitted capacity: %lld\n",count);
+  if(count){tile=24;tiles=(count+tile-1)/tile;
+   rc=e12_prepare_tiles_target(rt,rt,rt,Q,&auto_cand,tile,tiles,&auto_work,a->recovery->k5,1);if(rc)goto fail;
+   cand=&auto_cand;work=&auto_work;auto_region=1;
+  }
+ }else
+#endif
+ /* Retain explicit legacy path and its original capacity contract. */
  if(cand&&work&&a->recovery&&a->recovery->k5&&s->C<640&&schedule){
   rc=e11_discover(rt,s,cand);if(!rc)rc=e12_prepare_tiles_target(rt,rt,rt,3*s->C,cand,tile,tiles,work,a->recovery->k5,1);if(rc)goto fail;
   E2Result*r=&c->final.storage;I C=s->C,Q=3*C,cap=cand->C,*guard=PTR(I,C);fill(rt,r,1,C,0,guard);RUN(ncc_bn_protect,Q,1,&C,&Q,&cap,&cand->reason,&cand->count,&cand->ids,&work->length,&guard);if(r->error){rc=r->error;goto fail;}guarded=*schedule;guarded.region_guard=guard;guarded.identity_guard=1;schedule=&guarded;
  }else{cand=NULL;work=NULL;}
- stage="ISEL/register allocation";if((rc=diagnostic_stage(rt,stage)))goto fail;rc=e6_run_internal(rt,s,8,&c->allocated,a,1,schedule,original);if(rc)goto fail;c->completed=2;
+ stage="ISEL/register allocation";if((rc=diagnostic_stage(rt,stage)))goto fail;rc=e6_run_internal(rt,s,8,&c->allocated,a,1,schedule,original,auto_region?cand:NULL,auto_region?work:NULL);if(rc)goto fail;c->completed=2;
  /* The exact physical capacity is also the bound for subsequent symbol and
   * machine scans. G2 can only remove rows; it cannot grow this allocation. */
  if(s->B==1&&rt->read_capacity)n=c->allocated.H;
  stage="symbols";if((rc=diagnostic_stage(rt,stage)))goto fail;rc=e2_symbols_run(rt,s,&c->allocated,in,n,&c->symbols);if(rc)goto fail;c->completed=3;
  E2MachineSymbols sym={c->symbols.refs,c->symbols.fnmap,c->symbols.valid,c->symbols.status};
  stage="machine emission/unwind";if((rc=diagnostic_stage(rt,stage)))goto fail;rc=machine_run_mode(rt,s,&c->allocated,&sym,n,m,text,16,&c->machine,&uw,a,NULL,cand,work);if(rc)goto fail;c->completed=4;
+ rc=e2_release(rt,&region_storage);if(rc)goto fail;
  E2Machine*ma=&c->machine;E2Symbols*sy=&c->symbols;E2Result*r=&ma->storage;
- stage="whole-region rewrite";if((rc=diagnostic_stage(rt,stage)))goto fail;if(a->recovery){rc=e10_whole_win64_k5(rt,s,ma,uw.bytes,uw.stride,&compact,a->recovery->k5);if(rc)goto fail;if(a->recovery->whole_used){rc=rt->copy(rt->user,a->recovery->whole_used,compact.used,(size_t)s->F*4);if(rc)goto fail;}ma=&compact.machine;}I B=s->B,F=s->F,S=sy->S,L=sy->L,N=sy->N,G=sy->G,R=sy->NR,M=ma->M,D=sy->D;
+ stage="whole-region rewrite";if((rc=diagnostic_stage(rt,stage)))goto fail;if(a->recovery){rc=e10_whole_win64_k5(rt,&whole_ssa,ma,uw.bytes,uw.stride,&compact,a->recovery->k5);if(rc)goto fail;if(a->recovery->whole_used){rc=rt->copy(rt->user,a->recovery->whole_used,compact.used,(size_t)s->F*4);if(rc)goto fail;}ma=&compact.machine;}I B=s->B,F=s->F,S=sy->S,L=sy->L,N=sy->N,G=sy->G,R=sy->NR,M=ma->M,D=sy->D;
  stage="COFF view";if((rc=diagnostic_stage(rt,stage)))goto fail;I *ts=PTR(I,B),*ds=PTR(I,B),*nf=PTR(I,B),*nt=PTR(I,B),*nd=PTR(I,B),*len=PTR(I,B*S),*dr=PTR(I,B*R*2);U*st=PTR(U,B);unsigned char*v=PTR(unsigned char,B);
  const I*datarel=in->datarel;const U*producer=s->producer;
  RUN(ncc_ba_coff_view,S>R?S:R,B,&F,&S,&L,&N,&G,&R,&M,&D,&sy->counts,&ma->fn_offsets,&sy->stringprefix,&ma->rel_prefix,&sy->head,&sy->names,&sy->map,&datarel,&producer,&c->allocated.mir_status,&c->allocated.ra_status,&ma->status,&sy->status,&ma->valid,&sy->valid,&uw.valid,&ts,&ds,&nf,&nt,&nd,&len,&dr,&st,&v);
  if(r->error){rc=r->error;goto fail;}
  E17AXInput x={B,F,S,L,M,R,ma->TEXT,D,ts,ds,sy->alignment,nf,ma->fn_offsets,ma->fn_size,len,sy->meta,sy->head,sy->map,ma->relocations,dr,nt,nd,ma->text,sy->data,uw.bytes,sy->names,v,st,uw.stride};
  stage="COFF writer";if((rc=diagnostic_stage(rt,stage)))goto fail;rc=e17ax_coff_run(rt,&x,obj,&c->object);if(compact.n){int e=e10_splice_release(rt,&compact);if(!rc)rc=e;}if(rc)goto fail;c->completed=5;return 0;
- fail:fprintf(stderr,"Win64 backend failed at %s (rc=%d)\n",stage,rc);if(compact.n)e10_splice_release(rt,&compact);e2_compile_release(rt,c);return rc;
+ fail:fprintf(stderr,"Win64 backend failed at %s (rc=%d)\n",stage,rc);e2_release(rt,&region_storage);if(compact.n)e10_splice_release(rt,&compact);e2_compile_release(rt,c);return rc;
 }
 
 /* Borrowed finalized SSA -> independent backend result. All tensors read by
@@ -427,7 +592,7 @@ static void *e17aw_clone(const E2Runtime*rt,E2Result*r,const unsigned*status,con
  I bytes=(I)n;void*args[]={&bytes,&status,&src,&dst};
  launch(rt,r,"ncc_e17aw_gate_copy",(bytes+7)/8,1,args);return dst;
 }
-static int lower_final_mode(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2FinalSSA*in,const unsigned*status,const E2SymbolInput*sy,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*work,int tile,I tiles,E2Compilation*c,int win64,const E17BBSchedule*schedule,const E17APPacket*original){
+static int lower_final_mode(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2FinalSSA*in,const unsigned*status,const E2SymbolInput*sy,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*work,int tile,I tiles,E2Compilation*c,int win64,const E17BBSchedule*schedule,const E17APPacket*original,const E17AUSource*source){
  if(!c)return 1;memset(c,0,sizeof(*c));
  if(!rt||!rt->alloc||!rt->release||!rt->copy||!rt->launch||!rt->sync||!region||!r19||!in||!status||!sy||(!win64&&(!cand||!work))||!a||!a->ssa_program||!a->mir_program||!a->mir_drop||(!a->lookup&&!a->weights))return 1;
  const E2SSA*s=&in->ssa;I C=s->C,K=s->K,E=s->E,G=s->G,P=s->P,F=s->F;
@@ -444,22 +609,12 @@ static int lower_final_mode(const E2Runtime*rt,const E2Runtime*region,const E2Ru
  E2SymbolInput symbols=*sy;CL(symbols.data_counts,sy->data_counts,3,8);
  #undef CL
  unsigned*prod=PTR(unsigned,1);copy(rt,r,prod,status,sizeof(unsigned));z->producer=prod;
- if(!r->error&&win64&&a->recovery&&ar.fixed&&original&&f->rep&&C>=11508&&K>=465&&P>=2844&&G>=556&&E>=2819&&F>=7){
-  static const char*const paths[]={"/rows","/args","/live","/metadata/targets","/metadata/mem","/metadata/rep","/metadata/call","/metadata/active","/metadata/phi","/metadata/edges","/metadata/order","/metadata/reach","/metadata/blocks","/metadata/lp","/metadata/origins","/metadata/accepted","/counts/n","/counts/nl","/counts/nb","/counts/ne","/counts/nphi","/counts/nedge","/counts/nu","/counts/nf","/producer_status"};
-  const void*ptrs[]={z->rows,z->args,z->live,z->targets,z->mem,f->rep,z->call,f->active,z->phi,z->edges,z->order,f->reach,z->blocks,NULL,NULL,NULL,z->counts,z->counts+1,z->counts+2,z->counts+3,z->counts+4,z->counts+5,z->counts+6,z->counts+7,prod};
-  size_t sizes[]={C*56,C*256,C,C*16,C*8,C*8,C*8,C,P*24,G*16,E*8,K,K*32,0,0,0,8,8,8,8,8,8,8,8,4};
-  E17APLeaf leaves[25];int ready=1;
-  for(int i=0;i<25;i++){const E17APLeaf*l=NULL;for(size_t j=0;j<original->leaf_count;j++)if(!strcmp(original->leaves[j].path,paths[i])){l=original->leaves+j;break;}if(!l){ready=0;break;}leaves[i]=*l;
-   if(ptrs[i]){size_t bytes=l->dtype==E17AP_I64?8:l->dtype==E17AP_U32?4:1;for(unsigned j=0;j<l->rank;j++){if(!l->dim[j]||bytes>SIZE_MAX/l->dim[j]){ready=0;break;}bytes*=l->dim[j];}if(bytes!=sizes[i]){ready=0;break;}leaves[i].data=(void*)ptrs[i];leaves[i].storage_base=ptrs[i];leaves[i].storage_bytes=bytes;}
-  }
-  if(ready){E17APPacket p=*original;p.leaf_count=25;p.leaves=leaves;I*good=PTR(I,1),*bind=PTR(I,72*6),*pred=PTR(I,2560);if(!r->error)r->error=e17bu_rewrite(rt,&p,ar.fixed,BU_BYTES,good,bind,pred);ar.fixed_good=good;ar.fixed_bind=bind;}
- }
  if(r->error){int rc=r->error;e2_plan_release(rt,f);return rc;}
  c->completed=1;
- return win64?ba_lower_ready(rt,&symbols,n,m,text,obj,a,cfg,history,c,schedule,cand,work,tile,tiles,original):e15_lower_ready(rt,region,r19,&symbols,n,m,text,obj,a,cfg,history,cand,work,tile,tiles,c,schedule);
+ return win64?ba_lower_ready(rt,&symbols,n,m,text,obj,a,cfg,history,c,schedule,cand,work,tile,tiles,original,source):e15_lower_ready(rt,region,r19,&symbols,n,m,text,obj,a,cfg,history,cand,work,tile,tiles,c,schedule);
 }
 
-int e17aw_lower_final(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2FinalSSA*in,const unsigned*status,const E2SymbolInput*sy,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*work,int tile,I tiles,E2Compilation*c){return lower_final_mode(rt,region,r19,in,status,sy,n,m,text,obj,a,cfg,history,cand,work,tile,tiles,c,0,NULL,NULL);}
+int e17aw_lower_final(const E2Runtime*rt,const E2Runtime*region,const E2Runtime*r19,const E2FinalSSA*in,const unsigned*status,const E2SymbolInput*sy,I n,I m,I text,I obj,const E6Assets*a,const E15Assets*cfg,I*history,E11Candidates*cand,E12Inline*work,int tile,I tiles,E2Compilation*c){return lower_final_mode(rt,region,r19,in,status,sy,n,m,text,obj,a,cfg,history,cand,work,tile,tiles,c,0,NULL,NULL,NULL);}
 static const E17APLeaf*ba_leaf(const E17APPacket*p,const char*key){if(p)for(size_t j=0;j<p->leaf_count;j++)if(!strcmp(p->leaves[j].path,key))return p->leaves+j;return NULL;}
 static int ca_lower_source(const E2Runtime*rt,const E17AUSource*x,const E6Assets*a,const E15Assets*cfg,I*history,E2Compilation*c,const E17BBSchedule*schedule,const E17AWJob*w){
  if(!rt||!rt->alloc||!rt->release||!rt->launch||!rt->copy||!rt->sync||!x||!c||!a||(cfg&&!history))return 1;
@@ -469,7 +624,7 @@ static int ca_lower_source(const E2Runtime*rt,const E17AUSource*x,const E6Assets
  I T=t->dim[1],N=src->dim[1];void*status=NULL;int rc=rt->alloc(rt->user,&status,sizeof(unsigned));if(rc||!status)return rc?rc:1;
  rc=rt->copy(rt->user,status,st->data,sizeof(unsigned));
  if(!rc){const void *np=n->data,*tp=t->data,*spp=sp->data,*srcp=src->data,*stp=st->data;const E17ADCompilation*src_comp=e17au_source_compilation(x);int long_bytes=src_comp?src_comp->front.types.target_long_bytes:8;void*aa[]={&T,&N,&long_bytes,&np,&tp,&spp,&srcp,&stp,&status};rc=rt->launch(rt->user,"ncc_ba_source_gate",(unsigned)T,1,aa);}
- if(!rc)rc=lower_final_mode(rt,rt,rt,e17au_source_final(x),status,e17au_source_symbols(x),cap->N,cap->M,cap->TEXT,cap->OBJ,a,cfg,history,w?w->candidates:NULL,w?w->inline_work:NULL,w?w->tile:1,w?w->tiles:1,c,1,schedule,p);
+ if(!rc)rc=lower_final_mode(rt,rt,rt,e17au_source_final(x),status,e17au_source_symbols(x),cap->N,cap->M,cap->TEXT,cap->OBJ,a,cfg,history,w?w->candidates:NULL,w?w->inline_work:NULL,w?w->tile:1,w?w->tiles:1,c,1,schedule,p,x);
  int z=rt->sync(rt->user),q=rt->release(rt->user,status);if(!rc&&(z||q)){e2_compile_release(rt,c);rc=z?z:q;}return rc;
 }
 
@@ -479,5 +634,5 @@ int e17ba_lower_source(const E2Runtime*rt,const E17AUSource*x,const E6Assets*a,c
 
 int e17bb_lower_elf(const E2Runtime*rt,const E17AUSource*x,const E6Assets*a,const E15Assets*cfg,const E17AWJob*w,E2Compilation*c,const E17BBSchedule*schedule){
  if(!x||!w||!schedule)return 1;const E17DCapacity*cap=e17au_source_capacity(x);const E17APLeaf*st=ba_leaf(e17au_source_packet(x),"/producer_status");if(!cap||!st)return 1;
- return lower_final_mode(rt,rt,rt,e17au_source_final(x),st->data,e17au_source_symbols(x),cap->N,cap->M,cap->TEXT,cap->OBJ,a,cfg,w->history,w->candidates,w->inline_work,w->tile,w->tiles,c,0,schedule,NULL);
+ return lower_final_mode(rt,rt,rt,e17au_source_final(x),st->data,e17au_source_symbols(x),cap->N,cap->M,cap->TEXT,cap->OBJ,a,cfg,w->history,w->candidates,w->inline_work,w->tile,w->tiles,c,0,schedule,NULL,NULL);
 }

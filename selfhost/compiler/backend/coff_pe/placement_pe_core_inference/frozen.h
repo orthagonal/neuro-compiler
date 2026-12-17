@@ -4,12 +4,14 @@ static const char*const ba_modules[]={
 "assets/ptx/abi_coff_unwind/ptx/coff.ptx",
 "assets/ptx/abi_coff_unwind/ptx/unwind.ptx",
 "assets/ptx/placement_pe_core_inference/ptx/kernels.ptx",
+"assets/ptx/placement_pe_core_inference/ptx/framefix.ptx",
 };
 static const char*const ba_sha[]={
 "9832877bfe39b9ffc03a365a844c25bd32ff621369a7c26c1ab19839232823b9",
 "a980b0b07950e2057ab78075cbb623559a29ab822ccf4dbed20d51ae3607a652",
 "c5f61a86bf0bb993b14612240629f804c1f32b52003947a19685cbff103857ec",
-"c0e1c80a365e8c43ddc27ac27145eea047a6192f4cc5dacf23356f876bda9696",
+"1386f3b074745ef8e9b29bb96c5bbd7108263eae582d787b9bc5e552c8b8df17",
+"3d3f4839ea9b7cfdd907a22501931435bbe92cc16f49aecbe92a518a9c01fa6e",
 };
 static const char*const ba_entries[]={
 "ncc_ax_place",

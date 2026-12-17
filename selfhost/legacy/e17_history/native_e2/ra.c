@@ -80,18 +80,23 @@ void ncc_e2_ra_choose(I O,I V,const I*perm,const I*sortedkeys,const I*prefix_end
  if(future_ok&&(!j||prior/(O+1)!=group||begin[q]>prior%(O+1)))home[q]=candidate[q];
 }
 void ncc_e2_ra_merge(I B,U*status,U*errors){I b=lane_id();if(b<B){status[b]|=errors[b];errors[b]=0;}}
+static int ncc_dev_e2_ra_const_remat(I v,I C,I P,const I*home,const I*owner,const I*phi,const I*rows,const unsigned char*live,const I*counts){
+ if(v<0||v>=C||home[v]!=-1||owner[v]<0||!live[v]||rows[7*v]!=3||(rows[7*v+1]!=6&&rows[7*v+1]!=7))return 0;
+ for(I q=0;q<P&&q<counts[1];q++)if(phi[3*q]==v||phi[3*q+2]==v)return 0;
+ return 1;
+}
 void ncc_e2_ra_layout_records(I C,I V,I P,I F,I R,const I*owner,const I*home,const I*object_size,const I*object_owner,const I*phi,const I*rows,const unsigned char*live,const I*counts,I*keys,I*size){
  I b=batch_id(),j=lane_id();if(j>=R)return;I f=-1,s=0;
- if(j<V){if(owner[b*V+j]>=0&&home[b*V+j]==-1){f=owner[b*V+j];s=8;}}
+ if(j<V){if(owner[b*V+j]>=0&&home[b*V+j]==-1){f=owner[b*V+j];s=ncc_dev_e2_ra_const_remat(j,C,P,home+b*V,owner+b*V,phi+b*P*3,rows+b*C*7,live+b*C,counts+b*3)?0:8;}}
  else if(j<V+C){I i=j-V;if(object_size[b*C+i]){f=object_owner[b*C+i];s=object_size[b*C+i];}}
  else {I i=j-V-C;if(i<counts[b*3+1]){I d=phi[(b*P+i)*3];if(d>=0&&d<C&&live[b*C+d]&&rows[(b*C+d)*7+1]!=1){f=owner[b*V+d];s=8;}}}
  keys[b*R+j]=f>=0&&f<F?f*R+j:0x7fffffffffffffffLL;size[b*R+j]=s;
 }
 void ncc_e2_ra_group_starts(I C,I V,I R,I F,const I*keys,const I*offsets,I*base,I*object_first){I b=batch_id(),j=lane_id();if(j>=R)return;I f=keys[b*R+j]/R;if(f>=F)return;if(!j||keys[b*R+j-1]/R!=f)base[b*F+f]=offsets[b*(R+1)+j];I id=keys[b*R+j]%R;if(id>=V&&id<V+C&&(!j||keys[b*R+j-1]/R!=f||keys[b*R+j-1]%R<V))object_first[b*F+f]=offsets[b*(R+1)+j];}
-void ncc_e2_ra_layout_finish(I C,I V,I P,I F,I R,I O,const I*perm,const I*keys,const I*offsets,const I*base,const I*object_first,const I*home,const I*owner,const I*h,const I*ops,const I*count,const I*phi,const I*rows,const I*counts,const U*prod,const U*mir,U*status,I*record_offset,I*frame,I*saved,unsigned char*tied,I*moves,unsigned char*move_mask){
+void ncc_e2_ra_layout_finish(I C,I V,I P,I F,I R,I O,const I*perm,const I*keys,const I*offsets,const I*base,const I*object_first,const I*home,const I*owner,const I*h,const I*ops,const I*count,const I*phi,const I*rows,const unsigned char*live,const I*counts,const U*prod,const U*mir,U*status,I*record_offset,I*frame,I*saved,unsigned char*tied,I*moves,unsigned char*move_mask){
  I b=batch_id(),j=lane_id();
- if(j<R){I id=perm[b*R+j],f=keys[b*R+j]/R;if(f<F){I pad=id>=V&&object_first[b*F+f]>=0?(16-(object_first[b*F+f]-base[b*F+f])%16)%16:0;I off=offsets[b*(R+1)+j]-base[b*F+f]+pad;record_offset[b*R+id]=off;ncc_dev_e2_ra_max64(frame+b*F+f,(offsets[b*(R+1)+j+1]-base[b*F+f]+pad+15)/16*16);}}
- if(j<V&&owner[b*V+j]>=0&&home[b*V+j]>=0&&home[b*V+j]<32)ncc_ptx_atomic_or_u64((unsigned long long*)(saved+b*F+owner[b*V+j]),1ull<<home[b*V+j]);
+ if(j<R){I id=perm[b*R+j],f=keys[b*R+j]/R;if(f<F){I pad=id>=V&&object_first[b*F+f]>=0?(16-(object_first[b*F+f]-base[b*F+f])%16)%16:0;I off=offsets[b*(R+1)+j]-base[b*F+f]+pad;record_offset[b*R+id]=ncc_dev_e2_ra_const_remat(id,C,P,home+b*V,owner+b*V,phi+b*P*3,rows+b*C*7,live+b*C,counts+b*3)?-2:off;ncc_dev_e2_ra_max64(frame+b*F+f,(offsets[b*(R+1)+j+1]-base[b*F+f]+pad+15)/16*16);}}
+ if(j<V&&owner[b*V+j]>=0&&home[b*V+j]>=0&&home[b*V+j]<32&&home[b*V+j]!=8&&home[b*V+j]!=9&&home[b*V+j]!=20&&home[b*V+j]!=21)ncc_ptx_atomic_or_u64((unsigned long long*)(saved+b*F+owner[b*V+j]),1ull<<home[b*V+j]);
  if(j<O){tied[b*O+j]=0;if(!ncc_dev_e2_ra_reject(b,prod,mir,status)&&j<count[b]){const I*z=h+(b*O+j)*16;const I*a=ops+(b*O+j)*14;
   if((z[10]&64)&&a[0]==1&&a[2]==1){I d=a[1],s=a[3];if(d>=0&&d<V&&s>=0&&s<V)tied[b*O+j]=home[b*V+d]<0||home[b*V+s]<0||home[b*V+d]!=home[b*V+s];}}}
  if(j<P){move_mask[b*P+j]=0;if(!ncc_dev_e2_ra_reject(b,prod,mir,status)&&j<counts[b*3+1]){I d=phi[(b*P+j)*3],pred=phi[(b*P+j)*3+1],s=phi[(b*P+j)*3+2];if(d>=0&&d<C&&s>=0&&s<C&&owner[b*V+d]>=0){I*z=moves+(b*P+j)*8;z[0]=pred;z[1]=rows[(b*C+d)*7+2];z[2]=d;z[3]=s;z[4]=rows[(b*C+d)*7+1];z[5]=V+C+j;z[6]=home[b*V+d];z[7]=home[b*V+s];move_mask[b*P+j]=d!=s&&(home[b*V+d]<0||home[b*V+s]<0||home[b*V+d]!=home[b*V+s]);}}}
