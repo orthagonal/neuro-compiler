@@ -1,0 +1,12 @@
+tier=small
+rows=1024 blocks=256 edges=1024 phi/reduction=2048 events=1024 plan_bytes=118904 scratch_bytes=452688 total_bytes=690496
+exclusive scan values: 245760/245760
+CFG fixtures: 3/3; differential function evaluations: 60000/60000; rejected invalid cases: 54/54
+Effectful CFG fixtures: 8/8; paired return and memory comparisons: 240000/240000; rejected cases: 40/40
+Repeated nested inlining comparisons: 120000/120000
+tier=xxhash
+rows=8192 blocks=512 edges=1024 phi/reduction=8192 events=4096 plan_bytes=581752 scratch_bytes=2019408 total_bytes=3182912
+exclusive scan values: 983040/983040
+CFG fixtures: 3/3; differential function evaluations: 60000/60000; rejected invalid cases: 54/54
+Effectful CFG fixtures: 8/8; paired return and memory comparisons: 240000/240000; rejected cases: 40/40
+Repeated nested inlining comparisons: 120000/120000

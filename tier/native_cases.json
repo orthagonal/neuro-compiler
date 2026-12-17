@@ -1,0 +1,702 @@
+{
+  "unit_bytes": 3088456,
+  "case_count": 42,
+  "cases": [
+    {
+      "stage": "before",
+      "site": 2095,
+      "bank_id": 5245,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 2123,
+      "bank_id": 5245,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 2151,
+      "bank_id": 5245,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 2179,
+      "bank_id": 5245,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 2444,
+      "bank_id": 5246,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5144,
+        1721,
+        351,
+        3423,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 2625,
+      "bank_id": 5246,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5144,
+        1721,
+        351,
+        3423,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 2770,
+      "bank_id": 5246,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5144,
+        1721,
+        351,
+        3423,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 2948,
+      "bank_id": 5246,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5144,
+        1721,
+        351,
+        3423,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 3163,
+      "bank_id": 5246,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5144,
+        1721,
+        351,
+        3423,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 3915,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4102,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4138,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4166,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4194,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4222,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4380,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4400,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4412,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4424,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4436,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4490,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 4613,
+      "bank_id": 5249,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5144,
+        1721,
+        351,
+        3423,
+        954,
+        393,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "before",
+      "site": 2095,
+      "bank_id": 5245,
+      "approval": 0,
+      "expected": 0,
+      "counts": null
+    },
+    {
+      "stage": "after",
+      "site": 2095,
+      "bank_id": 5245,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 2123,
+      "bank_id": 5245,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 2151,
+      "bank_id": 5245,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 2179,
+      "bank_id": 5245,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 2444,
+      "bank_id": 5246,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5144,
+        1721,
+        351,
+        3423,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 3915,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4102,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4138,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4166,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4194,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4222,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4380,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4400,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4412,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4424,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4436,
+      "bank_id": 5248,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5136,
+        1721,
+        351,
+        3415,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4490,
+      "bank_id": 5247,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5142,
+        1721,
+        351,
+        3421,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 4613,
+      "bank_id": 5249,
+      "approval": 1,
+      "expected": 1,
+      "counts": [
+        5144,
+        1721,
+        351,
+        3423,
+        424,
+        238,
+        1,
+        47
+      ]
+    },
+    {
+      "stage": "after",
+      "site": 2095,
+      "bank_id": 5245,
+      "approval": 0,
+      "expected": 0,
+      "counts": null
+    }
+  ]
+}

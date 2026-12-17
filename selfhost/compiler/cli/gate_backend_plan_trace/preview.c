@@ -82,7 +82,24 @@ static int open_cuda(IO*x,const char*override,int win,int sched,int defuse,int p
  for(size_t i=0;i<LEN(ak_entries);i++){rc=e16_cuda_resolve(x->cuda,ak_entries[i]);if(rc){fprintf(stderr,"CUDA entry unresolved: %s (%d)\n",ak_entries[i],rc);return rc;}}if(win)for(size_t k=0;k<LEN(ba_entries);k++)if((rc=e16_cuda_resolve(x->cuda,ba_entries[k])))return rc;if(sched)for(size_t k=0;k<LEN(bb_entries);k++)if((rc=e16_cuda_resolve(x->cuda,bb_entries[k])))return rc;if(defuse)for(size_t k=0;k<LEN(bd_entries);k++)if((rc=e16_cuda_resolve(x->cuda,bd_entries[k])))return rc;if(pe==1)for(size_t k=0;k<LEN(bg_entries);k++)if((rc=e16_cuda_resolve(x->cuda,bg_entries[k])))return rc;if(pe==2)for(size_t k=0;k<LEN(bh_entries);k++)if((rc=e16_cuda_resolve(x->cuda,bh_entries[k])))return rc;if(x->raw)for(size_t k=0;k<LEN(bi_entries);k++)if((rc=e16_cuda_resolve(x->cuda,bi_entries[k])))return rc;if(pe&&x->links)for(size_t k=0;k<LEN(bk_entries);k++)if((rc=e16_cuda_resolve(x->cuda,bk_entries[k])))return rc;printf("resolved %zu required entries in %zu modules\n",LEN(ak_entries)+(win?LEN(ba_entries):0)+(sched?LEN(bb_entries):0)+(defuse?LEN(bd_entries):0)+(pe==1?LEN(bg_entries):pe==2?LEN(bh_entries):0)+(x->raw?LEN(bi_entries):0)+(pe&&x->links?LEN(bk_entries):0),nm);return 0;}
 static void* reserve(IO*x,size_t n){void*d=0;if(x->n==LEN(x->owned)||!n||x->rt->alloc(x->rt->user,&d,n))return 0;x->owned[x->n++]=d;return d;}
 static void* upload(IO*x,const void*buf,size_t n){void*d=reserve(x,n);if(!d||e16_cuda_upload(x->cuda,d,buf,n))return 0;return d;}
-static void*asset_uncached(IO*x,const char*path,size_t n){size_t sz;void*p=readfile(path,n,&sz),*d=0;if(p&&sz==n){/* Check the exact uploaded bytes, not only the initial file scan. */AkSHA256 s;unsigned char h[32];char hex[65];static const char digits[]="0123456789abcdef";ak_sha256_init(&s);ak_sha256_update(&s,p,n);ak_sha256_final(&s,h);for(size_t i=0;i<32;i++){hex[2*i]=digits[h[i]>>4];hex[2*i+1]=digits[h[i]&15];}hex[64]=0;for(size_t i=0;i<LEN(ak_files);i++)if(!strcmp(path,ak_files[i].path)&&!strcmp(hex,ak_files[i].sha)){d=upload(x,p,n);break;}}if(p&&sz==n&&!d){char got[65];if(!ak_sha256_file(path,got)){/* Verify the exact in-memory bytes before upload. */AkSHA256 h;unsigned char sum[32];char hex[65];static const char digits[]="0123456789abcdef";ak_sha256_init(&h);ak_sha256_update(&h,p,n);ak_sha256_final(&h,sum);for(size_t j=0;j<32;j++){hex[2*j]=digits[sum[j]>>4];hex[2*j+1]=digits[sum[j]&15];}hex[64]=0;for(size_t k=0;k<LEN(ext_files);k++)if(!strcmp(path,ext_files[k].path)&&!strcmp(hex,ext_files[k].sha)){d=upload(x,p,n);break;}}}free(p);return d;}
+static void*asset_uncached(IO*x,const char*path,size_t n){
+ size_t sz;void*p=readfile(path,n,&sz),*d=0;
+ if(p&&sz==n){
+  /* Hash the bytes that will actually be uploaded once. The previous path
+   * performed a second file read and a second SHA-256 pass for extension
+   * assets, even though the first pass already covered the exact bytes. */
+  AkSHA256 s;unsigned char h[32];char hex[65];
+  static const char digits[]="0123456789abcdef";
+  ak_sha256_init(&s);ak_sha256_update(&s,p,n);ak_sha256_final(&s,h);
+  for(size_t i=0;i<32;i++){hex[2*i]=digits[h[i]>>4];hex[2*i+1]=digits[h[i]&15];}
+  hex[64]=0;
+  for(size_t i=0;i<LEN(ak_files);i++)
+   if(!strcmp(path,ak_files[i].path)&&!strcmp(hex,ak_files[i].sha)){d=upload(x,p,n);break;}
+  if(!d)for(size_t i=0;i<LEN(ext_files);i++)
+   if(!strcmp(path,ext_files[i].path)&&!strcmp(hex,ext_files[i].sha)){d=upload(x,p,n);break;}
+ }
+ free(p);return d;
+}
 
 /* Assets are immutable verified numerical tables. The persistent owner is
  * disjoint from per-job scratch, source and output allocations. */

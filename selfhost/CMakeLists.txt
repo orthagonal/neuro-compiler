@@ -120,4 +120,9 @@ if(NCC_K5_CUDA_GRAPH)
   add_executable(ncc_k5_queue_check "${ROOT}/runtime/gpu/native_k5_recovery/queue_check.c")
   target_link_libraries(ncc_k5_queue_check PRIVATE ncc_runtime)
 endif()
+if(MSVC)
+    target_compile_options(ncc_runtime PRIVATE
+        $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/Zc:preprocessor>
+    )
+endif()
 # K5_DEVICE_QUEUE_END

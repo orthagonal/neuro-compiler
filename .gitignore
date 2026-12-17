@@ -16,3 +16,10 @@ cmake-build*/
 /build_r17
 /build_migration
 /build_migration_cuda
+/optimization_training/extraction_r20/win64_release
+/optimization_training/extraction_r20/ssa_linux
+/optimization_training/extraction_r20
+/optimization_training/extraction_r19
+/build_r20baseline_20261216-164607-061300
+/build_r20h2_20261216-144328-681068/cmake
+/r20_recovery2_candidate_20261216-190735-835009
