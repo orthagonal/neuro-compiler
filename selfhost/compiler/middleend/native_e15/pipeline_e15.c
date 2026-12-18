@@ -26,7 +26,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 static int diagnostic_stage(const E2Runtime *rt,const char *name){const char *v=getenv("NCC_DIAGNOSTIC_STAGES");if(!v||strcmp(v,"1"))return 0;fprintf(stderr,"stage: %s begin\n",name);fflush(stderr);int rc=rt->sync(rt->user);fprintf(stderr,"stage: %s prior work synchronized rc=%d\n",name,rc);fflush(stderr);return rc;}
-typedef E2I I;typedef unsigned U;
+typedef E2I I;typedef unsigned U;typedef unsigned char B;
 /* Physical rows have already been counted by device recipes and exclusive
  * scans. Read ONLY their two scalar allocation totals. The GPU still owns
  * validity, placement, register homes, edge moves and all instructions. */
@@ -37,6 +37,41 @@ static int physical_capacity(const E2Runtime*rt,I bound,const I*body_end,const I
  *out=b+e?b+e:1;return 0;
 }
 #define PTR(T,n) ((T*)reserve(rt,r,(size_t)(n),sizeof(T)))
+static void e15_ra_capture_tag(const E2Runtime*t,const E2Result*r,const char*tag){
+ const char*d=getenv("NCC_RA_CAPTURE_DIR");if(!d||!*d||!t||!t->read_bytes||!r||r->B!=1)return;
+ if(t->sync(t->user))return;
+ struct {const char*n;const void*p;size_t z;} a[]={
+  {"home.i64",r->home,(size_t)r->V*8},{"bank.i64",r->bank,(size_t)r->V*8},
+  {"owner.i64",r->owner,(size_t)r->V*8},{"width.i64",r->width,(size_t)r->V*8},{"begin.i64",r->begin,(size_t)r->V*8},
+  {"end.i64",r->end,(size_t)r->V*8},{"record.i64",r->record,(size_t)r->R*8},
+  {"frame.i64",r->frame,(size_t)r->F*8},{"saved.i64",r->saved,(size_t)r->F*8},
+  {"phys_count.i64",r->phys_count,8},
+  {"phys_blocks.i64",r->phys_blocks,(size_t)(r->K+r->Gphys+1)*8},{"phys_functions.i64",r->phys_functions,(size_t)(r->K+r->Gphys)*8},
+  {"edge_active.i64",r->edge_active,(size_t)r->Gphys*8},{"active_blocks.u8",r->active_blocks,(size_t)(r->K+r->Gphys)},
+  {"physical_headers.i64",r->phys_headers,(size_t)r->H*16*8},
+  {"physical_operands.i64",r->phys_operands,(size_t)r->H*14*8},
+  {"moves.i64",r->moves,(size_t)r->P*8*8},
+  {"move_mask.u8",r->move_mask,(size_t)r->P}
+ };
+ for(size_t i=0;i<sizeof(a)/sizeof(a[0]);i++){
+  if(!a[i].p||!a[i].z)continue;void*x=malloc(a[i].z);if(!x)continue;
+  if(!t->read_bytes(t->user,x,a[i].p,a[i].z)){char p[1024];if(snprintf(p,sizeof p,"%s\\%s%s",d,tag?tag:"",a[i].n)>0&&strlen(p)<sizeof p){FILE*f=fopen(p,"wb");if(f){fwrite(x,1,a[i].z,f);fclose(f);}}}free(x);
+ }
+}
+static void e15_ra_capture_buf(const E2Runtime*t,const char*name,const void*p,size_t z){
+ const char*d=getenv("NCC_RA_CAPTURE_DIR");if(!d||!*d||!t||!t->read_bytes||!name||!p||!z)return;if(t->sync(t->user))return;void*x=malloc(z);if(!x)return;
+ if(!t->read_bytes(t->user,x,p,z)){char q[1024];if(snprintf(q,sizeof q,"%s\\%s",d,name)>0&&strlen(q)<sizeof q){FILE*f=fopen(q,"wb");if(f){fwrite(x,1,z,f);fclose(f);}}}free(x);
+}
+static void e15_ra_capture(const E2Runtime*t,const E2Result*r){e15_ra_capture_tag(t,r,NULL);}
+static void e15_machine_capture(const E2Runtime*t,const E2Machine*m,const char*tag){
+ const char*d=getenv("NCC_RA_CAPTURE_DIR");if(!d||!*d||!t||!m||!t->read_bytes||m->B!=1)return;
+ if(t->sync(t->user))return;I n=0;if(t->read_bytes(t->user,&n,m->count,8)||n<0||n>m->M)return;
+ char name[128];snprintf(name,sizeof name,"%smachine_count.i64",tag?tag:"");e15_ra_capture_buf(t,name,m->count,8);
+ snprintf(name,sizeof name,"%smachine_headers.i64",tag?tag:"");e15_ra_capture_buf(t,name,m->headers,(size_t)n*8*8);
+ snprintf(name,sizeof name,"%smachine_operands.i64",tag?tag:"");e15_ra_capture_buf(t,name,m->operands,(size_t)n*21*8);
+ snprintf(name,sizeof name,"%smachine_fn_size.i64",tag?tag:"");e15_ra_capture_buf(t,name,m->fn_size,(size_t)m->F*8);
+ snprintf(name,sizeof name,"%smachine_fn_offsets.i64",tag?tag:"");e15_ra_capture_buf(t,name,m->fn_offsets,(size_t)(m->F+1)*8);
+}
 static void *reserve(const E2Runtime *rt,E2Result *r,size_t n,size_t s){void *p=0;if(r->error)return 0;if(!n)n=1;if(n>SIZE_MAX/s||r->allocation_count>=128||n*s>SIZE_MAX-r->allocated){r->error=1;return 0;}int rc=rt->alloc(rt->user,&p,n*s);if(rc||!p){fprintf(stderr,"backend allocation failed: bytes=%zu retained=%zu rc=%d\n",n*s,r->allocated,rc);r->error=rc?rc:1;return 0;}r->allocated+=n*s;r->allocations[r->allocation_count++]=p;return p;}
 static void launch(const E2Runtime *rt,E2Result *r,const char *name,I n,I b,void **a){if(r->error||!n)return;if(n<0||n>INT_MAX||b<1||b>65535){r->error=1;return;}r->error=rt->launch(rt->user,name,(unsigned)n,(unsigned)b,a);r->launches++;if(r->error)fprintf(stderr,"backend kernel launch failed: %s lanes=%lld batch=%lld rc=%d\n",name,n,b,r->error);}
 /* Arguments are scalar capacity metadata and opaque device addresses only. */
@@ -76,7 +111,7 @@ static void e15_mir_stage_dump(const E2Runtime*t,const char*tag,const void*h,con
 static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result*r,const E6Assets*asset,int win64,const E17BBSchedule*schedule,const E17APPacket*original,const E11Candidates*regional,E12Inline*region_work){
  if(!rt||!s||!r||!rt->alloc||!rt->release||!rt->copy||!rt->launch||!rt->sync)return 1;
  memset(r,0,sizeof *r);I B=s->B,C=s->C,E=s->E,K=s->K,F=s->F,G=s->G,P=s->P,O=s->O;
- if(B<1||B>65535||C<1||C>1000000||E<0||E>C||K<1||K>4096||F<1||F>C||G<0||G>1000000||P<0||P>1000000||O<1||O>4000000||passes<1||passes>8||!s->rows||!s->args||!s->counts||!s->targets||!s->mem||!s->call||!s->live||!s->producer||!s->blocks||(E&&!s->order)||(G&&!s->edges)||(P&&!s->phi))return 1;
+ if(B<1||B>65535||C<1||C>1000000||E<0||E>C||K<1||K>4096||F<1||F>C||G<0||G>1000000||P<0||P>1000000||O<1||O>4000000||passes<1||passes>10||!s->rows||!s->args||!s->counts||!s->targets||!s->mem||!s->call||!s->live||!s->producer||!s->blocks||(E&&!s->order)||(G&&!s->edges)||(P&&!s->phi))return 1;
  I V=3*C,W=(V+31)/32,R=V+C+P,L=R>O?R:O;if(K>L)L=K;if(C>L)L=C;if(B*K*W>32000000||B*L>32000000)return 1;
  r->B=B;r->C=C;r->O=O;r->K=K;r->F=F;r->P=P;r->V=V;r->W=W;r->R=R;
  const I *counts=s->counts,*rows=s->rows,*args=s->args,*targets=s->targets,*mem=s->mem,*call=s->call,*order=s->order,*edges=s->edges,*blocks=s->blocks,*phi=s->phi;const unsigned char *live=s->live;const U *producer=s->producer;
@@ -165,6 +200,8 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
  e15_mir_stage_dump(rt,"post_g3c",headers,operands,total,O);
  if(win64&&B==1&&asset&&asset->recovery&&!r->error)r->error=g4b15_branch_run(rt,s,r,schedule?schedule->region_guard:NULL);
  e15_mir_stage_dump(rt,"post_branch",headers,operands,total,O);
+ if(win64&&B==1&&asset&&asset->recovery&&!r->error)r->error=g4b15_immediate_run(rt,s,r,schedule?schedule->region_guard:NULL);
+ e15_mir_stage_dump(rt,"post_immediate",headers,operands,total,O);
 #endif
  if(win64&&!r->error){
   I*wn=PTR(I,B),*outgoing=PTR(I,B*C);unsigned char*wv=PTR(unsigned char,B);
@@ -176,20 +213,19 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
   }
  e15_mir_stage_dump(rt,"post_adapt",headers,operands,total,O);
  }
- if(schedule&&!r->error)r->error=e17bb_schedule_live(rt,s,r,schedule);
+ /* Python g4b17r hands the allocator the post-adaptation MIR directly. The
+  * native schedule/rotation transaction belongs to other explicitly scheduled
+  * modes and would reorder this mode's MIR before RA. */
+ if(schedule&&!r->error&&!(win64&&B==1))r->error=e17bb_schedule_live(rt,s,r,schedule);
  /* R19 consumes original SSA identities. E17bf supplies the device-side
   * function protection mask before allowing R11 deletion in ELF mode. */
  if(schedule&&schedule->defuse_stats&&!r->error){
   if(schedule->defuse_apply&&!win64&&!schedule->region_guard)r->error=1;
   else r->error=e17bd_live_guarded_mode(rt,s,r,&schedule->defuse,schedule->defuse_stats,schedule->defuse_apply,schedule?schedule->region_guard:NULL,schedule->identity_guard);
  }
- /* R16: learned ISEL proposals are certified and applied before liveness. */
- if(win64&&B==1&&asset&&!r->error){
-  fill(rt,r,1,3,0,scanout);
-  RUN(ncc_r16_rotate_plan,C,1,&C,&O,&P,&counts,&rows,&args,&live,&mem,&call,&targets,&phi,&producer,&ms,&total,&headers,&operands,&rank,&length,&keys,&perm,&tmp,&scanout);
-  RUN(ncc_r16_rotate_commit,C,1,&C,&rank,&length,&keys,&perm,&tmp,&headers,&operands,&scanout);
-  RUN(ncc_r16_rotate_report,1,1,&scanout);
- }
+ /* The historical g4b17r Python driver has no R16 MIR rotation pass. Keep
+  * this native path at the same pre-RA MIR boundary; R16 remains available
+  * only to the separate native modes that explicitly select it. */
  e15_mir_stage_dump(rt,"pre_ra",headers,operands,total,O);
  /* RA counts are copied from the existing device AoS counts. */
  I *rcount=PTR(I,B*3);RUN(ncc_e2_ra_counts,B,1,&B,&counts,&rcount);
@@ -197,24 +233,26 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
  U *status=r->ra_status=PTR(U,B),*use=PTR(U,B*K*W),*defs=PTR(U,B*K*W),*eu=PTR(U,B*K*W),*li=r->live_in=PTR(U,B*K*W),*lo=r->live_out=PTR(U,B*K*W),*alt=PTR(U,B*K*W);
  fill_u(rt,r,B,1,0,status);fill_u(rt,r,B,1,0,errors);fill(rt,r,B,V,LLONG_MAX,begin);fill(rt,r,B,V,0,end);fill(rt,r,B,V,-1,owner);fill(rt,r,B,V,-1,block);fill(rt,r,B,V,0,bank);fill(rt,r,B,V,0,width);
  RUN(ncc_e2_first_last,K,B,&K,&blockoff,&first,&last);fill(rt,r,B,C,0,objsize);fill(rt,r,B,C,-1,objowner);fill(rt,r,B,K,0,degrees);fill(rt,r,B,K,0,cursor);fill_u(rt,r,B,K*W,0,use);fill_u(rt,r,B,K*W,0,defs);fill_u(rt,r,B,K*W,0,eu);fill_u(rt,r,B,K*W,0,li);fill_u(rt,r,B,K*W,0,lo);fill_u(rt,r,B,K*W,0,alt);
- RUN(ncc_e2_ra_definitions,O,B,&O,&V,&K,&F,&total,&headers,&producer,&ms,&status,&begin,&end,&owner,&block,&bank,&width,&first,&last,&objsize,&objowner);copy(rt,r,defpos,begin,(size_t)B*V*8);
- RUN(ncc_e2_ra_uses,O*32,B,&C,&O,&V,&K,&W,&total,&headers,&operands,&args,&defpos,&block,&producer,&ms,&status,&begin,&end,&use,&defs,&objsize,&objowner,&errors);
+ RUN(ncc_e2_ra_definitions,O,B,&O,&V,&K,&F,&total,&headers,&producer,&ms,&status,&begin,&end,&owner,&block,&bank,&width,&first,&last,&objsize,&objowner);if(win64&&B==1)e15_ra_capture_tag(rt,r,"defs_");copy(rt,r,defpos,begin,(size_t)B*V*8);
+ RUN(ncc_e2_ra_uses,O*32,B,&C,&O,&V,&K,&W,&total,&headers,&operands,&args,&defpos,&block,&producer,&ms,&status,&begin,&end,&use,&defs,&objsize,&objowner,&errors);if(win64&&B==1)e15_ra_capture_tag(rt,r,"uses_");
  RUN(ncc_e2_ra_edge_count,G,B,&G,&K,&rcount,&edges,&blocks,&producer,&ms,&status,&degrees,&errors);RUN(ncc_e2_ra_merge,B,1,&B,&status,&errors);
  exclusive(rt,r,B,K,degrees,ptr,scanout,scanbuf);RUN(ncc_e2_ra_edge_scatter,G,B,&G,&K,&rcount,&edges,&ptr,&cursor,&succ,&producer,&ms,&status);
  RUN(ncc_e2_ra_phi_uses,P,B,&P,&C,&V,&K,&W,&rcount,&phi,&rows,&live,&defpos,&first,&last,&producer,&ms,&status,&begin,&end,&eu,&errors);RUN(ncc_e2_ra_merge,B,1,&B,&status,&errors);
  U *old=li,*next=alt;for(I i=0;i<=K;i++){RUN(ncc_e2_ra_live_round,K*W,B,&K,&G,&W,&ptr,&succ,&use,&defs,&eu,&producer,&ms,&status,&old,&next,&lo);if(i==K)RUN(ncc_e2_ra_live_check,K*W,B,&K,&W,&old,&next,&producer,&ms,&status,&errors);U*t=old;old=next;next=t;}
- if(old!=li)copy(rt,r,li,old,(size_t)B*K*W*4);RUN(ncc_e2_ra_merge,B,1,&B,&status,&errors);RUN(ncc_e2_ra_interval_hulls,V,B,&K,&V,&W,&li,&lo,&first,&last,&owner,&begin,&end);
+ if(old!=li)copy(rt,r,li,old,(size_t)B*K*W*4);RUN(ncc_e2_ra_merge,B,1,&B,&status,&errors);RUN(ncc_e2_ra_interval_hulls,V,B,&K,&V,&W,&li,&lo,&first,&last,&owner,&begin,&end);if(win64&&B==1)e15_ra_capture_tag(rt,r,"hull_");
  I *calls=PTR(I,B*(O+1)),*home=r->home=PTR(I,B*V),*endkeys=PTR(I,B*V),*candidate=PTR(I,B*V),*cross=PTR(I,B*V),*existing=PTR(I,B*V),*prefix=PTR(I,B*V),*suffix=PTR(I,B*V);
  RUN(ncc_e2_call_flags,O,B,&O,&total,&headers,&gather);exclusive(rt,r,B,O,gather,calls,scanout,scanbuf);fill(rt,r,B,V,-1,home);
- for(I i=0;i<passes;i++){RUN(ncc_e2_ra_candidates,V,B,&i,&O,&V,&begin,&end,&owner,&bank,&home,&calls,&producer,&ms,&status,&keys,&endkeys,&candidate,&cross,&existing);sort(rt,r,B,V,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,V,B,&V,&endkeys,&perm,&gather);scan(rt,r,B,V,1,gather,prefix,scanbuf);RUN(ncc_e2_gather,V,B,&V,&existing,&perm,&gather);scan(rt,r,B,V,2,gather,suffix,scanbuf);RUN(ncc_e2_ra_choose,V,B,&O,&V,&perm,&sorted,&prefix,&suffix,&endkeys,&begin,&owner,&candidate,&home);}
+ for(I i=0;i<2*passes;i++){I pass=i%passes;RUN(ncc_e2_ra_candidates,V,B,&pass,&O,&V,&begin,&end,&owner,&bank,&home,&calls,&producer,&ms,&status,&keys,&endkeys,&candidate,&cross,&existing);sort(rt,r,B,V,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,V,B,&V,&endkeys,&perm,&gather);if(i>=passes){RUN(ncc_e2_ra_filter_prepare,V,B,&V,&sorted,&perm,&gather,&home,&suffix);scan(rt,r,B,V,2,suffix,prefix,scanbuf);RUN(ncc_e2_ra_filter_apply,V,B,&V,&sorted,&perm,&gather,&prefix,&home,&candidate);}scan(rt,r,B,V,1,gather,prefix,scanbuf);RUN(ncc_e2_gather,V,B,&V,&existing,&perm,&gather);scan(rt,r,B,V,2,gather,suffix,scanbuf);RUN(ncc_e2_ra_choose,V,B,&O,&V,&perm,&sorted,&prefix,&suffix,&endkeys,&begin,&owner,&candidate,&home);}
  /* Python g4b17r uses the qualified R9/R10 hole transaction immediately
   * after baseline homes and before affinity/global promotion. */
+ if(win64&&B==1)e15_ra_capture_tag(rt,r,"baseline_");
  if(win64&&B==1&&asset&&asset->recovery&&!r->error){
   int r9rc=rt->sync(rt->user);
   if(r9rc)r->error=r9rc;
   if(!r->error)
   r9rc=e17_r9_allocate(rt,V,K,O,W,owner,block,begin,end,first,last,home,bank,(const I*)li,(const I*)lo,(const I*)use,(const I*)defs,(const I*)eu,phi,counts,headers,operands,total,F,rows,live,objowner,objsize,width,NULL,NULL);
   if(r9rc)r->error=r9rc;
+  if(!r->error&&win64&&B==1)e15_ra_capture_tag(rt,r,"r9_");
  }
  if(asset&&asset->recovery&&asset->recovery->r6&&!r->error){I *stats=asset->recovery->r6_stats;if(!stats){stats=PTR(I,2);}if(!r->error){fill(rt,r,1,2,0,stats);if(!win64&&F<=8&&!r->error)r->error=e17bn_r6(rt,s,r,asset->recovery->r6,stats);if(!r->error)r->error=e17bw_r6(rt,s,r,asset->recovery->r6,stats,win64);}}
  if(asset&&asset->recovery&&!r->error)r->error=e17bo_g2b(rt,s,r,win64);
@@ -223,11 +261,21 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
    * that qualified static selector; learned G4B12 remains active elsewhere. */
   const float *g4b12=(asset->recovery->fixed?NULL:asset->recovery->g4b12_cost);
   if(g4b12||asset->recovery->fixed)r->error=e17bo_global_live_target(rt,s,r,g4b12,win64);
+  if(!r->error&&win64&&B==1)e15_ra_capture_tag(rt,r,"global_");
  }
  /* R17 consolidated RegAlloc runs at the R6 transaction boundary. */
  I *sizes=PTR(I,B*R),*offset=PTR(I,B*(R+1)),*base=PTR(I,B*F),*objfirst=PTR(I,B*F),*record=r->record=PTR(I,B*R),*frame=r->frame=PTR(I,B*F),*saved=r->saved=PTR(I,B*F),*moves=r->moves=PTR(I,B*P*8);unsigned char *tied=r->tied=PTR(unsigned char,B*O),*mask=r->move_mask=PTR(unsigned char,B*P),*valid=r->valid=PTR(unsigned char,B);
- RUN(ncc_e2_ra_layout_records,R,B,&C,&V,&P,&F,&R,&owner,&home,&objsize,&objowner,&phi,&rows,&live,&rcount,&keys,&sizes);sort(rt,r,B,R,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,R,B,&R,&sizes,&perm,&gather);exclusive(rt,r,B,R,gather,offset,scanout,scanbuf);fill(rt,r,B,F,0,base);fill(rt,r,B,F,-1,objfirst);fill(rt,r,B,F,0,frame);fill(rt,r,B,F,0,saved);fill(rt,r,B,R,-1,record);
- RUN(ncc_e2_ra_group_starts,R,B,&C,&V,&R,&F,&sorted,&offset,&base,&objfirst);RUN(ncc_e2_ra_layout_finish,(R>O?R:O),B,&C,&V,&P,&F,&R,&O,&perm,&sorted,&offset,&base,&objfirst,&home,&owner,&headers,&operands,&total,&phi,&rows,&live,&rcount,&producer,&ms,&status,&record,&frame,&saved,&tied,&moves,&mask);
+ /* Round4 spill reuse and round3 phi scratch are stable GPU transactions in
+  * the Python allocator.  Reuse the post-allocation RA buffers here rather
+  * than introducing host-side payloads or another allocation family. */
+ fill(rt,r,B,V,0,cross);if(P){RUN(ncc_e2_ra_reuse_mark,P,B,&P,&C,&phi,&rcount,&cross);if(win64&&B==1)e15_ra_capture_buf(rt,"reuse_mark.i64",cross,(size_t)V*8);}
+ RUN(ncc_e2_ra_reuse_keys,V,B,&O,&V,&K,&C,&P,&owner,&block,&begin,&end,&home,&first,&last,&cross,&rows,&bank,&width,&objsize,&objowner,&phi,&live,&rcount,&keys,&candidate,&existing);sort(rt,r,B,V,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_ra_reuse_heads,V,B,&V,&sorted,&perm,&candidate,&existing,&begin,&end,&gather);scan(rt,r,B,V,1,gather,gather,ptmp);RUN(ncc_e2_ra_reuse_map,V,B,&V,&perm,&gather,&candidate,&existing);copy(rt,r,cross,candidate,(size_t)B*V*8);
+ if(P){RUN(ncc_e2_ra_phi_prepare,P,B,&C,&P,&K,&V,&phi,&rows,&live,&owner,&home,&rcount,&mask,&keys);if(win64&&B==1){e15_ra_capture_buf(rt,"phi_good.u8",mask,(size_t)P);e15_ra_capture_buf(rt,"phi_keys1.i64",keys,(size_t)P*8);}sort(rt,r,B,P,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_ra_phi_heads,P,B,&P,&sorted,&perm,&gather);scan(rt,r,B,P,1,gather,gather,ptmp);RUN(ncc_e2_ra_phi_rank,P,B,&P,&perm,&gather,&candidate);RUN(ncc_e2_ra_phi_keys,P,B,&C,&P,&V,&phi,&owner,&mask,&candidate,&keys);if(win64&&B==1){e15_ra_capture_buf(rt,"phi_rank.i64",candidate,(size_t)P*8);e15_ra_capture_buf(rt,"phi_keys2.i64",keys,(size_t)P*8);}sort(rt,r,B,P,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_ra_phi_heads,P,B,&P,&sorted,&perm,&gather);scan(rt,r,B,P,1,gather,gather,ptmp);RUN(ncc_e2_ra_phi_map,P,B,&P,&perm,&gather,&mask,&candidate,&mask);}
+ if(win64&&B==1){e15_ra_capture_buf(rt,"reuse_map.i64",cross,(size_t)V*8);e15_ra_capture_buf(rt,"reuse_keep.i64",existing,(size_t)V*8);e15_ra_capture_buf(rt,"phi_map.i64",candidate,(size_t)P*8);e15_ra_capture_buf(rt,"phi_keep.u8",mask,(size_t)P);}
+ RUN(ncc_e2_ra_layout_records,R,B,&C,&V,&P,&F,&R,&owner,&home,&bank,&width,&objsize,&objowner,&phi,&rows,&live,&rcount,&existing,&mask,&keys,&sizes);sort(rt,r,B,R,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,R,B,&R,&sizes,&perm,&gather);exclusive(rt,r,B,R,gather,offset,scanout,scanbuf);fill(rt,r,B,F,0,base);fill(rt,r,B,F,-1,objfirst);fill(rt,r,B,F,0,frame);fill(rt,r,B,F,0,saved);fill(rt,r,B,R,-1,record);
+ RUN(ncc_e2_ra_group_starts,R,B,&C,&V,&R,&F,&sorted,&offset,&base,&objfirst);RUN(ncc_e2_ra_layout_finish,(R>O?R:O),B,&C,&V,&P,&F,&R,&O,&K,&perm,&sorted,&offset,&base,&objfirst,&home,&owner,&bank,&width,&objsize,&objowner,&headers,&operands,&total,&phi,&rows,&live,&rcount,&producer,&ms,&status,&record,&frame,&saved,&tied,&moves,&mask);
+ {I zero=0,phi_base=V+C;RUN(ncc_e2_ra_apply_map,V,B,&V,&R,&zero,&cross,&record);if(P)RUN(ncc_e2_ra_apply_map,P,B,&P,&R,&phi_base,&candidate,&record);}
+ if(P)RUN(ncc_e2_ra_direct_mask,P,B,&C,&V,&P,&K,&R,&phi,&rows,&rcount,&home,&bank,&width,&record,&mask,&producer,&ms,&status);
  if(!win64)RUN(ncc_bs_sysv_frame,F,B,&F,&saved);
  RUN(ncc_e2_ra_valid,B,1,&B,&producer,&ms,&status,&valid);
  /* Count / scan / write physical MIR. All phi snapshots and commits are
@@ -254,15 +302,24 @@ static int e6_run_internal(const E2Runtime *rt,const E2SSA*s,int passes,E2Result
   if(!emit)exclusive(rt,r,B,O,bodylen,bodyoff,rwscan,rwscanbuf);
  }
  r->H=H;r->phys_headers=ph;r->phys_operands=pa;
- RUN(ncc_e2_rw_edge_emit,T,B,&C,&V,&K,&GG,&P,&R,&T,&O,&H,&taskperm,&taskoff,&bodyoff,&phi,&rows,&edge_routes,&blocks,&home,&bank,&width,&record,&sortedtasks,&valid,&ph,&pa,&errors,&escratch,&estate);
+ RUN(ncc_e2_rw_edge_emit,T,B,&C,&V,&K,&GG,&P,&R,&T,&O,&H,&taskperm,&taskoff,&bodyoff,&phi,&rows,&edge_routes,&blocks,&home,&bank,&width,&record,&sortedtasks,&valid,&ph,&pa,&errors,&escratch,&estate,&mask);
  RUN(ncc_e2_rw_finish,(K>GG?K:GG)+1,B,&B,&O,&H,&K,&GG,&T,&bodyoff,&taskoff,&blockoff,&edgeoff,&edge_routes,&blocks,&valid,&errors,&pn,&pv,&pb,&pf,&status);RUN(ncc_e2_active_blocks,K+GG,B,&K,&GG,&rcount,&edge_active,&active);
+ if(win64&&B==1&&!r->error)e15_ra_capture_tag(rt,r,"preframe_");
  if(asset&&asset->recovery&&asset->recovery->g2_ranker&&!r->error)r->error=e17bo_g2c(rt,s,r,asset->recovery->g2_ranker);
+ if(win64&&B==1&&!r->error)e15_ra_capture_tag(rt,r,"postg2_");
  if(win64&&!r->error){
   I *res=PTR(I,B*F),*downs=PTR(I,B*F),*ups=PTR(I,B*F),*ncalls=PTR(I,B*F),*net=PTR(I,B*H),*ns=PTR(I,B*H);U*bad=PTR(U,B);
   if(!r->error)r->error=e17ax_outgoing(rt,B,F,H,pn,ph,pa,frame,pv,res,downs,ups,ncalls,net,ns,bad);
   RUN(ncc_ba_frame_init_fixed,F,B,&F,&counts,&frame,&saved,&bad,&status);
   RUN(ncc_ba_frame_finish,1,B,&status,&pv,&pn);
+  /* Python's Win64 pipeline exposes physical MIR after reserve_outgoing has
+   * converted paired 137/138 stack adjustments to omitted 134 self-copies.
+   * Keep a diagnostic-only witness at the same boundary so migration audits
+   * do not compare pre-normalization native rows with post-normalization
+   * Python rows.  Production compilation never reads this capture. */
+  if(!r->error)e15_ra_capture_tag(rt,r,"postabi_");
   if(getenv("NCC_DIAGNOSTIC_STAGES")&&rt->read_bytes){rt->sync(rt->user);for(I q=0;q<F;q++){I fv=0,sv=0;unsigned av=0;rt->read_bytes(rt->user,&fv,frame+q,8);rt->read_bytes(rt->user,&sv,saved+q,8);rt->read_bytes(rt->user,&av,status,4);if(av){fprintf(stderr,"frame diagnostic f=%lld frame=%lld saved=0x%08x status=0x%08x\n",(long long)q,(long long)fv,(unsigned)sv,av);break;}}}
+  e15_ra_capture(rt,r);
  }
  if(r->error){int err=r->error;e2_release(rt,r);return err;}return 0;
 }
@@ -286,6 +343,7 @@ static int machine_run_mode(const E2Runtime*rt,const E2SSA*s,const E2Result*src,
  }
  if(uw&&B==1)RUN(ncc_r16_lower_restore,N,B,&N,&H,&M,&pc,&mutable_ph,&pa,&rowmap,&n,&h,&a,&valid,&status);
  RUN(ncc_e2_machine_sentinel,B,1,&B,&N,&pc,&n,&rowmap,&valid);RUN(ncc_e2_machine_blockmap,K,B,&N,&K,&physblocks,&rowmap,&blockmap);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);
+ e15_machine_capture(rt,m,"pre_e7_");
  /* E7 operates on native recipes before layout/relaxation. E2's current
   * integer-frame lowering has the original RBP-relative slot formula and
   * numeric instruction IDs on both targets. Preserve all label indices.
@@ -302,6 +360,7 @@ static int machine_run_mode(const E2Runtime*rt,const E2SSA*s,const E2Result*src,
   }
   if(changed)RUN(ncc_bn_changed,M,1,&M,&F,&n,&oh,&oa,&h,&a,&valid,&changed);
  }
+ e15_machine_capture(rt,m,"post_e7_");
  unsigned char *wide=PTR(unsigned char,B*M*15),*shorter=PTR(unsigned char,B*M*15),*iswide=PTR(unsigned char,B*M);I *ll=PTR(I,B*M),*sl=PTR(I,B*M),*target=PTR(I,B*M),*sym=PTR(I,B*M),*reloc=PTR(I,B*M),*fix=PTR(I,B*M),*flag=PTR(I,B*M),*offset=PTR(I,B*M);int *cursor=PTR(int,B*M);
  if(uw&&B==1&&regional&&work&&!r->error){if(!changed){changed=PTR(I,F);fill(rt,r,B,F,0,changed);}RUN(ncc_r16_rotate_changed,M,1,&M,&F,&n,&h,&valid,&changed);}
  if(uw&&B==1)RUN(ncc_r16_encode_mask,M,B,&M,&n,&h,&valid);
@@ -317,13 +376,13 @@ static int machine_run_mode(const E2Runtime*rt,const E2SSA*s,const E2Result*src,
   RUN(ncc_e12_vote,Q,1,&Q,&work->proposal,&winner);
   RUN(ncc_e12_apply,Q,1,&Q,&C,&work->proposal,&winner,&body,&ll,&sl,&wide,&shorter,&work->chosen);
  }
- RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);
+ RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);e15_machine_capture(rt,m,"pre_relax_");
  I *inc=scanout;for(int round=0;round<=rounds;round++){
   RUN(ncc_e2_encode_lengths,M,B,&M,&n,&ll,&sl,&iswide,&valid,&scanout);I *x=scanout,*y=scanbuf;for(I step=1;step<M;step*=2){RUN(ncc_e2_encode_scan,M,B,&M,&step,&n,&h,&x,&y);I *v=x;x=y;y=v;}inc=x;RUN(ncc_e2_encode_offsets,M,B,&M,&n,&ll,&sl,&iswide,&inc,&offset);int final=round==rounds;RUN(ncc_e2_encode_relax,M,B,&M,&n,&h,&ll,&sl,&target,&offset,&valid,&iswide,&status,&final);
  }
  RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);I *size=m->fn_size=PTR(I,B*F),*padded=PTR(I,B*F),*base=m->fn_offsets=PTR(I,B*(F+1)),*prefix=m->rel_prefix=PTR(I,B*(M+1)),*rela=m->relocations=PTR(I,B*M*4);unsigned char*text=m->text=PTR(unsigned char,B*TEXT);
  RUN(ncc_e2_encode_sizes,F,B,&M,&F,&ranges,&inc,&valid,&size,&padded);exclusive(rt,r,B,F,padded,base,scanout,scanbuf);exclusive(rt,r,B,M,flag,prefix,scanout,scanbuf);unsigned char nop=uw?0:0x90;RUN(ncc_e2_fill_bytes,TEXT,B,&TEXT,&nop,&text);
- RUN(ncc_e2_encode_text,M*15,B,&M,&F,&TEXT,&n,&h,&ll,&sl,&iswide,&wide,&shorter,&target,&offset,&base,&sym,&reloc,&fix,&prefix,&valid,&text,&rela,&status);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);
+ RUN(ncc_e2_encode_text,M*15,B,&M,&F,&TEXT,&n,&h,&ll,&sl,&iswide,&wide,&shorter,&target,&offset,&base,&sym,&reloc,&fix,&prefix,&valid,&text,&rela,&status);RUN(ncc_e2_encode_validate,B,1,&B,&M,&n,&valid,&status);e15_machine_capture(rt,m,"final_");
  if(uw&&!r->error){
   uw->stride=asset&&asset->recovery?64:20;uw->bytes=PTR(unsigned char,B*F*uw->stride);uw->valid=PTR(unsigned char,B);U*bad=PTR(U,B);
   RUN(ncc_ba_mask_nf,1,B,&valid,&nf);
@@ -357,6 +416,30 @@ int e2_object_run(const E2Runtime*rt,const E2Machine*m,const E2Symbols*sy,const 
  fill_u(rt,r,B,1,0,status);fill(rt,r,B,20,0,sections);RUN(ncc_e2_object_control,B,1,&B,&ms,&ss,&mv,&sv,&status);RUN(ncc_e2_fill_bytes,OBJ,B,&OBJ,&zero,&bytes);RUN(ncc_e2_object_layout,B,1,&B,&F,&S,&M,&D,&TEXT,&OBJ,&base,&counts,&sp,&np,&locals,&globals,&rp,&align,&mv,&status,&sections,&size,&valid,&status);
  RUN(ncc_e2_object_headers,9,B,&OBJ,&sections,&locals,&align,&S,&valid,&bytes);I bulk=TEXT>D?TEXT:D;if(bulk<77)bulk=77;RUN(ncc_e2_object_bulk,bulk,B,&OBJ,&TEXT,&D,&sections,&text,&data,&valid,&bytes);I records=S>M?S:M;if(records<NR)records=NR;RUN(ncc_e2_object_records,records,B,&OBJ,&S,&L,&F,&M,&N,&G,&NR,&sections,&meta,&names,&np,&head,&map,&base,&fnsize,&rp,&rela,&counts,&dr,&valid,&bytes);
  if(r->error){int e=r->error;e2_release(rt,r);return e;}return 0;
+}
+
+/* Data-only translation units still need the normal device symbol and COFF
+ * contracts, but have no SSA, registers, or machine functions. Keep the
+ * empty graph explicit and let the existing GPU symbol/COFF stages emit the
+ * object; no synthetic function is introduced. */
+int e17aw_lower_data_only(const E2Runtime*rt,const E2SymbolInput*in,I n,I m,I obj,E2Compilation*out){
+ fprintf(stderr,"data-only helper entered\n");
+ if(!rt||!in||!out||in->L<2||in->L>4096||in->D<1||n<1||m<0||obj<184){fprintf(stderr,"data-only arguments rejected L=%lld D=%lld n=%lld m=%lld obj=%lld\n",in?(long long)in->L:-1,in?(long long)in->D:-1,(long long)n,(long long)m,(long long)obj);return 1;}
+  memset(out,0,sizeof *out);E2Result empty={0};E2Result*r=&empty;E2SSA s={0};I iz[8]={0};U uz=0;B one=1;int stage=0;
+ empty.B=1;empty.H=1;empty.F=0;empty.K=1;empty.O=1;empty.phys_count=(I*)reserve(rt,&empty,1,8);empty.phys_headers=(I*)reserve(rt,&empty,16,8);empty.phys_operands=(I*)reserve(rt,&empty,14,8);empty.phys_valid=(B*)reserve(rt,&empty,1,1);empty.mir_status=(U*)reserve(rt,&empty,1,4);empty.ra_status=(U*)reserve(rt,&empty,1,4);
+  if(!empty.phys_count||!empty.phys_headers||!empty.phys_operands||!empty.phys_valid||!empty.mir_status||!empty.ra_status){stage=1;goto fail_empty;}
+  fill(rt,&empty,1,1,0,empty.phys_count);RUN(ncc_e2_fill,16,1,&(I){16},&(I){0},&empty.phys_headers);RUN(ncc_e2_fill,14,1,&(I){14},&(I){0},&empty.phys_operands);RUN(ncc_e2_fill_bytes,1,1,&(I){1},&(B){1},&empty.phys_valid);fill_u(rt,&empty,1,1,0,empty.mir_status);fill_u(rt,&empty,1,1,0,empty.ra_status);if(empty.error){stage=2;goto fail_empty;}
+  s.B=1;s.C=1;s.K=1;s.F=0;s.E=s.G=s.P=0;s.O=1;s.counts=(const I*)reserve(rt,&empty,8,8);s.producer=(const U*)reserve(rt,&empty,1,4);if(!s.counts||!s.producer){stage=3;goto fail_empty;}fill(rt,&empty,1,8,0,(I*)s.counts);fill_u(rt,&empty,1,1,0,(U*)s.producer);if(empty.error){stage=4;goto fail_empty;}
+ if(e2_symbols_run(rt,&s,&empty,in,1,&out->symbols)){fprintf(stderr,"data-only symbols failed\n");goto fail_empty;}int rc=e2_release(rt,&empty);if(rc){fprintf(stderr,"data-only empty release failed %d\n",rc);return rc;}
+  r=&out->allocated;E2Machine*ma=&out->machine;r->B=1;r->F=0;r->H=1;r->mir_status=(U*)reserve(rt,r,1,4);r->ra_status=(U*)reserve(rt,r,1,4);U*producer=(U*)reserve(rt,r,1,4);if(!r->mir_status||!r->ra_status||!producer){stage=10;goto fail;}
+  ma->storage.B=1;ma->B=1;ma->N=1;ma->F=0;ma->M=0;ma->TEXT=0;ma->fn_offsets=(I*)reserve(rt,&ma->storage,1,8);ma->fn_size=(I*)reserve(rt,&ma->storage,1,8);ma->rel_prefix=(I*)reserve(rt,&ma->storage,1,8);ma->status=(U*)reserve(rt,&ma->storage,1,4);ma->valid=(B*)reserve(rt,&ma->storage,1,1);if(!ma->fn_offsets||!ma->fn_size||!ma->rel_prefix||!ma->status||!ma->valid){stage=11;goto fail;}
+  fill_u(rt,r,1,1,0,r->mir_status);fill_u(rt,r,1,1,0,r->ra_status);fill_u(rt,r,1,1,0,producer);fill(rt,&ma->storage,1,1,0,ma->fn_offsets);fill(rt,&ma->storage,1,1,0,ma->fn_size);fill(rt,&ma->storage,1,1,0,ma->rel_prefix);fill_u(rt,&ma->storage,1,1,0,ma->status);RUN(ncc_e2_fill_bytes,1,1,&(I){1},&(B){1},&ma->valid);if(r->error||ma->storage.error){stage=12;goto fail;}
+ I F=0,S=out->symbols.S,L=in->L,M=0,R=in->NR,N=1,G=in->G,D=in->D;I*ts=(I*)reserve(rt,r,1,8),*ds=(I*)reserve(rt,r,1,8),*nf=(I*)reserve(rt,r,1,8),*nt=(I*)reserve(rt,r,1,8),*nd=(I*)reserve(rt,r,1,8),*len=(I*)reserve(rt,r,(size_t)S,8),*dr=(I*)reserve(rt,r,(size_t)(R?R:1)*2,8);U*st=(U*)reserve(rt,r,1,4);B*v=(B*)reserve(rt,r,1,1);B*uv=(B*)reserve(rt,r,1,1);B*uw=(B*)reserve(rt,r,1,1);if(!ts||!ds||!nf||!nt||!nd||!len||!dr||!st||!v||!uv||!uw)goto fail;
+ fill(rt,r,1,1,0,ts);fill(rt,r,1,1,0,nf);fill(rt,r,1,1,0,nt);fill(rt,r,1,1,0,nd);fill_u(rt,r,1,1,0,st);RUN(ncc_e2_fill_bytes,1,1,&(I){1},&(B){1},&uv);RUN(ncc_e2_fill_bytes,1,1,&(I){1},&(B){0},&uw);if(r->error)goto fail;
+  void*view[]={&F,&S,&L,&N,&G,&R,&M,&D,&out->symbols.counts,&ma->fn_offsets,&out->symbols.stringprefix,&ma->rel_prefix,&out->symbols.head,&out->symbols.names,&out->symbols.map,&in->datarel,&producer,&r->mir_status,&r->ra_status,&ma->status,&out->symbols.status,&ma->valid,&out->symbols.valid,&uv,&ts,&ds,&nf,&nt,&nd,&len,&dr,&st,&v};launch(rt,r,"ncc_ba_coff_view",S>R?S:R,1,view);if(r->error){stage=13;fprintf(stderr,"data-only COFF view launch failed %d\n",r->error);goto fail;}
+  E17AXInput x={1,F,S,L,M,R,0,D,ts,ds,out->symbols.alignment,nf,ma->fn_offsets,ma->fn_size,len,out->symbols.meta,out->symbols.head,out->symbols.map,NULL,dr,nt,nd,NULL,out->symbols.data,uw,out->symbols.names,v,st,20};fprintf(stderr,"data-only writer inputs F=%lld S=%lld L=%lld M=%lld R=%lld D=%lld\n",(long long)F,(long long)S,(long long)L,(long long)M,(long long)R,(long long)D);int wrc=e17ax_coff_run(rt,&x,obj,&out->object);fprintf(stderr,"data-only COFF writer return=%d\n",wrc);if(wrc){stage=14;fprintf(stderr,"data-only COFF writer failed\n");goto fail;}if(getenv("NCC_DATA_ONLY_DIAG")&&rt->read_bytes&&!rt->sync(rt->user)){unsigned os=0;B ov=0;I oc=0,q[6]={0};rt->read_bytes(rt->user,&os,out->object.status,4);rt->read_bytes(rt->user,&ov,out->object.valid,1);rt->read_bytes(rt->user,&oc,out->object.count,8);rt->read_bytes(rt->user,q,ts,8);rt->read_bytes(rt->user,q+1,ds,8);rt->read_bytes(rt->user,q+2,out->symbols.alignment,8);rt->read_bytes(rt->user,q+3,nf,8);rt->read_bytes(rt->user,q+4,nt,8);rt->read_bytes(rt->user,q+5,nd,8);fprintf(stderr,"data-only COFF diag status=0x%x valid=%u count=%lld ts=%lld ds=%lld align=%lld nf=%lld nt=%lld nd=%lld\n",os,ov,(long long)oc,(long long)q[0],(long long)q[1],(long long)q[2],(long long)q[3],(long long)q[4],(long long)q[5]);I*hh=(I*)malloc((size_t)S*8),*hm=(I*)malloc((size_t)S*8),*hp=(I*)malloc((size_t)S*8),*hl=(I*)malloc((size_t)S*8);if(hh&&hm&&hp&&hl&&!rt->read_bytes(rt->user,hh,out->symbols.head,(size_t)S*8)&&!rt->read_bytes(rt->user,hm,out->symbols.map,(size_t)S*8)&&!rt->read_bytes(rt->user,hp,out->symbols.meta,(size_t)S*8)&&!rt->read_bytes(rt->user,hl,len,(size_t)S*8)){I nsy=3;for(I j=0;j<S;j++)if(hh[j])nsy++;fprintf(stderr,"data-only COFF diag counted symbols=%lld\n",(long long)nsy);for(I j=0;j<S;j++)if(hh[j]){I id=hm[j],sec=hp[8*j+3],off=hp[8*j+4],sz=hp[8*j+5],bind=hp[8*j+1];fprintf(stderr,"data-only COFF diag symbol j=%lld id=%lld sec=%lld off=%lld size=%lld bind=%lld len=%lld\n",(long long)j,(long long)id,(long long)sec,(long long)off,(long long)sz,(long long)bind,(long long)hl[j]);if(id<3||id>=nsy||hl[j]<=0||hl[j]>=L||sec<0||sec>2||(bind!=0&&bind!=1)||(sec==0&&bind!=1)||(sec==2&&(sz<=0||off<0||off+sz>q[1])))fprintf(stderr,"data-only COFF diag bad symbol j=%lld\n",(long long)j);}}free(hh);free(hm);free(hp);free(hl);}out->completed=5;return 0;
+  fail: fprintf(stderr,"data-only generic backend failure stage=%d allocations=%zu error=%d\n",stage,out->allocated.allocated,out->allocated.error);e2_release(rt,&out->allocated);e2_release(rt,&out->machine.storage);e2_symbols_release(rt,&out->symbols);return 1;
+  fail_empty: fprintf(stderr,"data-only empty setup failure stage=%d allocations=%zu error=%d\n",stage,empty.allocated,empty.error);e2_release(rt,&empty);return 1;
 }
 int e2_plan_release(const E2Runtime*rt,E2FinalSSA*s){return e2_release(rt,&s->storage);}
 /* Reuse the already translated E37 graph_closure.py contract. This owner

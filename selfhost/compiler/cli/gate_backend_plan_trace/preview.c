@@ -341,6 +341,7 @@ static void xxtrace_compilation(IO*x,int unit,const E2FinalSSA*before,const E2Co
  if(before&&before->rep)rc|=xxtrace_blob(x,dir,unit,"before_rep.i64",before->rep,(size_t)bc[0]*8);
  #define XXM(name,ptr,bytes) rc|=xxtrace_blob(x,dir,unit,name,ptr,bytes)
  XXM("mir_headers.i64",r->headers,(size_t)m*16*8);XXM("mir_operands.i64",r->operands,(size_t)m*14*8);XXM("homes.i64",r->home,(size_t)r->V*8);XXM("owners.i64",r->owner,(size_t)r->V*8);XXM("width.i64",r->width,(size_t)r->V*8);XXM("bank.i64",r->bank,(size_t)r->V*8);XXM("begin.i64",r->begin,(size_t)r->V*8);XXM("end.i64",r->end,(size_t)r->V*8);XXM("frame.i64",r->frame,(size_t)r->F*8);XXM("saved.i64",r->saved,(size_t)r->F*8);XXM("physical_headers.i64",r->phys_headers,(size_t)p*16*8);XXM("physical_operands.i64",r->phys_operands,(size_t)p*14*8);XXM("machine_fn_size.i64",c->machine.fn_size,(size_t)r->F*8);XXM("machine_fn_offsets.i64",c->machine.fn_offsets,(size_t)(r->F+1)*8);
+ XXM("machine_count.i64",c->machine.count,8);XXM("machine_headers.i64",c->machine.headers,(size_t)c->machine.M*8*8);XXM("machine_operands.i64",c->machine.operands,(size_t)c->machine.M*21*8);XXM("machine_text.u8",c->machine.text,(size_t)c->machine.TEXT);
  #undef XXM
  fprintf(stderr,"xxhash diagnostic: %s; MIR=%lld physical=%lld V=%lld F=%lld\n",rc?"incomplete":"complete",m,p,r->V,r->F);
 }
@@ -352,13 +353,13 @@ int e17ca_lower_source(const E2Runtime*,const E17AUSource*,const E6Assets*,const
 #include "legacy/e17_history/native_production/driver.inc"
 static int compile(IO*x,int count,char**args,int packed,long tiles,int win,int sched,int defuse,int apply,const char*pe_entry,const char*pe_out){
  if(count<1||count>8||(x->batch_lanes&&count>x->batch_lanes)||count+x->links>8||(!pe_entry&&(x->links||x->imports))||(!win&&x->imports))return 1;int rc=1,rejected=0;E17BBSchedule schedules[8]={{0}};E17AVBatch*batch=NULL;E17AWObjects*objects=NULL;E2Compilation windows[8]={{0}};E2Object image={0};E17BIPreprocess pp[8]={{0}};
- E17ADCompilation *prepared=NULL;
+ E17ADCompilation *prepared=NULL;int data_only[8]={0};
  E17Input inputs[8];E17DCapacity caps[8];E17AWJob jobs[8];E11Candidates candidates[8];E12Inline works[8];
  unsigned char*src=NULL,*zero=NULL,*blob=NULL;FILE*out=NULL;double phase=wall_seconds();
  if(x->automatic){prepared=calloc((size_t)count,sizeof *prepared);if(!prepared)goto done;}if(x->profile){E16Stats unused;e16_cuda_stats(x->cuda,&unused,1);}
 void*base=asset(x,"assets/transformation_banks/blocks_emit_masks/assets/frontend.i64",ASSET_BYTES);void*w=asset(x,"assets/weights/native_e6/assets/n18_weights.f32",5380),*sa=asset(x,"assets/transformation_banks/native_e6/assets/ssa_program.i64",64),*mi=asset(x,"assets/transformation_banks/native_e6/assets/mir_program.i64",1152),*md=asset(x,"assets/transformation_banks/native_e6/assets/mir_drop.i64",32);const E2I*pow=asset(x,"assets/transformation_banks/decimal_power_table/power_table.bin",45504);if(!base||!w||!sa||!mi||!md||!pow){fprintf(stderr,"input or asset upload failed\n");goto done;}
 #define T(k) ((const E2I*)((uintptr_t)base+ASSET_##k))
- E3Grammar g={T(g0),T(g1),T(g2),T(g3),T(g4),T(g5),T(g6),T(g7),!x->full_chart,x->cooperative};E4ForestGrammar f={T(f0),T(f1),T(f2),T(f3),T(f4),T(f5),T(f6)};E5Options opts={32,64,128,513,16640,4096,17,ASSET_ROOT,96};
+ E3Grammar g={T(g0),T(g1),T(g2),T(g3),T(g4),T(g5),T(g6),T(g7),!x->full_chart,x->cooperative};E4ForestGrammar f={T(f0),T(f1),T(f2),T(f3),T(f4),T(f5),T(f6)};E5Options opts={32,64,128,513,16640,4096,96,ASSET_ROOT,96};
 #undef T
  E6Assets a={w,sa,mi,md,0}; E17BNAssets recovery={0};E17BPAssets k5={0};E17BQAssets g3c={0};E8R6Model r6={0};E17BWR13 r13={0};E2I *rs[8]={0},*ps[8]={0},*ks[8]={0};unsigned *whole_used[8]={0};E2I *r13_used[8]={0};
  if(x->recover){if(!win&&!sched)goto done;for(int k=0;k<count;k++){rs[k]=reserve(x,16);ps[k]=reserve(x,112);if(x->k5live){ks[k]=reserve(x,24);if(!ks[k])goto done;}if(!rs[k]||!ps[k])goto done;}recovery.epilogue=asset(x,"assets/transformation_banks/native_e7/assets/native.i64",224);recovery.forward=asset(x,"assets/transformation_banks/native_e7/assets/forward.i64",32);recovery.delete_program=asset(x,"assets/transformation_banks/native_e7/assets/delete.i64",32);if(!recovery.epilogue||!recovery.forward||!recovery.delete_program)goto done;
@@ -380,7 +381,7 @@ void*base=asset(x,"assets/transformation_banks/blocks_emit_masks/assets/frontend
  for(int j=0;j<count;j++){schedules[j]=q;schedules[j].stats=reserve(x,4*8);if(!schedules[j].stats)goto done;if(defuse){schedules[j].defuse_stats=reserve(x,32);if(!schedules[j].defuse_stats)goto done;}}}
  for(int j=0;j<count;j++){
   long functions=0;
-  if(x->automatic){if(prod_prepare(x,args[3*j],win,base,g,f,opts,pow,inputs+j,caps+j,prepared+j,pp+j)){rc=3;goto done;}functions=(long)caps[j].F;}else{
+  if(x->automatic){if(prod_prepare(x,args[3*j],win,base,g,f,opts,pow,inputs+j,caps+j,prepared+j,pp+j)){rc=3;goto done;}functions=(long)caps[j].F;data_only[j]=caps[j].F==0;}else{
   size_t n;E2I cap=x->source_cap?x->source_cap:(x->large&&!x->raw?4000000:512);E2I file_cap=x->raw&&(x->headers||x->macro_source)?524288:cap;src=readfile(args[3*j],(size_t)file_cap,&n);if(!src){fprintf(stderr,"input missing, empty, or exceeds %lld bytes: %s\n",(long long)file_cap,args[3*j]);rc=3;goto done;}E2I N=x->raw?cap:(E2I)n,T=x->token_cap?x->token_cap:N;if(T>N)T=N;zero=calloc((size_t)T,1);if(!zero)goto done;
   void*dsrc=x->raw&&(x->headers||x->macro_source)?NULL:upload(x,src,n),*di=upload(x,zero,(size_t)T),*dl=NULL;free(zero);zero=NULL;if((!dsrc&&!(x->raw&&(x->headers||x->macro_source)))||!di)goto done;
   if(x->raw){int err=(x->headers||x->macro_source)?catalog(x,src,n,win,pp+j):e17bi_preprocess(x->rt,dsrc,(E2I)n,N,win,pp+j);if(err){fprintf(stderr,"device preprocessing launch failed: %d\n",err);goto done;}dsrc=pp[j].source;dl=pp[j].length;}else dl=upload(x,&N,sizeof N);free(src);src=NULL;if(!dl)goto done;
@@ -391,6 +392,7 @@ void*base=asset(x,"assets/transformation_banks/blocks_emit_masks/assets/frontend
   caps[j]=x->large?(E17DCapacity){K,functions,128*scale,512*scale,256*scale,512*scale,1024*scale,4096*scale,2048*scale,8192*scale,122880*scale,524288*scale,64}:(E17DCapacity){32,functions,32,256,64,256,512,2048,512,2048,30720,262144,64};
  if(x->ssa_local_cap){caps[j].LC=x->ssa_local_cap;E2I min_order=4*(caps[j].LC+caps[j].E);if(caps[j].O<min_order)caps[j].O=min_order;}
  }
+  if(data_only[j])continue;
  E2I Q=3*(caps[j].LC+caps[j].E);int C=12,tile=x->k5regions&&x->region_tile?(int)x->region_tile:24;E11Candidates cand={.C=C};E12Inline inline_work={0};E2I*history=reserve(x,(size_t)caps[j].F*cfg.rounds*sizeof(E2I));
  #define R(field,n) do{(field)=reserve(x,(size_t)(n)*sizeof(*(field)));if(!(field))goto done;}while(0)
  if(!history)goto done;if(!(x->automatic&&win&&!x->optimizer_report)){R(cand.op,Q*C);R(cand.width,Q*C);R(cand.value,Q*C);R(cand.ref,Q*C*2);R(cand.count,Q);R(cand.ids,Q*C);R(cand.leaf,Q*2);R(cand.reason,Q);R(cand.meta,Q*7);R(cand.keep,Q*C);R(cand.prefix,Q);R(inline_work.length,Q);R(inline_work.code,Q*C*64);R(inline_work.proposal,Q*5);R(inline_work.chosen,Q);}
@@ -403,6 +405,8 @@ void*base=asset(x,"assets/transformation_banks/blocks_emit_masks/assets/frontend
 
  }
  if(profile_phase(x,"prepare",&phase))goto done;
+ int err=0;int all_data=1;for(int j=0;j<count;j++)if(!data_only[j])all_data=0;
+ if(all_data&&win){fprintf(stderr,"data-only path entering\n");for(int j=0;j<count;j++){E2Plan dp;E2SymbolInput ds;fprintf(stderr,"data-only finish unit %d F=%lld\n",j,(long long)caps[j].F);err=e17ad_finish_source(x->rt,inputs+j,caps+j,prepared+j,&dp,&ds);fprintf(stderr,"data-only finish rc=%d\n",err);if(err)fprintf(stderr,"data-only symbol preparation failed %d\n",err);if(!err)err=e17aw_lower_data_only(x->rt,&ds,caps[j].N,caps[j].M,caps[j].OBJ,windows+j);if(err)break;}if(err){fprintf(stderr,"data-only backend failed %d\n",err);goto done;}goto object_output;}
  if(x->profile){printf("stage: begin frontend and SSA\n");fflush(stdout);}
  /* A finite monotone liveness graph can add at most C rows. */
  int live_rounds=128;
@@ -411,7 +415,7 @@ void*base=asset(x,"assets/transformation_banks/blocks_emit_masks/assets/frontend
   if(rows>live_rounds)live_rounds=(int)rows;
  }
  if(x->chain_ssa)printf("E37 functional-chain SSA closure enabled\n");
- int err=e17av_compile_prepared_batch(x->rt,0,0,inputs,caps,count,pow,256,128,live_rounds,packed,prepared,&batch);if(err){fprintf(stderr,"batch source failed %d\n",err);goto done;}
+ err=e17av_compile_prepared_batch(x->rt,0,0,inputs,caps,count,pow,256,128,live_rounds,packed,prepared,&batch);if(err){fprintf(stderr,"batch source failed %d\n",err);goto done;}
  if(profile_phase(x,"frontend_ssa",&phase))goto done;
  /* Failure-only SSA snapshot for the migration audit. This is deliberately
   * after the producer commit and before backend work; it never feeds a
@@ -429,6 +433,7 @@ void*base=asset(x,"assets/transformation_banks/blocks_emit_masks/assets/frontend
   }
   fprintf(stderr,"DIAGNOSTIC ONLY: E15 learned CFG optimizer omitted; other passes unchanged\n");
  }
+ data_output:
  if(x->profile){printf("stage: begin backend\n");fflush(stdout);}
  if(win||sched){for(int j=0;j<count;j++){if(x->recover){recovery.r6_stats=rs[j];recovery.post_stats=ps[j];recovery.k5_live_stats=ks[j];recovery.whole_used=whole_used[j];recovery.r13_used=r13_used[j];}err=win?(x->k5regions?e17ca_lower_source(x->rt,e17av_batch_source(batch,j),&a,&cfg,jobs+j,windows+j,sched?schedules+j:NULL):e17bb_lower_source(x->rt,e17av_batch_source(batch,j),&a,&cfg,jobs[j].history,windows+j,sched?schedules+j:NULL)):e17bb_lower_elf(x->rt,e17av_batch_source(batch,j),&a,&cfg,jobs+j,windows+j,schedules+j);if(err)break;}}else err=e17aw_lower_batch(batch,x->rt,x->rt,&a,x->diagnostic_no_cfg?NULL:&cfg,jobs,count,&objects);if(err){fprintf(stderr,"batch backend failed %d\n",err);goto done;}
  if(err){fprintf(stderr,"backend failed %d\n",err);goto done;}
@@ -447,18 +452,19 @@ void*base=asset(x,"assets/transformation_banks/blocks_emit_masks/assets/frontend
   out=fopen(pe_out,"wb");if(!out)goto done;size_t wrote=fwrite(blob,1,(size_t)size,out);int closed=fclose(out);out=NULL;if(wrote!=(size_t)size||closed)goto done;
   printf("resident %s image: %lld bytes; %d compilation units, %d external objects\n",win?"PE":"ELF",size,count,x->links);rc=0;goto done;
  }
+ object_output:
  if(x->rt->sync(x->rt->user))goto done;
  for(int j=0;j<count;j++){
   const E2Compilation*cc=(win||sched)?windows+j:e17aw_unit(objects,j);if(!cc||cc->completed!=5)goto done;
-  unsigned st;unsigned char valid=0;E2I size=0;
-  if(e16_cuda_download(x->cuda,&st,cc->final.ssa.producer,4)||e16_cuda_download(x->cuda,&valid,cc->object.valid,1)||e16_cuda_download(x->cuda,&size,cc->object.count,8))goto done;
+  unsigned st=0;unsigned char valid=0;E2I size=0;
+  if((!data_only[j]&&e16_cuda_download(x->cuda,&st,cc->final.ssa.producer,4))||e16_cuda_download(x->cuda,&valid,cc->object.valid,1)||e16_cuda_download(x->cuda,&size,cc->object.count,8))goto done;
   if(st){
    if(valid||size!=0){fprintf(stderr,"rejected unit has valid object or count\n");goto done;}
    printf("unit %d rejected: %u\n",j,st);
    explain_rejection(x,e17av_batch_source(batch,j),st);
    rejected=1;continue;
   }
-  if(win&&!valid){if(size!=0)goto done;prod_trace_ra(x,&cc->allocated);const unsigned*stages[]={cc->allocated.mir_status,cc->allocated.ra_status,cc->symbols.status,cc->machine.status,cc->object.status};const char*names[]={"MIR","RA","symbols","machine","COFF"};printf("unit %d rejected: Win64 backend",j);for(size_t k=0;k<LEN(stages);k++){if(e16_cuda_download(x->cuda,&st,stages[k],4))goto done;printf(" %s=0x%x",names[k],st);}printf("\n");rejected=1;continue;}
+  if(win&&!valid){unsigned char sv=0,mv=0;if(e16_cuda_download(x->cuda,&sv,cc->symbols.valid,1)||e16_cuda_download(x->cuda,&mv,cc->machine.valid,1))goto done;printf("unit %d rejected: Win64 backend symbols_valid=%u machine_valid=%u",j,sv,mv);if(size!=0)goto done;prod_trace_ra(x,&cc->allocated);const unsigned*stages[]={cc->allocated.mir_status,cc->allocated.ra_status,cc->symbols.status,cc->machine.status,cc->object.status};const char*names[]={"MIR","RA","symbols","machine","COFF"};for(size_t k=0;k<LEN(stages);k++){if(e16_cuda_download(x->cuda,&st,stages[k],4))goto done;printf(" %s=0x%x",names[k],st);}printf("\n");rejected=1;continue;}
   const unsigned*statuses[]={cc->allocated.mir_status,cc->allocated.ra_status,cc->symbols.status,cc->machine.status,cc->object.status};
   for(size_t k=0;k<LEN(statuses);k++){if(e16_cuda_download(x->cuda,&st,statuses[k],4)||st){fprintf(stderr,"unit %d backend status %zu=%u\n",j,k,st);goto done;}}
   if(!valid||size<4||size>caps[j].OBJ)goto done;
@@ -472,7 +478,12 @@ void*base=asset(x,"assets/transformation_banks/blocks_emit_masks/assets/frontend
    if(x->exclusive)remove(args[3*j+1]);
    goto done;
   }
-  xxtrace_compilation(x,j,e17au_source_final(e17av_batch_source(batch,j)),cc);
+  /* The migration boundary is the completed native SSA packet, immediately
+   * before symbol/physical emission.  The source packet is immutable and is
+   * intentionally earlier than the native E15/G4B17R transactions; capturing
+   * it here made the native "optimized SSA" witness incomparable with the
+   * Python post-transaction packet. */
+  xxtrace_compilation(x,j,&cc->final,cc);
   E2I *hist=NULL;if(!x->diagnostic_no_cfg){hist=malloc((size_t)caps[j].F*cfg.rounds*8);if(!hist)goto done;if(e16_cuda_download(x->cuda,hist,jobs[j].history,(size_t)caps[j].F*cfg.rounds*8)){free(hist);goto done;}}
   if(x->recover){E2I v[14],r6s[2]={0};if(e16_cuda_download(x->cuda,v,ps[j],112)||e16_cuda_download(x->cuda,r6s,rs[j],16)){free(hist);goto done;}printf("Recovered unit %d R6 legacy eligible=%lld combined changed=%lld; E7 stats:",j,r6s[0],r6s[1]);for(int k=0;k<14;k++)printf(" %lld",v[k]);printf("\n");}
   if(x->optimizer_report){E2I Q=3*(caps[j].LC+caps[j].E),*chosen=malloc((size_t)Q*8);unsigned*used=calloc((size_t)caps[j].F,4);if(!chosen||!used){free(chosen);free(used);free(hist);goto done;}
@@ -525,7 +536,7 @@ static int plan_only(IO*x,const char*override,const char*path){
  #define TAB(k) ((const E2I*)((uintptr_t)base+ASSET_##k))
  E3Grammar g={TAB(g0),TAB(g1),TAB(g2),TAB(g3),TAB(g4),TAB(g5),TAB(g6),TAB(g7),!x->full_chart,x->cooperative};
  E4ForestGrammar f={TAB(f0),TAB(f1),TAB(f2),TAB(f3),TAB(f4),TAB(f5),TAB(f6)};
- E5Options o={W/2,W,x->cst_cap,8*W+1,256*(W+1),64*W,17,ASSET_ROOT,(int)(2*W+128)};
+ E5Options o={W/2,W,x->cst_cap,8*W+1,256*(W+1),64*W,96,ASSET_ROOT,(int)(2*W+128)};
  void*dl=upload(x,&N,8),*ds=upload(x,src,n),*di=upload(x,zero,(size_t)T);if(!dl||!ds||!di)goto done;
  E17Input i={1,N,T,ASSET_K,ASSET_Q,ASSET_L,dl,TAB(lex),TAB(meta),TAB(prec),ds,di,0,g,f,o};
  #undef TAB

@@ -815,11 +815,9 @@ $L__BB2_17:
 	mov.b64 	%rd57, 0;
 	cvta.to.global.u64 	%rd58, %rd57;
 	setp.eq.s64 	%p16, %rd1, %rd58;
-	mov.b64 	%rd62, -1;
-	@%p16 bra 	$L__BB2_20;
-	add.s64 	%rd21, %rd1, %rd54;
-	ld.global.u64 	%rd62, [%rd21];
-$L__BB2_20:
+	// The Python Windows scalar adapter clears the legacy SysV AL slot for
+	// every direct call. Keep the PTX transaction identical to abi.c.
+	mov.b64 	%rd62, 0;
 	st.global.u64 	[%rd12+72], %rd62;
 	mov.b64 	%rd59, 4299099911;
 	st.global.u64 	[%rd11+120], %rd59;

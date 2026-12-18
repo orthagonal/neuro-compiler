@@ -40,4 +40,5 @@ typedef struct {E2FinalSSA final;E2Result allocated;E2Symbols symbols;E2Machine 
  * n,m,text,obj are capacity limits; callers do not inspect intermediate rows. */
 int e2_compile_plan(const E2Runtime*,const E2Plan*,const E2SymbolInput*,E2I n,E2I m,E2I text,E2I obj,E2Compilation*);
 int e2_compile_release(const E2Runtime*,E2Compilation*);
+int e17aw_lower_data_only(const E2Runtime*,const E2SymbolInput*,E2I,E2I,E2I,E2Compilation*);
 #endif

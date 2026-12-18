@@ -19,8 +19,8 @@ static void prod_trace_plan(IO*x,const E17Input*i,const E17ADCompilation*p){
  fprintf(stderr,"trace plan: ast=%lld tokens=%lld\n",(long long)n,(long long)t);
  #define D(name,ptr,size) prod_trace_dump(x,name,ptr,(size_t)(size))
  D("source",i->source,i->N);D("terms",f->meta.terms,(t+1)*8);D("lex",f->lex.rows,t*4*8);
- D("ast_nodes",f->ast.nodes,n*9*8);D("ast_desc",f->ast.desc,n*4*8);D("first",f->structure.ast.first,n*8);D("next",f->structure.ast.next,n*8);D("arity",f->structure.ast.arity,n*8);
- D("decl",f->structure.decl,n*11*8);D("refs",f->structure.reference,n*3*8);D("types",a->fp.types,n*9*8);D("expr_info",p->expressions.info,n*14*8);D("expr_rows",p->expressions.rows,n*8*8);D("static_rows",p->static_data.rows,n*7*8);D("switch_rows",c->switches.rows,n*18*8);D("terminates",c->terminates,n*8);D("layout",a->layout.rows,n*11*8);D("signatures",a->sig.rows,n*10*8);D("arrays",a->arrays.rows,n*3*8);
+ D("ast_nodes",f->ast.nodes,n*9*8);D("ast_desc",f->ast.desc,n*4*8);D("partition_rows",f->partition.rows,(size_t)f->partition.NC*6u*8u);D("token_binding",f->structure.token_binding,(size_t)t*8u);D("first",f->structure.ast.first,n*8);D("next",f->structure.ast.next,n*8);D("arity",f->structure.ast.arity,n*8);
+ D("decl",f->structure.decl,n*11*8);D("refs",f->structure.reference,n*3*8);D("types",a->fp.types,n*9*8);D("fp_complete",a->fp.complete,8);D("fp_count",a->fp.count,8);D("fp_qualifiers",a->fp.qualifiers,256u*32u*8u);D("fp_roots",a->fp.roots,(size_t)(n<1024?n:1024)*8u);D("fp_live",a->fp.live,(size_t)(n<1024?n:1024)*8u);D("fp_sig",a->fp.sig,(size_t)(n<1024?n:1024)*67u*8u);D("fp_codes",a->fp.codes,(size_t)n*8u);D("typedefs",a->arrays.typedefs,n*5*8);D("expr_info",p->expressions.info,n*14*8);D("expr_rows",p->expressions.rows,n*8*8);D("semantic",p->semantic,n*3*8);D("static_rows",p->static_data.rows,n*7*8);D("switch_rows",c->switches.rows,n*18*8);D("terminates",c->terminates,n*8);D("layout",a->layout.rows,n*11*8);D("signatures",a->sig.rows,n*10*8);D("arrays",a->arrays.rows,n*3*8);
  D("ast_status",f->ast.status,4);D("meta_status",f->meta.status,4);D("token_status",f->token.status,4);D("structure_status",f->structure.status,4);D("layout_status",a->layout.status,4);D("signature_status",a->sig.status,4);D("expr_status",p->expressions.status,4);D("static_status",p->static_data.status,4);D("switch_complete",c->switches.complete,8);D("readonly_complete",c->readonly.complete,8);D("plan_status",p->plan.status,4);
  #undef D
 }
@@ -52,21 +52,36 @@ static int prod_prepare(IO*x,const char*path,int win,void*base,E3Grammar g,E4For
  E2I rows=prod_max(512,prod_round(2*T+128,512));if(rows>250000)rows=250000;E2I maxRows=prod_max(rows,prod_round(8*T+512,512));if(maxRows>250000)maxRows=250000;
  /* Grow the parser window and, if needed, the output row capacity when the GPU reports partition rejection.
   * Semantic errors are not retried or replaced with a different compiler. */
- for(;;){E5Options*o=&i->options;o->rows=rows;o->window=W;o->target=W/2;o->local_rows=8*W+1;o->chart=256*(W+1);o->edges=64*W;o->epochs=(int)(2*W+128);
+ for(;;){E5Options*o=&i->options;E2I target=W>=T?T:W/2;if(target<2)target=2;o->rows=rows;o->window=W;o->target=target;o->local_rows=8*W+1;o->chart=256*(W+1);o->edges=64*W;o->epochs=(int)(2*W+128);
   rc=pt_front_plan(x,i,pow,prepared);if(rc){fprintf(stderr,"GPU frontend/Plan launch failed (%d) at parser window %lld\n",rc,(long long)W);return rc;}
   E2I part=0;if(prod_read_scalar(x,&part,prepared->front.partition.status,8))return 1;
   if(part==1)break;
-  if(W>=maxW&&rows>=maxRows){fprintf(stderr,"GPU parser rejected the translation unit (window %lld, status %lld)\n",(long long)W,(long long)part);return 1;}
+  if(W>=maxW&&rows>=maxRows){
+   /* Failure-only diagnostic: retain the device partition report so a
+    * rejected library unit can be repaired at the actual parser boundary.
+    * This never participates in compilation and is enabled only for the
+    * existing NCC_LIBRARY_TRACE_DIR diagnostic route. */
+   if(getenv("NCC_LIBRARY_TRACE_DIR")&&prepared->front.partition.reports&&prepared->front.partition.windows>0)
+    prod_trace_dump(x,"partition_reports",prepared->front.partition.reports,(size_t)prepared->front.partition.windows*6u*8u);
+   if(getenv("NCC_LIBRARY_TRACE_DIR")){
+    prod_trace_dump(x,"parser_source",i->source,(size_t)i->N);
+    prod_trace_dump(x,"parser_terms",prepared->front.meta.terms,(size_t)(i->T+1)*8u);
+    prod_trace_dump(x,"parser_lex",prepared->front.lex.rows,(size_t)i->T*4u*8u);
+   }
+   if(getenv("NCC_LIBRARY_TRACE_DIR")){E2I lt=0;unsigned ts=0;prod_read_scalar(x,&lt,prepared->front.lex.count,8);prod_read_scalar(x,&ts,prepared->front.token.status,4);fprintf(stderr,"parser diagnostic: lex_tokens=%lld token_status=0x%x partition_windows=%lld\n",(long long)lt,ts,(long long)prepared->front.partition.windows);}
+   fprintf(stderr,"GPU parser rejected the translation unit (window %lld, status %lld)\n",(long long)W,(long long)part);return 1;}
   rc=e17ad_release(x->rt,prepared);if(rc)return rc;
   if(W<maxW){W=W*2;if(W>maxW)W=maxW;}else{rows*=2;if(rows>maxRows)rows=maxRows;}
  }
  E2Plan*p=&prepared->plan.plan;E2I q[6]={0},b[3]={0};unsigned status=0;
  if(prod_read_scalar(x,&status,prepared->plan.status,4)||prod_read_scalar(x,q,p->counts,sizeof q))return 1;
- if(status||q[5]!=1||q[0]<1||q[0]>p->K||q[1]<1||q[1]>p->F||q[2]<1||q[2]>p->V||q[3]<1||q[3]>p->E||q[4]<0||q[4]>p->G){fprintf(stderr,"GPU semantic Plan rejected source (status=0x%x)\n",status);
+ int data_only=!status&&q[5]==1&&q[0]==0&&q[1]==0&&q[2]==0&&q[3]==0&&q[4]==0;
+ if((!data_only)&&(status||q[5]!=1||q[0]<1||q[0]>p->K||q[1]<1||q[1]>p->F||q[2]<1||q[2]>p->V||q[3]<1||q[3]>p->E||q[4]<0||q[4]>p->G)){fprintf(stderr,"GPU semantic Plan rejected source (status=0x%x)\n",status);
   if(status&256u){const unsigned*up[]={prepared->front.meta.status,prepared->front.token.status,prepared->front.ast.status,prepared->front.structure.status,prepared->analysis.layout.status,prepared->analysis.sig.status};const char*names[]={"lexical metadata","tokenizer","AST","structure","layout","signature"};for(int j=0;j<6;j++){unsigned v=0;if(up[j]&&!prod_read_scalar(x,&v,up[j],4)&&v)fprintf(stderr,"  upstream %s status=0x%x\n",names[j],v);}}
   if(status&8u)fprintf(stderr,"  semantic eligibility/call/initializer validation rejected at least one lane\n");
   if(status&512u)fprintf(stderr,"  CFG block termination validation rejected at least one block\n");
   prod_trace_plan(x,i,prepared);return 1;}
+ if(data_only){*c=(E17DCapacity){p->K,0,p->V>0?p->V:1,p->E>0?p->E:1,p->G>0?p->G:1,1,1,256,1,1,1,262144,64};printf("Automatic GPU Plan: data-only translation unit; static object path enabled\n");return 0;}
  if(q[0]>4096||q[1]>4096||q[2]>1000000||q[3]>1000000||q[4]>1000000){fprintf(stderr,"GPU Plan exceeds current backend capacity contract\n");return 1;}
   E2I*dev=upload(x,b,sizeof b);if(!dev)return 1;const E2I*blocks=p->blocks,*vp=p->vp,*edges=p->edges;void*args[]={q,q+1,q+2,q+4,&blocks,&vp,&edges,&dev};
  rc=x->rt->launch(x->rt->user,"ncc_prod_sizing",(unsigned)prod_max(q[0],q[4]),1,args);if(rc||prod_read_scalar(x,b,dev,sizeof b)||b[2]||b[0]<1||b[0]>1000000-q[3]||b[1]<0||b[1]>1000000){fprintf(stderr,"GPU SSA capacity computation failed\n");return 1;}

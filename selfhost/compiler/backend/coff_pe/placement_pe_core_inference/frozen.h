@@ -7,8 +7,8 @@ static const char*const ba_modules[]={
 "assets/ptx/placement_pe_core_inference/ptx/framefix.ptx",
 };
 static const char*const ba_sha[]={
-"9832877bfe39b9ffc03a365a844c25bd32ff621369a7c26c1ab19839232823b9",
-"a980b0b07950e2057ab78075cbb623559a29ab822ccf4dbed20d51ae3607a652",
+"b13e301fe0b4617e8f6fea9769dac4e3a24ab2edc7dca04a27e57d534a8cc86e",
+"49493886600dcfcad8192e4940e8e94085e49d6ea89c6b3c7f847be79b255cc9",
 "c5f61a86bf0bb993b14612240629f804c1f32b52003947a19685cbff103857ec",
 "1386f3b074745ef8e9b29bb96c5bbd7108263eae582d787b9bc5e552c8b8df17",
 "3d3f4839ea9b7cfdd907a22501931435bbe92cc16f49aecbe92a518a9c01fa6e",

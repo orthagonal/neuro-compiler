@@ -5,6 +5,7 @@
 #include <math.h>
 typedef E2I I;typedef unsigned U;
 /* Native tensor orchestration only. No device-derived decision is read back. */
+static void g3c_diag_dump(const E2Runtime*t,const char*dir,const char*name,const void*p,size_t n){if(!dir||!*dir||!t||!t->read_bytes||!p||!n||t->sync(t->user))return;void*x=malloc(n);if(!x||t->read_bytes(t->user,x,p,n)){free(x);return;}char path[1024];if(snprintf(path,sizeof path,"%s\\%s",dir,name)>0&&strlen(path)<sizeof path){FILE*f=fopen(path,"wb");if(f){fwrite(x,1,n,f);fclose(f);}}free(x);}
 int e17bq_isel(const E2Runtime*t,const E2SSA*s,E2Result*r,const E17BQAssets*m,const I*guard){
  if(!t||!s||!r||!m||!m->templates||!m->cost||!t->alloc||!t->release||!t->launch||!t->sync)return 1;
  I C=s->C,O=r->O,P=s->P;if(s->B!=1||C<1||O<1||P<0||C>1000000)return 1;
@@ -25,6 +26,7 @@ int e17bq_isel(const E2Runtime*t,const E2SSA*s,E2Result*r,const E17BQAssets*m,co
   I *hq=(I*)malloc((size_t)2*O*13*sizeof(I));if(hq&&t->sync(t->user)==0&&t->read_bytes(t->user,hq,q,(size_t)2*O*13*sizeof(I))==0){I nq=0;for(I j=0;j<2*O;j++)if(hq[13*j])nq++;fprintf(stderr,"G3C discover records=%lld\\n",(long long)nq);}free(hq);
  }
  RUN(ncc_bq_score,2*O*24,&O,&C,&q,&m->templates,&m->cost,&score,&bind);RUN(ncc_bq_pick,2*O,&O,&score,&best);
+ if(getenv("NCC_G3C_DUMP_DIR")){g3c_diag_dump(t,getenv("NCC_G3C_DUMP_DIR"),"q.i64",q,(size_t)2*O*13*sizeof(I));g3c_diag_dump(t,getenv("NCC_G3C_DUMP_DIR"),"score.f32",score,(size_t)2*O*24*sizeof(float));g3c_diag_dump(t,getenv("NCC_G3C_DUMP_DIR"),"bind.i64",bind,(size_t)2*O*24*sizeof(I));g3c_diag_dump(t,getenv("NCC_G3C_DUMP_DIR"),"best.i64",best,(size_t)2*O*sizeof(I));}
  if(getenv("NCC_G3C_DIAGNOSTICS")&&t->read_bytes){
   I *hb=(I*)malloc((size_t)2*O*sizeof(I));if(hb&&t->sync(t->user)==0&&t->read_bytes(t->user,hb,best,(size_t)2*O*sizeof(I))==0){I nb=0;for(I j=0;j<2*O;j++)if(hb[j]>=0)nb++;fprintf(stderr,"G3C picks=%lld\\n",(long long)nb);}free(hb);
  }

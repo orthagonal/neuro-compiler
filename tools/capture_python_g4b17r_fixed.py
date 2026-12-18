@@ -35,6 +35,10 @@ def _device_snapshot(value):
 
 
 def _write(kind, value):
+    if os.environ.get("NCC_PY_ONLY_R9") and not kind.startswith("r9_"):
+        return
+    if os.environ.get("NCC_PY_TRANSACTIONS_ONLY") and kind not in ("reuse_transaction", "phi_transaction"):
+        return
     torch.save(_cpu(value), OUT / f"{kind}_{time.time_ns()}.pt")
 
 
@@ -77,6 +81,23 @@ def _bind(pipe, net, program):
 
     def regalloc_run():
         global _sequence
+        stage8 = 0
+        old_stage = regalloc.stage
+
+        def stage_capture(number, stream):
+            nonlocal stage8
+            result = old_stage(number, stream)
+            if number == 8:
+                stage8 += 1
+                if stage8 == 20:
+                    _pending.append((f"baseline_{stage8}_{_sequence}", {
+                        "home": regalloc.home.clone(),
+                        "owner": regalloc.owner.clone(),
+                        "bank": regalloc.bank.clone(),
+                    }))
+            return result
+
+        regalloc.stage = stage_capture
         result = old_regalloc_run()
         _pending.append((f"allocator_{_sequence}", {
             "ssa": {
@@ -84,9 +105,13 @@ def _bind(pipe, net, program):
                 "args": regalloc.packet.args,
                 "live": regalloc.packet.live,
                 "counts": regalloc.packet.counts,
+                "phi": regalloc.packet.metadata["phi"],
             },
             "mir": {k: regalloc.mir.buffers[k] for k in ("headers", "operands", "count")},
-            "allocation": result,
+            # Snapshot the allocator output before the backend is allowed to
+            # mutate its physical buffers.  The audit compares allocator
+            # physical MIR, not the later target-lowering view.
+            "allocation": _device_snapshot(result),
         }))
         _sequence += 1
         return result
@@ -103,6 +128,60 @@ def _bind(pipe, net, program):
 def main():
     from windows_target import n18_driver
 
+    if os.environ.get("NCC_PY_TRANSACTIONS_ONLY"):
+        from windows_target import round4_spills, round3_allocate
+        old_reuse = round4_spills.reuse
+        old_phi_scratch = round3_allocate.phi_scratch
+
+        def reuse_capture(*args, **kwargs):
+            result = old_reuse(*args, **kwargs)
+            _pending.append(("reuse_transaction", {
+                "mapping": result[0], "keep": result[1],
+                "owner": args[0], "block": args[1], "begin": args[2],
+                "end": args[3], "home": args[4], "first": args[5],
+                "last": args[6], "phi": args[7], "nphi": args[8],
+                "C": args[9], "O": args[10],
+            }))
+            return result
+
+        def phi_capture(*args, **kwargs):
+            result = old_phi_scratch(*args, **kwargs)
+            _pending.append(("phi_transaction", {
+                "mapping": result[0], "keep": result[1],
+            }))
+            return result
+
+        round4_spills.reuse = reuse_capture
+        round3_allocate.phi_scratch = phi_capture
+
+    # Optional migration-audit witness for the original G4B12 transaction.
+    # This is intentionally opt-in and CPU-only; production compilation never
+    # enables it and therefore never reads back allocator tensors.
+    if os.environ.get("NCC_PY_G4B12_DUMP"):
+        from windows_target import g4b12_allocate
+        dump = Path(os.environ["NCC_PY_G4B12_DUMP"])
+        dump.mkdir(parents=True, exist_ok=True)
+        old_promote = g4b12_allocate.promote
+
+        def promote_capture(owner, begin, end, home, bank, width, uses,
+                           protected, O, F, mode='global', net=None,
+                           reglist=g4b12_allocate.REGS):
+            _pending.append(("g4b12_before", {
+                "owner": owner.clone(), "begin": begin.clone(),
+                "end": end.clone(), "home_before": home.clone(),
+                "bank": bank.clone(), "width": width.clone(),
+                "uses": uses.clone(), "protected": protected.clone(),
+                "O": O, "F": F, "mode": mode,
+            }))
+            result = old_promote(owner, begin, end, home, bank, width, uses,
+                                 protected, O, F, mode, net, reglist)
+            _pending.append(("g4b12_after", {"home_after": home.clone(), "stats": {
+                k: v.clone() if torch.is_tensor(v) else v for k, v in result.items()
+            }}))
+            return result
+
+        g4b12_allocate.promote = promote_capture
+
     from isel.mir import MIRBinding
     raw_isel_run = MIRBinding.run
 
@@ -114,6 +193,31 @@ def main():
         return result
 
     MIRBinding.run = raw_isel_capture
+
+    if os.environ.get("NCC_PY_R9_DUMP"):
+        from windows_target import round10_allocate
+        from windows_target import round9_allocate
+        dump_r9 = Path(os.environ["NCC_PY_R9_DUMP"])
+        dump_r9.mkdir(parents=True, exist_ok=True)
+        old_r9 = round10_allocate.r9
+        r9_seen = False
+
+        def r9_capture(*args, **kwargs):
+            nonlocal r9_seen
+            record = None
+            if not r9_seen and len(args) >= 20:
+                r9_seen = True
+                names = ('owner','block','begin','end','home_before','bank','first','last','packed','use','defs','edge_use','live_in','live_out','phi','nphi','headers','operands','count','F')
+                record = {k: v.clone() if torch.is_tensor(v) else v for k,v in zip(names,args)}
+                record['exclude'] = kwargs.get('exclude').clone() if torch.is_tensor(kwargs.get('exclude')) else None
+                _pending.append(('r9_before', record))
+            result = old_r9(*args, **kwargs)
+            if record is not None:
+                _pending.append(('r9_after', {'home_after': args[4].clone()}))
+            return result
+
+        round10_allocate.r9 = r9_capture
+        round9_allocate.allocate = r9_capture
 
     def wrap_mir_stage(module, name):
         old = getattr(module, "rewrite")
@@ -138,6 +242,13 @@ def main():
         setattr(module, "rewrite", wrapped)
 
     from windows_target import g4b16c_mir, g4b13_mir, g3c_isel, n15_mir, g4b15b_mir
+    if os.environ.get("NCC_PY_G4B16C_DUMP"):
+        old_collect = g4b16c_mir.collect
+        def collect_capture(*args, **kwargs):
+            result = old_collect(*args, **kwargs)
+            torch.save(_cpu(result), Path(os.environ["NCC_PY_G4B16C_DUMP"]))
+            return result
+        g4b16c_mir.collect = collect_capture
     old_n15_select = n15_mir.select
 
     def n15_select_capture(x, candidate, legal, net):

@@ -2,10 +2,12 @@
 #include <stdint.h>
 #include <string.h>
 #include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
 typedef E2I I;typedef unsigned U;
 #define PTR(T,n) ((T*)reserve(rt,r,(size_t)(n),sizeof(T)))
 static void *reserve(const E2Runtime *rt,E2Result *r,size_t n,size_t s){void *p=0;if(r->error)return 0;if(!n)n=1;if(n>SIZE_MAX/s||r->allocation_count>=128||n*s>SIZE_MAX-r->allocated){r->error=1;return 0;}int rc=rt->alloc(rt->user,&p,n*s);if(rc||!p){r->error=rc?rc:1;return 0;}r->allocated+=n*s;r->allocations[r->allocation_count++]=p;return p;}
-static void launch(const E2Runtime *rt,E2Result *r,const char *name,I n,I b,void **a){if(r->error||!n)return;if(n<0||n>INT_MAX||b<1||b>65535){r->error=1;return;}r->error=rt->launch(rt->user,name,(unsigned)n,(unsigned)b,a);r->launches++;}
+static void launch(const E2Runtime *rt,E2Result *r,const char *name,I n,I b,void **a){if(r->error||!n)return;if(n<0||n>INT_MAX||b<1||b>65535){r->error=1;return;}r->error=rt->launch(rt->user,name,(unsigned)n,(unsigned)b,a);r->launches++;if(r->error&&getenv("NCC_LIBRARY_TRACE_DIR"))fprintf(stderr,"native GPU kernel %s failed rc=%d lanes=%lld batch=%lld\n",name,r->error,(long long)n,(long long)b);}
 /* Arguments are scalar capacity metadata and opaque device addresses only. */
 #define RUN(name,n,b,...) do {void *aa[]={__VA_ARGS__};launch(rt,r,#name,n,b,aa);} while(0)
 static void copy(const E2Runtime *rt,E2Result *r,void *d,const void *s,size_t n){if(!r->error&&n)r->error=rt->copy(rt->user,d,s,n);}
@@ -50,7 +52,7 @@ int e2_run(const E2Runtime *rt,const E2SSA*s,int passes,E2Result*r){
  for(I i=0;i<passes;i++){RUN(ncc_e2_ra_candidates,V,B,&i,&O,&V,&begin,&end,&owner,&bank,&home,&calls,&producer,&ms,&status,&keys,&endkeys,&candidate,&cross,&existing);sort(rt,r,B,V,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,V,B,&V,&endkeys,&perm,&gather);scan(rt,r,B,V,1,gather,prefix,scanbuf);RUN(ncc_e2_gather,V,B,&V,&existing,&perm,&gather);scan(rt,r,B,V,2,gather,suffix,scanbuf);RUN(ncc_e2_ra_choose,V,B,&O,&V,&perm,&sorted,&prefix,&suffix,&endkeys,&begin,&owner,&candidate,&home);}
  I *sizes=PTR(I,B*R),*offset=PTR(I,B*(R+1)),*base=PTR(I,B*F),*objfirst=PTR(I,B*F),*record=r->record=PTR(I,B*R),*frame=r->frame=PTR(I,B*F),*saved=r->saved=PTR(I,B*F),*moves=r->moves=PTR(I,B*P*8);unsigned char *tied=r->tied=PTR(unsigned char,B*O),*mask=r->move_mask=PTR(unsigned char,B*P),*valid=r->valid=PTR(unsigned char,B);
  RUN(ncc_e2_ra_layout_records,R,B,&C,&V,&P,&F,&R,&owner,&home,&objsize,&objowner,&phi,&rows,&live,&rcount,&keys,&sizes);sort(rt,r,B,R,keys,sorted,perm,tmp,ptmp);RUN(ncc_e2_gather,R,B,&R,&sizes,&perm,&gather);exclusive(rt,r,B,R,gather,offset,scanout,scanbuf);fill(rt,r,B,F,0,base);fill(rt,r,B,F,-1,objfirst);fill(rt,r,B,F,0,frame);fill(rt,r,B,F,0,saved);fill(rt,r,B,R,-1,record);
- RUN(ncc_e2_ra_group_starts,R,B,&C,&V,&R,&F,&sorted,&offset,&base,&objfirst);RUN(ncc_e2_ra_layout_finish,(R>O?R:O),B,&C,&V,&P,&F,&R,&O,&perm,&sorted,&offset,&base,&objfirst,&home,&owner,&headers,&operands,&total,&phi,&rows,&rcount,&producer,&ms,&status,&record,&frame,&saved,&tied,&moves,&mask);
+ RUN(ncc_e2_ra_group_starts,R,B,&C,&V,&R,&F,&sorted,&offset,&base,&objfirst);RUN(ncc_e2_ra_layout_finish,(R>O?R:O),B,&C,&V,&P,&F,&R,&O,&K,&perm,&sorted,&offset,&base,&objfirst,&home,&owner,&headers,&operands,&total,&phi,&rows,&rcount,&producer,&ms,&status,&record,&frame,&saved,&tied,&moves,&mask);
  RUN(ncc_e2_ra_valid,B,1,&B,&producer,&ms,&status,&valid);
  /* Count / scan / write physical MIR. All phi snapshots and commits are
   * ordered by the original edge/task keys. No CPU access to selected homes. */
@@ -64,7 +66,7 @@ int e2_run(const E2Runtime *rt,const E2SSA*s,int passes,E2Result*r){
  RUN(ncc_e2_rw_edge_plan,T,B,&C,&V,&K,&GG,&P,&T,&phi,&rows,&rcount,&mask,&home,&sortededges,&edgeperm,&valid,&taskkeys,&rwlen,&edge_active,&errors);RUN(ncc_e2_rw_edge_jumps,GG,B,&GG,&P,&T,&edge_active,&taskkeys,&rwlen);
  sort(rt,r,B,T,taskkeys,sortedtasks,taskperm,rwtmp,rwptmp);RUN(ncc_e2_gather,T,B,&T,&rwlen,&taskperm,&rwtmp);exclusive(rt,r,B,T,rwtmp,taskoff,rwscan,rwscanbuf);RUN(ncc_e2_edge_offsets,GG+1,B,&GG,&P,&T,&sortedtasks,&taskoff,&edgeoff);
  for(int emit=0;emit<2;emit++){RUN(ncc_e2_rw_body_pass,O,B,&C,&O,&V,&K,&GG,&R,&H,&total,&headers,&operands,&home,&bank,&width,&record,&rows,&args,&abi,&sortededges,&edgeperm,&edgeoff,&valid,&bodyoff,&bodylen,&ph,&pa,&errors,&emit,&bscratch);if(!emit)exclusive(rt,r,B,O,bodylen,bodyoff,rwscan,rwscanbuf);}
- RUN(ncc_e2_rw_edge_emit,T,B,&C,&V,&K,&GG,&P,&R,&T,&O,&H,&taskperm,&taskoff,&bodyoff,&phi,&rows,&edge_routes,&blocks,&home,&bank,&width,&record,&sortedtasks,&valid,&ph,&pa,&errors,&escratch,&estate);
+ RUN(ncc_e2_rw_edge_emit,T,B,&C,&V,&K,&GG,&P,&R,&T,&O,&H,&taskperm,&taskoff,&bodyoff,&phi,&rows,&edge_routes,&blocks,&home,&bank,&width,&record,&sortedtasks,&valid,&ph,&pa,&errors,&escratch,&estate,&mask);
  RUN(ncc_e2_rw_finish,(K>GG?K:GG)+1,B,&B,&O,&H,&K,&GG,&T,&bodyoff,&taskoff,&blockoff,&edgeoff,&edge_routes,&blocks,&valid,&errors,&pn,&pv,&pb,&pf,&status);RUN(ncc_e2_active_blocks,K+GG,B,&K,&GG,&rcount,&edge_active,&active);
  if(r->error){int err=r->error;e2_release(rt,r);return err;}return 0;
 }

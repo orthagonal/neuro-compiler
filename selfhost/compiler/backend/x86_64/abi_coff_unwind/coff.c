@@ -14,7 +14,7 @@ void ncc_ax_count(I S,I L,const I*head,const I*namelen,I*nsy,I*prefix,U*err){I b
 void ncc_ax_scan(I S,I step,const I*src,I*dst){I b=batch_id(),j=lane_id();if(j<S)dst[b*S+j]=src[b*S+j]+(j>=step?src[b*S+j-step]:0);}
 void ncc_ax_validate(I F,I S,I L,I M,I R,I TC,I DC,const I*text_size,const I*data_size,const I*alignment,const I*nf,const I*fnbase,const I*fnsize,const I*meta,const I*head,const I*map,const I*tr,const I*dr,const I*nt,const I*nd,const B*text,const B*data,const B*valid,const I*nsy,U*seen,U*tc,U*dc,U*err){
  I b=batch_id(),j=lane_id(),f=nf[b],ts=text_size[b],ds=data_size[b],a=alignment[b],t=nt[b],d=nd[b],ns=nsy[b];
- if(!valid[b]||f<=0||f>F||f>21845||ts<0||ts>TC||ds<0||ds>DC||a<1||a>8192||(a&(a-1))||t<0||t>M||t>65535||d<0||d>R||d>65535||ns<3||ns>S+3){if(!j)bad(err,b);return;}
+ if(!valid[b]||f<0||f>F||f>21845||ts<0||ts>TC||ds<0||ds>DC||a<1||a>8192||(a&(a-1))||t<0||t>M||t>65535||d<0||d>R||d>65535||ns<3||ns>S+3){if(!j)bad(err,b);return;}
  if(j<f){I k=b*(F+1)+j,v=fnbase[k],n=fnsize[b*F+j];if(n<=0||!within(v,n,ts)||fnbase[k+1]<v+n)bad(err,b);}
  if(j<S&&head[b*S+j]){const I*m=meta+(b*S+j)*8;I id=map[b*S+j],sec=m[3],v=m[4],bind=m[1];if(id<3||id>=ns||sec<0||sec>2||(bind!=0&&bind!=1)||(sec==1&&(v<0||v>=f))||(sec==2&&(m[5]<=0||!within(v,m[5],ds)))||(sec==0&&bind!=1)){bad(err,b);}else if(ncc_ptx_atomic_or_u32(seen+b*S+id-3,1))bad(err,b);}
  if(j<t){const I*r=tr+(b*M+j)*4;I at=r[0];if(!within(at,4,ts)||r[1]<3||r[1]>=ns||(r[2]!=2&&r[2]!=4)||r[3]!=-4)bad(err,b);else for(int k=0;k<4;k++)if(text[b*TC+at+k]||ncc_ptx_atomic_or_u32(tc+b*TC+at+k,1))bad(err,b);}

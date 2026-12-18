@@ -16,13 +16,13 @@ static __device__ bool model(const I*c,const float*w,int out[S][7]){
     float x[N][9]={0},z[N][D],kp[N][D],vp[N][D],qp[S][D],att[D],v[D],hid[96],logit[97];
     int addr=1+(int)gep,val=addr+1,outn=val+(int)!ld;int op[N]={1,0,0,0,0};op[addr]=gep?12:13;op[outn]=ld?14:15;
     x[0][0]=1;x[0][1]=1;
-    if(gep){x[1][0]=1;x[1][1]=1;x[1][4]=1;}
+    x[1][0]=gep?1:13;x[1][1]=1;x[1][4]=gep?1:0;
     x[addr][0]=(float)op[addr];x[addr][1]=1;x[addr][3]=(float)addr;x[addr][5]=aval==0;x[addr][6]=aval<0;x[addr][7]=lgabs(aval);x[addr][8]=(aval>=-128&&aval<=128)?(float)aval/128.0f:0;
     x[val][0]=1;x[val][1]=width==64;x[val][4]=(float)addr;
     x[outn][0]=(float)op[outn];x[outn][1]=width==64;x[outn][2]=1;x[outn][3]=(float)(1+(!ld));
     bool mask[N]={};for(int i=0;i<=outn;i++)mask[i]=true;
     for(int i=0;i<N;i++)for(int k=0;k<D;k++){
-        float in[32];int oi=op[i];for(int j=0;j<16;j++)in[j]=w[G4B16C_OP_WEIGHT+16*oi+j];for(int j=0;j<8;j++)in[16+j]=w[G4B16C_POS_WEIGHT+8*i+j];for(int j=0;j<8;j++)in[24+j]=x[i][j+1];
+        float in[32];int oi=(int)x[i][0];for(int j=0;j<16;j++)in[j]=w[G4B16C_OP_WEIGHT+16*oi+j];for(int j=0;j<8;j++)in[16+j]=w[G4B16C_POS_WEIGHT+8*i+j];for(int j=0;j<8;j++)in[24+j]=x[i][j+1];
         z[i][k]=mask[i]?dense(w+G4B16C_ENC_WEIGHT,w+G4B16C_ENC_BIAS,in,32,D,k):0;
     }
     for(int layer=0;layer<3;layer++){
@@ -41,7 +41,7 @@ static __device__ bool model(const I*c,const float*w,int out[S][7]){
     return true;
 }
 
-__global__ static void ncc_g4b16c_kernel(I O,const I*q,const float*w,I*choice,unsigned*drop){I j=(I)blockIdx.x;if(j>=O||!q[11*j])return;int pred[S][7];model(q+11*j,w,pred);I ld=q[11*j+1],gep=q[11*j+2],width=q[11*j+3],disp=q[11*j+8],scale=q[11*j+9];int op=ld?14:15,rd=ld?(width==64?1:8):(width==64?3:10);if(pred[0][0]!=op||pred[0][1]!=rd||pred[0][2]!=3||pred[1][0]!=1||pred[1][1]||pred[1][2]||pred[1][3]||pred[1][4]||pred[1][5]||pred[1][6])return;for(int s=2;s<S;s++)if(pred[s][0]!=0)return;int base=pred[0][3],idx=pred[0][4],sc=pred[0][5],imm=pred[0][6];if(gep){if(!((base==2&&idx==3)||(base==3&&idx==2&&sc==0))||sc!=scale||imm!=0)return;}else{if(base!=2||idx!=0)return;int val=imm<12?(int)lit(imm):imm==13?disp:INT_MIN;if(val!=disp)return;}I *z=choice+5*j;z[0]=1;z[1]=q[11*j+6];z[2]=q[11*j+7];z[3]=1LL<<sc;z[4]=gep?0:disp;atomicOr(drop+q[11*j+5],1u);}
+__global__ static void ncc_g4b16c_kernel(I O,const I*q,const float*w,I*choice,unsigned*drop){I j=(I)blockIdx.x;if(j>=O||!q[11*j])return;int pred[S][7];model(q+11*j,w,pred);I ld=q[11*j+1],gep=q[11*j+2],width=q[11*j+3],disp=q[11*j+8],scale=q[11*j+9];int op=ld?14:15,rd=ld?(width==64?1:8):(width==64?3:10);if(pred[0][0]!=op||pred[0][1]!=rd||pred[0][2]!=3||pred[1][0]!=1||pred[1][1]||pred[1][2]||pred[1][3]||pred[1][4]||pred[1][5]||pred[1][6])return;for(int s=2;s<S;s++)if(pred[s][0]!=0)return;int base=pred[0][3],idx=pred[0][4],sc=pred[0][5],imm=pred[0][6];if(gep){if(!((base==2&&idx==3)||(base==3&&idx==2&&sc==0))||(1LL<<sc)!=scale||imm!=0)return;}else{if(base!=2||idx!=0)return;int val=imm<12?(int)lit(imm):imm==13?disp:INT_MIN;if(val!=disp)return;}I *z=choice+5*j;z[0]=1;z[1]=q[11*j+6];z[2]=q[11*j+7];z[3]=1LL<<sc;z[4]=gep?0:disp;atomicOr(drop+q[11*j+5],1u);}
 extern "C" int ncc_g4b16c_select_cuda(long long rows,const void *queries,const void *weights,void *choice,void *drop){if(rows<1||rows>4000000||!queries||!weights||!choice||!drop)return 1;ncc_g4b16c_kernel<<<(unsigned)rows,1>>>((I)rows,(const I*)queries,(const float*)weights,(I*)choice,(unsigned*)drop);int e=(int)cudaGetLastError();if(e)return e;return (int)cudaDeviceSynchronize();}
 __global__ static void ncc_g4b16c_keep_kernel(I rows,const I *count,const unsigned *drop,I *keep){I j=(I)blockIdx.x*(I)blockDim.x+(I)threadIdx.x;if(j<rows)keep[j]=(j<count[0]&&!drop[j])?1:0;}
 extern "C" int ncc_g4b16c_keep_cuda(long long rows,const void *count,const void *drop,void *keep){if(rows<1||rows>4000000||!count||!drop||!keep)return 1;unsigned blocks=(unsigned)((rows+255)/256);ncc_g4b16c_keep_kernel<<<blocks,256>>>((I)rows,(const I*)count,(const unsigned*)drop,(I*)keep);int e=(int)cudaGetLastError();if(e)return e;return (int)cudaDeviceSynchronize();}

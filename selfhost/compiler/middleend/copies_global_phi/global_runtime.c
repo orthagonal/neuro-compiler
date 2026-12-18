@@ -1,10 +1,22 @@
 #include "runtime.h"
 #include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 typedef E2I I;
 static int invoke(const E2Runtime*t,const char*n,I lanes,void**a){return t->launch(t->user,n,(unsigned)lanes,1,a);}
 #define RUN(name,N,...) do{void*args[]={__VA_ARGS__};rc=invoke(t,#name,N,args);if(rc)goto done;}while(0)
 #define AL(p,N) do{rc=t->alloc(t->user,(void**)&p,(size_t)(N)*sizeof(*p));if(rc||!p){if(!rc)rc=1;goto done;}own[n++]=p;}while(0)
 #define FILL(p,N) do{I len=N,zero=0;RUN(ncc_e2_fill,len,&len,&zero,&p);}while(0)
+/* Diagnostic-only G4B12 snapshots.  These are host copies requested only
+ * when explicitly enabled; the production allocator remains GPU-resident. */
+static void global_capture_vec(const E2Runtime*t,const char*name,const I*p,I n){
+ const char*d=getenv("NCC_GLOBAL_CAPTURE_DIR");if(!d||!*d||!t||!t->read_bytes||!p||n<1)return;
+ size_t z=(size_t)n*sizeof(I);I*x=(I*)malloc(z);if(!x)return;
+ int rr=t->read_bytes(t->user,x,p,z);if(rr){fprintf(stderr,"G4B12 capture read failed %s n=%lld bytes=%zu rc=%d\n",name,(long long)n,z,rr);}
+ else {char path[1024];if(snprintf(path,sizeof path,"%s\\%s",d,name)>0&&strlen(path)<sizeof path){FILE*f=fopen(path,"wb");if(f){fwrite(x,1,z,f);fclose(f);}}}
+ free(x);
+}
 /* Each fixed round uses the existing device scan implementation. */
 static int scan(const E2Runtime*t,I V,int mode,const I*in,I*out,I*scratch){int rc=t->copy(t->user,out,in,(size_t)V*8);I*a=out,*b=scratch;for(I step=1;!rc&&step<V;step*=2){void*args[]={&V,&step,&mode,&a,&b};rc=invoke(t,"ncc_e2_scan",V,args);I*q=a;a=b;b=q;}if(!rc&&a!=out)rc=t->copy(t->user,out,a,(size_t)V*8);return rc;}
 int e17bo_global_refine_target(const E2Runtime*t,I V,I O,I F,int win,const I*owner,const I*begin,const I*end,const I*bank,const I*width,const I*uses,const I*protect,const float*net,I*home){if(!t||V<1||V>3000000||O<1||F<1)return 1;
@@ -24,7 +36,9 @@ int e17bo_global_live_target(const E2Runtime*t,const E2SSA*s,E2Result*r,const fl
  RUN(ncc_bo_global_use_init,V,&C,&V,&s->counts,&s->rows,&r->owner,&uses,&protect);
  RUN(ncc_bo_global_uses,O>P?O:P,&C,&V,&O,&F,&P,&win,&s->counts,&s->rows,&s->args,&s->phi,&r->headers,&r->operands,&r->count,&s->producer,&r->mir_status,&r->ra_status,&uses,&protect,&reserved);
  RUN(ncc_bo_global_protect,V,&V,&F,&r->owner,&reserved,&s->producer,&r->mir_status,&r->ra_status,&protect);
+ if(!t->sync(t->user)){global_capture_vec(t,"uses.i64",uses,V);global_capture_vec(t,"protect.i64",protect,V);global_capture_vec(t,"home_input.i64",r->home,V);}
  rc=e17bo_global_refine_target(t,V,O,F,win,r->owner,r->begin,r->end,r->bank,r->width,uses,protect,net,r->home);
+ if(!rc&&!t->sync(t->user))global_capture_vec(t,"home_output.i64",r->home,V);
  done:{int x=t->sync(t->user);if(!rc)rc=x;while(n){x=t->release(t->user,own[--n]);if(!rc)rc=x;}}return rc;
 }
 

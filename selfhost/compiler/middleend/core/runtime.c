@@ -1,13 +1,15 @@
 #include "runtime.h"
 #include "compiler/middleend/constants_integer_fold/constants.h"
 #include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
 int e17_front_release(const E2Runtime*r,E17Frontend*f){if(!r||!f)return 1;int e=0,k;
 #define DROP(n,field,fn) if(f->completed>=n){k=fn(r,&f->field);if(!e)e=k;}
  DROP(8,types,e4_types_release);DROP(7,literals,e4_literals_release);DROP(6,structure,e3_structure_release);DROP(5,ast,e3_ast_release);DROP(4,partition,e5_partition_release);DROP(3,token,e3_token_structure_release);DROP(2,meta,e3_meta_release);DROP(1,lex,e3_lex_release);
 #undef DROP
  memset(f,0,sizeof *f);return e;}
 int e17_front(const E2Runtime*r,const E17Input*i,E17Frontend*f){if(!r||!i||!f||i->B<1||i->N<1||i->T<1||i->L<1||!i->source||!i->length||!i->lex_table||!i->meta_table||!i->prec||!i->imported)return 1;memset(f,0,sizeof *f);int e;
-#define STEP(n,x) do{e=(x);if(e)goto fail;f->completed=n;}while(0)
+#define STEP(n,x) do{e=(x);if(e){if(getenv("NCC_LIBRARY_TRACE_DIR"))fprintf(stderr,"frontend stage %d failed (%d)\n",n,e);goto fail;}f->completed=n;}while(0)
  STEP(1,e3_lex(r,i->B,i->N,i->T,i->K,i->P,i->length,i->source,i->lex_table,&f->lex));
  STEP(2,e3_metadata(r,i->N,i->source,&f->lex,i->imported,i->L,i->meta_table,&f->meta));
  STEP(3,e3_token_structure(r,&f->lex,&f->meta,i->context?i->T+1:0,i->context,0,&f->token));

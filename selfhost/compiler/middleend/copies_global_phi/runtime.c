@@ -57,13 +57,15 @@ int e17bo_g2b(const E2Runtime*t,const E2SSA*s,E2Result*r,int win){
  void*own[5];int n=0,rc=0;I *choice=0,*priority=0,*winner=0,*total=0,*capacity_gate=0;
  AL(choice,V);AL(priority,V);AL(winner,F*32);AL(total,1);AL(capacity_gate,1);
  I one=1,zero=0,slots=F*32;RUN(ncc_e2_fill,slots,&slots,&zero,&winner);RUN(ncc_e2_fill,1,&one,&zero,&total);
- /* The native candidate arrays are V-wide, not Python topk(2048).
-  * Keep actual candidate counting separate from the obsolete truncation gate.
-  * All lanes still participate in the original global per-function/register vote. */
  RUN(ncc_e2_fill,1,&one,&zero,&capacity_gate);
- RUN(ncc_bo_affinity,V,&C,&V,&O,&F,&P,&win,&s->counts,&s->rows,&s->live,&s->phi,&r->owner,&r->bank,&r->begin,&r->end,&r->home,&s->producer,&r->mir_status,&r->ra_status,&choice,&priority,&total);
- RUN(ncc_bo_affinity_vote,V,&V,&F,&choice,&priority,&r->owner,&capacity_gate,&winner);
- RUN(ncc_bo_affinity_commit,V,&V,&F,&choice,&priority,&r->owner,&winner,&capacity_gate,&r->home);
+ /* Python round3_allocate.affinity performs two identical device rounds;
+  * each round observes homes committed by the preceding round. */
+ for(int round=0;round<2;round++){
+  RUN(ncc_e2_fill,slots,&slots,&zero,&winner);
+  RUN(ncc_bo_affinity,V,&C,&V,&O,&F,&P,&win,&s->counts,&s->rows,&s->live,&s->phi,&r->owner,&r->bank,&r->begin,&r->end,&r->home,&s->producer,&r->mir_status,&r->ra_status,&choice,&priority,&total);
+  RUN(ncc_bo_affinity_vote,V,&V,&F,&choice,&priority,&r->owner,&capacity_gate,&winner);
+  RUN(ncc_bo_affinity_commit,V,&V,&F,&choice,&priority,&r->owner,&winner,&capacity_gate,&r->home);
+ }
  done:{int x=t->sync(t->user);if(!rc)rc=x;while(n){x=t->release(t->user,own[--n]);if(!rc)rc=x;}}return rc;
 }
 int e17bo_g2c(const E2Runtime*t,const E2SSA*s,E2Result*r,const float*net){
