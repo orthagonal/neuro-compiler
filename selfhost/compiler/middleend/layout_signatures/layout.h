@@ -1,7 +1,7 @@
 #ifndef NCC_E17B_LAYOUT_H
 #define NCC_E17B_LAYOUT_H
 #include "compiler/middleend/core/runtime.h"
-typedef struct {E2Result storage;E2I *fields,*rows;unsigned *status;} E17BLayout;
+typedef struct {E2Result storage;E2I *fields,*rows,*counts;unsigned *status;} E17BLayout;
 /* E37 layout.py LP64 subset. Row order: record candidate, valid, size, align,
  * field valid, offset, size, align, object valid, size, align. Status bit 0
  * means incomplete candidate record. Not complete C17 semantic validity. */

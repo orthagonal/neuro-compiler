@@ -4,7 +4,7 @@
 #define ncc_ptx_ctaid_y() ((unsigned)blockIdx.y)
 #define ncc_ptx_ntid_x() ((unsigned)blockDim.x)
 #define ncc_ptx_tid_x() ((unsigned)threadIdx.x)
-#define ncc_ptx_atomic_or_u32 atomicOr
+#define ncc_ptx_atomic_or_u32(p,v) atomicMax((p),((unsigned)why<<20)|(unsigned)(ncc_ptx_ctaid_x()*ncc_ptx_ntid_x()+threadIdx.x+1))
 #define ncc_ptx_atomic_or_u64 atomicOr
 #define ncc_ptx_atomic_cas_u64 atomicCAS
 #define ncc_ptx_atomic_add_u64 atomicAdd

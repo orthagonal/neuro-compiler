@@ -19,9 +19,11 @@ static void prod_trace_plan(IO*x,const E17Input*i,const E17ADCompilation*p){
  fprintf(stderr,"trace plan: ast=%lld tokens=%lld\n",(long long)n,(long long)t);
  #define D(name,ptr,size) prod_trace_dump(x,name,ptr,(size_t)(size))
  D("source",i->source,i->N);D("terms",f->meta.terms,(t+1)*8);D("lex",f->lex.rows,t*4*8);
+ D("base_types",f->types.types,n*9*8);
  D("ast_nodes",f->ast.nodes,n*9*8);D("ast_desc",f->ast.desc,n*4*8);D("partition_rows",f->partition.rows,(size_t)f->partition.NC*6u*8u);D("token_binding",f->structure.token_binding,(size_t)t*8u);D("first",f->structure.ast.first,n*8);D("next",f->structure.ast.next,n*8);D("arity",f->structure.ast.arity,n*8);
- D("decl",f->structure.decl,n*11*8);D("refs",f->structure.reference,n*3*8);D("types",a->fp.types,n*9*8);D("fp_complete",a->fp.complete,8);D("fp_count",a->fp.count,8);D("fp_qualifiers",a->fp.qualifiers,256u*32u*8u);D("fp_roots",a->fp.roots,(size_t)(n<1024?n:1024)*8u);D("fp_live",a->fp.live,(size_t)(n<1024?n:1024)*8u);D("fp_sig",a->fp.sig,(size_t)(n<1024?n:1024)*67u*8u);D("fp_codes",a->fp.codes,(size_t)n*8u);D("typedefs",a->arrays.typedefs,n*5*8);D("expr_info",p->expressions.info,n*14*8);D("expr_rows",p->expressions.rows,n*8*8);D("semantic",p->semantic,n*3*8);D("static_rows",p->static_data.rows,n*7*8);D("switch_rows",c->switches.rows,n*18*8);D("terminates",c->terminates,n*8);D("layout",a->layout.rows,n*11*8);D("signatures",a->sig.rows,n*10*8);D("arrays",a->arrays.rows,n*3*8);
- D("ast_status",f->ast.status,4);D("meta_status",f->meta.status,4);D("token_status",f->token.status,4);D("structure_status",f->structure.status,4);D("layout_status",a->layout.status,4);D("signature_status",a->sig.status,4);D("expr_status",p->expressions.status,4);D("static_status",p->static_data.status,4);D("switch_complete",c->switches.complete,8);D("readonly_complete",c->readonly.complete,8);D("plan_status",p->plan.status,4);
+ D("cst",f->partition.rows,(size_t)f->partition.NC*6u*8u);D("cst_first",f->structure.cst.first,(size_t)f->partition.NC*8);D("cst_next",f->structure.cst.next,(size_t)f->partition.NC*8);D("tag_lookup",f->types.tag_lookup,(size_t)f->partition.NC*2u*8u);
+ D("decl",f->structure.decl,n*11*8);D("refs",f->structure.reference,n*3*8);D("tags",f->types.tags,n*10*8);D("types",a->fp.types,n*9*8);D("fp_complete",a->fp.complete,8);D("fp_count",a->fp.count,8);D("fp_qualifiers",a->fp.qualifiers,256u*32u*8u);D("fp_roots",a->fp.roots,(size_t)(n<1024?n:1024)*8u);D("fp_live",a->fp.live,(size_t)(n<1024?n:1024)*8u);D("fp_sig",a->fp.sig,(size_t)(n<1024?n:1024)*67u*8u);D("fp_codes",a->fp.codes,(size_t)n*8u);D("typedefs",a->arrays.typedefs,n*5*8);D("expr_info",p->expressions.info,n*14*8);D("expr_rows",p->expressions.rows,n*8*8);D("semantic",p->semantic,n*3*8);D("static_rows",p->static_data.rows,n*7*8);D("switch_rows",c->switches.rows,n*18*8);D("terminates",c->terminates,n*8);D("layout",a->layout.rows,n*11*8);D("layout_fields",a->layout.fields,n*11*8);D("layout_counts",a->layout.counts,n*5*8);D("signatures",a->sig.rows,n*10*8);D("arrays",a->arrays.rows,n*3*8);
+ D("ast_status",f->ast.status,4);D("meta_status",f->meta.status,4);D("token_status",f->token.status,4);D("structure_status",f->structure.status,4);D("layout_status",a->layout.status,4);D("signature_status",a->sig.status,4);D("expr_status",p->expressions.status,4);D("static_status",p->static_data.status,4);D("switch_complete",c->switches.complete,8);D("readonly_complete",c->readonly.complete,8);D("plan_counts",p->plan.plan.counts,6*8);D("plan_status",p->plan.status,4);
  #undef D
 }
 static void prod_trace_ra(IO*x,const E2Result*r){
@@ -37,7 +39,7 @@ static int prod_prepare(IO*x,const char*path,int win,void*base,E3Grammar g,E4For
   for(int k=0;k<x->headers;k++){size_t n=0;void*p=readfile(x->header_path[k],1048576,&n);if(!p||total>1048576-n){free(p);free(src);fprintf(stderr,"header catalog exceeds the current input limit\n");return 1;}free(p);total+=n;}
   x->source_cap=prod_max(4096,(E2I)total*8);if(x->source_cap>4000000)x->source_cap=4000000;
   rc=catalog(x,src,bytes,win,pp);free(src);src=NULL;if(rc){fprintf(stderr,"GPU preprocessing launch failed: %d\n",rc);return rc;}
-  unsigned status=0;if(prod_read_scalar(x,&status,pp->status,4)||prod_read_scalar(x,&N,pp->length,8)||status||N<1||N>pp->capacity){fprintf(stderr,"GPU preprocessing rejected input (status=0x%x, length=%lld); missing header, unsupported macro, or capacity limit\n",status,(long long)N);return 1;}
+  unsigned status=0;if(prod_read_scalar(x,&status,pp->status,4)||prod_read_scalar(x,&N,pp->length,8)||status||N<1||N>pp->capacity){fprintf(stderr,"GPU preprocessing rejected input (status=0x%x, length=%lld); missing header, unsupported macro, or capacity limit\n",status,(long long)N);if(status&0x02000000u){unsigned id=(status>>16)&255u,off=status&65535u;if(id<(unsigned)x->headers)fprintf(stderr,"  macro validation location: %s +%u\n",x->header_name[id],off);else fprintf(stderr,"  macro validation location: source +%u\n",off);}return 1;}
   dsrc=pp->source;dl=pp->length;
  }else{dsrc=upload(x,src,bytes);dl=upload(x,&N,8);free(src);src=NULL;}
  if(!dsrc||!dl)return 1;
@@ -52,7 +54,7 @@ static int prod_prepare(IO*x,const char*path,int win,void*base,E3Grammar g,E4For
  E2I rows=prod_max(512,prod_round(2*T+128,512));if(rows>250000)rows=250000;E2I maxRows=prod_max(rows,prod_round(8*T+512,512));if(maxRows>250000)maxRows=250000;
  /* Grow the parser window and, if needed, the output row capacity when the GPU reports partition rejection.
   * Semantic errors are not retried or replaced with a different compiler. */
- for(;;){E5Options*o=&i->options;E2I target=W>=T?T:W/2;if(target<2)target=2;o->rows=rows;o->window=W;o->target=target;o->local_rows=8*W+1;o->chart=256*(W+1);o->edges=64*W;o->epochs=(int)(2*W+128);
+ for(;;){E5Options*o=&i->options;E2I target=W/2;if(target<2)target=2;if(target>T)target=T;o->rows=rows;o->window=W;o->target=target;o->local_rows=8*W+1;o->chart=256*(W+1);o->edges=64*W;o->epochs=(int)(2*W+128);
   rc=pt_front_plan(x,i,pow,prepared);if(rc){fprintf(stderr,"GPU frontend/Plan launch failed (%d) at parser window %lld\n",rc,(long long)W);return rc;}
   E2I part=0;if(prod_read_scalar(x,&part,prepared->front.partition.status,8))return 1;
   if(part==1)break;

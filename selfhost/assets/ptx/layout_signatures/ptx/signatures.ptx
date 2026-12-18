@@ -6,131 +6,3070 @@
 .target sm_75
 .address_size 64
 
-	// .globl	ncc_e17b_sig_tokens
+	// .weak	__cudaCDP2DeviceGetAttribute    // -- Begin function __cudaCDP2DeviceGetAttribute
+.func  (.param .b64 func_retval0) _ZL19ncc_dev_e17b_sig_clxx
+(
+	.param .b64 _ZL19ncc_dev_e17b_sig_clxx_param_0,
+	.param .b64 _ZL19ncc_dev_e17b_sig_clxx_param_1
+)
+;
+.func  (.param .b32 func_retval0) _ZL23ncc_dev_e17b_valid_typexxix
+(
+	.param .b64 _ZL23ncc_dev_e17b_valid_typexxix_param_0,
+	.param .b64 _ZL23ncc_dev_e17b_valid_typexxix_param_1,
+	.param .b32 _ZL23ncc_dev_e17b_valid_typexxix_param_2,
+	.param .b64 _ZL23ncc_dev_e17b_valid_typexxix_param_3
+)
+;
+.func _ZL20ncc_dev_e17b_sig_addPxx
+(
+	.param .b64 _ZL20ncc_dev_e17b_sig_addPxx_param_0,
+	.param .b64 _ZL20ncc_dev_e17b_sig_addPxx_param_1
+)
+;
+.func  (.param .b32 func_retval0) _ZL8atomicOrPjj
+(
+	.param .b64 _ZL8atomicOrPjj_param_0,
+	.param .b32 _ZL8atomicOrPjj_param_1
+)
+;
+.func  (.param .b32 func_retval0) _ZL15ncc_dev_e17b_fpx
+(
+	.param .b64 _ZL15ncc_dev_e17b_fpx_param_0
+)
+;
+.func  (.param .b32 func_retval0) _ZL15ncc_dev_e17b_opx
+(
+	.param .b64 _ZL15ncc_dev_e17b_opx_param_0
+)
+;
+.func  (.param .b64 func_retval0) _ZL9atomicAddPyy
+(
+	.param .b64 _ZL9atomicAddPyy_param_0,
+	.param .b64 _ZL9atomicAddPyy_param_1
+)
+;
+.global .align 1 .b8 blockIdx[1];
+.global .align 1 .b8 blockDim[1];
+.global .align 1 .b8 threadIdx[1];
+                                        // @__cudaCDP2DeviceGetAttribute
+.weak .func  (.param .b32 func_retval0) __cudaCDP2DeviceGetAttribute(
+	.param .b64 __cudaCDP2DeviceGetAttribute_param_0,
+	.param .b32 __cudaCDP2DeviceGetAttribute_param_1,
+	.param .b32 __cudaCDP2DeviceGetAttribute_param_2
+)
+{
+	.local .align 8 .b8 	__local_depot0[16];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b32 	%r<3>;
+	.reg .b64 	%rd<2>;
 
+// %bb.0:
+	mov.b64 	%SPL, __local_depot0;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b32 	%r2, [__cudaCDP2DeviceGetAttribute_param_2];
+	ld.param.b32 	%r1, [__cudaCDP2DeviceGetAttribute_param_1];
+	ld.param.b64 	%rd1, [__cudaCDP2DeviceGetAttribute_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b32 	[%SP+8], %r1;
+	st.b32 	[%SP+12], %r2;
+	st.param.b32 	[func_retval0], 999;
+	ret;
+                                        // -- End function
+}
+	// .weak	__cudaCDP2GetDevice             // -- Begin function __cudaCDP2GetDevice
+.weak .func  (.param .b32 func_retval0) __cudaCDP2GetDevice(
+	.param .b64 __cudaCDP2GetDevice_param_0
+)                                       // @__cudaCDP2GetDevice
+{
+	.local .align 8 .b8 	__local_depot1[8];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<2>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot1;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd1, [__cudaCDP2GetDevice_param_0];
+	st.b64 	[%SP], %rd1;
+	st.param.b32 	[func_retval0], 999;
+	ret;
+                                        // -- End function
+}
+	// .weak	__cudaCDP2FuncGetAttributes     // -- Begin function __cudaCDP2FuncGetAttributes
+.weak .func  (.param .b32 func_retval0) __cudaCDP2FuncGetAttributes(
+	.param .b64 __cudaCDP2FuncGetAttributes_param_0,
+	.param .b64 __cudaCDP2FuncGetAttributes_param_1
+)                                       // @__cudaCDP2FuncGetAttributes
+{
+	.local .align 8 .b8 	__local_depot2[16];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<3>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot2;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd2, [__cudaCDP2FuncGetAttributes_param_1];
+	ld.param.b64 	%rd1, [__cudaCDP2FuncGetAttributes_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.param.b32 	[func_retval0], 999;
+	ret;
+                                        // -- End function
+}
+	// .weak	__cudaCDP2Malloc                // -- Begin function __cudaCDP2Malloc
+.weak .func  (.param .b32 func_retval0) __cudaCDP2Malloc(
+	.param .b64 __cudaCDP2Malloc_param_0,
+	.param .b64 __cudaCDP2Malloc_param_1
+)                                       // @__cudaCDP2Malloc
+{
+	.local .align 8 .b8 	__local_depot3[16];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<3>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot3;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd2, [__cudaCDP2Malloc_param_1];
+	ld.param.b64 	%rd1, [__cudaCDP2Malloc_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.param.b32 	[func_retval0], 999;
+	ret;
+                                        // -- End function
+}
+	// .weak	__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor // -- Begin function __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor
+.weak .func  (.param .b32 func_retval0) __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor(
+	.param .b64 __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor_param_0,
+	.param .b64 __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor_param_1,
+	.param .b32 __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor_param_2,
+	.param .b64 __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor_param_3
+)                                       // @__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor
+{
+	.local .align 8 .b8 	__local_depot4[32];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b32 	%r<2>;
+	.reg .b64 	%rd<4>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot4;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd3, [__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor_param_3];
+	ld.param.b32 	%r1, [__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor_param_2];
+	ld.param.b64 	%rd2, [__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor_param_1];
+	ld.param.b64 	%rd1, [__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessor_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b32 	[%SP+16], %r1;
+	st.b64 	[%SP+24], %rd3;
+	st.param.b32 	[func_retval0], 999;
+	ret;
+                                        // -- End function
+}
+	// .weak	__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags // -- Begin function __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags
+.weak .func  (.param .b32 func_retval0) __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags(
+	.param .b64 __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_0,
+	.param .b64 __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_1,
+	.param .b32 __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_2,
+	.param .b64 __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_3,
+	.param .b32 __cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_4
+)                                       // @__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags
+{
+	.local .align 8 .b8 	__local_depot5[40];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b32 	%r<3>;
+	.reg .b64 	%rd<4>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot5;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b32 	%r2, [__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_4];
+	ld.param.b64 	%rd3, [__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_3];
+	ld.param.b32 	%r1, [__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_2];
+	ld.param.b64 	%rd2, [__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_1];
+	ld.param.b64 	%rd1, [__cudaCDP2OccupancyMaxActiveBlocksPerMultiprocessorWithFlags_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b32 	[%SP+16], %r1;
+	st.b64 	[%SP+24], %rd3;
+	st.b32 	[%SP+32], %r2;
+	st.param.b32 	[func_retval0], 999;
+	ret;
+                                        // -- End function
+}
+	// .globl	_Z24ncc_e17b_sig_tokens_implxPKxS0_Px // -- Begin function _Z24ncc_e17b_sig_tokens_implxPKxS0_Px
+.visible .func _Z24ncc_e17b_sig_tokens_implxPKxS0_Px(
+	.param .b64 _Z24ncc_e17b_sig_tokens_implxPKxS0_Px_param_0,
+	.param .b64 _Z24ncc_e17b_sig_tokens_implxPKxS0_Px_param_1,
+	.param .b64 _Z24ncc_e17b_sig_tokens_implxPKxS0_Px_param_2,
+	.param .b64 _Z24ncc_e17b_sig_tokens_implxPKxS0_Px_param_3
+)                                       // @_Z24ncc_e17b_sig_tokens_implxPKxS0_Px
+{
+	.local .align 8 .b8 	__local_depot6[64];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<7>;
+	.reg .b32 	%r<5>;
+	.reg .b64 	%rd<52>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot6;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd6, [_Z24ncc_e17b_sig_tokens_implxPKxS0_Px_param_3];
+	ld.param.b64 	%rd5, [_Z24ncc_e17b_sig_tokens_implxPKxS0_Px_param_2];
+	ld.param.b64 	%rd4, [_Z24ncc_e17b_sig_tokens_implxPKxS0_Px_param_1];
+	ld.param.b64 	%rd3, [_Z24ncc_e17b_sig_tokens_implxPKxS0_Px_param_0];
+	st.b64 	[%SP], %rd3;
+	st.b64 	[%SP+8], %rd4;
+	st.b64 	[%SP+16], %rd5;
+	st.b64 	[%SP+24], %rd6;
+	mov.u32 	%r1, %ctaid.y;
+	cvt.u64.u32 	%rd7, %r1;
+	st.b64 	[%SP+32], %rd7;
+	mov.u32 	%r2, %ctaid.x;
+	cvt.u64.u32 	%rd8, %r2;
+	mov.u32 	%r3, %ntid.x;
+	cvt.u64.u32 	%rd9, %r3;
+	mul.lo.s64 	%rd10, %rd8, %rd9;
+	mov.u32 	%r4, %tid.x;
+	cvt.u64.u32 	%rd11, %r4;
+	add.s64 	%rd12, %rd10, %rd11;
+	st.b64 	[%SP+40], %rd12;
+	ld.b64 	%rd13, [%SP+40];
+	ld.b64 	%rd14, [%SP];
+	setp.le.s64 	%p1, %rd13, %rd14;
+	@%p1 bra 	$L__BB6_2;
+	bra.uni 	$L__BB6_1;
+$L__BB6_1:
+	bra.uni 	$L__BB6_7;
+$L__BB6_2:
+	ld.b64 	%rd15, [%SP+40];
+	setp.lt.s64 	%p2, %rd15, 1;
+	@%p2 bra 	$L__BB6_5;
+	bra.uni 	$L__BB6_3;
+$L__BB6_3:
+	ld.b64 	%rd16, [%SP+40];
+	add.s64 	%rd17, %rd16, -1;
+	ld.b64 	%rd18, [%SP+8];
+	ld.b64 	%rd19, [%SP+32];
+	shl.b64 	%rd20, %rd19, 3;
+	add.s64 	%rd21, %rd18, %rd20;
+	ld.b64 	%rd22, [%rd21];
+	setp.ge.s64 	%p3, %rd17, %rd22;
+	@%p3 bra 	$L__BB6_5;
+	bra.uni 	$L__BB6_4;
+$L__BB6_4:
+	ld.b64 	%rd24, [%SP+16];
+	ld.b64 	%rd25, [%SP+32];
+	ld.b64 	%rd26, [%SP];
+	add.s64 	%rd27, %rd26, 1;
+	mul.lo.s64 	%rd28, %rd25, %rd27;
+	ld.b64 	%rd29, [%SP+40];
+	add.s64 	%rd30, %rd28, %rd29;
+	shl.b64 	%rd31, %rd30, 3;
+	add.s64 	%rd32, %rd31, %rd24;
+	ld.b64 	%rd1, [%rd32+-8];
+	mov.b64 	%rd51, %rd1;
+	bra.uni 	$L__BB6_6;
+$L__BB6_5:
+	mov.b64 	%rd23, -1;
+	mov.b64 	%rd51, %rd23;
+	bra.uni 	$L__BB6_6;
+$L__BB6_6:
+	mov.b64 	%rd2, %rd51;
+	st.b64 	[%SP+48], %rd2;
+	ld.b64 	%rd33, [%SP+24];
+	ld.b64 	%rd34, [%SP+32];
+	ld.b64 	%rd35, [%SP];
+	add.s64 	%rd36, %rd35, 1;
+	mul.lo.s64 	%rd37, %rd34, %rd36;
+	ld.b64 	%rd38, [%SP+40];
+	add.s64 	%rd39, %rd37, %rd38;
+	mul.lo.s64 	%rd40, %rd39, 24;
+	add.s64 	%rd41, %rd33, %rd40;
+	st.b64 	[%SP+56], %rd41;
+	ld.b64 	%rd42, [%SP+48];
+	setp.eq.b64 	%p4, %rd42, 498;
+	selp.b64 	%rd43, 1, 0, %p4;
+	ld.b64 	%rd44, [%SP+56];
+	st.b64 	[%rd44], %rd43;
+	ld.b64 	%rd45, [%SP+48];
+	setp.eq.b64 	%p5, %rd45, 562;
+	selp.b64 	%rd46, 1, 0, %p5;
+	ld.b64 	%rd47, [%SP+56];
+	st.b64 	[%rd47+8], %rd46;
+	ld.b64 	%rd48, [%SP+48];
+	setp.eq.b64 	%p6, %rd48, 548;
+	selp.b64 	%rd49, 1, 0, %p6;
+	ld.b64 	%rd50, [%SP+56];
+	st.b64 	[%rd50+16], %rd49;
+	bra.uni 	$L__BB6_7;
+$L__BB6_7:
+	ret;
+                                        // -- End function
+}
+	// .globl	_Z24ncc_e17b_sig_prefix_implxxPKxPx // -- Begin function _Z24ncc_e17b_sig_prefix_implxxPKxPx
+.visible .func _Z24ncc_e17b_sig_prefix_implxxPKxPx(
+	.param .b64 _Z24ncc_e17b_sig_prefix_implxxPKxPx_param_0,
+	.param .b64 _Z24ncc_e17b_sig_prefix_implxxPKxPx_param_1,
+	.param .b64 _Z24ncc_e17b_sig_prefix_implxxPKxPx_param_2,
+	.param .b64 _Z24ncc_e17b_sig_prefix_implxxPKxPx_param_3
+)                                       // @_Z24ncc_e17b_sig_prefix_implxxPKxPx
+{
+	.local .align 8 .b8 	__local_depot7[80];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<5>;
+	.reg .b32 	%r<5>;
+	.reg .b64 	%rd<71>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot7;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd11, [_Z24ncc_e17b_sig_prefix_implxxPKxPx_param_3];
+	ld.param.b64 	%rd10, [_Z24ncc_e17b_sig_prefix_implxxPKxPx_param_2];
+	ld.param.b64 	%rd9, [_Z24ncc_e17b_sig_prefix_implxxPKxPx_param_1];
+	ld.param.b64 	%rd8, [_Z24ncc_e17b_sig_prefix_implxxPKxPx_param_0];
+	st.b64 	[%SP], %rd8;
+	st.b64 	[%SP+8], %rd9;
+	st.b64 	[%SP+16], %rd10;
+	st.b64 	[%SP+24], %rd11;
+	mov.u32 	%r1, %ctaid.y;
+	cvt.u64.u32 	%rd12, %r1;
+	st.b64 	[%SP+32], %rd12;
+	mov.u32 	%r2, %ctaid.x;
+	cvt.u64.u32 	%rd13, %r2;
+	mov.u32 	%r3, %ntid.x;
+	cvt.u64.u32 	%rd14, %r3;
+	mul.lo.s64 	%rd15, %rd13, %rd14;
+	mov.u32 	%r4, %tid.x;
+	cvt.u64.u32 	%rd16, %r4;
+	add.s64 	%rd17, %rd15, %rd16;
+	st.b64 	[%SP+40], %rd17;
+	ld.b64 	%rd18, [%SP+40];
+	ld.b64 	%rd19, [%SP];
+	setp.le.s64 	%p1, %rd18, %rd19;
+	@%p1 bra 	$L__BB7_2;
+	bra.uni 	$L__BB7_1;
+$L__BB7_1:
+	bra.uni 	$L__BB7_12;
+$L__BB7_2:
+	ld.b64 	%rd20, [%SP+24];
+	ld.b64 	%rd21, [%SP+32];
+	ld.b64 	%rd22, [%SP];
+	add.s64 	%rd23, %rd22, 1;
+	mul.lo.s64 	%rd24, %rd21, %rd23;
+	ld.b64 	%rd25, [%SP+40];
+	add.s64 	%rd26, %rd24, %rd25;
+	mul.lo.s64 	%rd27, %rd26, 24;
+	add.s64 	%rd28, %rd20, %rd27;
+	st.b64 	[%SP+48], %rd28;
+	ld.b64 	%rd29, [%SP+16];
+	ld.b64 	%rd30, [%SP+32];
+	ld.b64 	%rd31, [%SP];
+	add.s64 	%rd32, %rd31, 1;
+	mul.lo.s64 	%rd33, %rd30, %rd32;
+	ld.b64 	%rd34, [%SP+40];
+	add.s64 	%rd35, %rd33, %rd34;
+	mul.lo.s64 	%rd36, %rd35, 24;
+	add.s64 	%rd37, %rd29, %rd36;
+	st.b64 	[%SP+56], %rd37;
+	ld.b64 	%rd1, [%SP+16];
+	ld.b64 	%rd38, [%SP+32];
+	ld.b64 	%rd39, [%SP];
+	add.s64 	%rd40, %rd39, 1;
+	mul.lo.s64 	%rd2, %rd38, %rd40;
+	ld.b64 	%rd41, [%SP+40];
+	ld.b64 	%rd42, [%SP+8];
+	sub.s64 	%rd43, %rd41, %rd42;
+	setp.lt.s64 	%p2, %rd43, 1;
+	@%p2 bra 	$L__BB7_4;
+	bra.uni 	$L__BB7_3;
+$L__BB7_3:
+	ld.b64 	%rd45, [%SP+40];
+	ld.b64 	%rd46, [%SP+8];
+	sub.s64 	%rd3, %rd45, %rd46;
+	mov.b64 	%rd69, %rd3;
+	bra.uni 	$L__BB7_5;
+$L__BB7_4:
+	mov.b64 	%rd44, 0;
+	mov.b64 	%rd69, %rd44;
+	bra.uni 	$L__BB7_5;
+$L__BB7_5:
+	mov.b64 	%rd4, %rd69;
+	add.s64 	%rd47, %rd2, %rd4;
+	mul.lo.s64 	%rd48, %rd47, 24;
+	add.s64 	%rd49, %rd1, %rd48;
+	st.b64 	[%SP+64], %rd49;
+	st.b64 	[%SP+72], 0;
+	bra.uni 	$L__BB7_6;
+$L__BB7_6:                              // =>This Inner Loop Header: Depth=1
+	ld.b64 	%rd50, [%SP+72];
+	setp.gt.s64 	%p3, %rd50, 2;
+	@%p3 bra 	$L__BB7_12;
+	bra.uni 	$L__BB7_7;
+$L__BB7_7:                              //   in Loop: Header=BB7_6 Depth=1
+	ld.b64 	%rd51, [%SP+56];
+	ld.b64 	%rd52, [%SP+72];
+	shl.b64 	%rd53, %rd52, 3;
+	add.s64 	%rd54, %rd51, %rd53;
+	ld.b64 	%rd5, [%rd54];
+	ld.b64 	%rd55, [%SP+40];
+	ld.b64 	%rd56, [%SP+8];
+	setp.lt.s64 	%p4, %rd55, %rd56;
+	@%p4 bra 	$L__BB7_9;
+	bra.uni 	$L__BB7_8;
+$L__BB7_8:                              //   in Loop: Header=BB7_6 Depth=1
+	ld.b64 	%rd58, [%SP+64];
+	ld.b64 	%rd59, [%SP+72];
+	shl.b64 	%rd60, %rd59, 3;
+	add.s64 	%rd61, %rd58, %rd60;
+	ld.b64 	%rd6, [%rd61];
+	mov.b64 	%rd70, %rd6;
+	bra.uni 	$L__BB7_10;
+$L__BB7_9:                              //   in Loop: Header=BB7_6 Depth=1
+	mov.b64 	%rd57, 0;
+	mov.b64 	%rd70, %rd57;
+	bra.uni 	$L__BB7_10;
+$L__BB7_10:                             //   in Loop: Header=BB7_6 Depth=1
+	mov.b64 	%rd7, %rd70;
+	add.s64 	%rd62, %rd5, %rd7;
+	ld.b64 	%rd63, [%SP+48];
+	ld.b64 	%rd64, [%SP+72];
+	shl.b64 	%rd65, %rd64, 3;
+	add.s64 	%rd66, %rd63, %rd65;
+	st.b64 	[%rd66], %rd62;
+	bra.uni 	$L__BB7_11;
+$L__BB7_11:                             //   in Loop: Header=BB7_6 Depth=1
+	ld.b64 	%rd67, [%SP+72];
+	add.s64 	%rd68, %rd67, 1;
+	st.b64 	[%SP+72], %rd68;
+	bra.uni 	$L__BB7_6;
+$L__BB7_12:
+	ret;
+                                        // -- End function
+}
+	// .globl	_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0_ // -- Begin function _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0_
+.visible .func _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0_(
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_0,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_1,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_2,
+	.param .b32 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_3,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_4,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_5,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_6,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_7,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_8,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_9,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_10,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_11,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_12,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_13,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_14,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_15,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_16,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_17,
+	.param .b64 _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_18
+)                                       // @_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0_
+{
+	.local .align 8 .b8 	__local_depot8[360];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<100>;
+	.reg .b32 	%r<33>;
+	.reg .b64 	%rd<436>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot8;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd51, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_18];
+	ld.param.b64 	%rd50, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_17];
+	ld.param.b64 	%rd49, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_16];
+	ld.param.b64 	%rd48, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_15];
+	ld.param.b64 	%rd47, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_14];
+	ld.param.b64 	%rd46, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_13];
+	ld.param.b64 	%rd45, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_12];
+	ld.param.b64 	%rd44, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_11];
+	ld.param.b64 	%rd43, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_10];
+	ld.param.b64 	%rd42, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_9];
+	ld.param.b64 	%rd41, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_8];
+	ld.param.b64 	%rd40, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_7];
+	ld.param.b64 	%rd39, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_6];
+	ld.param.b64 	%rd38, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_5];
+	ld.param.b64 	%rd37, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_4];
+	ld.param.b32 	%r2, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_3];
+	ld.param.b64 	%rd36, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_2];
+	ld.param.b64 	%rd35, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_1];
+	ld.param.b64 	%rd34, [_Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0__param_0];
+	st.b64 	[%SP], %rd34;
+	st.b64 	[%SP+8], %rd35;
+	st.b64 	[%SP+16], %rd36;
+	st.b32 	[%SP+24], %r2;
+	st.b64 	[%SP+32], %rd37;
+	st.b64 	[%SP+40], %rd38;
+	st.b64 	[%SP+48], %rd39;
+	st.b64 	[%SP+56], %rd40;
+	st.b64 	[%SP+64], %rd41;
+	st.b64 	[%SP+72], %rd42;
+	st.b64 	[%SP+80], %rd43;
+	st.b64 	[%SP+88], %rd44;
+	st.b64 	[%SP+96], %rd45;
+	st.b64 	[%SP+104], %rd46;
+	st.b64 	[%SP+112], %rd47;
+	st.b64 	[%SP+120], %rd48;
+	st.b64 	[%SP+128], %rd49;
+	st.b64 	[%SP+136], %rd50;
+	st.b64 	[%SP+144], %rd51;
+	mov.u32 	%r3, %ctaid.y;
+	cvt.u64.u32 	%rd52, %r3;
+	st.b64 	[%SP+152], %rd52;
+	mov.u32 	%r4, %ctaid.x;
+	cvt.u64.u32 	%rd53, %r4;
+	mov.u32 	%r5, %ntid.x;
+	cvt.u64.u32 	%rd54, %r5;
+	mul.lo.s64 	%rd55, %rd53, %rd54;
+	mov.u32 	%r6, %tid.x;
+	cvt.u64.u32 	%rd56, %r6;
+	add.s64 	%rd57, %rd55, %rd56;
+	st.b64 	[%SP+160], %rd57;
+	ld.b64 	%rd58, [%SP+160];
+	ld.b64 	%rd59, [%SP];
+	setp.lt.s64 	%p20, %rd58, %rd59;
+	@%p20 bra 	$L__BB8_2;
+	bra.uni 	$L__BB8_1;
+$L__BB8_1:
+	bra.uni 	$L__BB8_93;
+$L__BB8_2:
+	ld.b64 	%rd60, [%SP+40];
+	ld.b64 	%rd61, [%SP+152];
+	ld.b64 	%rd62, [%SP];
+	mul.lo.s64 	%rd63, %rd61, %rd62;
+	mul.lo.s64 	%rd64, %rd63, 72;
+	add.s64 	%rd65, %rd60, %rd64;
+	st.b64 	[%SP+168], %rd65;
+	ld.b64 	%rd66, [%SP+56];
+	ld.b64 	%rd67, [%SP+152];
+	ld.b64 	%rd68, [%SP];
+	mul.lo.s64 	%rd69, %rd67, %rd68;
+	mul.lo.s64 	%rd70, %rd69, 88;
+	add.s64 	%rd71, %rd66, %rd70;
+	st.b64 	[%SP+176], %rd71;
+	ld.b64 	%rd72, [%SP+64];
+	ld.b64 	%rd73, [%SP+152];
+	ld.b64 	%rd74, [%SP];
+	mul.lo.s64 	%rd75, %rd73, %rd74;
+	mul.lo.s64 	%rd76, %rd75, 48;
+	add.s64 	%rd77, %rd72, %rd76;
+	st.b64 	[%SP+184], %rd77;
+	ld.b64 	%rd78, [%SP+72];
+	ld.b64 	%rd79, [%SP+152];
+	ld.b64 	%rd80, [%SP];
+	mul.lo.s64 	%rd81, %rd79, %rd80;
+	ld.b64 	%rd82, [%SP+160];
+	add.s64 	%rd83, %rd81, %rd82;
+	mul.lo.s64 	%rd84, %rd83, 72;
+	add.s64 	%rd85, %rd78, %rd84;
+	st.b64 	[%SP+192], %rd85;
+	ld.b64 	%rd86, [%SP+48];
+	ld.b64 	%rd87, [%SP+152];
+	ld.b64 	%rd88, [%SP+8];
+	mul.lo.s64 	%rd89, %rd87, %rd88;
+	mul.lo.s64 	%rd90, %rd89, 48;
+	add.s64 	%rd91, %rd86, %rd90;
+	st.b64 	[%SP+200], %rd91;
+	ld.b64 	%rd92, [%SP+168];
+	ld.b64 	%rd93, [%SP+160];
+	mul.lo.s64 	%rd94, %rd93, 72;
+	add.s64 	%rd95, %rd92, %rd94;
+	ld.b64 	%rd96, [%rd95];
+	st.b64 	[%SP+208], %rd96;
+	ld.b64 	%rd97, [%SP+168];
+	ld.b64 	%rd98, [%SP+160];
+	mul.lo.s64 	%rd99, %rd98, 72;
+	add.s64 	%rd100, %rd99, %rd97;
+	ld.b64 	%rd101, [%rd100+32];
+	ld.b64 	%rd102, [%SP];
+	{ // callseq 0, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	retval0;
+	st.param.b64 	[param1], %rd102;
+	st.param.b64 	[param0], %rd101;
+	call.uni (retval0), _ZL19ncc_dev_e17b_sig_clxx, (param0, param1);
+	ld.param.b64 	%rd103, [retval0];
+	} // callseq 0
+	st.b64 	[%SP+216], %rd103;
+	ld.b64 	%rd104, [%SP+160];
+	ld.b64 	%rd105, [%SP+32];
+	ld.b64 	%rd106, [%SP+152];
+	shl.b64 	%rd107, %rd106, 3;
+	add.s64 	%rd108, %rd105, %rd107;
+	ld.b64 	%rd109, [%rd108];
+	setp.lt.s64 	%p22, %rd104, %rd109;
+	selp.b32 	%r7, 1, 0, %p22;
+	st.b32 	[%SP+224], %r7;
+	ld.b32 	%r8, [%SP+224];
+	setp.eq.b32 	%p23, %r8, 0;
+	mov.pred 	%p21, 0;
+	mov.pred 	%p90, %p21;
+	@%p23 bra 	$L__BB8_6;
+	bra.uni 	$L__BB8_3;
+$L__BB8_3:
+	ld.b64 	%rd110, [%SP+208];
+	setp.ne.b64 	%p25, %rd110, 21;
+	mov.pred 	%p24, 0;
+	mov.pred 	%p90, %p24;
+	@%p25 bra 	$L__BB8_6;
+	bra.uni 	$L__BB8_4;
+$L__BB8_4:
+	ld.b64 	%rd111, [%SP+168];
+	ld.b64 	%rd112, [%SP+160];
+	mul.lo.s64 	%rd113, %rd112, 72;
+	add.s64 	%rd114, %rd113, %rd111;
+	ld.b64 	%rd115, [%rd114+32];
+	setp.ne.b64 	%p27, %rd115, 0;
+	mov.pred 	%p26, 0;
+	mov.pred 	%p90, %p26;
+	@%p27 bra 	$L__BB8_6;
+	bra.uni 	$L__BB8_5;
+$L__BB8_5:
+	ld.b64 	%rd116, [%SP+184];
+	ld.b64 	%rd117, [%SP+160];
+	mul.lo.s64 	%rd118, %rd117, 48;
+	add.s64 	%rd119, %rd116, %rd118;
+	ld.b64 	%rd120, [%rd119];
+	setp.ne.b64 	%p1, %rd120, 0;
+	mov.pred 	%p90, %p1;
+	bra.uni 	$L__BB8_6;
+$L__BB8_6:
+	mov.pred 	%p2, %p90;
+	selp.b32 	%r9, 1, 0, %p2;
+	st.b32 	[%SP+228], %r9;
+	ld.b32 	%r10, [%SP+228];
+	setp.eq.b32 	%p29, %r10, 0;
+	mov.pred 	%p28, 0;
+	mov.pred 	%p91, %p28;
+	@%p29 bra 	$L__BB8_8;
+	bra.uni 	$L__BB8_7;
+$L__BB8_7:
+	ld.b64 	%rd121, [%SP+176];
+	ld.b64 	%rd122, [%SP+160];
+	mul.lo.s64 	%rd123, %rd122, 88;
+	add.s64 	%rd124, %rd123, %rd121;
+	ld.b64 	%rd125, [%rd124+56];
+	setp.gt.s64 	%p3, %rd125, -1;
+	mov.pred 	%p91, %p3;
+	bra.uni 	$L__BB8_8;
+$L__BB8_8:
+	mov.pred 	%p4, %p91;
+	selp.b32 	%r11, 1, 0, %p4;
+	st.b32 	[%SP+232], %r11;
+	ld.b64 	%rd126, [%SP+216];
+	ld.b64 	%rd127, [%SP+32];
+	ld.b64 	%rd128, [%SP+152];
+	shl.b64 	%rd129, %rd128, 3;
+	add.s64 	%rd130, %rd127, %rd129;
+	ld.b64 	%rd131, [%rd130];
+	setp.ge.s64 	%p31, %rd126, %rd131;
+	mov.pred 	%p30, 0;
+	mov.pred 	%p92, %p30;
+	@%p31 bra 	$L__BB8_12;
+	bra.uni 	$L__BB8_9;
+$L__BB8_9:
+	ld.b64 	%rd132, [%SP+168];
+	ld.b64 	%rd133, [%SP+216];
+	mul.lo.s64 	%rd134, %rd133, 72;
+	add.s64 	%rd135, %rd132, %rd134;
+	ld.b64 	%rd136, [%rd135];
+	setp.ne.b64 	%p33, %rd136, 21;
+	mov.pred 	%p32, 0;
+	mov.pred 	%p92, %p32;
+	@%p33 bra 	$L__BB8_12;
+	bra.uni 	$L__BB8_10;
+$L__BB8_10:
+	ld.b64 	%rd137, [%SP+168];
+	ld.b64 	%rd138, [%SP+216];
+	mul.lo.s64 	%rd139, %rd138, 72;
+	add.s64 	%rd140, %rd139, %rd137;
+	ld.b64 	%rd141, [%rd140+32];
+	setp.ne.b64 	%p35, %rd141, 0;
+	mov.pred 	%p34, 0;
+	mov.pred 	%p92, %p34;
+	@%p35 bra 	$L__BB8_12;
+	bra.uni 	$L__BB8_11;
+$L__BB8_11:
+	ld.b64 	%rd142, [%SP+184];
+	ld.b64 	%rd143, [%SP+216];
+	mul.lo.s64 	%rd144, %rd143, 48;
+	add.s64 	%rd145, %rd142, %rd144;
+	ld.b64 	%rd146, [%rd145];
+	setp.ne.b64 	%p5, %rd146, 0;
+	mov.pred 	%p92, %p5;
+	bra.uni 	$L__BB8_12;
+$L__BB8_12:
+	mov.pred 	%p6, %p92;
+	selp.b32 	%r12, 1, 0, %p6;
+	st.b32 	[%SP+236], %r12;
+	ld.b32 	%r13, [%SP+236];
+	setp.eq.b32 	%p37, %r13, 0;
+	mov.pred 	%p36, 0;
+	mov.pred 	%p93, %p36;
+	@%p37 bra 	$L__BB8_14;
+	bra.uni 	$L__BB8_13;
+$L__BB8_13:
+	ld.b64 	%rd147, [%SP+176];
+	ld.b64 	%rd148, [%SP+216];
+	mul.lo.s64 	%rd149, %rd148, 88;
+	add.s64 	%rd150, %rd149, %rd147;
+	ld.b64 	%rd151, [%rd150+56];
+	setp.gt.s64 	%p7, %rd151, -1;
+	mov.pred 	%p93, %p7;
+	bra.uni 	$L__BB8_14;
+$L__BB8_14:
+	mov.pred 	%p8, %p93;
+	selp.b32 	%r14, 1, 0, %p8;
+	st.b32 	[%SP+240], %r14;
+	ld.b32 	%r15, [%SP+224];
+	setp.eq.b32 	%p39, %r15, 0;
+	mov.pred 	%p38, 0;
+	mov.pred 	%p94, %p38;
+	@%p39 bra 	$L__BB8_17;
+	bra.uni 	$L__BB8_15;
+$L__BB8_15:
+	ld.b64 	%rd152, [%SP+208];
+	setp.ne.b64 	%p41, %rd152, 31;
+	mov.pred 	%p40, 0;
+	mov.pred 	%p94, %p40;
+	@%p41 bra 	$L__BB8_17;
+	bra.uni 	$L__BB8_16;
+$L__BB8_16:
+	ld.b32 	%r16, [%SP+236];
+	setp.ne.b32 	%p9, %r16, 0;
+	mov.pred 	%p94, %p9;
+	bra.uni 	$L__BB8_17;
+$L__BB8_17:
+	mov.pred 	%p10, %p94;
+	selp.b32 	%r17, 1, 0, %p10;
+	st.b32 	[%SP+244], %r17;
+	ld.b64 	%rd153, [%SP+176];
+	ld.b64 	%rd154, [%SP+160];
+	mul.lo.s64 	%rd155, %rd154, 88;
+	add.s64 	%rd156, %rd155, %rd153;
+	ld.b64 	%rd157, [%rd156+24];
+	ld.b64 	%rd158, [%SP+8];
+	{ // callseq 1, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	retval0;
+	st.param.b64 	[param1], %rd158;
+	st.param.b64 	[param0], %rd157;
+	call.uni (retval0), _ZL19ncc_dev_e17b_sig_clxx, (param0, param1);
+	ld.param.b64 	%rd159, [retval0];
+	} // callseq 1
+	st.b64 	[%SP+248], %rd159;
+	ld.b64 	%rd160, [%SP+176];
+	ld.b64 	%rd161, [%SP+160];
+	mul.lo.s64 	%rd162, %rd161, 88;
+	add.s64 	%rd163, %rd162, %rd160;
+	ld.b64 	%rd164, [%rd163+32];
+	ld.b64 	%rd165, [%SP+8];
+	{ // callseq 2, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	retval0;
+	st.param.b64 	[param1], %rd165;
+	st.param.b64 	[param0], %rd164;
+	call.uni (retval0), _ZL19ncc_dev_e17b_sig_clxx, (param0, param1);
+	ld.param.b64 	%rd166, [retval0];
+	} // callseq 2
+	st.b64 	[%SP+256], %rd166;
+	ld.b64 	%rd167, [%SP+200];
+	ld.b64 	%rd168, [%SP+248];
+	mul.lo.s64 	%rd169, %rd168, 48;
+	add.s64 	%rd170, %rd167, %rd169;
+	ld.b64 	%rd171, [%rd170+8];
+	setp.lt.s64 	%p42, %rd171, 1;
+	@%p42 bra 	$L__BB8_19;
+	bra.uni 	$L__BB8_18;
+$L__BB8_18:
+	ld.b64 	%rd173, [%SP+200];
+	ld.b64 	%rd174, [%SP+248];
+	mul.lo.s64 	%rd175, %rd174, 48;
+	add.s64 	%rd176, %rd173, %rd175;
+	ld.b64 	%rd1, [%rd176+8];
+	mov.b64 	%rd421, %rd1;
+	bra.uni 	$L__BB8_20;
+$L__BB8_19:
+	mov.b64 	%rd172, 0;
+	mov.b64 	%rd421, %rd172;
+	bra.uni 	$L__BB8_20;
+$L__BB8_20:
+	mov.b64 	%rd2, %rd421;
+	ld.b64 	%rd177, [%SP+16];
+	setp.ge.s64 	%p43, %rd2, %rd177;
+	@%p43 bra 	$L__BB8_25;
+	bra.uni 	$L__BB8_21;
+$L__BB8_21:
+	ld.b64 	%rd178, [%SP+200];
+	ld.b64 	%rd179, [%SP+248];
+	mul.lo.s64 	%rd180, %rd179, 48;
+	add.s64 	%rd181, %rd178, %rd180;
+	ld.b64 	%rd182, [%rd181+8];
+	setp.lt.s64 	%p44, %rd182, 1;
+	@%p44 bra 	$L__BB8_23;
+	bra.uni 	$L__BB8_22;
+$L__BB8_22:
+	ld.b64 	%rd184, [%SP+200];
+	ld.b64 	%rd185, [%SP+248];
+	mul.lo.s64 	%rd186, %rd185, 48;
+	add.s64 	%rd187, %rd184, %rd186;
+	ld.b64 	%rd3, [%rd187+8];
+	mov.b64 	%rd422, %rd3;
+	bra.uni 	$L__BB8_24;
+$L__BB8_23:
+	mov.b64 	%rd183, 0;
+	mov.b64 	%rd422, %rd183;
+	bra.uni 	$L__BB8_24;
+$L__BB8_24:
+	mov.b64 	%rd4, %rd422;
+	mov.b64 	%rd423, %rd4;
+	bra.uni 	$L__BB8_26;
+$L__BB8_25:
+	ld.b64 	%rd5, [%SP+16];
+	mov.b64 	%rd423, %rd5;
+	bra.uni 	$L__BB8_26;
+$L__BB8_26:
+	mov.b64 	%rd6, %rd423;
+	st.b64 	[%SP+264], %rd6;
+	ld.b64 	%rd188, [%SP+200];
+	ld.b64 	%rd189, [%SP+248];
+	mul.lo.s64 	%rd190, %rd189, 48;
+	add.s64 	%rd191, %rd190, %rd188;
+	ld.b64 	%rd192, [%rd191+16];
+	setp.lt.s64 	%p45, %rd192, 1;
+	@%p45 bra 	$L__BB8_28;
+	bra.uni 	$L__BB8_27;
+$L__BB8_27:
+	ld.b64 	%rd194, [%SP+200];
+	ld.b64 	%rd195, [%SP+248];
+	mul.lo.s64 	%rd196, %rd195, 48;
+	add.s64 	%rd197, %rd196, %rd194;
+	ld.b64 	%rd7, [%rd197+16];
+	mov.b64 	%rd424, %rd7;
+	bra.uni 	$L__BB8_29;
+$L__BB8_28:
+	mov.b64 	%rd193, 0;
+	mov.b64 	%rd424, %rd193;
+	bra.uni 	$L__BB8_29;
+$L__BB8_29:
+	mov.b64 	%rd8, %rd424;
+	ld.b64 	%rd198, [%SP+16];
+	setp.ge.s64 	%p46, %rd8, %rd198;
+	@%p46 bra 	$L__BB8_34;
+	bra.uni 	$L__BB8_30;
+$L__BB8_30:
+	ld.b64 	%rd199, [%SP+200];
+	ld.b64 	%rd200, [%SP+248];
+	mul.lo.s64 	%rd201, %rd200, 48;
+	add.s64 	%rd202, %rd201, %rd199;
+	ld.b64 	%rd203, [%rd202+16];
+	setp.lt.s64 	%p47, %rd203, 1;
+	@%p47 bra 	$L__BB8_32;
+	bra.uni 	$L__BB8_31;
+$L__BB8_31:
+	ld.b64 	%rd205, [%SP+200];
+	ld.b64 	%rd206, [%SP+248];
+	mul.lo.s64 	%rd207, %rd206, 48;
+	add.s64 	%rd208, %rd207, %rd205;
+	ld.b64 	%rd9, [%rd208+16];
+	mov.b64 	%rd425, %rd9;
+	bra.uni 	$L__BB8_33;
+$L__BB8_32:
+	mov.b64 	%rd204, 0;
+	mov.b64 	%rd425, %rd204;
+	bra.uni 	$L__BB8_33;
+$L__BB8_33:
+	mov.b64 	%rd10, %rd425;
+	mov.b64 	%rd426, %rd10;
+	bra.uni 	$L__BB8_35;
+$L__BB8_34:
+	ld.b64 	%rd11, [%SP+16];
+	mov.b64 	%rd426, %rd11;
+	bra.uni 	$L__BB8_35;
+$L__BB8_35:
+	mov.b64 	%rd12, %rd426;
+	st.b64 	[%SP+272], %rd12;
+	ld.b64 	%rd209, [%SP+200];
+	ld.b64 	%rd210, [%SP+256];
+	mul.lo.s64 	%rd211, %rd210, 48;
+	add.s64 	%rd212, %rd209, %rd211;
+	ld.b64 	%rd213, [%rd212+8];
+	setp.lt.s64 	%p48, %rd213, 1;
+	@%p48 bra 	$L__BB8_37;
+	bra.uni 	$L__BB8_36;
+$L__BB8_36:
+	ld.b64 	%rd215, [%SP+200];
+	ld.b64 	%rd216, [%SP+256];
+	mul.lo.s64 	%rd217, %rd216, 48;
+	add.s64 	%rd218, %rd215, %rd217;
+	ld.b64 	%rd13, [%rd218+8];
+	mov.b64 	%rd427, %rd13;
+	bra.uni 	$L__BB8_38;
+$L__BB8_37:
+	mov.b64 	%rd214, 0;
+	mov.b64 	%rd427, %rd214;
+	bra.uni 	$L__BB8_38;
+$L__BB8_38:
+	mov.b64 	%rd14, %rd427;
+	ld.b64 	%rd219, [%SP+16];
+	setp.ge.s64 	%p49, %rd14, %rd219;
+	@%p49 bra 	$L__BB8_43;
+	bra.uni 	$L__BB8_39;
+$L__BB8_39:
+	ld.b64 	%rd220, [%SP+200];
+	ld.b64 	%rd221, [%SP+256];
+	mul.lo.s64 	%rd222, %rd221, 48;
+	add.s64 	%rd223, %rd220, %rd222;
+	ld.b64 	%rd224, [%rd223+8];
+	setp.lt.s64 	%p50, %rd224, 1;
+	@%p50 bra 	$L__BB8_41;
+	bra.uni 	$L__BB8_40;
+$L__BB8_40:
+	ld.b64 	%rd226, [%SP+200];
+	ld.b64 	%rd227, [%SP+256];
+	mul.lo.s64 	%rd228, %rd227, 48;
+	add.s64 	%rd229, %rd226, %rd228;
+	ld.b64 	%rd15, [%rd229+8];
+	mov.b64 	%rd428, %rd15;
+	bra.uni 	$L__BB8_42;
+$L__BB8_41:
+	mov.b64 	%rd225, 0;
+	mov.b64 	%rd428, %rd225;
+	bra.uni 	$L__BB8_42;
+$L__BB8_42:
+	mov.b64 	%rd16, %rd428;
+	mov.b64 	%rd429, %rd16;
+	bra.uni 	$L__BB8_44;
+$L__BB8_43:
+	ld.b64 	%rd17, [%SP+16];
+	mov.b64 	%rd429, %rd17;
+	bra.uni 	$L__BB8_44;
+$L__BB8_44:
+	mov.b64 	%rd18, %rd429;
+	st.b64 	[%SP+280], %rd18;
+	ld.b64 	%rd230, [%SP+200];
+	ld.b64 	%rd231, [%SP+256];
+	mul.lo.s64 	%rd232, %rd231, 48;
+	add.s64 	%rd233, %rd232, %rd230;
+	ld.b64 	%rd234, [%rd233+16];
+	setp.lt.s64 	%p51, %rd234, 1;
+	@%p51 bra 	$L__BB8_46;
+	bra.uni 	$L__BB8_45;
+$L__BB8_45:
+	ld.b64 	%rd236, [%SP+200];
+	ld.b64 	%rd237, [%SP+256];
+	mul.lo.s64 	%rd238, %rd237, 48;
+	add.s64 	%rd239, %rd238, %rd236;
+	ld.b64 	%rd19, [%rd239+16];
+	mov.b64 	%rd430, %rd19;
+	bra.uni 	$L__BB8_47;
+$L__BB8_46:
+	mov.b64 	%rd235, 0;
+	mov.b64 	%rd430, %rd235;
+	bra.uni 	$L__BB8_47;
+$L__BB8_47:
+	mov.b64 	%rd20, %rd430;
+	ld.b64 	%rd240, [%SP+16];
+	setp.ge.s64 	%p52, %rd20, %rd240;
+	@%p52 bra 	$L__BB8_52;
+	bra.uni 	$L__BB8_48;
+$L__BB8_48:
+	ld.b64 	%rd241, [%SP+200];
+	ld.b64 	%rd242, [%SP+256];
+	mul.lo.s64 	%rd243, %rd242, 48;
+	add.s64 	%rd244, %rd243, %rd241;
+	ld.b64 	%rd245, [%rd244+16];
+	setp.lt.s64 	%p53, %rd245, 1;
+	@%p53 bra 	$L__BB8_50;
+	bra.uni 	$L__BB8_49;
+$L__BB8_49:
+	ld.b64 	%rd247, [%SP+200];
+	ld.b64 	%rd248, [%SP+256];
+	mul.lo.s64 	%rd249, %rd248, 48;
+	add.s64 	%rd250, %rd249, %rd247;
+	ld.b64 	%rd21, [%rd250+16];
+	mov.b64 	%rd431, %rd21;
+	bra.uni 	$L__BB8_51;
+$L__BB8_50:
+	mov.b64 	%rd246, 0;
+	mov.b64 	%rd431, %rd246;
+	bra.uni 	$L__BB8_51;
+$L__BB8_51:
+	mov.b64 	%rd22, %rd431;
+	mov.b64 	%rd432, %rd22;
+	bra.uni 	$L__BB8_53;
+$L__BB8_52:
+	ld.b64 	%rd23, [%SP+16];
+	mov.b64 	%rd432, %rd23;
+	bra.uni 	$L__BB8_53;
+$L__BB8_53:
+	mov.b64 	%rd24, %rd432;
+	st.b64 	[%SP+288], %rd24;
+	ld.b64 	%rd251, [%SP+96];
+	ld.b64 	%rd252, [%SP+152];
+	ld.b64 	%rd253, [%SP+16];
+	add.s64 	%rd254, %rd253, 1;
+	mul.lo.s64 	%rd255, %rd252, %rd254;
+	mul.lo.s64 	%rd256, %rd255, 24;
+	add.s64 	%rd257, %rd251, %rd256;
+	st.b64 	[%SP+296], %rd257;
+	ld.b32 	%r18, [%SP+228];
+	setp.eq.b32 	%p55, %r18, 0;
+	mov.pred 	%p54, 0;
+	mov.pred 	%p95, %p54;
+	@%p55 bra 	$L__BB8_55;
+	bra.uni 	$L__BB8_54;
+$L__BB8_54:
+	ld.b64 	%rd258, [%SP+296];
+	ld.b64 	%rd259, [%SP+288];
+	mul.lo.s64 	%rd260, %rd259, 24;
+	add.s64 	%rd261, %rd258, %rd260;
+	ld.b64 	%rd262, [%rd261];
+	ld.b64 	%rd263, [%SP+280];
+	mul.lo.s64 	%rd264, %rd263, 24;
+	add.s64 	%rd265, %rd258, %rd264;
+	ld.b64 	%rd266, [%rd265];
+	setp.gt.s64 	%p11, %rd262, %rd266;
+	mov.pred 	%p95, %p11;
+	bra.uni 	$L__BB8_55;
+$L__BB8_55:
+	mov.pred 	%p12, %p95;
+	selp.b32 	%r19, 1, 0, %p12;
+	st.b32 	[%SP+304], %r19;
+	ld.b32 	%r20, [%SP+228];
+	setp.eq.b32 	%p57, %r20, 0;
+	mov.pred 	%p56, 0;
+	mov.pred 	%p96, %p56;
+	@%p57 bra 	$L__BB8_57;
+	bra.uni 	$L__BB8_56;
+$L__BB8_56:
+	ld.b64 	%rd267, [%SP+296];
+	ld.b64 	%rd268, [%SP+272];
+	mul.lo.s64 	%rd269, %rd268, 24;
+	add.s64 	%rd270, %rd269, %rd267;
+	ld.b64 	%rd271, [%rd270+8];
+	ld.b64 	%rd272, [%SP+264];
+	mul.lo.s64 	%rd273, %rd272, 24;
+	add.s64 	%rd274, %rd273, %rd267;
+	ld.b64 	%rd275, [%rd274+8];
+	setp.gt.s64 	%p13, %rd271, %rd275;
+	mov.pred 	%p96, %p13;
+	bra.uni 	$L__BB8_57;
+$L__BB8_57:
+	mov.pred 	%p14, %p96;
+	selp.b32 	%r21, 1, 0, %p14;
+	st.b32 	[%SP+308], %r21;
+	ld.b32 	%r22, [%SP+228];
+	setp.eq.b32 	%p59, %r22, 0;
+	mov.pred 	%p58, 0;
+	mov.pred 	%p97, %p58;
+	@%p59 bra 	$L__BB8_59;
+	bra.uni 	$L__BB8_58;
+$L__BB8_58:
+	ld.b64 	%rd276, [%SP+296];
+	ld.b64 	%rd277, [%SP+272];
+	mul.lo.s64 	%rd278, %rd277, 24;
+	add.s64 	%rd279, %rd278, %rd276;
+	ld.b64 	%rd280, [%rd279+16];
+	ld.b64 	%rd281, [%SP+264];
+	mul.lo.s64 	%rd282, %rd281, 24;
+	add.s64 	%rd283, %rd282, %rd276;
+	ld.b64 	%rd284, [%rd283+16];
+	setp.gt.s64 	%p15, %rd280, %rd284;
+	mov.pred 	%p97, %p15;
+	bra.uni 	$L__BB8_59;
+$L__BB8_59:
+	mov.pred 	%p16, %p97;
+	selp.b32 	%r23, 1, 0, %p16;
+	st.b32 	[%SP+312], %r23;
+	ld.b64 	%rd285, [%SP+192];
+	ld.b64 	%rd286, [%rd285+8];
+	st.b64 	[%SP+320], %rd286;
+	ld.b64 	%rd287, [%SP+192];
+	ld.b64 	%rd288, [%rd287+24];
+	st.b64 	[%SP+328], %rd288;
+	ld.b64 	%rd289, [%SP+192];
+	ld.b64 	%rd290, [%rd289];
+	setp.ne.b64 	%p61, %rd290, 1;
+	mov.pred 	%p60, 0;
+	mov.pred 	%p99, %p60;
+	@%p61 bra 	$L__BB8_75;
+	bra.uni 	$L__BB8_60;
+$L__BB8_60:
+	ld.b64 	%rd25, [%SP+320];
+	ld.b64 	%rd26, [%SP];
+	ld.b32 	%r1, [%SP+24];
+	ld.b64 	%rd291, [%SP+136];
+	setp.eq.b64 	%p62, %rd291, 0;
+	@%p62 bra 	$L__BB8_62;
+	bra.uni 	$L__BB8_61;
+$L__BB8_61:
+	ld.b64 	%rd293, [%SP+136];
+	ld.b64 	%rd294, [%SP+152];
+	shl.b64 	%rd295, %rd294, 3;
+	add.s64 	%rd296, %rd293, %rd295;
+	ld.b64 	%rd27, [%rd296];
+	mov.b64 	%rd433, %rd27;
+	bra.uni 	$L__BB8_63;
+$L__BB8_62:
+	mov.b64 	%rd292, 0;
+	mov.b64 	%rd433, %rd292;
+	bra.uni 	$L__BB8_63;
+$L__BB8_63:
+	mov.b64 	%rd28, %rd433;
+	{ // callseq 3, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b32 	param2;
+	.param .b64 	param3;
+	.param .b32 	retval0;
+	st.param.b64 	[param3], %rd28;
+	st.param.b32 	[param2], %r1;
+	st.param.b64 	[param1], %rd26;
+	st.param.b64 	[param0], %rd25;
+	call.uni (retval0), _ZL23ncc_dev_e17b_valid_typexxix, (param0, param1, param2, param3);
+	ld.param.b32 	%r24, [retval0];
+	} // callseq 3
+	setp.eq.b32 	%p64, %r24, 0;
+	mov.pred 	%p63, 0;
+	mov.pred 	%p99, %p63;
+	@%p64 bra 	$L__BB8_75;
+	bra.uni 	$L__BB8_64;
+$L__BB8_64:
+	ld.b64 	%rd297, [%SP+80];
+	ld.b64 	%rd298, [%SP+152];
+	ld.b64 	%rd299, [%SP];
+	mul.lo.s64 	%rd300, %rd298, %rd299;
+	ld.b64 	%rd301, [%SP+160];
+	add.s64 	%rd302, %rd300, %rd301;
+	shl.b64 	%rd303, %rd302, 3;
+	add.s64 	%rd304, %rd297, %rd303;
+	ld.b64 	%rd305, [%rd304];
+	setp.ne.b64 	%p66, %rd305, 0;
+	mov.pred 	%p65, 0;
+	mov.pred 	%p99, %p65;
+	@%p66 bra 	$L__BB8_75;
+	bra.uni 	$L__BB8_65;
+$L__BB8_65:
+	ld.b64 	%rd306, [%SP+328];
+	setp.eq.b64 	%p67, %rd306, 0;
+	@%p67 bra 	$L__BB8_72;
+	bra.uni 	$L__BB8_66;
+$L__BB8_66:
+	ld.b64 	%rd307, [%SP+320];
+	setp.lt.s64 	%p68, %rd307, 16;
+	@%p68 bra 	$L__BB8_69;
+	bra.uni 	$L__BB8_67;
+$L__BB8_67:
+	ld.b64 	%rd308, [%SP+328];
+	setp.lt.s64 	%p69, %rd308, 1;
+	@%p69 bra 	$L__BB8_69;
+	bra.uni 	$L__BB8_68;
+$L__BB8_68:
+	ld.b64 	%rd309, [%SP+328];
+	setp.lt.s64 	%p70, %rd309, 4;
+	@%p70 bra 	$L__BB8_72;
+	bra.uni 	$L__BB8_69;
+$L__BB8_69:
+	ld.b64 	%rd310, [%SP+328];
+	setp.ne.b64 	%p72, %rd310, 1;
+	mov.pred 	%p71, 0;
+	mov.pred 	%p99, %p71;
+	@%p72 bra 	$L__BB8_75;
+	bra.uni 	$L__BB8_70;
+$L__BB8_70:
+	ld.b64 	%rd311, [%SP+320];
+	setp.lt.s64 	%p74, %rd311, 2;
+	mov.pred 	%p73, 0;
+	mov.pred 	%p99, %p73;
+	@%p74 bra 	$L__BB8_75;
+	bra.uni 	$L__BB8_71;
+$L__BB8_71:
+	ld.b64 	%rd312, [%SP+320];
+	setp.gt.s64 	%p76, %rd312, 11;
+	mov.pred 	%p75, 0;
+	mov.pred 	%p99, %p75;
+	@%p76 bra 	$L__BB8_75;
+	bra.uni 	$L__BB8_72;
+$L__BB8_72:
+	ld.b32 	%r25, [%SP+240];
+	setp.eq.b32 	%p78, %r25, 0;
+	mov.pred 	%p77, -1;
+	mov.pred 	%p98, %p77;
+	@%p78 bra 	$L__BB8_74;
+	bra.uni 	$L__BB8_73;
+$L__BB8_73:
+	ld.b64 	%rd313, [%SP+184];
+	ld.b64 	%rd314, [%SP+160];
+	mul.lo.s64 	%rd315, %rd314, 48;
+	add.s64 	%rd316, %rd313, %rd315;
+	ld.b64 	%rd317, [%rd316];
+	setp.ne.b64 	%p17, %rd317, 0;
+	mov.pred 	%p98, %p17;
+	bra.uni 	$L__BB8_74;
+$L__BB8_74:
+	mov.pred 	%p18, %p98;
+	mov.pred 	%p99, %p18;
+	bra.uni 	$L__BB8_75;
+$L__BB8_75:
+	mov.pred 	%p19, %p99;
+	selp.b32 	%r26, 1, 0, %p19;
+	st.b32 	[%SP+336], %r26;
+	ld.b64 	%rd318, [%SP+104];
+	ld.b64 	%rd319, [%SP+152];
+	ld.b64 	%rd320, [%SP];
+	mul.lo.s64 	%rd321, %rd319, %rd320;
+	ld.b64 	%rd322, [%SP+160];
+	add.s64 	%rd323, %rd321, %rd322;
+	shl.b64 	%rd324, %rd323, 6;
+	add.s64 	%rd325, %rd318, %rd324;
+	st.b64 	[%SP+344], %rd325;
+	ld.s32 	%rd326, [%SP+228];
+	ld.b64 	%rd327, [%SP+344];
+	st.b64 	[%rd327], %rd326;
+	ld.s32 	%rd328, [%SP+232];
+	ld.b64 	%rd329, [%SP+344];
+	st.b64 	[%rd329+8], %rd328;
+	ld.s32 	%rd330, [%SP+244];
+	ld.b64 	%rd331, [%SP+344];
+	st.b64 	[%rd331+16], %rd330;
+	ld.s32 	%rd332, [%SP+304];
+	ld.b64 	%rd333, [%SP+344];
+	st.b64 	[%rd333+24], %rd332;
+	ld.s32 	%rd334, [%SP+308];
+	ld.b64 	%rd335, [%SP+344];
+	st.b64 	[%rd335+32], %rd334;
+	ld.s32 	%rd336, [%SP+312];
+	ld.b64 	%rd337, [%SP+344];
+	st.b64 	[%rd337+40], %rd336;
+	ld.b64 	%rd338, [%SP+216];
+	ld.b64 	%rd339, [%SP+344];
+	st.b64 	[%rd339+48], %rd338;
+	ld.s32 	%rd340, [%SP+336];
+	ld.b64 	%rd341, [%SP+344];
+	st.b64 	[%rd341+56], %rd340;
+	ld.b32 	%r27, [%SP+244];
+	setp.eq.b32 	%p79, %r27, 0;
+	@%p79 bra 	$L__BB8_77;
+	bra.uni 	$L__BB8_76;
+$L__BB8_76:
+	ld.b64 	%rd29, [%SP+216];
+	mov.b64 	%rd434, %rd29;
+	bra.uni 	$L__BB8_78;
+$L__BB8_77:
+	ld.b64 	%rd30, [%SP];
+	mov.b64 	%rd434, %rd30;
+	bra.uni 	$L__BB8_78;
+$L__BB8_78:
+	mov.b64 	%rd31, %rd434;
+	ld.b64 	%rd342, [%SP];
+	add.s64 	%rd343, %rd342, 1;
+	mul.lo.s64 	%rd344, %rd31, %rd343;
+	ld.b64 	%rd345, [%SP+88];
+	ld.b64 	%rd346, [%SP+152];
+	mul.lo.s64 	%rd347, %rd346, %rd342;
+	ld.b64 	%rd348, [%SP+160];
+	add.s64 	%rd349, %rd347, %rd348;
+	shl.b64 	%rd350, %rd349, 3;
+	add.s64 	%rd351, %rd345, %rd350;
+	ld.b64 	%rd352, [%rd351];
+	add.s64 	%rd353, %rd344, %rd352;
+	ld.b64 	%rd354, [%SP+112];
+	add.s64 	%rd355, %rd354, %rd350;
+	st.b64 	[%rd355], %rd353;
+	ld.b32 	%r28, [%SP+228];
+	setp.eq.b32 	%p80, %r28, 0;
+	@%p80 bra 	$L__BB8_80;
+	bra.uni 	$L__BB8_79;
+$L__BB8_79:
+	ld.b64 	%rd357, [%SP+184];
+	ld.b64 	%rd358, [%SP+160];
+	mul.lo.s64 	%rd359, %rd358, 48;
+	add.s64 	%rd360, %rd359, %rd357;
+	ld.b64 	%rd32, [%rd360+16];
+	mov.b64 	%rd435, %rd32;
+	bra.uni 	$L__BB8_81;
+$L__BB8_80:
+	mov.b64 	%rd356, -1;
+	mov.b64 	%rd435, %rd356;
+	bra.uni 	$L__BB8_81;
+$L__BB8_81:
+	mov.b64 	%rd33, %rd435;
+	ld.b64 	%rd361, [%SP+120];
+	ld.b64 	%rd362, [%SP+152];
+	ld.b64 	%rd363, [%SP];
+	mul.lo.s64 	%rd364, %rd362, %rd363;
+	ld.b64 	%rd365, [%SP+160];
+	add.s64 	%rd366, %rd364, %rd365;
+	shl.b64 	%rd367, %rd366, 3;
+	add.s64 	%rd368, %rd361, %rd367;
+	st.b64 	[%rd368], %rd33;
+	ld.b64 	%rd369, [%SP+168];
+	ld.b64 	%rd370, [%SP+160];
+	mul.lo.s64 	%rd371, %rd370, 72;
+	add.s64 	%rd372, %rd371, %rd369;
+	ld.b64 	%rd373, [%rd372+8];
+	st.b64 	[%SP+352], %rd373;
+	ld.b32 	%r29, [%SP+224];
+	setp.eq.b32 	%p81, %r29, 0;
+	@%p81 bra 	$L__BB8_89;
+	bra.uni 	$L__BB8_82;
+$L__BB8_82:
+	ld.b32 	%r30, [%SP+236];
+	setp.eq.b32 	%p82, %r30, 0;
+	@%p82 bra 	$L__BB8_89;
+	bra.uni 	$L__BB8_83;
+$L__BB8_83:
+	ld.b64 	%rd374, [%SP+208];
+	setp.ne.b64 	%p83, %rd374, 42;
+	@%p83 bra 	$L__BB8_89;
+	bra.uni 	$L__BB8_84;
+$L__BB8_84:
+	ld.b64 	%rd375, [%SP+352];
+	setp.lt.s64 	%p84, %rd375, 0;
+	@%p84 bra 	$L__BB8_89;
+	bra.uni 	$L__BB8_85;
+$L__BB8_85:
+	ld.b64 	%rd376, [%SP+352];
+	ld.b64 	%rd377, [%SP+16];
+	setp.ge.s64 	%p85, %rd376, %rd377;
+	@%p85 bra 	$L__BB8_89;
+	bra.uni 	$L__BB8_86;
+$L__BB8_86:
+	ld.b64 	%rd378, [%SP+168];
+	ld.b64 	%rd379, [%SP+160];
+	mul.lo.s64 	%rd380, %rd379, 72;
+	add.s64 	%rd381, %rd380, %rd378;
+	ld.b64 	%rd382, [%rd381+24];
+	ld.b64 	%rd383, [%rd381+16];
+	add.s64 	%rd384, %rd383, 1;
+	setp.ne.b64 	%p86, %rd382, %rd384;
+	@%p86 bra 	$L__BB8_89;
+	bra.uni 	$L__BB8_87;
+$L__BB8_87:
+	ld.b64 	%rd385, [%SP+144];
+	ld.b64 	%rd386, [%SP+152];
+	ld.b64 	%rd387, [%SP+16];
+	add.s64 	%rd388, %rd387, 1;
+	mul.lo.s64 	%rd389, %rd386, %rd388;
+	ld.b64 	%rd390, [%SP+352];
+	add.s64 	%rd391, %rd389, %rd390;
+	shl.b64 	%rd392, %rd391, 3;
+	add.s64 	%rd393, %rd385, %rd392;
+	ld.b64 	%rd394, [%rd393];
+	setp.ne.b64 	%p87, %rd394, 531;
+	@%p87 bra 	$L__BB8_89;
+	bra.uni 	$L__BB8_88;
+$L__BB8_88:
+	ld.b64 	%rd395, [%SP+128];
+	ld.b64 	%rd396, [%SP+152];
+	ld.b64 	%rd397, [%SP];
+	mul.lo.s64 	%rd398, %rd396, %rd397;
+	ld.b64 	%rd399, [%SP+216];
+	add.s64 	%rd400, %rd398, %rd399;
+	shl.b64 	%rd401, %rd400, 5;
+	add.s64 	%rd402, %rd395, %rd401;
+	add.s64 	%rd403, %rd402, 24;
+	{ // callseq 4, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	st.param.b64 	[param0], %rd403;
+	st.param.b64 	[param1], 1;
+	call.uni _ZL20ncc_dev_e17b_sig_addPxx, (param0, param1);
+	} // callseq 4
+	bra.uni 	$L__BB8_89;
+$L__BB8_89:
+	ld.b32 	%r31, [%SP+244];
+	setp.eq.b32 	%p88, %r31, 0;
+	@%p88 bra 	$L__BB8_93;
+	bra.uni 	$L__BB8_90;
+$L__BB8_90:
+	ld.b64 	%rd404, [%SP+128];
+	ld.b64 	%rd405, [%SP+152];
+	ld.b64 	%rd406, [%SP];
+	mul.lo.s64 	%rd407, %rd405, %rd406;
+	ld.b64 	%rd408, [%SP+216];
+	add.s64 	%rd409, %rd407, %rd408;
+	shl.b64 	%rd410, %rd409, 5;
+	add.s64 	%rd411, %rd404, %rd410;
+	{ // callseq 5, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	st.param.b64 	[param0], %rd411;
+	st.param.b64 	[param1], 1;
+	call.uni _ZL20ncc_dev_e17b_sig_addPxx, (param0, param1);
+	} // callseq 5
+	ld.b32 	%r32, [%SP+336];
+	setp.ne.b32 	%p89, %r32, 0;
+	@%p89 bra 	$L__BB8_92;
+	bra.uni 	$L__BB8_91;
+$L__BB8_91:
+	ld.b64 	%rd412, [%SP+128];
+	ld.b64 	%rd413, [%SP+152];
+	ld.b64 	%rd414, [%SP];
+	mul.lo.s64 	%rd415, %rd413, %rd414;
+	ld.b64 	%rd416, [%SP+216];
+	add.s64 	%rd417, %rd415, %rd416;
+	shl.b64 	%rd418, %rd417, 5;
+	add.s64 	%rd419, %rd412, %rd418;
+	add.s64 	%rd420, %rd419, 8;
+	{ // callseq 6, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	st.param.b64 	[param0], %rd420;
+	st.param.b64 	[param1], 1;
+	call.uni _ZL20ncc_dev_e17b_sig_addPxx, (param0, param1);
+	} // callseq 6
+	bra.uni 	$L__BB8_92;
+$L__BB8_92:
+	bra.uni 	$L__BB8_93;
+$L__BB8_93:
+	ret;
+                                        // -- End function
+}
+.func  (.param .b64 func_retval0) _ZL19ncc_dev_e17b_sig_clxx(
+	.param .b64 _ZL19ncc_dev_e17b_sig_clxx_param_0,
+	.param .b64 _ZL19ncc_dev_e17b_sig_clxx_param_1
+)                                       // -- Begin function _ZL19ncc_dev_e17b_sig_clxx
+                                        // @_ZL19ncc_dev_e17b_sig_clxx
+{
+	.local .align 8 .b8 	__local_depot9[16];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<4>;
+	.reg .b64 	%rd<19>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot9;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd8, [_ZL19ncc_dev_e17b_sig_clxx_param_1];
+	ld.param.b64 	%rd7, [_ZL19ncc_dev_e17b_sig_clxx_param_0];
+	st.b64 	[%SP], %rd7;
+	st.b64 	[%SP+8], %rd8;
+	ld.b64 	%rd9, [%SP];
+	setp.lt.s64 	%p1, %rd9, 1;
+	@%p1 bra 	$L__BB9_2;
+	bra.uni 	$L__BB9_1;
+$L__BB9_1:
+	ld.b64 	%rd1, [%SP];
+	mov.b64 	%rd16, %rd1;
+	bra.uni 	$L__BB9_3;
+$L__BB9_2:
+	mov.b64 	%rd10, 0;
+	mov.b64 	%rd16, %rd10;
+	bra.uni 	$L__BB9_3;
+$L__BB9_3:
+	mov.b64 	%rd2, %rd16;
+	ld.b64 	%rd11, [%SP+8];
+	add.s64 	%rd12, %rd11, -1;
+	setp.ge.s64 	%p2, %rd2, %rd12;
+	@%p2 bra 	$L__BB9_8;
+	bra.uni 	$L__BB9_4;
+$L__BB9_4:
+	ld.b64 	%rd14, [%SP];
+	setp.lt.s64 	%p3, %rd14, 1;
+	@%p3 bra 	$L__BB9_6;
+	bra.uni 	$L__BB9_5;
+$L__BB9_5:
+	ld.b64 	%rd3, [%SP];
+	mov.b64 	%rd17, %rd3;
+	bra.uni 	$L__BB9_7;
+$L__BB9_6:
+	mov.b64 	%rd15, 0;
+	mov.b64 	%rd17, %rd15;
+	bra.uni 	$L__BB9_7;
+$L__BB9_7:
+	mov.b64 	%rd4, %rd17;
+	mov.b64 	%rd18, %rd4;
+	bra.uni 	$L__BB9_9;
+$L__BB9_8:
+	ld.b64 	%rd13, [%SP+8];
+	add.s64 	%rd5, %rd13, -1;
+	mov.b64 	%rd18, %rd5;
+	bra.uni 	$L__BB9_9;
+$L__BB9_9:
+	mov.b64 	%rd6, %rd18;
+	st.param.b64 	[func_retval0], %rd6;
+	ret;
+                                        // -- End function
+}
+.func  (.param .b32 func_retval0) _ZL23ncc_dev_e17b_valid_typexxix(
+	.param .b64 _ZL23ncc_dev_e17b_valid_typexxix_param_0,
+	.param .b64 _ZL23ncc_dev_e17b_valid_typexxix_param_1,
+	.param .b32 _ZL23ncc_dev_e17b_valid_typexxix_param_2,
+	.param .b64 _ZL23ncc_dev_e17b_valid_typexxix_param_3
+)                                       // -- Begin function _ZL23ncc_dev_e17b_valid_typexxix
+                                        // @_ZL23ncc_dev_e17b_valid_typexxix
+{
+	.local .align 8 .b8 	__local_depot10[48];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<25>;
+	.reg .b32 	%r<8>;
+	.reg .b64 	%rd<24>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot10;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd3, [_ZL23ncc_dev_e17b_valid_typexxix_param_3];
+	ld.param.b32 	%r1, [_ZL23ncc_dev_e17b_valid_typexxix_param_2];
+	ld.param.b64 	%rd2, [_ZL23ncc_dev_e17b_valid_typexxix_param_1];
+	ld.param.b64 	%rd1, [_ZL23ncc_dev_e17b_valid_typexxix_param_0];
+	st.b64 	[%SP+8], %rd1;
+	st.b64 	[%SP+16], %rd2;
+	st.b32 	[%SP+24], %r1;
+	st.b64 	[%SP+32], %rd3;
+	ld.b64 	%rd4, [%SP+8];
+	shr.s64 	%rd5, %rd4, 63;
+	shr.u64 	%rd6, %rd5, 40;
+	add.s64 	%rd7, %rd4, %rd6;
+	and.b64 	%rd8, %rd7, -16777216;
+	sub.s64 	%rd9, %rd4, %rd8;
+	st.b64 	[%SP+40], %rd9;
+	ld.b64 	%rd10, [%SP+8];
+	setp.lt.s64 	%p6, %rd10, 1548576;
+	@%p6 bra 	$L__BB10_4;
+	bra.uni 	$L__BB10_1;
+$L__BB10_1:
+	ld.b64 	%rd11, [%SP+8];
+	setp.gt.s64 	%p7, %rd11, 1549599;
+	@%p7 bra 	$L__BB10_4;
+	bra.uni 	$L__BB10_2;
+$L__BB10_2:
+	ld.b64 	%rd12, [%SP+16];
+	setp.gt.s64 	%p8, %rd12, 499999;
+	@%p8 bra 	$L__BB10_4;
+	bra.uni 	$L__BB10_3;
+$L__BB10_3:
+	ld.b64 	%rd21, [%SP+8];
+	add.s64 	%rd22, %rd21, -1548576;
+	ld.b64 	%rd23, [%SP+32];
+	setp.lt.s64 	%p20, %rd22, %rd23;
+	selp.b32 	%r6, 1, 0, %p20;
+	st.b32 	[%SP], %r6;
+	bra.uni 	$L__BB10_15;
+$L__BB10_4:
+	ld.b64 	%rd13, [%SP+8];
+	{ // callseq 7, 0
+	.param .b64 	param0;
+	.param .b32 	retval0;
+	st.param.b64 	[param0], %rd13;
+	call.uni (retval0), _ZL15ncc_dev_e17b_fpx, (param0);
+	ld.param.b32 	%r2, [retval0];
+	} // callseq 7
+	setp.ne.b32 	%p10, %r2, 0;
+	mov.pred 	%p9, -1;
+	mov.pred 	%p24, %p9;
+	@%p10 bra 	$L__BB10_14;
+	bra.uni 	$L__BB10_5;
+$L__BB10_5:
+	ld.b64 	%rd14, [%SP+8];
+	setp.lt.s64 	%p11, %rd14, 2;
+	@%p11 bra 	$L__BB10_7;
+	bra.uni 	$L__BB10_6;
+$L__BB10_6:
+	ld.b64 	%rd15, [%SP+8];
+	setp.lt.s64 	%p13, %rd15, 12;
+	mov.pred 	%p12, -1;
+	mov.pred 	%p24, %p12;
+	@%p13 bra 	$L__BB10_14;
+	bra.uni 	$L__BB10_7;
+$L__BB10_7:
+	ld.b64 	%rd16, [%SP+8];
+	{ // callseq 8, 0
+	.param .b64 	param0;
+	.param .b32 	retval0;
+	st.param.b64 	[param0], %rd16;
+	call.uni (retval0), _ZL15ncc_dev_e17b_opx, (param0);
+	ld.param.b32 	%r3, [retval0];
+	} // callseq 8
+	setp.eq.b32 	%p15, %r3, 0;
+	mov.pred 	%p14, 0;
+	mov.pred 	%p23, %p14;
+	@%p15 bra 	$L__BB10_13;
+	bra.uni 	$L__BB10_8;
+$L__BB10_8:
+	ld.b64 	%rd17, [%SP+40];
+	setp.lt.s64 	%p17, %rd17, 1048576;
+	mov.pred 	%p16, -1;
+	mov.pred 	%p22, %p16;
+	@%p17 bra 	$L__BB10_12;
+	bra.uni 	$L__BB10_9;
+$L__BB10_9:
+	ld.b32 	%r4, [%SP+24];
+	setp.eq.b32 	%p19, %r4, 0;
+	mov.pred 	%p18, 0;
+	mov.pred 	%p21, %p18;
+	@%p19 bra 	$L__BB10_11;
+	bra.uni 	$L__BB10_10;
+$L__BB10_10:
+	ld.b64 	%rd18, [%SP+40];
+	ld.b64 	%rd19, [%SP+16];
+	add.s64 	%rd20, %rd19, 1048576;
+	setp.le.s64 	%p1, %rd18, %rd20;
+	mov.pred 	%p21, %p1;
+	bra.uni 	$L__BB10_11;
+$L__BB10_11:
+	mov.pred 	%p2, %p21;
+	mov.pred 	%p22, %p2;
+	bra.uni 	$L__BB10_12;
+$L__BB10_12:
+	mov.pred 	%p3, %p22;
+	mov.pred 	%p23, %p3;
+	bra.uni 	$L__BB10_13;
+$L__BB10_13:
+	mov.pred 	%p4, %p23;
+	mov.pred 	%p24, %p4;
+	bra.uni 	$L__BB10_14;
+$L__BB10_14:
+	mov.pred 	%p5, %p24;
+	selp.b32 	%r5, 1, 0, %p5;
+	st.b32 	[%SP], %r5;
+	bra.uni 	$L__BB10_15;
+$L__BB10_15:
+	ld.b32 	%r7, [%SP];
+	st.param.b32 	[func_retval0], %r7;
+	ret;
+                                        // -- End function
+}
+.func _ZL20ncc_dev_e17b_sig_addPxx(
+	.param .b64 _ZL20ncc_dev_e17b_sig_addPxx_param_0,
+	.param .b64 _ZL20ncc_dev_e17b_sig_addPxx_param_1
+)                                       // -- Begin function _ZL20ncc_dev_e17b_sig_addPxx
+                                        // @_ZL20ncc_dev_e17b_sig_addPxx
+{
+	.local .align 8 .b8 	__local_depot11[16];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<5>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot11;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd2, [_ZL20ncc_dev_e17b_sig_addPxx_param_1];
+	ld.param.b64 	%rd1, [_ZL20ncc_dev_e17b_sig_addPxx_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	ld.b64 	%rd3, [%SP];
+	ld.b64 	%rd4, [%SP+8];
+	{ // callseq 9, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	retval0;
+	st.param.b64 	[param1], %rd4;
+	st.param.b64 	[param0], %rd3;
+	call.uni (retval0), _ZL9atomicAddPyy, (param0, param1);
+	} // callseq 9
+	ret;
+                                        // -- End function
+}
+	// .globl	_Z24ncc_e17b_sig_counts_implxPKxPx // -- Begin function _Z24ncc_e17b_sig_counts_implxPKxPx
+.visible .func _Z24ncc_e17b_sig_counts_implxPKxPx(
+	.param .b64 _Z24ncc_e17b_sig_counts_implxPKxPx_param_0,
+	.param .b64 _Z24ncc_e17b_sig_counts_implxPKxPx_param_1,
+	.param .b64 _Z24ncc_e17b_sig_counts_implxPKxPx_param_2
+)                                       // @_Z24ncc_e17b_sig_counts_implxPKxPx
+{
+	.local .align 8 .b8 	__local_depot12[40];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<2>;
+	.reg .b32 	%r<5>;
+	.reg .b64 	%rd<24>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot12;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd3, [_Z24ncc_e17b_sig_counts_implxPKxPx_param_2];
+	ld.param.b64 	%rd2, [_Z24ncc_e17b_sig_counts_implxPKxPx_param_1];
+	ld.param.b64 	%rd1, [_Z24ncc_e17b_sig_counts_implxPKxPx_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	mov.u32 	%r1, %ctaid.y;
+	cvt.u64.u32 	%rd4, %r1;
+	st.b64 	[%SP+24], %rd4;
+	mov.u32 	%r2, %ctaid.x;
+	cvt.u64.u32 	%rd5, %r2;
+	mov.u32 	%r3, %ntid.x;
+	cvt.u64.u32 	%rd6, %r3;
+	mul.lo.s64 	%rd7, %rd5, %rd6;
+	mov.u32 	%r4, %tid.x;
+	cvt.u64.u32 	%rd8, %r4;
+	add.s64 	%rd9, %rd7, %rd8;
+	st.b64 	[%SP+32], %rd9;
+	ld.b64 	%rd10, [%SP+32];
+	ld.b64 	%rd11, [%SP];
+	setp.ge.s64 	%p1, %rd10, %rd11;
+	@%p1 bra 	$L__BB12_2;
+	bra.uni 	$L__BB12_1;
+$L__BB12_1:
+	ld.b64 	%rd12, [%SP+8];
+	ld.b64 	%rd13, [%SP+24];
+	ld.b64 	%rd14, [%SP];
+	mul.lo.s64 	%rd15, %rd13, %rd14;
+	ld.b64 	%rd16, [%SP+32];
+	add.s64 	%rd17, %rd15, %rd16;
+	shl.b64 	%rd18, %rd17, 5;
+	add.s64 	%rd19, %rd12, %rd18;
+	ld.b64 	%rd20, [%rd19];
+	ld.b64 	%rd21, [%SP+16];
+	shl.b64 	%rd22, %rd17, 3;
+	add.s64 	%rd23, %rd21, %rd22;
+	st.b64 	[%rd23], %rd20;
+	bra.uni 	$L__BB12_2;
+$L__BB12_2:
+	ret;
+                                        // -- End function
+}
+	// .globl	_Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1_ // -- Begin function _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1_
+.visible .func _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1_(
+	.param .b64 _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_0,
+	.param .b64 _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_1,
+	.param .b64 _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_2,
+	.param .b64 _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_3,
+	.param .b64 _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_4,
+	.param .b64 _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_5,
+	.param .b64 _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_6
+)                                       // @_Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1_
+{
+	.local .align 8 .b8 	__local_depot13[120];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<5>;
+	.reg .b32 	%r<5>;
+	.reg .b64 	%rd<102>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot13;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd7, [_Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_6];
+	ld.param.b64 	%rd6, [_Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_5];
+	ld.param.b64 	%rd5, [_Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_4];
+	ld.param.b64 	%rd4, [_Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_3];
+	ld.param.b64 	%rd3, [_Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_2];
+	ld.param.b64 	%rd2, [_Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_1];
+	ld.param.b64 	%rd1, [_Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1__param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	st.b64 	[%SP+24], %rd4;
+	st.b64 	[%SP+32], %rd5;
+	st.b64 	[%SP+40], %rd6;
+	st.b64 	[%SP+48], %rd7;
+	mov.u32 	%r1, %ctaid.y;
+	cvt.u64.u32 	%rd8, %r1;
+	st.b64 	[%SP+56], %rd8;
+	mov.u32 	%r2, %ctaid.x;
+	cvt.u64.u32 	%rd9, %r2;
+	mov.u32 	%r3, %ntid.x;
+	cvt.u64.u32 	%rd10, %r3;
+	mul.lo.s64 	%rd11, %rd9, %rd10;
+	mov.u32 	%r4, %tid.x;
+	cvt.u64.u32 	%rd12, %r4;
+	add.s64 	%rd13, %rd11, %rd12;
+	st.b64 	[%SP+64], %rd13;
+	ld.b64 	%rd14, [%SP+64];
+	ld.b64 	%rd15, [%SP];
+	setp.lt.s64 	%p1, %rd14, %rd15;
+	@%p1 bra 	$L__BB13_2;
+	bra.uni 	$L__BB13_1;
+$L__BB13_1:
+	bra.uni 	$L__BB13_10;
+$L__BB13_2:
+	ld.b64 	%rd16, [%SP+8];
+	ld.b64 	%rd17, [%SP+56];
+	ld.b64 	%rd18, [%SP];
+	mul.lo.s64 	%rd19, %rd17, %rd18;
+	ld.b64 	%rd20, [%SP+64];
+	add.s64 	%rd21, %rd19, %rd20;
+	shl.b64 	%rd22, %rd21, 3;
+	add.s64 	%rd23, %rd16, %rd22;
+	ld.b64 	%rd24, [%rd23];
+	st.b64 	[%SP+72], %rd24;
+	st.b64 	[%SP+80], 0;
+	ld.b64 	%rd25, [%SP+64];
+	st.b64 	[%SP+88], %rd25;
+	bra.uni 	$L__BB13_3;
+$L__BB13_3:                             // =>This Inner Loop Header: Depth=1
+	ld.b64 	%rd26, [%SP+80];
+	ld.b64 	%rd27, [%SP+88];
+	setp.ge.s64 	%p2, %rd26, %rd27;
+	@%p2 bra 	$L__BB13_8;
+	bra.uni 	$L__BB13_4;
+$L__BB13_4:                             //   in Loop: Header=BB13_3 Depth=1
+	ld.b64 	%rd83, [%SP+80];
+	ld.b64 	%rd84, [%SP+88];
+	add.s64 	%rd85, %rd83, %rd84;
+	shr.u64 	%rd86, %rd85, 63;
+	add.s64 	%rd87, %rd85, %rd86;
+	shr.s64 	%rd88, %rd87, 1;
+	st.b64 	[%SP+96], %rd88;
+	ld.b64 	%rd89, [%SP+8];
+	ld.b64 	%rd90, [%SP+56];
+	ld.b64 	%rd91, [%SP];
+	mul.lo.s64 	%rd92, %rd90, %rd91;
+	ld.b64 	%rd93, [%SP+96];
+	add.s64 	%rd94, %rd92, %rd93;
+	shl.b64 	%rd95, %rd94, 3;
+	add.s64 	%rd96, %rd89, %rd95;
+	ld.b64 	%rd97, [%rd96];
+	ld.b64 	%rd98, [%SP+72];
+	setp.ge.s64 	%p4, %rd97, %rd98;
+	@%p4 bra 	$L__BB13_6;
+	bra.uni 	$L__BB13_5;
+$L__BB13_5:                             //   in Loop: Header=BB13_3 Depth=1
+	ld.b64 	%rd100, [%SP+96];
+	add.s64 	%rd101, %rd100, 1;
+	st.b64 	[%SP+80], %rd101;
+	bra.uni 	$L__BB13_7;
+$L__BB13_6:                             //   in Loop: Header=BB13_3 Depth=1
+	ld.b64 	%rd99, [%SP+96];
+	st.b64 	[%SP+88], %rd99;
+	bra.uni 	$L__BB13_7;
+$L__BB13_7:                             //   in Loop: Header=BB13_3 Depth=1
+	bra.uni 	$L__BB13_3;
+$L__BB13_8:
+	ld.b64 	%rd28, [%SP+16];
+	ld.b64 	%rd29, [%SP+56];
+	ld.b64 	%rd30, [%SP];
+	mul.lo.s64 	%rd31, %rd29, %rd30;
+	ld.b64 	%rd32, [%SP+64];
+	add.s64 	%rd33, %rd31, %rd32;
+	shl.b64 	%rd34, %rd33, 3;
+	add.s64 	%rd35, %rd28, %rd34;
+	ld.b64 	%rd36, [%rd35];
+	st.b64 	[%SP+104], %rd36;
+	ld.b64 	%rd37, [%SP+16];
+	ld.b64 	%rd38, [%SP+56];
+	ld.b64 	%rd39, [%SP];
+	mul.lo.s64 	%rd40, %rd38, %rd39;
+	ld.b64 	%rd41, [%SP+80];
+	add.s64 	%rd42, %rd40, %rd41;
+	shl.b64 	%rd43, %rd42, 3;
+	add.s64 	%rd44, %rd37, %rd43;
+	ld.b64 	%rd45, [%rd44];
+	st.b64 	[%SP+112], %rd45;
+	ld.b64 	%rd46, [%SP+112];
+	ld.b64 	%rd47, [%SP+32];
+	ld.b64 	%rd48, [%SP+56];
+	ld.b64 	%rd49, [%SP];
+	mul.lo.s64 	%rd50, %rd48, %rd49;
+	ld.b64 	%rd51, [%SP+104];
+	add.s64 	%rd52, %rd50, %rd51;
+	shl.b64 	%rd53, %rd52, 3;
+	add.s64 	%rd54, %rd47, %rd53;
+	st.b64 	[%rd54], %rd46;
+	ld.b64 	%rd55, [%SP+24];
+	ld.b64 	%rd56, [%SP+56];
+	ld.b64 	%rd57, [%SP];
+	mul.lo.s64 	%rd58, %rd56, %rd57;
+	ld.b64 	%rd59, [%SP+104];
+	add.s64 	%rd60, %rd58, %rd59;
+	shl.b64 	%rd61, %rd60, 6;
+	add.s64 	%rd62, %rd55, %rd61;
+	ld.b64 	%rd63, [%rd62+8];
+	setp.eq.b64 	%p3, %rd63, 0;
+	@%p3 bra 	$L__BB13_10;
+	bra.uni 	$L__BB13_9;
+$L__BB13_9:
+	ld.b64 	%rd64, [%SP+40];
+	ld.b64 	%rd65, [%SP+56];
+	ld.b64 	%rd66, [%SP];
+	mul.lo.s64 	%rd67, %rd65, %rd66;
+	shl.b64 	%rd68, %rd67, 3;
+	add.s64 	%rd69, %rd64, %rd68;
+	ld.b64 	%rd70, [%SP+112];
+	shl.b64 	%rd71, %rd70, 3;
+	add.s64 	%rd72, %rd69, %rd71;
+	{ // callseq 10, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	st.param.b64 	[param0], %rd72;
+	st.param.b64 	[param1], 1;
+	call.uni _ZL20ncc_dev_e17b_sig_addPxx, (param0, param1);
+	} // callseq 10
+	ld.b64 	%rd73, [%SP+48];
+	ld.b64 	%rd74, [%SP+56];
+	ld.b64 	%rd75, [%SP];
+	mul.lo.s64 	%rd76, %rd74, %rd75;
+	shl.b64 	%rd77, %rd76, 3;
+	add.s64 	%rd78, %rd73, %rd77;
+	ld.b64 	%rd79, [%SP+112];
+	shl.b64 	%rd80, %rd79, 3;
+	add.s64 	%rd81, %rd78, %rd80;
+	ld.b64 	%rd82, [%SP+104];
+	{ // callseq 11, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	st.param.b64 	[param1], %rd82;
+	st.param.b64 	[param0], %rd81;
+	call.uni _ZL20ncc_dev_e17b_sig_addPxx, (param0, param1);
+	} // callseq 11
+	bra.uni 	$L__BB13_10;
+$L__BB13_10:
+	ret;
+                                        // -- End function
+}
+	// .globl	_Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px // -- Begin function _Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px
+.visible .func _Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px(
+	.param .b64 _Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_0,
+	.param .b64 _Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_1,
+	.param .b64 _Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_2,
+	.param .b64 _Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_3,
+	.param .b64 _Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_4
+)                                       // @_Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px
+{
+	.local .align 8 .b8 	__local_depot14[72];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<3>;
+	.reg .b32 	%r<5>;
+	.reg .b64 	%rd<57>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot14;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd7, [_Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_4];
+	ld.param.b64 	%rd6, [_Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_3];
+	ld.param.b64 	%rd5, [_Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_2];
+	ld.param.b64 	%rd4, [_Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_1];
+	ld.param.b64 	%rd3, [_Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px_param_0];
+	st.b64 	[%SP], %rd3;
+	st.b64 	[%SP+8], %rd4;
+	st.b64 	[%SP+16], %rd5;
+	st.b64 	[%SP+24], %rd6;
+	st.b64 	[%SP+32], %rd7;
+	mov.u32 	%r1, %ctaid.y;
+	cvt.u64.u32 	%rd8, %r1;
+	st.b64 	[%SP+40], %rd8;
+	mov.u32 	%r2, %ctaid.x;
+	cvt.u64.u32 	%rd9, %r2;
+	mov.u32 	%r3, %ntid.x;
+	cvt.u64.u32 	%rd10, %r3;
+	mul.lo.s64 	%rd11, %rd9, %rd10;
+	mov.u32 	%r4, %tid.x;
+	cvt.u64.u32 	%rd12, %r4;
+	add.s64 	%rd13, %rd11, %rd12;
+	st.b64 	[%SP+48], %rd13;
+	ld.b64 	%rd14, [%SP+48];
+	ld.b64 	%rd15, [%SP];
+	setp.lt.s64 	%p1, %rd14, %rd15;
+	@%p1 bra 	$L__BB14_2;
+	bra.uni 	$L__BB14_1;
+$L__BB14_1:
+	bra.uni 	$L__BB14_6;
+$L__BB14_2:
+	ld.b64 	%rd16, [%SP+8];
+	ld.b64 	%rd17, [%SP+40];
+	ld.b64 	%rd18, [%SP];
+	mul.lo.s64 	%rd19, %rd17, %rd18;
+	ld.b64 	%rd20, [%SP+48];
+	add.s64 	%rd21, %rd19, %rd20;
+	shl.b64 	%rd22, %rd21, 3;
+	add.s64 	%rd23, %rd16, %rd22;
+	ld.b64 	%rd24, [%rd23];
+	st.b64 	[%SP+56], %rd24;
+	ld.b64 	%rd25, [%SP+24];
+	ld.b64 	%rd26, [%SP+40];
+	ld.b64 	%rd27, [%SP];
+	mul.lo.s64 	%rd28, %rd26, %rd27;
+	ld.b64 	%rd29, [%SP+56];
+	add.s64 	%rd30, %rd28, %rd29;
+	shl.b64 	%rd31, %rd30, 6;
+	add.s64 	%rd32, %rd25, %rd31;
+	st.b64 	[%SP+64], %rd32;
+	ld.b64 	%rd33, [%SP+64];
+	ld.b64 	%rd34, [%rd33+16];
+	setp.eq.b64 	%p2, %rd34, 0;
+	@%p2 bra 	$L__BB14_4;
+	bra.uni 	$L__BB14_3;
+$L__BB14_3:
+	ld.b64 	%rd36, [%SP+48];
+	ld.b64 	%rd37, [%SP+16];
+	ld.b64 	%rd38, [%SP+40];
+	ld.b64 	%rd39, [%SP];
+	add.s64 	%rd40, %rd39, 1;
+	mul.lo.s64 	%rd41, %rd38, %rd40;
+	ld.b64 	%rd42, [%SP+64];
+	ld.b64 	%rd43, [%rd42+48];
+	add.s64 	%rd44, %rd41, %rd43;
+	shl.b64 	%rd45, %rd44, 3;
+	add.s64 	%rd46, %rd37, %rd45;
+	ld.b64 	%rd47, [%rd46];
+	sub.s64 	%rd1, %rd36, %rd47;
+	mov.b64 	%rd56, %rd1;
+	bra.uni 	$L__BB14_5;
+$L__BB14_4:
+	mov.b64 	%rd35, -1;
+	mov.b64 	%rd56, %rd35;
+	bra.uni 	$L__BB14_5;
+$L__BB14_5:
+	mov.b64 	%rd2, %rd56;
+	ld.b64 	%rd48, [%SP+32];
+	ld.b64 	%rd49, [%SP+40];
+	ld.b64 	%rd50, [%SP];
+	mul.lo.s64 	%rd51, %rd49, %rd50;
+	ld.b64 	%rd52, [%SP+56];
+	add.s64 	%rd53, %rd51, %rd52;
+	shl.b64 	%rd54, %rd53, 3;
+	add.s64 	%rd55, %rd48, %rd54;
+	st.b64 	[%rd55], %rd2;
+	bra.uni 	$L__BB14_6;
+$L__BB14_6:
+	ret;
+                                        // -- End function
+}
+	// .globl	_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px // -- Begin function _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px
+.visible .func _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px(
+	.param .b64 _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_0,
+	.param .b64 _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_1,
+	.param .b64 _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_2,
+	.param .b64 _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_3,
+	.param .b64 _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_4,
+	.param .b64 _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_5,
+	.param .b64 _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_6,
+	.param .b64 _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_7
+)                                       // @_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px
+{
+	.local .align 8 .b8 	__local_depot15[136];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<14>;
+	.reg .b32 	%r<7>;
+	.reg .b64 	%rd<117>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot15;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd13, [_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_7];
+	ld.param.b64 	%rd12, [_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_6];
+	ld.param.b64 	%rd11, [_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_5];
+	ld.param.b64 	%rd10, [_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_4];
+	ld.param.b64 	%rd9, [_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_3];
+	ld.param.b64 	%rd8, [_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_2];
+	ld.param.b64 	%rd7, [_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_1];
+	ld.param.b64 	%rd6, [_Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px_param_0];
+	st.b64 	[%SP], %rd6;
+	st.b64 	[%SP+8], %rd7;
+	st.b64 	[%SP+16], %rd8;
+	st.b64 	[%SP+24], %rd9;
+	st.b64 	[%SP+32], %rd10;
+	st.b64 	[%SP+40], %rd11;
+	st.b64 	[%SP+48], %rd12;
+	st.b64 	[%SP+56], %rd13;
+	mov.u32 	%r1, %ctaid.y;
+	cvt.u64.u32 	%rd14, %r1;
+	st.b64 	[%SP+64], %rd14;
+	mov.u32 	%r2, %ctaid.x;
+	cvt.u64.u32 	%rd15, %r2;
+	mov.u32 	%r3, %ntid.x;
+	cvt.u64.u32 	%rd16, %r3;
+	mul.lo.s64 	%rd17, %rd15, %rd16;
+	mov.u32 	%r4, %tid.x;
+	cvt.u64.u32 	%rd18, %r4;
+	add.s64 	%rd19, %rd17, %rd18;
+	st.b64 	[%SP+72], %rd19;
+	ld.b64 	%rd20, [%SP+72];
+	ld.b64 	%rd21, [%SP];
+	setp.lt.s64 	%p3, %rd20, %rd21;
+	@%p3 bra 	$L__BB15_2;
+	bra.uni 	$L__BB15_1;
+$L__BB15_1:
+	bra.uni 	$L__BB15_13;
+$L__BB15_2:
+	ld.b64 	%rd22, [%SP+8];
+	ld.b64 	%rd23, [%SP+64];
+	ld.b64 	%rd24, [%SP];
+	mul.lo.s64 	%rd25, %rd23, %rd24;
+	ld.b64 	%rd26, [%SP+72];
+	add.s64 	%rd27, %rd25, %rd26;
+	shl.b64 	%rd28, %rd27, 6;
+	add.s64 	%rd29, %rd22, %rd28;
+	st.b64 	[%SP+80], %rd29;
+	ld.b64 	%rd30, [%SP+80];
+	ld.b64 	%rd31, [%rd30+16];
+	setp.ne.b64 	%p4, %rd31, 0;
+	@%p4 bra 	$L__BB15_4;
+	bra.uni 	$L__BB15_3;
+$L__BB15_3:
+	bra.uni 	$L__BB15_13;
+$L__BB15_4:
+	ld.b64 	%rd32, [%SP+80];
+	ld.b64 	%rd33, [%rd32+48];
+	st.b64 	[%SP+88], %rd33;
+	ld.b64 	%rd34, [%SP+24];
+	ld.b64 	%rd35, [%SP+64];
+	ld.b64 	%rd36, [%SP];
+	mul.lo.s64 	%rd37, %rd35, %rd36;
+	ld.b64 	%rd38, [%SP+88];
+	add.s64 	%rd39, %rd37, %rd38;
+	shl.b64 	%rd40, %rd39, 3;
+	add.s64 	%rd41, %rd34, %rd40;
+	ld.b64 	%rd42, [%rd41];
+	st.b64 	[%SP+96], %rd42;
+	ld.b64 	%rd43, [%SP+48];
+	ld.b64 	%rd44, [%SP+64];
+	ld.b64 	%rd45, [%SP];
+	mul.lo.s64 	%rd46, %rd44, %rd45;
+	ld.b64 	%rd47, [%SP+72];
+	add.s64 	%rd48, %rd46, %rd47;
+	shl.b64 	%rd49, %rd48, 3;
+	add.s64 	%rd50, %rd43, %rd49;
+	ld.b64 	%rd51, [%rd50];
+	st.b64 	[%SP+104], %rd51;
+	ld.b64 	%rd1, [%SP+32];
+	ld.b64 	%rd52, [%SP+64];
+	ld.b64 	%rd53, [%SP];
+	mul.lo.s64 	%rd2, %rd52, %rd53;
+	ld.b64 	%rd54, [%SP+40];
+	add.s64 	%rd55, %rd53, 1;
+	mul.lo.s64 	%rd56, %rd52, %rd55;
+	ld.b64 	%rd57, [%SP+96];
+	add.s64 	%rd58, %rd56, %rd57;
+	shl.b64 	%rd59, %rd58, 3;
+	add.s64 	%rd60, %rd54, %rd59;
+	ld.b64 	%rd3, [%rd60];
+	ld.b64 	%rd61, [%SP+104];
+	setp.lt.s64 	%p5, %rd61, 1;
+	@%p5 bra 	$L__BB15_6;
+	bra.uni 	$L__BB15_5;
+$L__BB15_5:
+	ld.b64 	%rd4, [%SP+104];
+	mov.b64 	%rd116, %rd4;
+	bra.uni 	$L__BB15_7;
+$L__BB15_6:
+	mov.b64 	%rd62, 0;
+	mov.b64 	%rd116, %rd62;
+	bra.uni 	$L__BB15_7;
+$L__BB15_7:
+	mov.b64 	%rd5, %rd116;
+	add.s64 	%rd63, %rd3, %rd5;
+	ld.b64 	%rd64, [%SP];
+	{ // callseq 12, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	retval0;
+	st.param.b64 	[param1], %rd64;
+	st.param.b64 	[param0], %rd63;
+	call.uni (retval0), _ZL19ncc_dev_e17b_sig_clxx, (param0, param1);
+	ld.param.b64 	%rd65, [retval0];
+	} // callseq 12
+	add.s64 	%rd66, %rd2, %rd65;
+	shl.b64 	%rd67, %rd66, 3;
+	add.s64 	%rd68, %rd1, %rd67;
+	ld.b64 	%rd69, [%rd68];
+	st.b64 	[%SP+112], %rd69;
+	ld.b64 	%rd70, [%SP+16];
+	ld.b64 	%rd71, [%SP+64];
+	ld.b64 	%rd72, [%SP];
+	mul.lo.s64 	%rd73, %rd71, %rd72;
+	mul.lo.s64 	%rd74, %rd73, 72;
+	add.s64 	%rd75, %rd70, %rd74;
+	st.b64 	[%SP+120], %rd75;
+	ld.b64 	%rd76, [%SP+104];
+	setp.lt.s64 	%p7, %rd76, 0;
+	mov.pred 	%p6, 0;
+	mov.pred 	%p13, %p6;
+	@%p7 bra 	$L__BB15_11;
+	bra.uni 	$L__BB15_8;
+$L__BB15_8:
+	ld.b64 	%rd77, [%SP+104];
+	ld.b64 	%rd78, [%SP+56];
+	ld.b64 	%rd79, [%SP+64];
+	ld.b64 	%rd80, [%SP];
+	mul.lo.s64 	%rd81, %rd79, %rd80;
+	ld.b64 	%rd82, [%SP+96];
+	add.s64 	%rd83, %rd81, %rd82;
+	shl.b64 	%rd84, %rd83, 5;
+	add.s64 	%rd85, %rd78, %rd84;
+	ld.b64 	%rd86, [%rd85];
+	setp.ge.s64 	%p9, %rd77, %rd86;
+	mov.pred 	%p8, 0;
+	mov.pred 	%p13, %p8;
+	@%p9 bra 	$L__BB15_11;
+	bra.uni 	$L__BB15_9;
+$L__BB15_9:
+	ld.b64 	%rd87, [%SP+120];
+	ld.b64 	%rd88, [%SP+72];
+	mul.lo.s64 	%rd89, %rd88, 72;
+	add.s64 	%rd90, %rd89, %rd87;
+	ld.b64 	%rd91, [%rd90+8];
+	ld.b64 	%rd92, [%SP+112];
+	mul.lo.s64 	%rd93, %rd92, 72;
+	add.s64 	%rd94, %rd93, %rd87;
+	ld.b64 	%rd95, [%rd94+8];
+	setp.ne.b64 	%p11, %rd91, %rd95;
+	mov.pred 	%p10, 0;
+	mov.pred 	%p13, %p10;
+	@%p11 bra 	$L__BB15_11;
+	bra.uni 	$L__BB15_10;
+$L__BB15_10:
+	ld.b64 	%rd96, [%SP+120];
+	ld.b64 	%rd97, [%SP+72];
+	mul.lo.s64 	%rd98, %rd97, 72;
+	add.s64 	%rd99, %rd98, %rd96;
+	ld.b64 	%rd100, [%rd99+24];
+	ld.b64 	%rd101, [%SP+112];
+	mul.lo.s64 	%rd102, %rd101, 72;
+	add.s64 	%rd103, %rd102, %rd96;
+	ld.b64 	%rd104, [%rd103+24];
+	xor.b64 	%rd105, %rd100, %rd104;
+	and.b64 	%rd106, %rd105, 2;
+	setp.eq.b64 	%p1, %rd106, 0;
+	mov.pred 	%p13, %p1;
+	bra.uni 	$L__BB15_11;
+$L__BB15_11:
+	mov.pred 	%p2, %p13;
+	selp.b32 	%r5, 1, 0, %p2;
+	st.b32 	[%SP+128], %r5;
+	ld.b32 	%r6, [%SP+128];
+	setp.ne.b32 	%p12, %r6, 0;
+	@%p12 bra 	$L__BB15_13;
+	bra.uni 	$L__BB15_12;
+$L__BB15_12:
+	ld.b64 	%rd107, [%SP+56];
+	ld.b64 	%rd108, [%SP+64];
+	ld.b64 	%rd109, [%SP];
+	mul.lo.s64 	%rd110, %rd108, %rd109;
+	ld.b64 	%rd111, [%SP+88];
+	add.s64 	%rd112, %rd110, %rd111;
+	shl.b64 	%rd113, %rd112, 5;
+	add.s64 	%rd114, %rd107, %rd113;
+	add.s64 	%rd115, %rd114, 16;
+	{ // callseq 13, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	st.param.b64 	[param0], %rd115;
+	st.param.b64 	[param1], 1;
+	call.uni _ZL20ncc_dev_e17b_sig_addPxx, (param0, param1);
+	} // callseq 13
+	bra.uni 	$L__BB15_13;
+$L__BB15_13:
+	ret;
+                                        // -- End function
+}
+	// .globl	_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0_ // -- Begin function _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0_
+.visible .func _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0_(
+	.param .b64 _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_0,
+	.param .b32 _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_1,
+	.param .b64 _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_2,
+	.param .b64 _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_3,
+	.param .b64 _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_4,
+	.param .b64 _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_5,
+	.param .b64 _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_6,
+	.param .b64 _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_7,
+	.param .b64 _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_8
+)                                       // @_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0_
+{
+	.local .align 8 .b8 	__local_depot16[128];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<36>;
+	.reg .b32 	%r<8>;
+	.reg .b64 	%rd<108>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot16;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd12, [_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_8];
+	ld.param.b64 	%rd11, [_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_7];
+	ld.param.b64 	%rd10, [_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_6];
+	ld.param.b64 	%rd9, [_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_5];
+	ld.param.b64 	%rd8, [_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_4];
+	ld.param.b64 	%rd7, [_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_3];
+	ld.param.b64 	%rd6, [_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_2];
+	ld.param.b32 	%r2, [_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_1];
+	ld.param.b64 	%rd5, [_Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0__param_0];
+	st.b64 	[%SP], %rd5;
+	st.b32 	[%SP+8], %r2;
+	st.b64 	[%SP+16], %rd6;
+	st.b64 	[%SP+24], %rd7;
+	st.b64 	[%SP+32], %rd8;
+	st.b64 	[%SP+40], %rd9;
+	st.b64 	[%SP+48], %rd10;
+	st.b64 	[%SP+56], %rd11;
+	st.b64 	[%SP+64], %rd12;
+	mov.u32 	%r3, %ctaid.y;
+	cvt.u64.u32 	%rd13, %r3;
+	st.b64 	[%SP+72], %rd13;
+	mov.u32 	%r4, %ctaid.x;
+	cvt.u64.u32 	%rd14, %r4;
+	mov.u32 	%r5, %ntid.x;
+	cvt.u64.u32 	%rd15, %r5;
+	mul.lo.s64 	%rd16, %rd14, %rd15;
+	mov.u32 	%r6, %tid.x;
+	cvt.u64.u32 	%rd17, %r6;
+	add.s64 	%rd18, %rd16, %rd17;
+	st.b64 	[%SP+80], %rd18;
+	ld.b64 	%rd19, [%SP+80];
+	ld.b64 	%rd20, [%SP];
+	setp.lt.s64 	%p4, %rd19, %rd20;
+	@%p4 bra 	$L__BB16_2;
+	bra.uni 	$L__BB16_1;
+$L__BB16_1:
+	bra.uni 	$L__BB16_24;
+$L__BB16_2:
+	ld.b64 	%rd21, [%SP+24];
+	ld.b64 	%rd22, [%SP+72];
+	ld.b64 	%rd23, [%SP];
+	mul.lo.s64 	%rd24, %rd22, %rd23;
+	ld.b64 	%rd25, [%SP+80];
+	add.s64 	%rd26, %rd24, %rd25;
+	shl.b64 	%rd27, %rd26, 6;
+	add.s64 	%rd28, %rd21, %rd27;
+	st.b64 	[%SP+88], %rd28;
+	ld.b64 	%rd29, [%SP+32];
+	ld.b64 	%rd30, [%SP+72];
+	ld.b64 	%rd31, [%SP];
+	mul.lo.s64 	%rd32, %rd30, %rd31;
+	ld.b64 	%rd33, [%SP+80];
+	add.s64 	%rd34, %rd32, %rd33;
+	mul.lo.s64 	%rd35, %rd34, 72;
+	add.s64 	%rd36, %rd29, %rd35;
+	st.b64 	[%SP+96], %rd36;
+	ld.b64 	%rd37, [%SP+48];
+	ld.b64 	%rd38, [%SP+72];
+	ld.b64 	%rd39, [%SP];
+	mul.lo.s64 	%rd40, %rd38, %rd39;
+	ld.b64 	%rd41, [%SP+80];
+	add.s64 	%rd42, %rd40, %rd41;
+	shl.b64 	%rd43, %rd42, 5;
+	add.s64 	%rd44, %rd37, %rd43;
+	st.b64 	[%SP+104], %rd44;
+	ld.b64 	%rd45, [%SP+96];
+	ld.b64 	%rd46, [%rd45+8];
+	st.b64 	[%SP+112], %rd46;
+	ld.b64 	%rd47, [%SP+96];
+	ld.b64 	%rd48, [%rd47+24];
+	st.b64 	[%SP+120], %rd48;
+	ld.b64 	%rd49, [%SP+88];
+	ld.b64 	%rd50, [%rd49];
+	setp.eq.b64 	%p6, %rd50, 0;
+	mov.pred 	%p5, 0;
+	mov.pred 	%p35, %p5;
+	@%p6 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_3;
+$L__BB16_3:
+	ld.b64 	%rd51, [%SP+96];
+	ld.b64 	%rd52, [%rd51];
+	setp.ne.b64 	%p8, %rd52, 1;
+	mov.pred 	%p7, 0;
+	mov.pred 	%p35, %p7;
+	@%p8 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_4;
+$L__BB16_4:
+	ld.b64 	%rd53, [%SP+112];
+	setp.eq.b64 	%p9, %rd53, 0;
+	@%p9 bra 	$L__BB16_9;
+	bra.uni 	$L__BB16_5;
+$L__BB16_5:
+	ld.b64 	%rd1, [%SP+112];
+	ld.b64 	%rd2, [%SP];
+	ld.b32 	%r1, [%SP+8];
+	ld.b64 	%rd54, [%SP+64];
+	setp.eq.b64 	%p10, %rd54, 0;
+	@%p10 bra 	$L__BB16_7;
+	bra.uni 	$L__BB16_6;
+$L__BB16_6:
+	ld.b64 	%rd56, [%SP+64];
+	ld.b64 	%rd57, [%SP+72];
+	shl.b64 	%rd58, %rd57, 3;
+	add.s64 	%rd59, %rd56, %rd58;
+	ld.b64 	%rd3, [%rd59];
+	mov.b64 	%rd107, %rd3;
+	bra.uni 	$L__BB16_8;
+$L__BB16_7:
+	mov.b64 	%rd55, 0;
+	mov.b64 	%rd107, %rd55;
+	bra.uni 	$L__BB16_8;
+$L__BB16_8:
+	mov.b64 	%rd4, %rd107;
+	{ // callseq 14, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b32 	param2;
+	.param .b64 	param3;
+	.param .b32 	retval0;
+	st.param.b64 	[param3], %rd4;
+	st.param.b32 	[param2], %r1;
+	st.param.b64 	[param1], %rd2;
+	st.param.b64 	[param0], %rd1;
+	call.uni (retval0), _ZL23ncc_dev_e17b_valid_typexxix, (param0, param1, param2, param3);
+	ld.param.b32 	%r7, [retval0];
+	} // callseq 14
+	setp.eq.b32 	%p12, %r7, 0;
+	mov.pred 	%p11, 0;
+	mov.pred 	%p35, %p11;
+	@%p12 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_9;
+$L__BB16_9:
+	ld.b64 	%rd60, [%SP+120];
+	setp.eq.b64 	%p13, %rd60, 0;
+	@%p13 bra 	$L__BB16_12;
+	bra.uni 	$L__BB16_10;
+$L__BB16_10:
+	ld.b64 	%rd61, [%SP+112];
+	setp.lt.s64 	%p15, %rd61, 16;
+	mov.pred 	%p14, 0;
+	mov.pred 	%p35, %p14;
+	@%p15 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_11;
+$L__BB16_11:
+	ld.b64 	%rd62, [%SP+120];
+	setp.ne.b64 	%p17, %rd62, 2;
+	mov.pred 	%p16, 0;
+	mov.pred 	%p35, %p16;
+	@%p17 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_12;
+$L__BB16_12:
+	ld.b64 	%rd63, [%SP+104];
+	ld.b64 	%rd64, [%rd63];
+	ld.b64 	%rd65, [%SP+16];
+	setp.gt.s64 	%p19, %rd64, %rd65;
+	mov.pred 	%p18, 0;
+	mov.pred 	%p35, %p18;
+	@%p19 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_13;
+$L__BB16_13:
+	ld.b64 	%rd66, [%SP+104];
+	ld.b64 	%rd67, [%rd66+8];
+	setp.ne.b64 	%p21, %rd67, 0;
+	mov.pred 	%p20, 0;
+	mov.pred 	%p35, %p20;
+	@%p21 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_14;
+$L__BB16_14:
+	ld.b64 	%rd68, [%SP+104];
+	ld.b64 	%rd69, [%rd68+24];
+	setp.gt.s64 	%p23, %rd69, 1;
+	mov.pred 	%p22, 0;
+	mov.pred 	%p35, %p22;
+	@%p23 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_15;
+$L__BB16_15:
+	ld.b64 	%rd70, [%SP+40];
+	ld.b64 	%rd71, [%SP+72];
+	ld.b64 	%rd72, [%SP];
+	mul.lo.s64 	%rd73, %rd71, %rd72;
+	ld.b64 	%rd74, [%SP+80];
+	add.s64 	%rd75, %rd73, %rd74;
+	shl.b64 	%rd76, %rd75, 3;
+	add.s64 	%rd77, %rd70, %rd76;
+	ld.b64 	%rd78, [%rd77];
+	ld.b64 	%rd79, [%SP+104];
+	ld.b64 	%rd80, [%rd79];
+	ld.b64 	%rd81, [%SP+88];
+	ld.b64 	%rd82, [%rd81+8];
+	add.s64 	%rd83, %rd80, %rd82;
+	ld.b64 	%rd84, [%rd79+24];
+	add.s64 	%rd85, %rd83, %rd84;
+	setp.ne.b64 	%p25, %rd78, %rd85;
+	mov.pred 	%p24, 0;
+	mov.pred 	%p35, %p24;
+	@%p25 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_16;
+$L__BB16_16:
+	ld.b64 	%rd86, [%SP+88];
+	ld.b64 	%rd87, [%rd86+32];
+	setp.eq.b64 	%p26, %rd87, 0;
+	@%p26 bra 	$L__BB16_18;
+	bra.uni 	$L__BB16_17;
+$L__BB16_17:
+	ld.b64 	%rd88, [%SP+88];
+	ld.b64 	%rd89, [%rd88+40];
+	setp.ne.b64 	%p28, %rd89, 0;
+	mov.pred 	%p27, 0;
+	mov.pred 	%p35, %p27;
+	@%p28 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_18;
+$L__BB16_18:
+	ld.b64 	%rd90, [%SP+88];
+	ld.b64 	%rd91, [%rd90+8];
+	setp.eq.b64 	%p29, %rd91, 0;
+	@%p29 bra 	$L__BB16_20;
+	bra.uni 	$L__BB16_19;
+$L__BB16_19:
+	ld.b64 	%rd92, [%SP+88];
+	ld.b64 	%rd93, [%rd92+24];
+	setp.ne.b64 	%p31, %rd93, 0;
+	mov.pred 	%p30, 0;
+	mov.pred 	%p35, %p30;
+	@%p31 bra 	$L__BB16_23;
+	bra.uni 	$L__BB16_20;
+$L__BB16_20:
+	ld.b64 	%rd94, [%SP+88];
+	ld.b64 	%rd95, [%rd94+24];
+	setp.eq.b64 	%p33, %rd95, 0;
+	mov.pred 	%p32, -1;
+	mov.pred 	%p34, %p32;
+	@%p33 bra 	$L__BB16_22;
+	bra.uni 	$L__BB16_21;
+$L__BB16_21:
+	ld.b64 	%rd96, [%SP+104];
+	ld.b64 	%rd97, [%rd96];
+	setp.gt.s64 	%p1, %rd97, 0;
+	mov.pred 	%p34, %p1;
+	bra.uni 	$L__BB16_22;
+$L__BB16_22:
+	mov.pred 	%p2, %p34;
+	mov.pred 	%p35, %p2;
+	bra.uni 	$L__BB16_23;
+$L__BB16_23:
+	mov.pred 	%p3, %p35;
+	selp.b64 	%rd98, 1, 0, %p3;
+	ld.b64 	%rd99, [%SP+56];
+	ld.b64 	%rd100, [%SP+72];
+	ld.b64 	%rd101, [%SP];
+	mul.lo.s64 	%rd102, %rd100, %rd101;
+	ld.b64 	%rd103, [%SP+80];
+	add.s64 	%rd104, %rd102, %rd103;
+	shl.b64 	%rd105, %rd104, 3;
+	add.s64 	%rd106, %rd99, %rd105;
+	st.b64 	[%rd106], %rd98;
+	bra.uni 	$L__BB16_24;
+$L__BB16_24:
+	ret;
+                                        // -- End function
+}
+	// .globl	_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj // -- Begin function _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj
+.visible .func _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj(
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_0,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_1,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_2,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_3,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_4,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_5,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_6,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_7,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_8,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_9,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_10,
+	.param .b64 _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_11
+)                                       // @_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj
+{
+	.local .align 8 .b8 	__local_depot17[192];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<37>;
+	.reg .b32 	%r<9>;
+	.reg .b64 	%rd<216>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot17;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd14, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_11];
+	ld.param.b64 	%rd13, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_10];
+	ld.param.b64 	%rd12, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_9];
+	ld.param.b64 	%rd11, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_8];
+	ld.param.b64 	%rd10, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_7];
+	ld.param.b64 	%rd9, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_6];
+	ld.param.b64 	%rd8, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_5];
+	ld.param.b64 	%rd7, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_4];
+	ld.param.b64 	%rd6, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_3];
+	ld.param.b64 	%rd5, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_2];
+	ld.param.b64 	%rd4, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_1];
+	ld.param.b64 	%rd3, [_Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj_param_0];
+	st.b64 	[%SP], %rd3;
+	st.b64 	[%SP+8], %rd4;
+	st.b64 	[%SP+16], %rd5;
+	st.b64 	[%SP+24], %rd6;
+	st.b64 	[%SP+32], %rd7;
+	st.b64 	[%SP+40], %rd8;
+	st.b64 	[%SP+48], %rd9;
+	st.b64 	[%SP+56], %rd10;
+	st.b64 	[%SP+64], %rd11;
+	st.b64 	[%SP+72], %rd12;
+	st.b64 	[%SP+80], %rd13;
+	st.b64 	[%SP+88], %rd14;
+	mov.u32 	%r1, %ctaid.y;
+	cvt.u64.u32 	%rd15, %r1;
+	st.b64 	[%SP+96], %rd15;
+	mov.u32 	%r2, %ctaid.x;
+	cvt.u64.u32 	%rd16, %r2;
+	mov.u32 	%r3, %ntid.x;
+	cvt.u64.u32 	%rd17, %r3;
+	mul.lo.s64 	%rd18, %rd16, %rd17;
+	mov.u32 	%r4, %tid.x;
+	cvt.u64.u32 	%rd19, %r4;
+	add.s64 	%rd20, %rd18, %rd19;
+	st.b64 	[%SP+104], %rd20;
+	ld.b64 	%rd21, [%SP+104];
+	ld.b64 	%rd22, [%SP];
+	setp.lt.s64 	%p6, %rd21, %rd22;
+	@%p6 bra 	$L__BB17_2;
+	bra.uni 	$L__BB17_1;
+$L__BB17_1:
+	bra.uni 	$L__BB17_24;
+$L__BB17_2:
+	ld.b64 	%rd23, [%SP+24];
+	ld.b64 	%rd24, [%SP+96];
+	ld.b64 	%rd25, [%SP];
+	mul.lo.s64 	%rd26, %rd24, %rd25;
+	ld.b64 	%rd27, [%SP+104];
+	add.s64 	%rd28, %rd26, %rd27;
+	shl.b64 	%rd29, %rd28, 3;
+	add.s64 	%rd30, %rd23, %rd29;
+	ld.b64 	%rd31, [%rd30];
+	st.b64 	[%SP+112], %rd31;
+	ld.b64 	%rd32, [%SP+64];
+	ld.b64 	%rd33, [%SP+96];
+	ld.b64 	%rd34, [%SP];
+	mul.lo.s64 	%rd35, %rd33, %rd34;
+	ld.b64 	%rd36, [%SP+104];
+	add.s64 	%rd37, %rd35, %rd36;
+	shl.b64 	%rd38, %rd37, 3;
+	add.s64 	%rd39, %rd32, %rd38;
+	ld.b64 	%rd40, [%rd39];
+	st.b64 	[%SP+120], %rd40;
+	ld.b64 	%rd41, [%SP+8];
+	ld.b64 	%rd42, [%SP+96];
+	ld.b64 	%rd43, [%SP];
+	mul.lo.s64 	%rd44, %rd42, %rd43;
+	ld.b64 	%rd45, [%SP+104];
+	add.s64 	%rd46, %rd44, %rd45;
+	shl.b64 	%rd47, %rd46, 6;
+	add.s64 	%rd48, %rd41, %rd47;
+	st.b64 	[%SP+128], %rd48;
+	ld.b64 	%rd49, [%SP+8];
+	ld.b64 	%rd50, [%SP+96];
+	ld.b64 	%rd51, [%SP];
+	mul.lo.s64 	%rd52, %rd50, %rd51;
+	ld.b64 	%rd53, [%SP+112];
+	add.s64 	%rd54, %rd52, %rd53;
+	shl.b64 	%rd55, %rd54, 6;
+	add.s64 	%rd56, %rd49, %rd55;
+	st.b64 	[%SP+136], %rd56;
+	ld.b64 	%rd57, [%SP+16];
+	ld.b64 	%rd58, [%SP+96];
+	ld.b64 	%rd59, [%SP];
+	mul.lo.s64 	%rd60, %rd58, %rd59;
+	ld.b64 	%rd61, [%SP+104];
+	add.s64 	%rd62, %rd60, %rd61;
+	mul.lo.s64 	%rd63, %rd62, 72;
+	add.s64 	%rd64, %rd57, %rd63;
+	st.b64 	[%SP+144], %rd64;
+	ld.b64 	%rd65, [%SP+16];
+	ld.b64 	%rd66, [%SP+96];
+	ld.b64 	%rd67, [%SP];
+	mul.lo.s64 	%rd68, %rd66, %rd67;
+	ld.b64 	%rd69, [%SP+112];
+	add.s64 	%rd70, %rd68, %rd69;
+	mul.lo.s64 	%rd71, %rd70, 72;
+	add.s64 	%rd72, %rd65, %rd71;
+	st.b64 	[%SP+152], %rd72;
+	ld.b64 	%rd73, [%SP+40];
+	ld.b64 	%rd74, [%SP+96];
+	ld.b64 	%rd75, [%SP];
+	mul.lo.s64 	%rd76, %rd74, %rd75;
+	shl.b64 	%rd77, %rd76, 5;
+	add.s64 	%rd78, %rd73, %rd77;
+	st.b64 	[%SP+160], %rd78;
+	ld.b64 	%rd79, [%SP+48];
+	ld.b64 	%rd80, [%SP+96];
+	ld.b64 	%rd81, [%SP];
+	mul.lo.s64 	%rd82, %rd80, %rd81;
+	ld.b64 	%rd83, [%SP+112];
+	add.s64 	%rd84, %rd82, %rd83;
+	shl.b64 	%rd85, %rd84, 3;
+	add.s64 	%rd86, %rd79, %rd85;
+	ld.b64 	%rd87, [%rd86];
+	st.b64 	[%SP+168], %rd87;
+	ld.b64 	%rd88, [%SP+144];
+	ld.b64 	%rd89, [%rd88+8];
+	ld.b64 	%rd90, [%SP+152];
+	ld.b64 	%rd91, [%rd90+8];
+	setp.ne.b64 	%p8, %rd89, %rd91;
+	mov.pred 	%p7, 0;
+	mov.pred 	%p34, %p7;
+	@%p8 bra 	$L__BB17_9;
+	bra.uni 	$L__BB17_3;
+$L__BB17_3:
+	ld.b64 	%rd92, [%SP+144];
+	ld.b64 	%rd93, [%rd92+24];
+	ld.b64 	%rd94, [%SP+152];
+	ld.b64 	%rd95, [%rd94+24];
+	xor.b64 	%rd96, %rd93, %rd95;
+	and.b64 	%rd97, %rd96, 2;
+	setp.ne.b64 	%p10, %rd97, 0;
+	mov.pred 	%p9, 0;
+	mov.pred 	%p34, %p9;
+	@%p10 bra 	$L__BB17_9;
+	bra.uni 	$L__BB17_4;
+$L__BB17_4:
+	ld.b64 	%rd98, [%SP+160];
+	ld.b64 	%rd99, [%SP+104];
+	shl.b64 	%rd100, %rd99, 5;
+	add.s64 	%rd101, %rd98, %rd100;
+	ld.b64 	%rd102, [%rd101];
+	ld.b64 	%rd103, [%SP+112];
+	shl.b64 	%rd104, %rd103, 5;
+	add.s64 	%rd105, %rd98, %rd104;
+	ld.b64 	%rd106, [%rd105];
+	setp.ne.b64 	%p12, %rd102, %rd106;
+	mov.pred 	%p11, 0;
+	mov.pred 	%p34, %p11;
+	@%p12 bra 	$L__BB17_9;
+	bra.uni 	$L__BB17_5;
+$L__BB17_5:
+	ld.b64 	%rd107, [%SP+128];
+	ld.b64 	%rd108, [%rd107+32];
+	ld.b64 	%rd109, [%SP+136];
+	ld.b64 	%rd110, [%rd109+32];
+	setp.ne.b64 	%p14, %rd108, %rd110;
+	mov.pred 	%p13, 0;
+	mov.pred 	%p34, %p13;
+	@%p14 bra 	$L__BB17_9;
+	bra.uni 	$L__BB17_6;
+$L__BB17_6:
+	ld.b64 	%rd111, [%SP+128];
+	ld.b64 	%rd112, [%rd111+24];
+	ld.b64 	%rd113, [%SP+136];
+	ld.b64 	%rd114, [%rd113+24];
+	setp.ne.b64 	%p16, %rd112, %rd114;
+	mov.pred 	%p15, 0;
+	mov.pred 	%p34, %p15;
+	@%p16 bra 	$L__BB17_9;
+	bra.uni 	$L__BB17_7;
+$L__BB17_7:
+	ld.b64 	%rd115, [%SP+160];
+	ld.b64 	%rd116, [%SP+104];
+	shl.b64 	%rd117, %rd116, 5;
+	add.s64 	%rd118, %rd115, %rd117;
+	ld.b64 	%rd119, [%rd118+16];
+	setp.ne.b64 	%p18, %rd119, 0;
+	mov.pred 	%p17, 0;
+	mov.pred 	%p34, %p17;
+	@%p18 bra 	$L__BB17_9;
+	bra.uni 	$L__BB17_8;
+$L__BB17_8:
+	ld.b64 	%rd120, [%SP+32];
+	ld.b64 	%rd121, [%SP+96];
+	ld.b64 	%rd122, [%SP];
+	mul.lo.s64 	%rd123, %rd121, %rd122;
+	ld.b64 	%rd124, [%SP+112];
+	add.s64 	%rd125, %rd123, %rd124;
+	shl.b64 	%rd126, %rd125, 3;
+	add.s64 	%rd127, %rd120, %rd126;
+	ld.b64 	%rd128, [%rd127];
+	setp.ne.b64 	%p1, %rd128, 0;
+	mov.pred 	%p34, %p1;
+	bra.uni 	$L__BB17_9;
+$L__BB17_9:
+	mov.pred 	%p2, %p34;
+	selp.b32 	%r5, 1, 0, %p2;
+	st.b32 	[%SP+176], %r5;
+	ld.b64 	%rd129, [%SP+32];
+	ld.b64 	%rd130, [%SP+96];
+	ld.b64 	%rd131, [%SP];
+	mul.lo.s64 	%rd132, %rd130, %rd131;
+	ld.b64 	%rd133, [%SP+104];
+	add.s64 	%rd134, %rd132, %rd133;
+	shl.b64 	%rd135, %rd134, 3;
+	add.s64 	%rd136, %rd129, %rd135;
+	ld.b64 	%rd137, [%rd136];
+	setp.eq.b64 	%p20, %rd137, 0;
+	mov.pred 	%p19, 0;
+	mov.pred 	%p36, %p19;
+	@%p20 bra 	$L__BB17_17;
+	bra.uni 	$L__BB17_10;
+$L__BB17_10:
+	ld.b32 	%r6, [%SP+176];
+	setp.eq.b32 	%p22, %r6, 0;
+	mov.pred 	%p21, 0;
+	mov.pred 	%p36, %p21;
+	@%p22 bra 	$L__BB17_17;
+	bra.uni 	$L__BB17_11;
+$L__BB17_11:
+	ld.b64 	%rd138, [%SP+168];
+	setp.gt.s64 	%p24, %rd138, 1;
+	mov.pred 	%p23, 0;
+	mov.pred 	%p36, %p23;
+	@%p24 bra 	$L__BB17_17;
+	bra.uni 	$L__BB17_12;
+$L__BB17_12:
+	ld.b64 	%rd139, [%SP+128];
+	ld.b64 	%rd140, [%rd139+32];
+	setp.eq.b64 	%p25, %rd140, 0;
+	@%p25 bra 	$L__BB17_14;
+	bra.uni 	$L__BB17_13;
+$L__BB17_13:
+	ld.b64 	%rd141, [%SP+168];
+	setp.ne.b64 	%p27, %rd141, 1;
+	mov.pred 	%p26, 0;
+	mov.pred 	%p36, %p26;
+	@%p27 bra 	$L__BB17_17;
+	bra.uni 	$L__BB17_14;
+$L__BB17_14:
+	ld.b64 	%rd142, [%SP+120];
+	setp.lt.s64 	%p29, %rd142, 0;
+	mov.pred 	%p28, -1;
+	mov.pred 	%p35, %p28;
+	@%p29 bra 	$L__BB17_16;
+	bra.uni 	$L__BB17_15;
+$L__BB17_15:
+	ld.b64 	%rd143, [%SP+8];
+	ld.b64 	%rd144, [%SP+96];
+	ld.b64 	%rd145, [%SP];
+	mul.lo.s64 	%rd146, %rd144, %rd145;
+	ld.b64 	%rd147, [%SP+120];
+	add.s64 	%rd148, %rd146, %rd147;
+	shl.b64 	%rd149, %rd148, 6;
+	add.s64 	%rd150, %rd143, %rd149;
+	ld.b64 	%rd151, [%rd150];
+	setp.ne.b64 	%p3, %rd151, 0;
+	mov.pred 	%p35, %p3;
+	bra.uni 	$L__BB17_16;
+$L__BB17_16:
+	mov.pred 	%p4, %p35;
+	mov.pred 	%p36, %p4;
+	bra.uni 	$L__BB17_17;
+$L__BB17_17:
+	mov.pred 	%p5, %p36;
+	selp.b32 	%r7, 1, 0, %p5;
+	st.b32 	[%SP+180], %r7;
+	ld.b64 	%rd152, [%SP+80];
+	ld.b64 	%rd153, [%SP+96];
+	ld.b64 	%rd154, [%SP];
+	mul.lo.s64 	%rd155, %rd153, %rd154;
+	ld.b64 	%rd156, [%SP+104];
+	add.s64 	%rd157, %rd155, %rd156;
+	mul.lo.s64 	%rd158, %rd157, 80;
+	add.s64 	%rd159, %rd152, %rd158;
+	st.b64 	[%SP+184], %rd159;
+	ld.b64 	%rd160, [%SP+128];
+	ld.b64 	%rd161, [%rd160];
+	ld.b64 	%rd162, [%SP+184];
+	st.b64 	[%rd162], %rd161;
+	ld.b64 	%rd163, [%SP+128];
+	ld.b64 	%rd164, [%rd163+8];
+	ld.b64 	%rd165, [%SP+184];
+	st.b64 	[%rd165+8], %rd164;
+	ld.s32 	%rd166, [%SP+180];
+	ld.b64 	%rd167, [%SP+184];
+	st.b64 	[%rd167+16], %rd166;
+	ld.b64 	%rd168, [%SP+128];
+	ld.b64 	%rd169, [%rd168+32];
+	ld.b64 	%rd170, [%SP+184];
+	st.b64 	[%rd170+24], %rd169;
+	ld.b64 	%rd171, [%SP+128];
+	ld.b64 	%rd172, [%rd171+40];
+	ld.b64 	%rd173, [%SP+184];
+	st.b64 	[%rd173+32], %rd172;
+	ld.b64 	%rd174, [%SP+128];
+	ld.b64 	%rd175, [%rd174+24];
+	ld.b64 	%rd176, [%SP+184];
+	st.b64 	[%rd176+40], %rd175;
+	ld.b64 	%rd177, [%SP+128];
+	ld.b64 	%rd178, [%rd177+16];
+	ld.b64 	%rd179, [%SP+184];
+	st.b64 	[%rd179+48], %rd178;
+	ld.b64 	%rd180, [%SP+72];
+	ld.b64 	%rd181, [%SP+96];
+	ld.b64 	%rd182, [%SP];
+	mul.lo.s64 	%rd183, %rd181, %rd182;
+	ld.b64 	%rd184, [%SP+104];
+	add.s64 	%rd185, %rd183, %rd184;
+	shl.b64 	%rd186, %rd185, 3;
+	add.s64 	%rd187, %rd180, %rd186;
+	ld.b64 	%rd188, [%rd187];
+	ld.b64 	%rd189, [%SP+184];
+	st.b64 	[%rd189+56], %rd188;
+	ld.b64 	%rd190, [%SP+160];
+	ld.b64 	%rd191, [%SP+104];
+	shl.b64 	%rd192, %rd191, 5;
+	add.s64 	%rd193, %rd190, %rd192;
+	ld.b64 	%rd194, [%rd193];
+	ld.b64 	%rd195, [%SP+184];
+	st.b64 	[%rd195+64], %rd194;
+	ld.b64 	%rd196, [%SP+128];
+	ld.b64 	%rd197, [%rd196];
+	setp.eq.b64 	%p30, %rd197, 0;
+	@%p30 bra 	$L__BB17_20;
+	bra.uni 	$L__BB17_18;
+$L__BB17_18:
+	ld.b64 	%rd198, [%SP+168];
+	setp.ne.b64 	%p31, %rd198, 1;
+	@%p31 bra 	$L__BB17_20;
+	bra.uni 	$L__BB17_19;
+$L__BB17_19:
+	ld.b64 	%rd200, [%SP+56];
+	ld.b64 	%rd201, [%SP+96];
+	ld.b64 	%rd202, [%SP];
+	mul.lo.s64 	%rd203, %rd201, %rd202;
+	ld.b64 	%rd204, [%SP+112];
+	add.s64 	%rd205, %rd203, %rd204;
+	shl.b64 	%rd206, %rd205, 3;
+	add.s64 	%rd207, %rd200, %rd206;
+	ld.b64 	%rd1, [%rd207];
+	mov.b64 	%rd215, %rd1;
+	bra.uni 	$L__BB17_21;
+$L__BB17_20:
+	mov.b64 	%rd199, -1;
+	mov.b64 	%rd215, %rd199;
+	bra.uni 	$L__BB17_21;
+$L__BB17_21:
+	mov.b64 	%rd2, %rd215;
+	ld.b64 	%rd208, [%SP+184];
+	st.b64 	[%rd208+72], %rd2;
+	ld.b64 	%rd209, [%SP+128];
+	ld.b64 	%rd210, [%rd209];
+	setp.eq.b64 	%p32, %rd210, 0;
+	@%p32 bra 	$L__BB17_24;
+	bra.uni 	$L__BB17_22;
+$L__BB17_22:
+	ld.b32 	%r8, [%SP+180];
+	setp.ne.b32 	%p33, %r8, 0;
+	@%p33 bra 	$L__BB17_24;
+	bra.uni 	$L__BB17_23;
+$L__BB17_23:
+	ld.b64 	%rd211, [%SP+88];
+	ld.b64 	%rd212, [%SP+96];
+	shl.b64 	%rd213, %rd212, 2;
+	add.s64 	%rd214, %rd211, %rd213;
+	{ // callseq 15, 0
+	.param .b64 	param0;
+	.param .b32 	param1;
+	.param .b32 	retval0;
+	st.param.b64 	[param0], %rd214;
+	st.param.b32 	[param1], 1;
+	call.uni (retval0), _ZL8atomicOrPjj, (param0, param1);
+	} // callseq 15
+	bra.uni 	$L__BB17_24;
+$L__BB17_24:
+	ret;
+                                        // -- End function
+}
+.func  (.param .b32 func_retval0) _ZL8atomicOrPjj(
+	.param .b64 _ZL8atomicOrPjj_param_0,
+	.param .b32 _ZL8atomicOrPjj_param_1
+)                                       // -- Begin function _ZL8atomicOrPjj
+                                        // @_ZL8atomicOrPjj
+{
+	.local .align 8 .b8 	__local_depot18[32];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b32 	%r<5>;
+	.reg .b64 	%rd<4>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot18;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b32 	%r1, [_ZL8atomicOrPjj_param_1];
+	ld.param.b64 	%rd1, [_ZL8atomicOrPjj_param_0];
+	st.b64 	[%SP+16], %rd1;
+	st.b32 	[%SP+24], %r1;
+	ld.b64 	%rd2, [%SP+16];
+	ld.b32 	%r2, [%SP+24];
+	st.b64 	[%SP], %rd2;
+	st.b32 	[%SP+8], %r2;
+	ld.b64 	%rd3, [%SP];
+	ld.b32 	%r3, [%SP+8];
+	atom.relaxed.sys.or.b32 	%r4, [%rd3], %r3;
+	st.param.b32 	[func_retval0], %r4;
+	ret;
+                                        // -- End function
+}
+	// .globl	ncc_e17b_sig_tokens     // -- Begin function ncc_e17b_sig_tokens
 .visible .entry ncc_e17b_sig_tokens(
 	.param .u64 ncc_e17b_sig_tokens_param_0,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_tokens_param_1,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_tokens_param_2,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_tokens_param_3
-)
+)                                       // @ncc_e17b_sig_tokens
 {
-	.reg .pred 	%p<7>;
-	.reg .b32 	%r<5>;
-	.reg .b64 	%rd<32>;
+	.local .align 8 .b8 	__local_depot19[32];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<9>;
 
-	ld.param.u64 	%rd9, [ncc_e17b_sig_tokens_param_0];
-	ld.param.u64 	%rd10, [ncc_e17b_sig_tokens_param_3];
-	cvta.to.global.u64 	%rd1, %rd10;
-	ld.param.u64 	%rd11, [ncc_e17b_sig_tokens_param_1];
-	ld.param.u64 	%rd12, [ncc_e17b_sig_tokens_param_2];
-	cvta.to.global.u64 	%rd2, %rd12;
-	cvta.to.global.u64 	%rd3, %rd11;
-	mov.u32 	%r2, %ctaid.x;
-	mov.u32 	%r3, %ntid.x;
-	mul.wide.u32 	%rd13, %r3, %r2;
-	mov.u32 	%r4, %tid.x;
-	cvt.u64.u32 	%rd14, %r4;
-	add.s64 	%rd5, %rd13, %rd14;
-	setp.gt.s64 	%p1, %rd5, %rd9;
-	@%p1 bra 	$L__BB0_5;
-	mov.u32 	%r1, %ctaid.y;
-	cvt.u64.u32 	%rd4, %r1;
-	setp.eq.s64 	%p2, %rd5, 0;
-	mov.b64 	%rd31, -1;
-	mad.lo.s64 	%rd30, %rd4, %rd9, %rd4;
-	@%p2 bra 	$L__BB0_4;
-	shl.b64 	%rd17, %rd4, 3;
-	add.s64 	%rd18, %rd3, %rd17;
-	ld.global.u64 	%rd19, [%rd18];
-	setp.gt.s64 	%p3, %rd5, %rd19;
-	@%p3 bra 	$L__BB0_4;
-	shl.b64 	%rd21, %rd30, 3;
-	add.s64 	%rd22, %rd2, %rd21;
-	shl.b64 	%rd23, %rd5, 3;
-	add.s64 	%rd6, %rd22, %rd23;
-	ld.global.u64 	%rd31, [%rd6+-8];
-$L__BB0_4:
-	add.s64 	%rd25, %rd30, %rd5;
-	mad.lo.s64 	%rd26, %rd25, 24, %rd1;
-	setp.eq.s64 	%p4, %rd31, 498;
-	selp.u64 	%rd27, 1, 0, %p4;
-	st.global.u64 	[%rd26], %rd27;
-	setp.eq.s64 	%p5, %rd31, 562;
-	selp.u64 	%rd28, 1, 0, %p5;
-	st.global.u64 	[%rd26+8], %rd28;
-	setp.eq.s64 	%p6, %rd31, 548;
-	selp.u64 	%rd29, 1, 0, %p6;
-	st.global.u64 	[%rd26+16], %rd29;
-$L__BB0_5:
+// %bb.0:
+	mov.b64 	%SPL, __local_depot19;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd4, [ncc_e17b_sig_tokens_param_3];
+	ld.param.b64 	%rd3, [ncc_e17b_sig_tokens_param_2];
+	ld.param.b64 	%rd2, [ncc_e17b_sig_tokens_param_1];
+	ld.param.b64 	%rd1, [ncc_e17b_sig_tokens_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	st.b64 	[%SP+24], %rd4;
+	ld.b64 	%rd5, [%SP];
+	ld.b64 	%rd6, [%SP+8];
+	ld.b64 	%rd7, [%SP+16];
+	ld.b64 	%rd8, [%SP+24];
+	{ // callseq 16, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	param2;
+	.param .b64 	param3;
+	st.param.b64 	[param3], %rd8;
+	st.param.b64 	[param2], %rd7;
+	st.param.b64 	[param1], %rd6;
+	st.param.b64 	[param0], %rd5;
+	call.uni _Z24ncc_e17b_sig_tokens_implxPKxS0_Px, (param0, param1, param2, param3);
+	} // callseq 16
 	ret;
-
+                                        // -- End function
 }
-	// .globl	ncc_e17b_sig_prefix
+	// .globl	ncc_e17b_sig_prefix     // -- Begin function ncc_e17b_sig_prefix
 .visible .entry ncc_e17b_sig_prefix(
 	.param .u64 ncc_e17b_sig_prefix_param_0,
 	.param .u64 ncc_e17b_sig_prefix_param_1,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_prefix_param_2,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_prefix_param_3
-)
+)                                       // @ncc_e17b_sig_prefix
 {
-	.reg .pred 	%p<4>;
-	.reg .b32 	%r<5>;
-	.reg .b64 	%rd<33>;
+	.local .align 8 .b8 	__local_depot20[32];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<9>;
 
-	ld.param.u64 	%rd13, [ncc_e17b_sig_prefix_param_0];
-	ld.param.u64 	%rd15, [ncc_e17b_sig_prefix_param_3];
-	cvta.to.global.u64 	%rd1, %rd15;
-	ld.param.u64 	%rd16, [ncc_e17b_sig_prefix_param_2];
-	cvta.to.global.u64 	%rd2, %rd16;
-	mov.u32 	%r1, %ctaid.x;
-	mov.u32 	%r2, %ntid.x;
-	mul.wide.u32 	%rd17, %r2, %r1;
-	mov.u32 	%r3, %tid.x;
-	cvt.u64.u32 	%rd18, %r3;
-	add.s64 	%rd3, %rd17, %rd18;
-	setp.gt.s64 	%p1, %rd3, %rd13;
-	@%p1 bra 	$L__BB1_5;
-	bra.uni 	$L__BB1_1;
-$L__BB1_5:
+// %bb.0:
+	mov.b64 	%SPL, __local_depot20;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd4, [ncc_e17b_sig_prefix_param_3];
+	ld.param.b64 	%rd3, [ncc_e17b_sig_prefix_param_2];
+	ld.param.b64 	%rd2, [ncc_e17b_sig_prefix_param_1];
+	ld.param.b64 	%rd1, [ncc_e17b_sig_prefix_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	st.b64 	[%SP+24], %rd4;
+	ld.b64 	%rd5, [%SP];
+	ld.b64 	%rd6, [%SP+8];
+	ld.b64 	%rd7, [%SP+16];
+	ld.b64 	%rd8, [%SP+24];
+	{ // callseq 17, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	param2;
+	.param .b64 	param3;
+	st.param.b64 	[param3], %rd8;
+	st.param.b64 	[param2], %rd7;
+	st.param.b64 	[param1], %rd6;
+	st.param.b64 	[param0], %rd5;
+	call.uni _Z24ncc_e17b_sig_prefix_implxxPKxPx, (param0, param1, param2, param3);
+	} // callseq 17
 	ret;
-$L__BB1_1:
-	ld.param.u64 	%rd14, [ncc_e17b_sig_prefix_param_1];
-	mov.u32 	%r4, %ctaid.y;
-	cvt.u64.u32 	%rd20, %r4;
-	mad.lo.s64 	%rd21, %rd20, %rd13, %rd20;
-	add.s64 	%rd22, %rd21, %rd3;
-	mul.lo.s64 	%rd23, %rd22, 24;
-	add.s64 	%rd4, %rd1, %rd23;
-	add.s64 	%rd5, %rd2, %rd23;
-	sub.s64 	%rd24, %rd3, %rd14;
-	max.s64 	%rd25, %rd24, 0;
-	add.s64 	%rd26, %rd25, %rd21;
-	mad.lo.s64 	%rd6, %rd26, 24, %rd2;
-	mov.b64 	%rd19, 0;
-	setp.lt.s64 	%p2, %rd3, %rd14;
-	mov.u64 	%rd31, %rd19;
-	bra.uni 	$L__BB1_2;
-$L__BB1_4:
-	add.s64 	%rd29, %rd32, %rd8;
-	add.s64 	%rd30, %rd4, %rd31;
-	st.global.u64 	[%rd30], %rd29;
-	add.s64 	%rd31, %rd31, 8;
-	setp.ne.s64 	%p3, %rd31, 24;
-	@%p3 bra 	$L__BB1_2;
-	bra.uni 	$L__BB1_5;
-$L__BB1_2:
-	.pragma "nounroll";
-	add.s64 	%rd28, %rd5, %rd31;
-	ld.global.u64 	%rd8, [%rd28];
-	mov.u64 	%rd32, %rd19;
-	@%p2 bra 	$L__BB1_4;
-	add.s64 	%rd9, %rd6, %rd31;
-	ld.global.u64 	%rd32, [%rd9];
-	bra.uni 	$L__BB1_4;
-
+                                        // -- End function
 }
-	// .globl	ncc_e17b_sig_seed
+	// .globl	ncc_e17b_sig_seed       // -- Begin function ncc_e17b_sig_seed
 .visible .entry ncc_e17b_sig_seed(
 	.param .u64 ncc_e17b_sig_seed_param_0,
 	.param .u64 ncc_e17b_sig_seed_param_1,
@@ -151,368 +3090,155 @@ $L__BB1_2:
 	.param .u64 .ptr .align 1 ncc_e17b_sig_seed_param_16,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_seed_param_17,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_seed_param_18
-)
+)                                       // @ncc_e17b_sig_seed
 {
-	.reg .pred 	%p<94>;
-	.reg .b32 	%r<6>;
-	.reg .b64 	%rd<190>;
+	.local .align 8 .b8 	__local_depot21[152];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b32 	%r<3>;
+	.reg .b64 	%rd<37>;
 
-	ld.param.u64 	%rd61, [ncc_e17b_sig_seed_param_0];
-	ld.param.u64 	%rd64, [ncc_e17b_sig_seed_param_18];
-	cvta.to.global.u64 	%rd1, %rd64;
-	ld.param.u64 	%rd65, [ncc_e17b_sig_seed_param_17];
-	cvta.to.global.u64 	%rd2, %rd65;
-	ld.param.u64 	%rd66, [ncc_e17b_sig_seed_param_16];
-	cvta.to.global.u64 	%rd3, %rd66;
-	ld.param.u64 	%rd67, [ncc_e17b_sig_seed_param_15];
-	cvta.to.global.u64 	%rd4, %rd67;
-	ld.param.u64 	%rd68, [ncc_e17b_sig_seed_param_4];
-	ld.param.u64 	%rd69, [ncc_e17b_sig_seed_param_14];
-	cvta.to.global.u64 	%rd5, %rd69;
-	ld.param.u64 	%rd70, [ncc_e17b_sig_seed_param_5];
-	ld.param.u64 	%rd71, [ncc_e17b_sig_seed_param_13];
-	cvta.to.global.u64 	%rd6, %rd71;
-	ld.param.u64 	%rd72, [ncc_e17b_sig_seed_param_6];
-	ld.param.u64 	%rd73, [ncc_e17b_sig_seed_param_12];
-	cvta.to.global.u64 	%rd7, %rd73;
-	ld.param.u64 	%rd74, [ncc_e17b_sig_seed_param_7];
-	ld.param.u64 	%rd75, [ncc_e17b_sig_seed_param_11];
-	cvta.to.global.u64 	%rd8, %rd75;
-	ld.param.u64 	%rd76, [ncc_e17b_sig_seed_param_8];
-	ld.param.u64 	%rd77, [ncc_e17b_sig_seed_param_10];
-	cvta.to.global.u64 	%rd9, %rd77;
-	ld.param.u64 	%rd78, [ncc_e17b_sig_seed_param_9];
-	cvta.to.global.u64 	%rd10, %rd78;
-	cvta.to.global.u64 	%rd11, %rd76;
-	cvta.to.global.u64 	%rd12, %rd74;
-	cvta.to.global.u64 	%rd13, %rd72;
-	cvta.to.global.u64 	%rd14, %rd70;
-	cvta.to.global.u64 	%rd15, %rd68;
-	mov.u32 	%r3, %ctaid.x;
-	mov.u32 	%r4, %ntid.x;
-	mul.wide.u32 	%rd79, %r4, %r3;
-	mov.u32 	%r5, %tid.x;
-	cvt.u64.u32 	%rd80, %r5;
-	add.s64 	%rd17, %rd79, %rd80;
-	setp.ge.s64 	%p14, %rd17, %rd61;
-	@%p14 bra 	$L__BB2_44;
-	ld.param.u64 	%rd62, [ncc_e17b_sig_seed_param_1];
-	mov.u32 	%r2, %ctaid.y;
-	cvt.u64.u32 	%rd16, %r2;
-	mul.lo.s64 	%rd18, %rd61, %rd16;
-	mad.lo.s64 	%rd19, %rd18, 72, %rd14;
-	mad.lo.s64 	%rd20, %rd18, 88, %rd12;
-	mul.lo.s64 	%rd81, %rd16, 6;
-	mul.lo.s64 	%rd82, %rd81, %rd61;
-	shl.b64 	%rd83, %rd82, 3;
-	add.s64 	%rd21, %rd11, %rd83;
-	mad.lo.s64 	%rd25, %rd17, 72, %rd19;
-	ld.global.u64 	%rd86, [%rd25];
-	ld.global.u64 	%rd87, [%rd25+32];
-	max.s64 	%rd89, %rd87, 0;
-	add.s64 	%rd90, %rd61, -1;
-	shl.b64 	%rd91, %rd16, 3;
-	add.s64 	%rd92, %rd15, %rd91;
-	ld.global.u64 	%rd28, [%rd92];
-	setp.ge.s64 	%p16, %rd17, %rd28;
-	setp.ne.s64 	%p17, %rd86, 21;
-	setp.ne.s64 	%p18, %rd87, 0;
-	or.pred  	%p19, %p17, %p18;
-	mad.lo.s64 	%rd29, %rd17, 48, %rd21;
-	mov.pred 	%p89, 0;
-	or.pred  	%p20, %p19, %p16;
-	@%p20 bra 	$L__BB2_3;
-	ld.global.u64 	%rd93, [%rd29];
-	setp.ne.s64 	%p89, %rd93, 0;
-$L__BB2_3:
-	mul.lo.s64 	%rd84, %rd62, %rd81;
-	min.u64 	%rd27, %rd89, %rd90;
-	mad.lo.s64 	%rd30, %rd17, 88, %rd20;
-	mov.b64 	%rd184, 0;
-	not.pred 	%p21, %p89;
-	@%p21 bra 	$L__BB2_5;
-	ld.global.u64 	%rd95, [%rd30+56];
-	not.b64 	%rd96, %rd95;
-	shr.u64 	%rd184, %rd96, 63;
-$L__BB2_5:
-	shl.b64 	%rd85, %rd84, 3;
-	setp.ge.s64 	%p23, %rd27, %rd28;
-	mov.pred 	%p91, 0;
-	mov.pred 	%p90, %p91;
-	@%p23 bra 	$L__BB2_9;
-	mad.lo.s64 	%rd33, %rd27, 72, %rd19;
-	ld.global.u64 	%rd97, [%rd33];
-	setp.ne.s64 	%p25, %rd97, 21;
-	mov.pred 	%p90, %p91;
-	@%p25 bra 	$L__BB2_9;
-	ld.global.u64 	%rd98, [%rd33+32];
-	setp.ne.s64 	%p27, %rd98, 0;
-	mov.pred 	%p90, %p91;
-	@%p27 bra 	$L__BB2_9;
-	mad.lo.s64 	%rd34, %rd27, 48, %rd21;
-	ld.global.u64 	%rd99, [%rd34];
-	setp.ne.s64 	%p90, %rd99, 0;
-$L__BB2_9:
-	ld.param.u64 	%rd63, [ncc_e17b_sig_seed_param_2];
-	add.s64 	%rd24, %rd13, %rd85;
-	not.pred 	%p29, %p90;
-	@%p29 bra 	$L__BB2_11;
-	mad.lo.s64 	%rd35, %rd27, 88, %rd20;
-	ld.global.u64 	%rd100, [%rd35+56];
-	setp.gt.s64 	%p91, %rd100, -1;
-$L__BB2_11:
-	ld.global.u64 	%rd102, [%rd30+24];
-	max.s64 	%rd103, %rd102, 0;
-	add.s64 	%rd36, %rd62, -1;
-	min.s64 	%rd104, %rd103, %rd36;
-	mad.lo.s64 	%rd105, %rd104, 48, %rd24;
-	ld.global.u64 	%rd106, [%rd105+8];
-	max.s64 	%rd107, %rd106, 0;
-	min.s64 	%rd37, %rd107, %rd63;
-	ld.global.u64 	%rd108, [%rd105+16];
-	max.s64 	%rd109, %rd108, 0;
-	min.s64 	%rd38, %rd109, %rd63;
-	mad.lo.s64 	%rd110, %rd16, %rd63, %rd16;
-	mad.lo.s64 	%rd40, %rd110, 24, %rd7;
-	mov.b64 	%rd186, 0;
-	mov.u64 	%rd185, %rd186;
-	@%p21 bra 	$L__BB2_13;
-	ld.global.u64 	%rd111, [%rd30+32];
-	max.s64 	%rd112, %rd111, 0;
-	min.s64 	%rd113, %rd112, %rd36;
-	mad.lo.s64 	%rd114, %rd113, 48, %rd24;
-	ld.global.u64 	%rd115, [%rd114+16];
-	max.s64 	%rd116, %rd115, 0;
-	min.s64 	%rd117, %rd116, %rd63;
-	ld.global.u64 	%rd118, [%rd114+8];
-	max.s64 	%rd119, %rd118, 0;
-	min.s64 	%rd120, %rd119, %rd63;
-	mad.lo.s64 	%rd121, %rd117, 24, %rd40;
-	ld.global.u64 	%rd122, [%rd121];
-	mad.lo.s64 	%rd123, %rd120, 24, %rd40;
-	ld.global.u64 	%rd124, [%rd123];
-	setp.gt.s64 	%p34, %rd122, %rd124;
-	selp.u64 	%rd185, 1, 0, %p34;
-$L__BB2_13:
-	setp.lt.s64 	%p30, %rd17, %rd28;
-	setp.eq.s64 	%p31, %rd86, 31;
-	add.s64 	%rd22, %rd17, %rd18;
-	mad.lo.s64 	%rd43, %rd37, 24, %rd40;
-	mad.lo.s64 	%rd44, %rd38, 24, %rd40;
-	@%p21 bra 	$L__BB2_15;
-	ld.global.u64 	%rd126, [%rd44+8];
-	ld.global.u64 	%rd127, [%rd43+8];
-	setp.gt.s64 	%p36, %rd126, %rd127;
-	selp.u64 	%rd186, 1, 0, %p36;
-$L__BB2_15:
-	and.pred  	%p32, %p30, %p31;
-	mad.lo.s64 	%rd23, %rd22, 72, %rd10;
-	mov.b64 	%rd187, 0;
-	@%p21 bra 	$L__BB2_17;
-	ld.global.u64 	%rd129, [%rd44+16];
-	ld.global.u64 	%rd130, [%rd43+16];
-	setp.gt.s64 	%p38, %rd129, %rd130;
-	selp.u64 	%rd187, 1, 0, %p38;
-$L__BB2_17:
-	and.pred  	%p7, %p32, %p90;
-	ld.global.u64 	%rd131, [%rd23];
-	setp.ne.s64 	%p40, %rd131, 1;
-	mov.pred 	%p93, 0;
-	shl.b64 	%rd183, %rd22, 3;
-	@%p40 bra 	$L__BB2_35;
-	ld.global.u64 	%rd49, [%rd23+8];
-	mov.b64 	%rd188, 0;
-	cvta.to.global.u64 	%rd133, %rd188;
-	setp.eq.s64 	%p41, %rd2, %rd133;
-	@%p41 bra 	$L__BB2_20;
-	add.s64 	%rd51, %rd2, %rd91;
-	ld.global.u64 	%rd188, [%rd51];
-$L__BB2_20:
-	ld.global.u64 	%rd50, [%rd23+24];
-	add.s64 	%rd55, %rd49, -1548576;
-	setp.gt.u64 	%p42, %rd55, 1023;
-	setp.gt.u64 	%p43, %rd61, 499999;
-	or.pred  	%p44, %p43, %p42;
-	@%p44 bra 	$L__BB2_22;
-	setp.lt.s64 	%p92, %rd55, %rd188;
-$L__BB2_28:
-	not.pred 	%p63, %p92;
-	@%p63 bra 	$L__BB2_35;
-	bra.uni 	$L__BB2_29;
-$L__BB2_22:
-	and.b64  	%rd139, %rd49, -256;
-	setp.eq.s64 	%p45, %rd139, 2097152;
-	add.s64 	%rd140, %rd49, -2;
-	setp.lt.u64 	%p46, %rd140, 10;
-	or.pred  	%p47, %p45, %p46;
-	@%p47 bra 	$L__BB2_29;
-	bra.uni 	$L__BB2_23;
-$L__BB2_29:
-	add.s64 	%rd146, %rd9, %rd183;
-	ld.global.u64 	%rd147, [%rd146];
-	setp.ne.s64 	%p65, %rd147, 0;
-	@%p65 bra 	$L__BB2_35;
-	setp.eq.s64 	%p66, %rd50, 0;
-	@%p66 bra 	$L__BB2_33;
-	setp.gt.u64 	%p67, %rd49, 15;
-	setp.lt.u64 	%p68, %rd50, 4;
-	and.pred  	%p69, %p67, %p68;
-	@%p69 bra 	$L__BB2_33;
-	bra.uni 	$L__BB2_32;
-$L__BB2_33:
-	mov.pred 	%p93, -1;
-	not.pred 	%p74, %p91;
-	@%p74 bra 	$L__BB2_35;
-	bra.uni 	$L__BB2_34;
-$L__BB2_23:
-	setp.gt.u64 	%p49, %rd49, 134217727;
-	@%p49 bra 	$L__BB2_35;
-	shr.s64 	%rd135, %rd49, 63;
-	shr.u64 	%rd136, %rd135, 40;
-	add.s64 	%rd137, %rd49, %rd136;
-	and.b64  	%rd138, %rd137, -16777216;
-	sub.s64 	%rd54, %rd49, %rd138;
-	setp.eq.s64 	%p50, %rd54, 16;
-	add.s64 	%rd141, %rd54, -18;
-	setp.lt.u64 	%p51, %rd141, 10;
-	add.s64 	%rd142, %rd54, -1048577;
-	setp.lt.u64 	%p52, %rd142, 1048575;
-	or.pred  	%p53, %p51, %p52;
-	or.pred  	%p54, %p53, %p50;
-	@%p54 bra 	$L__BB2_26;
-	setp.lt.u64 	%p56, %rd49, 16777216;
-	and.b64  	%rd143, %rd54, 16776960;
-	setp.ne.s64 	%p57, %rd143, 2097152;
-	or.pred  	%p58, %p56, %p57;
-	@%p58 bra 	$L__BB2_35;
-$L__BB2_26:
-	setp.lt.s64 	%p59, %rd54, 1048576;
-	@%p59 bra 	$L__BB2_29;
-	ld.param.u32 	%r1, [ncc_e17b_sig_seed_param_3];
-	setp.ne.s32 	%p60, %r1, 0;
-	add.s64 	%rd144, %rd61, 1048576;
-	setp.le.u64 	%p61, %rd54, %rd144;
-	and.pred  	%p92, %p60, %p61;
-	bra.uni 	$L__BB2_28;
-$L__BB2_32:
-	setp.eq.s64 	%p70, %rd50, 1;
-	add.s64 	%rd148, %rd49, -2;
-	setp.lt.u64 	%p71, %rd148, 10;
-	and.pred  	%p93, %p70, %p71;
-	and.pred  	%p72, %p93, %p91;
-	@%p72 bra 	$L__BB2_34;
-	bra.uni 	$L__BB2_35;
-$L__BB2_34:
-	ld.global.u64 	%rd149, [%rd29];
-	setp.ne.s64 	%p93, %rd149, 0;
-$L__BB2_35:
-	shl.b64 	%rd151, %rd22, 6;
-	add.s64 	%rd152, %rd6, %rd151;
-	selp.u64 	%rd153, 1, 0, %p89;
-	st.global.u64 	[%rd152], %rd153;
-	st.global.u64 	[%rd152+8], %rd184;
-	selp.u64 	%rd154, 1, 0, %p7;
-	st.global.u64 	[%rd152+16], %rd154;
-	st.global.u64 	[%rd152+24], %rd185;
-	st.global.u64 	[%rd152+32], %rd186;
-	st.global.u64 	[%rd152+40], %rd187;
-	st.global.u64 	[%rd152+48], %rd27;
-	selp.u64 	%rd155, 1, 0, %p93;
-	st.global.u64 	[%rd152+56], %rd155;
-	selp.b64 	%rd156, %rd27, %rd61, %p7;
-	mad.lo.s64 	%rd157, %rd156, %rd61, %rd156;
-	add.s64 	%rd159, %rd8, %rd183;
-	ld.global.u64 	%rd160, [%rd159];
-	add.s64 	%rd161, %rd160, %rd157;
-	add.s64 	%rd162, %rd5, %rd183;
-	st.global.u64 	[%rd162], %rd161;
-	mov.b64 	%rd189, -1;
-	@%p21 bra 	$L__BB2_37;
-	ld.global.u64 	%rd189, [%rd29+16];
-$L__BB2_37:
-	add.s64 	%rd164, %rd4, %rd183;
-	st.global.u64 	[%rd164], %rd189;
-	ld.global.u64 	%rd58, [%rd25+8];
-	and.pred  	%p77, %p30, %p90;
-	setp.eq.s64 	%p78, %rd86, 42;
-	and.pred  	%p79, %p77, %p78;
-	setp.gt.s64 	%p80, %rd58, -1;
-	setp.lt.s64 	%p81, %rd58, %rd63;
-	and.pred  	%p82, %p80, %p81;
-	and.pred  	%p84, %p79, %p82;
-	not.pred 	%p85, %p84;
-	@%p85 bra 	$L__BB2_41;
-	ld.global.u64 	%rd165, [%rd25+24];
-	ld.global.u64 	%rd166, [%rd25+16];
-	add.s64 	%rd167, %rd166, 1;
-	setp.ne.s64 	%p86, %rd165, %rd167;
-	@%p86 bra 	$L__BB2_41;
-	add.s64 	%rd39, %rd63, 1;
-	mul.lo.s64 	%rd168, %rd39, %rd16;
-	shl.b64 	%rd169, %rd168, 3;
-	add.s64 	%rd170, %rd1, %rd169;
-	shl.b64 	%rd171, %rd58, 3;
-	add.s64 	%rd172, %rd170, %rd171;
-	ld.global.u64 	%rd173, [%rd172];
-	setp.ne.s64 	%p87, %rd173, 531;
-	@%p87 bra 	$L__BB2_41;
-	add.s64 	%rd174, %rd27, %rd18;
-	shl.b64 	%rd175, %rd174, 5;
-	add.s64 	%rd59, %rd3, %rd175;
-	add.s64 	%rd176, %rd59, 24;
-	atom.global.add.u64 	%rd177, [%rd176], 1;
-$L__BB2_41:
-	not.pred 	%p88, %p7;
-	@%p88 bra 	$L__BB2_44;
-	add.s64 	%rd178, %rd27, %rd18;
-	shl.b64 	%rd179, %rd178, 5;
-	add.s64 	%rd60, %rd3, %rd179;
-	atom.global.add.u64 	%rd180, [%rd60], 1;
-	@%p93 bra 	$L__BB2_44;
-	add.s64 	%rd181, %rd60, 8;
-	atom.global.add.u64 	%rd182, [%rd181], 1;
-$L__BB2_44:
+// %bb.0:
+	mov.b64 	%SPL, __local_depot21;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd18, [ncc_e17b_sig_seed_param_18];
+	ld.param.b64 	%rd17, [ncc_e17b_sig_seed_param_17];
+	ld.param.b64 	%rd16, [ncc_e17b_sig_seed_param_16];
+	ld.param.b64 	%rd15, [ncc_e17b_sig_seed_param_15];
+	ld.param.b64 	%rd14, [ncc_e17b_sig_seed_param_14];
+	ld.param.b64 	%rd13, [ncc_e17b_sig_seed_param_13];
+	ld.param.b64 	%rd12, [ncc_e17b_sig_seed_param_12];
+	ld.param.b64 	%rd11, [ncc_e17b_sig_seed_param_11];
+	ld.param.b64 	%rd10, [ncc_e17b_sig_seed_param_10];
+	ld.param.b64 	%rd9, [ncc_e17b_sig_seed_param_9];
+	ld.param.b64 	%rd8, [ncc_e17b_sig_seed_param_8];
+	ld.param.b64 	%rd7, [ncc_e17b_sig_seed_param_7];
+	ld.param.b64 	%rd6, [ncc_e17b_sig_seed_param_6];
+	ld.param.b64 	%rd5, [ncc_e17b_sig_seed_param_5];
+	ld.param.b64 	%rd4, [ncc_e17b_sig_seed_param_4];
+	ld.param.b32 	%r1, [ncc_e17b_sig_seed_param_3];
+	ld.param.b64 	%rd3, [ncc_e17b_sig_seed_param_2];
+	ld.param.b64 	%rd2, [ncc_e17b_sig_seed_param_1];
+	ld.param.b64 	%rd1, [ncc_e17b_sig_seed_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	st.b32 	[%SP+24], %r1;
+	st.b64 	[%SP+32], %rd4;
+	st.b64 	[%SP+40], %rd5;
+	st.b64 	[%SP+48], %rd6;
+	st.b64 	[%SP+56], %rd7;
+	st.b64 	[%SP+64], %rd8;
+	st.b64 	[%SP+72], %rd9;
+	st.b64 	[%SP+80], %rd10;
+	st.b64 	[%SP+88], %rd11;
+	st.b64 	[%SP+96], %rd12;
+	st.b64 	[%SP+104], %rd13;
+	st.b64 	[%SP+112], %rd14;
+	st.b64 	[%SP+120], %rd15;
+	st.b64 	[%SP+128], %rd16;
+	st.b64 	[%SP+136], %rd17;
+	st.b64 	[%SP+144], %rd18;
+	ld.b64 	%rd19, [%SP];
+	ld.b64 	%rd20, [%SP+8];
+	ld.b64 	%rd21, [%SP+16];
+	ld.b32 	%r2, [%SP+24];
+	ld.b64 	%rd22, [%SP+32];
+	ld.b64 	%rd23, [%SP+40];
+	ld.b64 	%rd24, [%SP+48];
+	ld.b64 	%rd25, [%SP+56];
+	ld.b64 	%rd26, [%SP+64];
+	ld.b64 	%rd27, [%SP+72];
+	ld.b64 	%rd28, [%SP+80];
+	ld.b64 	%rd29, [%SP+88];
+	ld.b64 	%rd30, [%SP+96];
+	ld.b64 	%rd31, [%SP+104];
+	ld.b64 	%rd32, [%SP+112];
+	ld.b64 	%rd33, [%SP+120];
+	ld.b64 	%rd34, [%SP+128];
+	ld.b64 	%rd35, [%SP+136];
+	ld.b64 	%rd36, [%SP+144];
+	{ // callseq 18, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	param2;
+	.param .b32 	param3;
+	.param .b64 	param4;
+	.param .b64 	param5;
+	.param .b64 	param6;
+	.param .b64 	param7;
+	.param .b64 	param8;
+	.param .b64 	param9;
+	.param .b64 	param10;
+	.param .b64 	param11;
+	.param .b64 	param12;
+	.param .b64 	param13;
+	.param .b64 	param14;
+	.param .b64 	param15;
+	.param .b64 	param16;
+	.param .b64 	param17;
+	.param .b64 	param18;
+	st.param.b64 	[param18], %rd36;
+	st.param.b64 	[param17], %rd35;
+	st.param.b64 	[param16], %rd34;
+	st.param.b64 	[param15], %rd33;
+	st.param.b64 	[param14], %rd32;
+	st.param.b64 	[param13], %rd31;
+	st.param.b64 	[param12], %rd30;
+	st.param.b64 	[param11], %rd29;
+	st.param.b64 	[param10], %rd28;
+	st.param.b64 	[param9], %rd27;
+	st.param.b64 	[param8], %rd26;
+	st.param.b64 	[param7], %rd25;
+	st.param.b64 	[param6], %rd24;
+	st.param.b64 	[param5], %rd23;
+	st.param.b64 	[param4], %rd22;
+	st.param.b32 	[param3], %r2;
+	st.param.b64 	[param2], %rd21;
+	st.param.b64 	[param1], %rd20;
+	st.param.b64 	[param0], %rd19;
+	call.uni _Z22ncc_e17b_sig_seed_implxxxiPKxS0_S0_S0_S0_S0_S0_S0_S0_PxS1_S1_S1_S0_S0_, (param0, param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15, param16, param17, param18);
+	} // callseq 18
 	ret;
-
+                                        // -- End function
 }
-	// .globl	ncc_e17b_sig_counts
+	// .globl	ncc_e17b_sig_counts     // -- Begin function ncc_e17b_sig_counts
 .visible .entry ncc_e17b_sig_counts(
 	.param .u64 ncc_e17b_sig_counts_param_0,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_counts_param_1,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_counts_param_2
-)
+)                                       // @ncc_e17b_sig_counts
 {
-	.reg .pred 	%p<2>;
-	.reg .b32 	%r<5>;
-	.reg .b64 	%rd<16>;
+	.local .align 8 .b8 	__local_depot22[24];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<7>;
 
-	ld.param.u64 	%rd4, [ncc_e17b_sig_counts_param_0];
-	ld.param.u64 	%rd5, [ncc_e17b_sig_counts_param_2];
-	cvta.to.global.u64 	%rd1, %rd5;
-	ld.param.u64 	%rd6, [ncc_e17b_sig_counts_param_1];
-	cvta.to.global.u64 	%rd2, %rd6;
-	mov.u32 	%r1, %ctaid.x;
-	mov.u32 	%r2, %ntid.x;
-	mul.wide.u32 	%rd7, %r2, %r1;
-	mov.u32 	%r3, %tid.x;
-	cvt.u64.u32 	%rd8, %r3;
-	add.s64 	%rd3, %rd7, %rd8;
-	setp.ge.s64 	%p1, %rd3, %rd4;
-	@%p1 bra 	$L__BB3_2;
-	mov.u32 	%r4, %ctaid.y;
-	cvt.u64.u32 	%rd9, %r4;
-	mad.lo.s64 	%rd10, %rd4, %rd9, %rd3;
-	shl.b64 	%rd11, %rd10, 5;
-	add.s64 	%rd12, %rd2, %rd11;
-	ld.global.u64 	%rd13, [%rd12];
-	shl.b64 	%rd14, %rd10, 3;
-	add.s64 	%rd15, %rd1, %rd14;
-	st.global.u64 	[%rd15], %rd13;
-$L__BB3_2:
+// %bb.0:
+	mov.b64 	%SPL, __local_depot22;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd3, [ncc_e17b_sig_counts_param_2];
+	ld.param.b64 	%rd2, [ncc_e17b_sig_counts_param_1];
+	ld.param.b64 	%rd1, [ncc_e17b_sig_counts_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	ld.b64 	%rd4, [%SP];
+	ld.b64 	%rd5, [%SP+8];
+	ld.b64 	%rd6, [%SP+16];
+	{ // callseq 19, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	param2;
+	st.param.b64 	[param2], %rd6;
+	st.param.b64 	[param1], %rd5;
+	st.param.b64 	[param0], %rd4;
+	call.uni _Z24ncc_e17b_sig_counts_implxPKxPx, (param0, param1, param2);
+	} // callseq 19
 	ret;
-
+                                        // -- End function
 }
-	// .globl	ncc_e17b_sig_canon
+	// .globl	ncc_e17b_sig_canon      // -- Begin function ncc_e17b_sig_canon
 .visible .entry ncc_e17b_sig_canon(
 	.param .u64 ncc_e17b_sig_canon_param_0,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_canon_param_1,
@@ -521,148 +3247,106 @@ $L__BB3_2:
 	.param .u64 .ptr .align 1 ncc_e17b_sig_canon_param_4,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_canon_param_5,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_canon_param_6
-)
+)                                       // @ncc_e17b_sig_canon
 {
-	.reg .pred 	%p<6>;
-	.reg .b32 	%r<5>;
-	.reg .b64 	%rd<63>;
+	.local .align 8 .b8 	__local_depot23[56];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<15>;
 
-	ld.param.u64 	%rd20, [ncc_e17b_sig_canon_param_0];
-	ld.param.u64 	%rd21, [ncc_e17b_sig_canon_param_6];
-	cvta.to.global.u64 	%rd1, %rd21;
-	ld.param.u64 	%rd22, [ncc_e17b_sig_canon_param_1];
-	ld.param.u64 	%rd23, [ncc_e17b_sig_canon_param_5];
-	cvta.to.global.u64 	%rd2, %rd23;
-	ld.param.u64 	%rd24, [ncc_e17b_sig_canon_param_2];
-	ld.param.u64 	%rd25, [ncc_e17b_sig_canon_param_4];
-	cvta.to.global.u64 	%rd3, %rd25;
-	ld.param.u64 	%rd26, [ncc_e17b_sig_canon_param_3];
-	cvta.to.global.u64 	%rd4, %rd26;
-	cvta.to.global.u64 	%rd5, %rd24;
-	cvta.to.global.u64 	%rd6, %rd22;
-	mov.u32 	%r1, %ctaid.x;
-	mov.u32 	%r2, %ntid.x;
-	mul.wide.u32 	%rd27, %r2, %r1;
-	mov.u32 	%r3, %tid.x;
-	cvt.u64.u32 	%rd28, %r3;
-	add.s64 	%rd61, %rd27, %rd28;
-	setp.ge.s64 	%p1, %rd61, %rd20;
-	@%p1 bra 	$L__BB4_6;
-	mov.u32 	%r4, %ctaid.y;
-	cvt.u64.u32 	%rd30, %r4;
-	mul.lo.s64 	%rd8, %rd20, %rd30;
-	add.s64 	%rd9, %rd61, %rd8;
-	shl.b64 	%rd31, %rd9, 3;
-	setp.eq.s64 	%p2, %rd61, 0;
-	mov.b64 	%rd62, 0;
-	shl.b64 	%rd59, %rd8, 3;
-	@%p2 bra 	$L__BB4_4;
-	add.s64 	%rd32, %rd6, %rd31;
-	ld.global.u64 	%rd10, [%rd32];
-	add.s64 	%rd11, %rd6, %rd59;
-	mov.b64 	%rd62, 0;
-$L__BB4_3:
-	.pragma "nounroll";
-	add.s64 	%rd35, %rd61, %rd62;
-	shr.u64 	%rd36, %rd35, 1;
-	shl.b64 	%rd37, %rd36, 3;
-	add.s64 	%rd38, %rd11, %rd37;
-	ld.global.u64 	%rd39, [%rd38];
-	setp.lt.s64 	%p3, %rd39, %rd10;
-	add.s64 	%rd40, %rd36, 1;
-	selp.b64 	%rd61, %rd61, %rd36, %p3;
-	selp.b64 	%rd62, %rd40, %rd62, %p3;
-	setp.lt.s64 	%p4, %rd62, %rd61;
-	@%p4 bra 	$L__BB4_3;
-$L__BB4_4:
-	add.s64 	%rd42, %rd5, %rd31;
-	ld.global.u64 	%rd17, [%rd42];
-	add.s64 	%rd44, %rd5, %rd59;
-	shl.b64 	%rd45, %rd62, 3;
-	add.s64 	%rd46, %rd44, %rd45;
-	ld.global.u64 	%rd47, [%rd46];
-	add.s64 	%rd48, %rd17, %rd8;
-	shl.b64 	%rd49, %rd48, 3;
-	add.s64 	%rd50, %rd3, %rd49;
-	st.global.u64 	[%rd50], %rd47;
-	shl.b64 	%rd51, %rd48, 6;
-	add.s64 	%rd52, %rd4, %rd51;
-	ld.global.u64 	%rd53, [%rd52+8];
-	setp.eq.s64 	%p5, %rd53, 0;
-	@%p5 bra 	$L__BB4_6;
-	add.s64 	%rd54, %rd1, %rd59;
-	shl.b64 	%rd55, %rd47, 3;
-	add.s64 	%rd18, %rd54, %rd55;
-	add.s64 	%rd56, %rd2, %rd59;
-	add.s64 	%rd19, %rd56, %rd55;
-	atom.global.add.u64 	%rd57, [%rd19], 1;
-	atom.global.add.u64 	%rd58, [%rd18], %rd17;
-$L__BB4_6:
+// %bb.0:
+	mov.b64 	%SPL, __local_depot23;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd7, [ncc_e17b_sig_canon_param_6];
+	ld.param.b64 	%rd6, [ncc_e17b_sig_canon_param_5];
+	ld.param.b64 	%rd5, [ncc_e17b_sig_canon_param_4];
+	ld.param.b64 	%rd4, [ncc_e17b_sig_canon_param_3];
+	ld.param.b64 	%rd3, [ncc_e17b_sig_canon_param_2];
+	ld.param.b64 	%rd2, [ncc_e17b_sig_canon_param_1];
+	ld.param.b64 	%rd1, [ncc_e17b_sig_canon_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	st.b64 	[%SP+24], %rd4;
+	st.b64 	[%SP+32], %rd5;
+	st.b64 	[%SP+40], %rd6;
+	st.b64 	[%SP+48], %rd7;
+	ld.b64 	%rd8, [%SP];
+	ld.b64 	%rd9, [%SP+8];
+	ld.b64 	%rd10, [%SP+16];
+	ld.b64 	%rd11, [%SP+24];
+	ld.b64 	%rd12, [%SP+32];
+	ld.b64 	%rd13, [%SP+40];
+	ld.b64 	%rd14, [%SP+48];
+	{ // callseq 20, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	param2;
+	.param .b64 	param3;
+	.param .b64 	param4;
+	.param .b64 	param5;
+	.param .b64 	param6;
+	st.param.b64 	[param6], %rd14;
+	st.param.b64 	[param5], %rd13;
+	st.param.b64 	[param4], %rd12;
+	st.param.b64 	[param3], %rd11;
+	st.param.b64 	[param2], %rd10;
+	st.param.b64 	[param1], %rd9;
+	st.param.b64 	[param0], %rd8;
+	call.uni _Z23ncc_e17b_sig_canon_implxPKxS0_S0_PxS1_S1_, (param0, param1, param2, param3, param4, param5, param6);
+	} // callseq 20
 	ret;
-
+                                        // -- End function
 }
-	// .globl	ncc_e17b_sig_rank
+	// .globl	ncc_e17b_sig_rank       // -- Begin function ncc_e17b_sig_rank
 .visible .entry ncc_e17b_sig_rank(
 	.param .u64 ncc_e17b_sig_rank_param_0,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_rank_param_1,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_rank_param_2,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_rank_param_3,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_rank_param_4
-)
+)                                       // @ncc_e17b_sig_rank
 {
-	.reg .pred 	%p<3>;
-	.reg .b32 	%r<5>;
-	.reg .b64 	%rd<37>;
+	.local .align 8 .b8 	__local_depot24[40];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<11>;
 
-	ld.param.u64 	%rd11, [ncc_e17b_sig_rank_param_0];
-	ld.param.u64 	%rd12, [ncc_e17b_sig_rank_param_4];
-	cvta.to.global.u64 	%rd1, %rd12;
-	ld.param.u64 	%rd13, [ncc_e17b_sig_rank_param_1];
-	ld.param.u64 	%rd14, [ncc_e17b_sig_rank_param_3];
-	cvta.to.global.u64 	%rd2, %rd14;
-	ld.param.u64 	%rd15, [ncc_e17b_sig_rank_param_2];
-	cvta.to.global.u64 	%rd3, %rd15;
-	cvta.to.global.u64 	%rd4, %rd13;
-	mov.u32 	%r1, %ctaid.x;
-	mov.u32 	%r2, %ntid.x;
-	mul.wide.u32 	%rd16, %r2, %r1;
-	mov.u32 	%r3, %tid.x;
-	cvt.u64.u32 	%rd17, %r3;
-	add.s64 	%rd5, %rd16, %rd17;
-	setp.ge.s64 	%p1, %rd5, %rd11;
-	@%p1 bra 	$L__BB5_4;
-	mov.u32 	%r4, %ctaid.y;
-	cvt.u64.u32 	%rd19, %r4;
-	mul.lo.s64 	%rd20, %rd11, %rd19;
-	shl.b64 	%rd21, %rd20, 3;
-	add.s64 	%rd22, %rd4, %rd21;
-	shl.b64 	%rd23, %rd5, 3;
-	add.s64 	%rd24, %rd22, %rd23;
-	ld.global.u64 	%rd25, [%rd24];
-	add.s64 	%rd6, %rd25, %rd20;
-	shl.b64 	%rd26, %rd6, 6;
-	add.s64 	%rd7, %rd2, %rd26;
-	ld.global.u64 	%rd27, [%rd7+16];
-	setp.eq.s64 	%p2, %rd27, 0;
-	mov.b64 	%rd36, -1;
-	@%p2 bra 	$L__BB5_3;
-	add.s64 	%rd28, %rd20, %rd19;
-	shl.b64 	%rd29, %rd28, 3;
-	add.s64 	%rd8, %rd3, %rd29;
-	ld.global.u64 	%rd30, [%rd7+48];
-	shl.b64 	%rd31, %rd30, 3;
-	add.s64 	%rd32, %rd8, %rd31;
-	ld.global.u64 	%rd33, [%rd32];
-	sub.s64 	%rd36, %rd5, %rd33;
-$L__BB5_3:
-	shl.b64 	%rd34, %rd6, 3;
-	add.s64 	%rd35, %rd1, %rd34;
-	st.global.u64 	[%rd35], %rd36;
-$L__BB5_4:
+// %bb.0:
+	mov.b64 	%SPL, __local_depot24;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd5, [ncc_e17b_sig_rank_param_4];
+	ld.param.b64 	%rd4, [ncc_e17b_sig_rank_param_3];
+	ld.param.b64 	%rd3, [ncc_e17b_sig_rank_param_2];
+	ld.param.b64 	%rd2, [ncc_e17b_sig_rank_param_1];
+	ld.param.b64 	%rd1, [ncc_e17b_sig_rank_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	st.b64 	[%SP+24], %rd4;
+	st.b64 	[%SP+32], %rd5;
+	ld.b64 	%rd6, [%SP];
+	ld.b64 	%rd7, [%SP+8];
+	ld.b64 	%rd8, [%SP+16];
+	ld.b64 	%rd9, [%SP+24];
+	ld.b64 	%rd10, [%SP+32];
+	{ // callseq 21, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	param2;
+	.param .b64 	param3;
+	.param .b64 	param4;
+	st.param.b64 	[param4], %rd10;
+	st.param.b64 	[param3], %rd9;
+	st.param.b64 	[param2], %rd8;
+	st.param.b64 	[param1], %rd7;
+	st.param.b64 	[param0], %rd6;
+	call.uni _Z22ncc_e17b_sig_rank_implxPKxS0_S0_Px, (param0, param1, param2, param3, param4);
+	} // callseq 21
 	ret;
-
+                                        // -- End function
 }
-	// .globl	ncc_e17b_sig_compare
+	// .globl	ncc_e17b_sig_compare    // -- Begin function ncc_e17b_sig_compare
 .visible .entry ncc_e17b_sig_compare(
 	.param .u64 ncc_e17b_sig_compare_param_0,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_compare_param_1,
@@ -672,99 +3356,63 @@ $L__BB5_4:
 	.param .u64 .ptr .align 1 ncc_e17b_sig_compare_param_5,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_compare_param_6,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_compare_param_7
-)
+)                                       // @ncc_e17b_sig_compare
 {
-	.reg .pred 	%p<7>;
-	.reg .b32 	%r<5>;
-	.reg .b64 	%rd<66>;
+	.local .align 8 .b8 	__local_depot25[64];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<17>;
 
-	ld.param.u64 	%rd20, [ncc_e17b_sig_compare_param_0];
-	ld.param.u64 	%rd21, [ncc_e17b_sig_compare_param_7];
-	cvta.to.global.u64 	%rd1, %rd21;
-	ld.param.u64 	%rd22, [ncc_e17b_sig_compare_param_1];
-	ld.param.u64 	%rd23, [ncc_e17b_sig_compare_param_6];
-	cvta.to.global.u64 	%rd2, %rd23;
-	ld.param.u64 	%rd24, [ncc_e17b_sig_compare_param_2];
-	ld.param.u64 	%rd25, [ncc_e17b_sig_compare_param_5];
-	cvta.to.global.u64 	%rd3, %rd25;
-	ld.param.u64 	%rd26, [ncc_e17b_sig_compare_param_3];
-	ld.param.u64 	%rd27, [ncc_e17b_sig_compare_param_4];
-	cvta.to.global.u64 	%rd4, %rd27;
-	cvta.to.global.u64 	%rd5, %rd26;
-	cvta.to.global.u64 	%rd6, %rd24;
-	cvta.to.global.u64 	%rd7, %rd22;
-	mov.u32 	%r2, %ctaid.x;
-	mov.u32 	%r3, %ntid.x;
-	mul.wide.u32 	%rd28, %r3, %r2;
-	mov.u32 	%r4, %tid.x;
-	cvt.u64.u32 	%rd29, %r4;
-	add.s64 	%rd9, %rd28, %rd29;
-	setp.ge.s64 	%p1, %rd9, %rd20;
-	@%p1 bra 	$L__BB6_7;
-	mov.u32 	%r1, %ctaid.y;
-	cvt.u64.u32 	%rd8, %r1;
-	mul.lo.s64 	%rd10, %rd20, %rd8;
-	add.s64 	%rd11, %rd9, %rd10;
-	shl.b64 	%rd30, %rd11, 6;
-	add.s64 	%rd12, %rd7, %rd30;
-	ld.global.u64 	%rd31, [%rd12+16];
-	setp.eq.s64 	%p2, %rd31, 0;
-	@%p2 bra 	$L__BB6_7;
-	ld.global.u64 	%rd32, [%rd12+48];
-	add.s64 	%rd13, %rd32, %rd10;
-	shl.b64 	%rd35, %rd11, 3;
-	add.s64 	%rd36, %rd2, %rd35;
-	ld.global.u64 	%rd15, [%rd36];
-	setp.lt.s64 	%p3, %rd15, 0;
-	@%p3 bra 	$L__BB6_6;
-	shl.b64 	%rd33, %rd13, 3;
-	add.s64 	%rd34, %rd5, %rd33;
-	ld.global.u64 	%rd14, [%rd34];
-	add.s64 	%rd52, %rd14, %rd10;
-	shl.b64 	%rd53, %rd52, 5;
-	add.s64 	%rd54, %rd1, %rd53;
-	ld.global.u64 	%rd55, [%rd54];
-	setp.ge.s64 	%p4, %rd15, %rd55;
-	@%p4 bra 	$L__BB6_6;
-	add.s64 	%rd37, %rd10, %rd8;
-	shl.b64 	%rd38, %rd37, 3;
-	add.s64 	%rd39, %rd3, %rd38;
-	shl.b64 	%rd40, %rd14, 3;
-	add.s64 	%rd41, %rd39, %rd40;
-	ld.global.u64 	%rd42, [%rd41];
-	max.s64 	%rd43, %rd15, 0;
-	add.s64 	%rd44, %rd42, %rd43;
-	max.s64 	%rd45, %rd44, 0;
-	add.s64 	%rd46, %rd20, -1;
-	min.u64 	%rd47, %rd45, %rd46;
-	shl.b64 	%rd48, %rd10, 3;
-	add.s64 	%rd49, %rd4, %rd48;
-	shl.b64 	%rd50, %rd47, 3;
-	add.s64 	%rd51, %rd49, %rd50;
-	ld.global.u64 	%rd16, [%rd51];
-	mad.lo.s64 	%rd17, %rd10, 72, %rd6;
-	mad.lo.s64 	%rd18, %rd9, 72, %rd17;
-	ld.global.u64 	%rd56, [%rd18+8];
-	mad.lo.s64 	%rd19, %rd16, 72, %rd17;
-	ld.global.u64 	%rd57, [%rd19+8];
-	setp.ne.s64 	%p5, %rd56, %rd57;
-	@%p5 bra 	$L__BB6_6;
-	ld.global.u64 	%rd58, [%rd18+24];
-	ld.global.u64 	%rd59, [%rd19+24];
-	xor.b64  	%rd60, %rd59, %rd58;
-	and.b64  	%rd61, %rd60, 2;
-	setp.eq.s64 	%p6, %rd61, 0;
-	@%p6 bra 	$L__BB6_7;
-$L__BB6_6:
-	shl.b64 	%rd62, %rd13, 5;
-	add.s64 	%rd63, %rd1, %rd62;
-	add.s64 	%rd64, %rd63, 16;
-	atom.global.add.u64 	%rd65, [%rd64], 1;
-$L__BB6_7:
+// %bb.0:
+	mov.b64 	%SPL, __local_depot25;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd8, [ncc_e17b_sig_compare_param_7];
+	ld.param.b64 	%rd7, [ncc_e17b_sig_compare_param_6];
+	ld.param.b64 	%rd6, [ncc_e17b_sig_compare_param_5];
+	ld.param.b64 	%rd5, [ncc_e17b_sig_compare_param_4];
+	ld.param.b64 	%rd4, [ncc_e17b_sig_compare_param_3];
+	ld.param.b64 	%rd3, [ncc_e17b_sig_compare_param_2];
+	ld.param.b64 	%rd2, [ncc_e17b_sig_compare_param_1];
+	ld.param.b64 	%rd1, [ncc_e17b_sig_compare_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	st.b64 	[%SP+24], %rd4;
+	st.b64 	[%SP+32], %rd5;
+	st.b64 	[%SP+40], %rd6;
+	st.b64 	[%SP+48], %rd7;
+	st.b64 	[%SP+56], %rd8;
+	ld.b64 	%rd9, [%SP];
+	ld.b64 	%rd10, [%SP+8];
+	ld.b64 	%rd11, [%SP+16];
+	ld.b64 	%rd12, [%SP+24];
+	ld.b64 	%rd13, [%SP+32];
+	ld.b64 	%rd14, [%SP+40];
+	ld.b64 	%rd15, [%SP+48];
+	ld.b64 	%rd16, [%SP+56];
+	{ // callseq 22, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	param2;
+	.param .b64 	param3;
+	.param .b64 	param4;
+	.param .b64 	param5;
+	.param .b64 	param6;
+	.param .b64 	param7;
+	st.param.b64 	[param7], %rd16;
+	st.param.b64 	[param6], %rd15;
+	st.param.b64 	[param5], %rd14;
+	st.param.b64 	[param4], %rd13;
+	st.param.b64 	[param3], %rd12;
+	st.param.b64 	[param2], %rd11;
+	st.param.b64 	[param1], %rd10;
+	st.param.b64 	[param0], %rd9;
+	call.uni _Z25ncc_e17b_sig_compare_implxPKxS0_S0_S0_S0_S0_Px, (param0, param1, param2, param3, param4, param5, param6, param7);
+	} // callseq 22
 	ret;
-
+                                        // -- End function
 }
-	// .globl	ncc_e17b_sig_shape
+	// .globl	ncc_e17b_sig_shape      // -- Begin function ncc_e17b_sig_shape
 .visible .entry ncc_e17b_sig_shape(
 	.param .u64 ncc_e17b_sig_shape_param_0,
 	.param .u32 ncc_e17b_sig_shape_param_1,
@@ -775,172 +3423,69 @@ $L__BB6_7:
 	.param .u64 .ptr .align 1 ncc_e17b_sig_shape_param_6,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_shape_param_7,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_shape_param_8
-)
+)                                       // @ncc_e17b_sig_shape
 {
-	.reg .pred 	%p<46>;
-	.reg .b32 	%r<6>;
-	.reg .b64 	%rd<79>;
+	.local .align 8 .b8 	__local_depot26[72];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b32 	%r<3>;
+	.reg .b64 	%rd<17>;
 
-	ld.param.u64 	%rd25, [ncc_e17b_sig_shape_param_0];
-	ld.param.u64 	%rd27, [ncc_e17b_sig_shape_param_8];
-	cvta.to.global.u64 	%rd1, %rd27;
-	ld.param.u64 	%rd28, [ncc_e17b_sig_shape_param_7];
-	cvta.to.global.u64 	%rd2, %rd28;
-	ld.param.u64 	%rd29, [ncc_e17b_sig_shape_param_6];
-	cvta.to.global.u64 	%rd3, %rd29;
-	ld.param.u64 	%rd30, [ncc_e17b_sig_shape_param_3];
-	ld.param.u64 	%rd31, [ncc_e17b_sig_shape_param_5];
-	cvta.to.global.u64 	%rd4, %rd31;
-	ld.param.u64 	%rd32, [ncc_e17b_sig_shape_param_4];
-	cvta.to.global.u64 	%rd5, %rd32;
-	cvta.to.global.u64 	%rd6, %rd30;
-	mov.u32 	%r3, %ctaid.x;
-	mov.u32 	%r4, %ntid.x;
-	mul.wide.u32 	%rd33, %r4, %r3;
-	mov.u32 	%r5, %tid.x;
-	cvt.u64.u32 	%rd34, %r5;
-	add.s64 	%rd8, %rd33, %rd34;
-	setp.ge.s64 	%p4, %rd8, %rd25;
-	@%p4 bra 	$L__BB7_26;
-	mov.u32 	%r2, %ctaid.y;
-	cvt.u64.u32 	%rd7, %r2;
-	mad.lo.s64 	%rd9, %rd25, %rd7, %rd8;
-	shl.b64 	%rd36, %rd9, 6;
-	add.s64 	%rd10, %rd6, %rd36;
-	ld.global.u64 	%rd38, [%rd10];
-	setp.eq.s64 	%p5, %rd38, 0;
-	mov.b64 	%rd35, 0;
-	shl.b64 	%rd76, %rd9, 3;
-	mov.u64 	%rd78, %rd35;
-	@%p5 bra 	$L__BB7_25;
-	mad.lo.s64 	%rd11, %rd9, 72, %rd5;
-	ld.global.u64 	%rd40, [%rd11];
-	setp.ne.s64 	%p6, %rd40, 1;
-	mov.u64 	%rd78, %rd35;
-	@%p6 bra 	$L__BB7_25;
-	ld.global.u64 	%rd13, [%rd11+8];
-	ld.global.u64 	%rd14, [%rd11+24];
-	setp.eq.s64 	%p7, %rd13, 0;
-	@%p7 bra 	$L__BB7_15;
-	mov.b64 	%rd77, 0;
-	cvta.to.global.u64 	%rd42, %rd77;
-	setp.eq.s64 	%p8, %rd1, %rd42;
-	@%p8 bra 	$L__BB7_6;
-	shl.b64 	%rd43, %rd7, 3;
-	add.s64 	%rd15, %rd1, %rd43;
-	ld.global.u64 	%rd77, [%rd15];
-$L__BB7_6:
-	add.s64 	%rd19, %rd13, -1548576;
-	setp.gt.u64 	%p9, %rd19, 1023;
-	setp.gt.u64 	%p10, %rd25, 499999;
-	or.pred  	%p11, %p10, %p9;
-	@%p11 bra 	$L__BB7_8;
-	setp.lt.s64 	%p45, %rd19, %rd77;
-$L__BB7_14:
-	mov.b64 	%rd78, 0;
-	not.pred 	%p27, %p45;
-	@%p27 bra 	$L__BB7_25;
-	bra.uni 	$L__BB7_15;
-$L__BB7_8:
-	and.b64  	%rd48, %rd13, -256;
-	setp.eq.s64 	%p12, %rd48, 2097152;
-	add.s64 	%rd49, %rd13, -2;
-	setp.lt.u64 	%p13, %rd49, 10;
-	or.pred  	%p14, %p12, %p13;
-	@%p14 bra 	$L__BB7_15;
-	bra.uni 	$L__BB7_9;
-$L__BB7_15:
-	setp.eq.s64 	%p28, %rd14, 0;
-	@%p28 bra 	$L__BB7_17;
-	setp.lt.u64 	%p29, %rd13, 16;
-	setp.ne.s64 	%p30, %rd14, 2;
-	or.pred  	%p31, %p29, %p30;
-	mov.u64 	%rd78, %rd35;
-	@%p31 bra 	$L__BB7_25;
-$L__BB7_17:
-	ld.param.u64 	%rd26, [ncc_e17b_sig_shape_param_2];
-	shl.b64 	%rd37, %rd9, 5;
-	add.s64 	%rd12, %rd3, %rd37;
-	ld.global.u64 	%rd20, [%rd12];
-	setp.gt.s64 	%p32, %rd20, %rd26;
-	mov.u64 	%rd78, %rd35;
-	@%p32 bra 	$L__BB7_25;
-	ld.global.u64 	%rd60, [%rd12+8];
-	setp.ne.s64 	%p33, %rd60, 0;
-	mov.u64 	%rd78, %rd35;
-	@%p33 bra 	$L__BB7_25;
-	ld.global.u64 	%rd21, [%rd12+24];
-	setp.gt.s64 	%p34, %rd21, 1;
-	mov.u64 	%rd78, %rd35;
-	@%p34 bra 	$L__BB7_25;
-	add.s64 	%rd64, %rd4, %rd76;
-	ld.global.u64 	%rd65, [%rd64];
-	ld.global.u64 	%rd22, [%rd10+8];
-	add.s64 	%rd66, %rd21, %rd20;
-	add.s64 	%rd67, %rd66, %rd22;
-	setp.ne.s64 	%p35, %rd65, %rd67;
-	mov.u64 	%rd78, %rd35;
-	@%p35 bra 	$L__BB7_25;
-	ld.global.u64 	%rd68, [%rd10+32];
-	setp.eq.s64 	%p36, %rd68, 0;
-	@%p36 bra 	$L__BB7_23;
-	ld.global.u64 	%rd70, [%rd10+40];
-	setp.ne.s64 	%p37, %rd70, 0;
-	mov.u64 	%rd78, %rd35;
-	@%p37 bra 	$L__BB7_25;
-$L__BB7_23:
-	setp.ne.s64 	%p38, %rd22, 0;
-	ld.global.u64 	%rd72, [%rd10+24];
-	setp.ne.s64 	%p39, %rd72, 0;
-	and.pred  	%p44, %p38, %p39;
-	mov.u64 	%rd78, %rd35;
-	@%p44 bra 	$L__BB7_25;
-	setp.eq.s64 	%p40, %rd72, 0;
-	or.pred  	%p41, %p38, %p40;
-	setp.gt.s64 	%p42, %rd20, 0;
-	or.pred  	%p43, %p42, %p41;
-	selp.u64 	%rd78, 1, 0, %p43;
-	bra.uni 	$L__BB7_25;
-$L__BB7_9:
-	setp.gt.u64 	%p15, %rd13, 134217727;
-	mov.b64 	%rd78, 0;
-	@%p15 bra 	$L__BB7_25;
-	shr.s64 	%rd44, %rd13, 63;
-	shr.u64 	%rd45, %rd44, 40;
-	add.s64 	%rd46, %rd13, %rd45;
-	and.b64  	%rd47, %rd46, -16777216;
-	sub.s64 	%rd18, %rd13, %rd47;
-	setp.eq.s64 	%p16, %rd18, 16;
-	add.s64 	%rd51, %rd18, -18;
-	setp.lt.u64 	%p17, %rd51, 10;
-	add.s64 	%rd52, %rd18, -1048577;
-	setp.lt.u64 	%p18, %rd52, 1048575;
-	or.pred  	%p19, %p17, %p18;
-	or.pred  	%p20, %p19, %p16;
-	@%p20 bra 	$L__BB7_12;
-	setp.lt.u64 	%p21, %rd13, 16777216;
-	and.b64  	%rd54, %rd18, 16776960;
-	setp.ne.s64 	%p22, %rd54, 2097152;
-	or.pred  	%p23, %p21, %p22;
-	@%p23 bra 	$L__BB7_25;
-	bra.uni 	$L__BB7_12;
-$L__BB7_25:
-	add.s64 	%rd75, %rd2, %rd76;
-	st.global.u64 	[%rd75], %rd78;
-$L__BB7_26:
+// %bb.0:
+	mov.b64 	%SPL, __local_depot26;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd8, [ncc_e17b_sig_shape_param_8];
+	ld.param.b64 	%rd7, [ncc_e17b_sig_shape_param_7];
+	ld.param.b64 	%rd6, [ncc_e17b_sig_shape_param_6];
+	ld.param.b64 	%rd5, [ncc_e17b_sig_shape_param_5];
+	ld.param.b64 	%rd4, [ncc_e17b_sig_shape_param_4];
+	ld.param.b64 	%rd3, [ncc_e17b_sig_shape_param_3];
+	ld.param.b64 	%rd2, [ncc_e17b_sig_shape_param_2];
+	ld.param.b32 	%r1, [ncc_e17b_sig_shape_param_1];
+	ld.param.b64 	%rd1, [ncc_e17b_sig_shape_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b32 	[%SP+8], %r1;
+	st.b64 	[%SP+16], %rd2;
+	st.b64 	[%SP+24], %rd3;
+	st.b64 	[%SP+32], %rd4;
+	st.b64 	[%SP+40], %rd5;
+	st.b64 	[%SP+48], %rd6;
+	st.b64 	[%SP+56], %rd7;
+	st.b64 	[%SP+64], %rd8;
+	ld.b64 	%rd9, [%SP];
+	ld.b32 	%r2, [%SP+8];
+	ld.b64 	%rd10, [%SP+16];
+	ld.b64 	%rd11, [%SP+24];
+	ld.b64 	%rd12, [%SP+32];
+	ld.b64 	%rd13, [%SP+40];
+	ld.b64 	%rd14, [%SP+48];
+	ld.b64 	%rd15, [%SP+56];
+	ld.b64 	%rd16, [%SP+64];
+	{ // callseq 23, 0
+	.param .b64 	param0;
+	.param .b32 	param1;
+	.param .b64 	param2;
+	.param .b64 	param3;
+	.param .b64 	param4;
+	.param .b64 	param5;
+	.param .b64 	param6;
+	.param .b64 	param7;
+	.param .b64 	param8;
+	st.param.b64 	[param8], %rd16;
+	st.param.b64 	[param7], %rd15;
+	st.param.b64 	[param6], %rd14;
+	st.param.b64 	[param5], %rd13;
+	st.param.b64 	[param4], %rd12;
+	st.param.b64 	[param3], %rd11;
+	st.param.b64 	[param2], %rd10;
+	st.param.b32 	[param1], %r2;
+	st.param.b64 	[param0], %rd9;
+	call.uni _Z23ncc_e17b_sig_shape_implxixPKxS0_S0_S0_PxS0_, (param0, param1, param2, param3, param4, param5, param6, param7, param8);
+	} // callseq 23
 	ret;
-$L__BB7_12:
-	setp.lt.s64 	%p24, %rd18, 1048576;
-	@%p24 bra 	$L__BB7_15;
-	ld.param.u32 	%r1, [ncc_e17b_sig_shape_param_1];
-	setp.ne.s32 	%p25, %r1, 0;
-	add.s64 	%rd55, %rd25, 1048576;
-	setp.le.u64 	%p26, %rd18, %rd55;
-	and.pred  	%p45, %p25, %p26;
-	bra.uni 	$L__BB7_14;
-
+                                        // -- End function
 }
-	// .globl	ncc_e17b_sig_output
+	// .globl	ncc_e17b_sig_output     // -- Begin function ncc_e17b_sig_output
 .visible .entry ncc_e17b_sig_output(
 	.param .u64 ncc_e17b_sig_output_param_0,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_output_param_1,
@@ -954,164 +3499,245 @@ $L__BB7_12:
 	.param .u64 .ptr .align 1 ncc_e17b_sig_output_param_9,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_output_param_10,
 	.param .u64 .ptr .align 1 ncc_e17b_sig_output_param_11
-)
+)                                       // @ncc_e17b_sig_output
 {
-	.reg .pred 	%p<38>;
-	.reg .b32 	%r<6>;
-	.reg .b64 	%rd<100>;
+	.local .align 8 .b8 	__local_depot27[96];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<25>;
 
-	ld.param.u64 	%rd33, [ncc_e17b_sig_output_param_0];
-	ld.param.u64 	%rd34, [ncc_e17b_sig_output_param_11];
-	cvta.to.global.u64 	%rd1, %rd34;
-	ld.param.u64 	%rd35, [ncc_e17b_sig_output_param_1];
-	ld.param.u64 	%rd36, [ncc_e17b_sig_output_param_10];
-	cvta.to.global.u64 	%rd2, %rd36;
-	ld.param.u64 	%rd37, [ncc_e17b_sig_output_param_2];
-	ld.param.u64 	%rd38, [ncc_e17b_sig_output_param_9];
-	cvta.to.global.u64 	%rd3, %rd38;
-	ld.param.u64 	%rd39, [ncc_e17b_sig_output_param_3];
-	ld.param.u64 	%rd40, [ncc_e17b_sig_output_param_8];
-	cvta.to.global.u64 	%rd4, %rd40;
-	ld.param.u64 	%rd41, [ncc_e17b_sig_output_param_4];
-	ld.param.u64 	%rd42, [ncc_e17b_sig_output_param_7];
-	cvta.to.global.u64 	%rd5, %rd42;
-	ld.param.u64 	%rd43, [ncc_e17b_sig_output_param_5];
-	ld.param.u64 	%rd44, [ncc_e17b_sig_output_param_6];
-	cvta.to.global.u64 	%rd6, %rd44;
-	cvta.to.global.u64 	%rd7, %rd43;
-	cvta.to.global.u64 	%rd8, %rd41;
-	cvta.to.global.u64 	%rd9, %rd39;
-	cvta.to.global.u64 	%rd10, %rd37;
-	cvta.to.global.u64 	%rd11, %rd35;
-	mov.u32 	%r2, %ctaid.x;
-	mov.u32 	%r3, %ntid.x;
-	mul.wide.u32 	%rd45, %r3, %r2;
-	mov.u32 	%r4, %tid.x;
-	cvt.u64.u32 	%rd46, %r4;
-	add.s64 	%rd13, %rd45, %rd46;
-	setp.ge.s64 	%p5, %rd13, %rd33;
-	@%p5 bra 	$L__BB8_16;
-	mov.u32 	%r1, %ctaid.y;
-	cvt.u64.u32 	%rd12, %r1;
-	mul.lo.s64 	%rd14, %rd33, %rd12;
-	add.s64 	%rd15, %rd13, %rd14;
-	shl.b64 	%rd47, %rd15, 3;
-	add.s64 	%rd48, %rd9, %rd47;
-	ld.global.u64 	%rd16, [%rd48];
-	shl.b64 	%rd50, %rd15, 6;
-	add.s64 	%rd18, %rd11, %rd50;
-	add.s64 	%rd19, %rd16, %rd14;
-	mad.lo.s64 	%rd21, %rd15, 72, %rd10;
-	mad.lo.s64 	%rd22, %rd19, 72, %rd10;
-	shl.b64 	%rd52, %rd14, 5;
-	add.s64 	%rd23, %rd7, %rd52;
-	shl.b64 	%rd53, %rd19, 3;
-	add.s64 	%rd54, %rd6, %rd53;
-	ld.global.u64 	%rd24, [%rd54];
-	ld.global.u64 	%rd55, [%rd21+8];
-	ld.global.u64 	%rd56, [%rd22+8];
-	setp.ne.s64 	%p7, %rd55, %rd56;
-	mov.pred 	%p37, 0;
-	shl.b64 	%rd98, %rd13, 5;
-	mov.pred 	%p36, %p37;
-	@%p7 bra 	$L__BB8_8;
-	ld.global.u64 	%rd57, [%rd21+24];
-	ld.global.u64 	%rd58, [%rd22+24];
-	xor.b64  	%rd59, %rd58, %rd57;
-	and.b64  	%rd60, %rd59, 2;
-	setp.ne.s64 	%p9, %rd60, 0;
-	mov.pred 	%p36, %p37;
-	@%p9 bra 	$L__BB8_8;
-	add.s64 	%rd25, %rd23, %rd98;
-	ld.global.u64 	%rd62, [%rd25];
-	shl.b64 	%rd63, %rd16, 5;
-	add.s64 	%rd64, %rd23, %rd63;
-	ld.global.u64 	%rd65, [%rd64];
-	setp.ne.s64 	%p11, %rd62, %rd65;
-	mov.pred 	%p36, %p37;
-	@%p11 bra 	$L__BB8_8;
-	shl.b64 	%rd51, %rd19, 6;
-	add.s64 	%rd20, %rd11, %rd51;
-	ld.global.u64 	%rd66, [%rd18+32];
-	ld.global.u64 	%rd67, [%rd20+32];
-	setp.ne.s64 	%p13, %rd66, %rd67;
-	mov.pred 	%p36, %p37;
-	@%p13 bra 	$L__BB8_8;
-	ld.global.u64 	%rd68, [%rd18+24];
-	ld.global.u64 	%rd69, [%rd20+24];
-	setp.ne.s64 	%p15, %rd68, %rd69;
-	mov.pred 	%p36, %p37;
-	@%p15 bra 	$L__BB8_8;
-	ld.global.u64 	%rd70, [%rd25+16];
-	setp.ne.s64 	%p17, %rd70, 0;
-	mov.pred 	%p36, %p37;
-	@%p17 bra 	$L__BB8_8;
-	add.s64 	%rd26, %rd8, %rd53;
-	ld.global.u64 	%rd72, [%rd26];
-	setp.ne.s64 	%p36, %rd72, 0;
-$L__BB8_8:
-	add.s64 	%rd74, %rd8, %rd47;
-	ld.global.u64 	%rd75, [%rd74];
-	setp.eq.s64 	%p19, %rd75, 0;
-	not.pred 	%p20, %p36;
-	or.pred  	%p21, %p19, %p20;
-	setp.gt.s64 	%p22, %rd24, 1;
-	or.pred  	%p23, %p21, %p22;
-	setp.ne.s64 	%p35, %rd24, 1;
-	@%p23 bra 	$L__BB8_12;
-	ld.global.u64 	%rd76, [%rd18+32];
-	setp.ne.s64 	%p25, %rd76, 0;
-	and.pred  	%p27, %p25, %p35;
-	@%p27 bra 	$L__BB8_12;
-	add.s64 	%rd49, %rd4, %rd47;
-	ld.global.u64 	%rd17, [%rd49];
-	setp.lt.s64 	%p29, %rd17, 0;
-	mov.pred 	%p37, -1;
-	@%p29 bra 	$L__BB8_12;
-	add.s64 	%rd77, %rd17, %rd14;
-	shl.b64 	%rd78, %rd77, 6;
-	add.s64 	%rd27, %rd11, %rd78;
-	ld.global.u64 	%rd79, [%rd27];
-	setp.ne.s64 	%p37, %rd79, 0;
-$L__BB8_12:
-	mad.lo.s64 	%rd28, %rd15, 80, %rd2;
-	ld.global.u64 	%rd81, [%rd18];
-	st.global.u64 	[%rd28], %rd81;
-	ld.global.u64 	%rd82, [%rd18+8];
-	st.global.u64 	[%rd28+8], %rd82;
-	selp.u64 	%rd83, 1, 0, %p37;
-	st.global.u64 	[%rd28+16], %rd83;
-	ld.global.u64 	%rd84, [%rd18+32];
-	st.global.u64 	[%rd28+24], %rd84;
-	ld.global.u64 	%rd85, [%rd18+40];
-	st.global.u64 	[%rd28+32], %rd85;
-	ld.global.u64 	%rd86, [%rd18+24];
-	st.global.u64 	[%rd28+40], %rd86;
-	ld.global.u64 	%rd87, [%rd18+16];
-	st.global.u64 	[%rd28+48], %rd87;
-	add.s64 	%rd89, %rd3, %rd47;
-	ld.global.u64 	%rd90, [%rd89];
-	st.global.u64 	[%rd28+56], %rd90;
-	add.s64 	%rd92, %rd23, %rd98;
-	ld.global.u64 	%rd93, [%rd92];
-	st.global.u64 	[%rd28+64], %rd93;
-	ld.global.u64 	%rd94, [%rd18];
-	setp.eq.s64 	%p30, %rd94, 0;
-	mov.b64 	%rd99, -1;
-	or.pred  	%p32, %p30, %p35;
-	@%p32 bra 	$L__BB8_14;
-	add.s64 	%rd29, %rd5, %rd53;
-	ld.global.u64 	%rd99, [%rd29];
-$L__BB8_14:
-	st.global.u64 	[%rd28+72], %rd99;
-	ld.global.u64 	%rd96, [%rd18];
-	setp.eq.s64 	%p33, %rd96, 0;
-	or.pred  	%p34, %p33, %p37;
-	@%p34 bra 	$L__BB8_16;
-	shl.b64 	%rd97, %rd12, 2;
-	add.s64 	%rd32, %rd1, %rd97;
-	atom.global.or.b32 	%r5, [%rd32], 1;
-$L__BB8_16:
+// %bb.0:
+	mov.b64 	%SPL, __local_depot27;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd12, [ncc_e17b_sig_output_param_11];
+	ld.param.b64 	%rd11, [ncc_e17b_sig_output_param_10];
+	ld.param.b64 	%rd10, [ncc_e17b_sig_output_param_9];
+	ld.param.b64 	%rd9, [ncc_e17b_sig_output_param_8];
+	ld.param.b64 	%rd8, [ncc_e17b_sig_output_param_7];
+	ld.param.b64 	%rd7, [ncc_e17b_sig_output_param_6];
+	ld.param.b64 	%rd6, [ncc_e17b_sig_output_param_5];
+	ld.param.b64 	%rd5, [ncc_e17b_sig_output_param_4];
+	ld.param.b64 	%rd4, [ncc_e17b_sig_output_param_3];
+	ld.param.b64 	%rd3, [ncc_e17b_sig_output_param_2];
+	ld.param.b64 	%rd2, [ncc_e17b_sig_output_param_1];
+	ld.param.b64 	%rd1, [ncc_e17b_sig_output_param_0];
+	st.b64 	[%SP], %rd1;
+	st.b64 	[%SP+8], %rd2;
+	st.b64 	[%SP+16], %rd3;
+	st.b64 	[%SP+24], %rd4;
+	st.b64 	[%SP+32], %rd5;
+	st.b64 	[%SP+40], %rd6;
+	st.b64 	[%SP+48], %rd7;
+	st.b64 	[%SP+56], %rd8;
+	st.b64 	[%SP+64], %rd9;
+	st.b64 	[%SP+72], %rd10;
+	st.b64 	[%SP+80], %rd11;
+	st.b64 	[%SP+88], %rd12;
+	ld.b64 	%rd13, [%SP];
+	ld.b64 	%rd14, [%SP+8];
+	ld.b64 	%rd15, [%SP+16];
+	ld.b64 	%rd16, [%SP+24];
+	ld.b64 	%rd17, [%SP+32];
+	ld.b64 	%rd18, [%SP+40];
+	ld.b64 	%rd19, [%SP+48];
+	ld.b64 	%rd20, [%SP+56];
+	ld.b64 	%rd21, [%SP+64];
+	ld.b64 	%rd22, [%SP+72];
+	ld.b64 	%rd23, [%SP+80];
+	ld.b64 	%rd24, [%SP+88];
+	{ // callseq 24, 0
+	.param .b64 	param0;
+	.param .b64 	param1;
+	.param .b64 	param2;
+	.param .b64 	param3;
+	.param .b64 	param4;
+	.param .b64 	param5;
+	.param .b64 	param6;
+	.param .b64 	param7;
+	.param .b64 	param8;
+	.param .b64 	param9;
+	.param .b64 	param10;
+	.param .b64 	param11;
+	st.param.b64 	[param11], %rd24;
+	st.param.b64 	[param10], %rd23;
+	st.param.b64 	[param9], %rd22;
+	st.param.b64 	[param8], %rd21;
+	st.param.b64 	[param7], %rd20;
+	st.param.b64 	[param6], %rd19;
+	st.param.b64 	[param5], %rd18;
+	st.param.b64 	[param4], %rd17;
+	st.param.b64 	[param3], %rd16;
+	st.param.b64 	[param2], %rd15;
+	st.param.b64 	[param1], %rd14;
+	st.param.b64 	[param0], %rd13;
+	call.uni _Z24ncc_e17b_sig_output_implxPKxS0_S0_S0_S0_S0_S0_S0_S0_PxPj, (param0, param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11);
+	} // callseq 24
 	ret;
+                                        // -- End function
+}
+.func  (.param .b32 func_retval0) _ZL15ncc_dev_e17b_fpx(
+	.param .b64 _ZL15ncc_dev_e17b_fpx_param_0
+)                                       // -- Begin function _ZL15ncc_dev_e17b_fpx
+                                        // @_ZL15ncc_dev_e17b_fpx
+{
+	.local .align 8 .b8 	__local_depot28[8];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<6>;
+	.reg .b32 	%r<2>;
+	.reg .b64 	%rd<4>;
 
+// %bb.0:
+	mov.b64 	%SPL, __local_depot28;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd1, [_ZL15ncc_dev_e17b_fpx_param_0];
+	st.b64 	[%SP], %rd1;
+	ld.b64 	%rd2, [%SP];
+	setp.lt.s64 	%p4, %rd2, 2097152;
+	mov.pred 	%p3, 0;
+	mov.pred 	%p5, %p3;
+	@%p4 bra 	$L__BB28_2;
+	bra.uni 	$L__BB28_1;
+$L__BB28_1:
+	ld.b64 	%rd3, [%SP];
+	setp.lt.s64 	%p1, %rd3, 2097408;
+	mov.pred 	%p5, %p1;
+	bra.uni 	$L__BB28_2;
+$L__BB28_2:
+	mov.pred 	%p2, %p5;
+	selp.b32 	%r1, 1, 0, %p2;
+	st.param.b32 	[func_retval0], %r1;
+	ret;
+                                        // -- End function
+}
+.func  (.param .b32 func_retval0) _ZL15ncc_dev_e17b_opx(
+	.param .b64 _ZL15ncc_dev_e17b_opx_param_0
+)                                       // -- Begin function _ZL15ncc_dev_e17b_opx
+                                        // @_ZL15ncc_dev_e17b_opx
+{
+	.local .align 8 .b8 	__local_depot29[16];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .pred 	%p<22>;
+	.reg .b32 	%r<3>;
+	.reg .b64 	%rd<17>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot29;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd1, [_ZL15ncc_dev_e17b_opx_param_0];
+	st.b64 	[%SP], %rd1;
+	ld.b64 	%rd2, [%SP];
+	shr.s64 	%rd3, %rd2, 63;
+	shr.u64 	%rd4, %rd3, 40;
+	add.s64 	%rd5, %rd2, %rd4;
+	and.b64 	%rd6, %rd5, -16777216;
+	sub.s64 	%rd7, %rd2, %rd6;
+	st.b64 	[%SP+8], %rd7;
+	ld.b64 	%rd8, [%SP];
+	setp.lt.s64 	%p6, %rd8, 0;
+	mov.pred 	%p5, 0;
+	mov.pred 	%p21, %p5;
+	@%p6 bra 	$L__BB29_11;
+	bra.uni 	$L__BB29_1;
+$L__BB29_1:
+	ld.b64 	%rd9, [%SP];
+	setp.gt.s64 	%p8, %rd9, 134217727;
+	mov.pred 	%p7, 0;
+	mov.pred 	%p21, %p7;
+	@%p8 bra 	$L__BB29_11;
+	bra.uni 	$L__BB29_2;
+$L__BB29_2:
+	ld.b64 	%rd10, [%SP+8];
+	setp.eq.b64 	%p10, %rd10, 16;
+	mov.pred 	%p9, -1;
+	mov.pred 	%p20, %p9;
+	@%p10 bra 	$L__BB29_10;
+	bra.uni 	$L__BB29_3;
+$L__BB29_3:
+	ld.b64 	%rd11, [%SP+8];
+	setp.lt.s64 	%p11, %rd11, 18;
+	@%p11 bra 	$L__BB29_5;
+	bra.uni 	$L__BB29_4;
+$L__BB29_4:
+	ld.b64 	%rd12, [%SP+8];
+	setp.lt.s64 	%p13, %rd12, 28;
+	mov.pred 	%p12, -1;
+	mov.pred 	%p20, %p12;
+	@%p13 bra 	$L__BB29_10;
+	bra.uni 	$L__BB29_5;
+$L__BB29_5:
+	ld.b64 	%rd13, [%SP+8];
+	setp.lt.s64 	%p14, %rd13, 1048577;
+	@%p14 bra 	$L__BB29_7;
+	bra.uni 	$L__BB29_6;
+$L__BB29_6:
+	ld.b64 	%rd14, [%SP+8];
+	setp.lt.s64 	%p16, %rd14, 2097152;
+	mov.pred 	%p15, -1;
+	mov.pred 	%p20, %p15;
+	@%p16 bra 	$L__BB29_10;
+	bra.uni 	$L__BB29_7;
+$L__BB29_7:
+	ld.b64 	%rd15, [%SP];
+	setp.lt.s64 	%p18, %rd15, 16777216;
+	mov.pred 	%p17, 0;
+	mov.pred 	%p19, %p17;
+	@%p18 bra 	$L__BB29_9;
+	bra.uni 	$L__BB29_8;
+$L__BB29_8:
+	ld.b64 	%rd16, [%SP+8];
+	{ // callseq 25, 0
+	.param .b64 	param0;
+	.param .b32 	retval0;
+	st.param.b64 	[param0], %rd16;
+	call.uni (retval0), _ZL15ncc_dev_e17b_fpx, (param0);
+	ld.param.b32 	%r1, [retval0];
+	} // callseq 25
+	setp.ne.b32 	%p1, %r1, 0;
+	mov.pred 	%p19, %p1;
+	bra.uni 	$L__BB29_9;
+$L__BB29_9:
+	mov.pred 	%p2, %p19;
+	mov.pred 	%p20, %p2;
+	bra.uni 	$L__BB29_10;
+$L__BB29_10:
+	mov.pred 	%p3, %p20;
+	mov.pred 	%p21, %p3;
+	bra.uni 	$L__BB29_11;
+$L__BB29_11:
+	mov.pred 	%p4, %p21;
+	selp.b32 	%r2, 1, 0, %p4;
+	st.param.b32 	[func_retval0], %r2;
+	ret;
+                                        // -- End function
+}
+.func  (.param .b64 func_retval0) _ZL9atomicAddPyy(
+	.param .b64 _ZL9atomicAddPyy_param_0,
+	.param .b64 _ZL9atomicAddPyy_param_1
+)                                       // -- Begin function _ZL9atomicAddPyy
+                                        // @_ZL9atomicAddPyy
+{
+	.local .align 8 .b8 	__local_depot30[32];
+	.reg .b64 	%SP;
+	.reg .b64 	%SPL;
+	.reg .b64 	%rd<8>;
+
+// %bb.0:
+	mov.b64 	%SPL, __local_depot30;
+	cvta.local.u64 	%SP, %SPL;
+	ld.param.b64 	%rd2, [_ZL9atomicAddPyy_param_1];
+	ld.param.b64 	%rd1, [_ZL9atomicAddPyy_param_0];
+	st.b64 	[%SP+16], %rd1;
+	st.b64 	[%SP+24], %rd2;
+	ld.b64 	%rd3, [%SP+16];
+	ld.b64 	%rd4, [%SP+24];
+	st.b64 	[%SP], %rd3;
+	st.b64 	[%SP+8], %rd4;
+	ld.b64 	%rd5, [%SP];
+	ld.b64 	%rd6, [%SP+8];
+	atom.relaxed.sys.add.u64 	%rd7, [%rd5], %rd6;
+	st.param.b64 	[func_retval0], %rd7;
+	ret;
+                                        // -- End function
 }

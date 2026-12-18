@@ -35,7 +35,7 @@ static int params(PW*w,I*p,I e,PT*names,int*variadic){if(*p>=e||w->bytes[*p]!='(
  I q=ident(w->bytes,*p,e);if(q==*p)return -2;PT name={(unsigned)*p,(unsigned)(q-*p),0,0};if(param(w,name,names,n)>=0||eq(w,name,"__VA_ARGS__"))return -2;names[n++]=name;*p=skip(w->bytes,q,e);if(*p>=e)return -2;if(w->bytes[*p]==')'){(*p)++;return n;}if(w->bytes[(*p)++]!=',')return -2;*p=skip(w->bytes,*p,e);}}
 static int args(PW*w,PF*f,int variadic){PT*t=f->seq;int ac=0,depth=0,closed=0,end=f->i+2,start=end;while(end<f->n){PT x=t[end];if(eq(w,x,")")&&!depth){if(ac>=PP_ARGS)return 0;f->as[ac]=start;f->ae[ac++]=end;end++;closed=1;break;}if(eq(w,x,",")&&!depth){if(ac>=PP_ARGS)return 0;f->as[ac]=start;f->ae[ac++]=end;start=end+1;}else if(eq(w,x,"("))depth++;else if(eq(w,x,")"))depth--;end++;}if(!closed)return 0;if(!f->argc&&ac==1&&f->as[0]==f->ae[0])ac=0;
  if(variadic){if(ac<f->argc-1)return 0;if(ac==f->argc-1){f->as[ac]=f->ae[ac]=end-1;ac++;}else{f->ae[f->argc-1]=f->ae[ac-1];ac=f->argc;}}if(ac!=f->argc)return 0;f->end=end;return 1;}
-static int validate_macro(PW*w,const B*s,I N,const I*r){init(w,s,N);I p=r[5];int variadic=0;PF*f=&w->frame[0];int argc=params(w,&p,r[6],f->names,&variadic);if(argc==-2)return 0;int bn=lex(w,p,r[6],f->body);if(bn<0)return 0;for(int j=0;j<bn;j++){PT t=f->body[j];if(eq(w,t,"##")&&(!j||j+1==bn))return 0;if(eq(w,t,"#")&&(argc<0||j+1>=bn||param(w,f->body[j+1],f->names,argc)<0))return 0;}return 1;}
+static int validate_macro(PW*w,const B*s,I N,const I*r){init(w,s,N);I p=r[5];int variadic=0;PF*f=&w->frame[0];int argc=params(w,&p,r[6],f->names,&variadic);if(argc==-2)return -2;int bn=lex(w,p,r[6],f->body);if(bn<0)return -3;for(int j=0;j<bn;j++){PT t=f->body[j];if(eq(w,t,"##")&&(!j||j+1==bn))return -4;if(eq(w,t,"#")&&(argc<0||j+1>=bn||param(w,f->body[j+1],f->names,argc)<0))return -4;}return 1;}
 static void begin_frame(PF*f,int n){f->n=n;f->i=0;f->state=0;}
 static int expand(PW*w,const I*rows,I before,int win,int initial,int n){if(initial!=0||n<0)return -1;int level=0;begin_frame(&w->frame[0],n);for(;;){PF*f=&w->frame[level];PT*t=f->seq,*r=f->repl,*body=f->body;
  if(f->state==0){if(f->i>=f->n){if(!level)return f->n;level--;continue;}PT v=t[f->i];if(!v.len||!alpha(w->bytes[v.pos])||ident(w->bytes,v.pos,v.pos+v.len)!=v.pos+v.len){f->i++;continue;}I m=lookup(w->bytes,rows,before,v.pos,v.len);if(m<0){int b=m==-1?builtin(w->bytes,v.pos,v.len,win):-1;if(b>=0){I p=w->used;if(!byte(w,(B)('0'+b)))return -1;t[f->i]=(PT){(unsigned)p,1,v.space,v.hide};}f->i++;continue;}
@@ -61,7 +61,26 @@ static int calc(QValue*v,int*n,int o){if(o==Q_NOT||o==Q_POS||o==Q_NEG||o==Q_INV)
  if(o==Q_OR&&!x.bad&&a){v[*n-1]=(QValue){1,0};return 1;}if(o==Q_AND&&!x.bad&&!a){v[*n-1]=(QValue){0,0};return 1;}
  if(!err)switch(o){case Q_OR:r=a||b;break;case Q_AND:r=a&&b;break;case Q_EQ:r=a==b;break;case Q_NE:r=a!=b;break;case Q_LT:r=a<b;break;case Q_GT:r=a>b;break;case Q_LE:r=a<=b;break;case Q_GE:r=a>=b;break;case Q_ADD:err=__builtin_add_overflow(a,b,&r);break;case Q_SUB:err=__builtin_sub_overflow(a,b,&r);break;case Q_MUL:err=__builtin_mul_overflow(a,b,&r);break;case Q_DIV:case Q_MOD:if(!b||(a==(-9223372036854775807LL-1)&&b==-1))err=1;else r=o==Q_DIV?a/b:a%b;break;case Q_BOR:r=a|b;break;case Q_XOR:r=a^b;break;case Q_BAND:r=a&b;break;case Q_SHL:if(b<0||b>=64||a<0||a>(9223372036854775807LL>>b))err=1;else r=a<<b;break;case Q_SHR:if(b<0||b>=64)err=1;else r=a>>b;break;default:return 0;}
  v[*n-1]=(QValue){r,err};return 1;}
-static int number(PW*w,PT t,I*out){const B*s=w->bytes+t.pos;int e=t.len,p=0,base=10;while(e&& (s[e-1]=='u'||s[e-1]=='U'||s[e-1]=='l'||s[e-1]=='L'))e--;if(e>1&&s[0]=='0'){base=8;if(s[1]=='x'||s[1]=='X'){base=16;p=2;}}if(p>=e)return 0;I v=0;for(;p<e;p++){int c=s[p],d=c>='0'&&c<='9'?c-'0':c>='a'&&c<='f'?c-'a'+10:c>='A'&&c<='F'?c-'A'+10:-1;if(d<0||d>=base||v>(9223372036854775807LL-d)/base)return 0;v=v*base+d;}*out=v;return 1;}
+static int character(PW*w,PT t,I*out){
+ const B*s=w->bytes+t.pos;I n=t.len,p=0,v=0;int digits=0;
+ if(n>=2&&s[0]=='u'&&s[1]=='8')p=2;
+ else if(n>=1&&(s[0]=='u'||s[0]=='U'||s[0]=='L'))p=1;
+ if(p>=n||s[p++]!='\'')return 0;
+ while(p<n&&s[p]!='\''){
+  I c=s[p++];
+  if(c=='\\'){
+   if(p>=n)return 0;c=s[p++];
+   if(c=='x'){
+    I x=0;int k=0;while(p<n){int d=s[p]>='0'&&s[p]<='9'?s[p]-'0':s[p]>='a'&&s[p]<='f'?s[p]-'a'+10:s[p]>='A'&&s[p]<='F'?s[p]-'A'+10:-1;if(d<0)break;if(x>0x10ffff/16)return 0;x=x*16+d;p++;k++;}if(!k)return 0;c=x;
+   }else if(c>='0'&&c<='7'){
+    I x=c-'0';int k=1;while(p<n&&k<3&&s[p]>='0'&&s[p]<='7'){x=x*8+s[p++]-'0';k++;}c=x;
+   }else switch(c){case 'a':c='\a';break;case 'b':c='\b';break;case 'f':c='\f';break;case 'n':c='\n';break;case 'r':c='\r';break;case 't':c='\t';break;case 'v':c='\v';break;case '\\':case '\'':case '"':case '?':break;default:return 0;}
+  }
+  if(digits){if(v>0x7fffffff/256)return 0;v=(v<<8)|c;}else v=c;digits++;
+ }
+ if(!digits||p>=n||s[p]!='\''||p+1!=n)return 0;*out=v;return 1;
+}
+static int number(PW*w,PT t,I*out){const B*s=w->bytes+t.pos;int e=t.len,p=0,base=10;if(character(w,t,out))return 1;while(e&& (s[e-1]=='u'||s[e-1]=='U'||s[e-1]=='l'||s[e-1]=='L'))e--;if(e>1&&s[0]=='0'){base=8;if(s[1]=='x'||s[1]=='X'){base=16;p=2;}}if(p>=e)return 0;I v=0;for(;p<e;p++){int c=s[p],d=c>='0'&&c<='9'?c-'0':c>='a'&&c<='f'?c-'a'+10:c>='A'&&c<='F'?c-'A'+10:-1;if(d<0||d>=base||v>(9223372036854775807LL-d)/base)return 0;v=v*base+d;}*out=v;return 1;}
 static int condition(PW*w,const B*s,I N,const I*rows,I j,I p,I e,int win){init(w,s,N);PT*t=w->frame[0].seq;int n=lex(w,p,e,t);if(n<0)return -1;for(int i=0;i<n;i++)if(eq(w,t[i],"defined")){int k=i+1,par=k<n&&eq(w,t[k],"(");if(par)k++;if(k>=n||!alpha(w->bytes[t[k].pos])||ident(w->bytes,t[k].pos,t[k].pos+t[k].len)!=t[k].pos+t[k].len)return -1;int b=defined(w->bytes,rows,j,t[k].pos,t[k].len,win);k++;if(par&&(k>=n||!eq(w,t[k++],")")))return -1;I a=w->used;if(!byte(w,(B)('0'+b)))return -1;t[i]=(PT){(unsigned)a,1,0,0};for(int l=k;l<n;l++)t[i+1+l-k]=t[l];n-=k-i-1;}
  n=expand(w,rows,j,win,0,n);if(n<0)return -1;QValue*vals=w->vals;int*ops=w->ops;int vn=0,on=0,need=1;
  for(int i=0;i<n;i++){int o=op(w,t[i]);if(need){if(o==Q_LP){ops[on++]=o;continue;}if(o==Q_NOT||o==Q_ADD||o==Q_SUB||o==Q_INV){ops[on++]=o==Q_ADD?Q_POS:o==Q_SUB?Q_NEG:o;continue;}I v=0;if(o||(!alpha(w->bytes[t[i].pos])&&!number(w,t[i],&v)))return -1;vals[vn++]=(QValue){v,0};need=0;}
@@ -77,7 +96,7 @@ static int activation(PPState*st,PW*w,const B*s,I N,I*rows,I j,int win,int floor
  else if(k==7){if(d<=floor||st->otherwise[d-1])return 0;int v=0;if(st->parent[d-1]&&!st->seen[d-1]){v=condition(w,s,N,rows,j,r[5],r[6],win);if(v<0)return 0;}st->active=st->parent[d-1]&&!st->seen[d-1]&&v;st->seen[d-1]|=v;}
  else if(k==8){if(d<=floor||st->otherwise[d-1])return 0;st->active=st->parent[d-1]&&!st->seen[d-1];st->otherwise[d-1]=1;st->seen[d-1]=1;}
  else if(k==9){if(d<=floor)return 0;st->active=st->parent[--st->depth];}
- else if(st->active){if(k==10)return 0;if(k==11)return 2;if(k==12||k==13)return 1;if(k==2){if(++st->defs>PP_HIDE_WORDS*64||!validate_macro(w,s,N,r))return 0;r[7]=st->defs;}else r[7]=1;}return 1;}
+ else if(st->active){if(k==10)return 0;if(k==11)return 2;if(k==12||k==13)return 1;if(k==2){int vr;if(++st->defs>PP_HIDE_WORDS*64)return 0;vr=validate_macro(w,s,N,r);if(vr<0){r[0]=20-vr;return 0;}r[7]=st->defs;}else r[7]=1;}return 1;}
 void ncc_bi_activate(I N,int win,const B*s,I*rows,U*status,B*scratch){if(lane_id()||*status)return;PW*w=(PW*)scratch;PPState st={.active=1};for(I j=0;j<N;j++)if(activation(&st,w,s,N,rows,j,win,0)!=1){bad(status);return;}if(st.depth)bad(status);}
 /* Expand a contiguous run of ordinary source lines in a single independent
  * lane, so function-like invocation may cross physical newlines. */

@@ -117,6 +117,8 @@ static int prod_headers(IO*x,const char*path){
 #ifdef _WIN32
  /* System headers are host filesystem inputs; their preprocessing remains
   * entirely in the existing GPU catalog/flatten/expand pipeline. */
+ char shim[32768],exe[32768];DWORD en=GetModuleFileNameA(NULL,exe,(DWORD)sizeof exe);
+ if(en&&en<sizeof exe){char*ep=strrchr(exe,'\\');if(ep)*ep=0;int sz=snprintf(shim,sizeof shim,"%s\\..\\selfhost\\runtime\\host\\include\\CodeAnalysis\\sourceannotations.h",exe);if(sz>0&&(size_t)sz<sizeof shim&&_access(shim,0)==0)prod_add_header_path(x,"CodeAnalysis/sourceannotations.h",shim);sz=snprintf(shim,sizeof shim,"%s\\..\\selfhost\\runtime\\host\\include\\concurrencysal.h",exe);if(sz>0&&(size_t)sz<sizeof shim&&_access(shim,0)==0)prod_add_header_path(x,"concurrencysal.h",shim);sz=snprintf(shim,sizeof shim,"%s\\..\\selfhost\\runtime\\host\\include\\signal.h",exe);if(sz>0&&(size_t)sz<sizeof shim&&_access(shim,0)==0)prod_add_header_path(x,"signal.h",shim);}
  rc=prod_system_scan(x,path,"",0);if(rc)return rc;
  for(int j=0;j<x->headers;j++)if(prod_system_scan(x,x->header_path[j],x->header_name[j],0))return 1;
 #endif

@@ -67,7 +67,7 @@ static const struct {const char *path,*sha;} ext_files[]={
 {"assets/ptx/guard/ptx/guard.ptx","8e4b3e287f7dd59acb731baf22bcfa7606f8b94c4b94c3700ea0a88428d74771"},
 {"assets/ptx/pe/ptx/pe.ptx","b08e4d82c4dfad9ee638eb39991f0de8939117bcc9219e509a100b276d9322be"},
 {"assets/ptx/elf/ptx/elf.ptx","ac86833df9737a4db44b662281d305a7f0ce67f9614759414e42ade323b5fe44"},
-{"assets/ptx/preprocess_expand_expand_impl/ptx/preprocess.ptx","8e2e7be238b26353acc69ce53582d09a31d735e79d85598c3ab2b63ee77b8d7c"},
+{"assets/ptx/preprocess_expand_expand_impl/ptx/preprocess.ptx","0592225e7b2261a6bb56d5632d2393b52f2e4811487f9542410c166a6e45783b"},
 {"assets/ptx/archive_elf_pe_runtime/ptx/elf.ptx","faebb5686eec5dfd11d18453799eaa2816d7318535d87538b115c1ddac8ce7f7"},
 {"assets/ptx/archive_elf_pe_runtime/ptx/archive.ptx","c7a05b90269b480cfc7545e47a40178a2445471625a21058e48fff85e0fe0539"},
 {"assets/transformation_banks/native_e7/assets/delete.i64","f5aaafed66cb09b54f1965e136bbfadd1021de4aa5bd25204cd26a6f06ea5d46"},

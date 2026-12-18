@@ -4,9 +4,13 @@
 #include "expand.h"
 typedef unsigned char B;
 #define BAD 0x10000000u
+#define BAD_NORMALIZE 0x20000000u
+#define BAD_EXPAND 0x40000000u
+#define BAD_INCLUDE 0x80000000u
 #define ROW 8
 #define DEPTH 32
-static void bad(U*s){ncc_ptx_atomic_or_u32(s,BAD);}
+static void bad_code(U*s,U code){ncc_ptx_atomic_or_u32(s,code);}
+static void bad(U*s){bad_code(s,BAD);}
 static int alpha(int c){return (c>='a'&&c<='z')||(c>='A'&&c<='Z')||c=='_';}
 static int digit(int c){return c>='0'&&c<='9';}
 static int idchar(int c){return alpha(c)||digit(c);}
@@ -20,11 +24,37 @@ void ncc_bi_clear(I cap,B*out,U*status,I*length){I j=lane_id();if(!j){*status=0;
 void ncc_bi_marks(I N,const B*s,I*keep,U*status){I j=lane_id();if(j>=N)return;int c=s[j];if(!c||c>=128)bad(status);if(c=='?'&&j+2<N&&s[j+1]=='?'){int v=s[j+2];if(v=='='||v=='/'||v=='\''||v=='('||v==')'||v=='!'||v=='<'||v=='>'||v=='-')bad(status);}keep[j]=!(splice(s,j,N)||splice(s,j-1,N)||(j>=2&&s[j]=='\n'&&s[j-1]=='\r'&&splice(s,j-2,N)));}
 void ncc_bi_splice(I N,const B*s,const I*keep,const I*prefix,B*out,I*length){I j=lane_id();if(!j)*length=prefix[N];if(j<N&&keep[j])out[prefix[j]]=s[j];}
 static int line_start(const B*s,I j,I n){return j<n&&(!j||s[j-1]=='\n');}
+/* MSVC-compatible headers commonly spell a prototype as
+ * `typedef_return (name)(args)` or put the same direct declarator behind a
+ * storage/API macro.  The native parser's grammar accepts the equivalent
+ * unparenthesized direct declarator.  Normalize only declaration-looking
+ * lines, and only the `(identifier) (` shape; casts and function-pointer
+ * declarators do not match this pattern. */
+static int declaration_line(const B*s,I a,I e){
+ I p=skip(s,a,e),q=ident(s,p,e);if(q==p)return 0;
+ return word(s,p,q-p,"typedef")||word(s,p,q-p,"extern")||word(s,p,q-p,"static")||
+        word(s,p,q-p,"const")||word(s,p,q-p,"volatile")||word(s,p,q-p,"struct")||
+        word(s,p,q-p,"union")||word(s,p,q-p,"enum")||word(s,p,q-p,"LUA_API")||
+        word(s,p,q-p,"LUA_CORE")||word(s,p,q-p,"LUAI_FUNC")||word(s,p,q-p,"LUAI_DATA")||
+        word(s,p,q-p,"_CRTIMP")||word(s,p,q-p,"__declspec");
+}
+static void normalize_direct_declarators(I N,B*out){
+ I line=0;int decl=0;
+ for(I p=0;p<N;p++){
+  if(p==line){I e=line;while(e<N&&out[e]!='\n')e++;decl=declaration_line(out,line,e);line=e+1;}
+  if(!decl||out[p]!='(')continue;
+  I prev=p;while(prev>0&&ws(out[prev-1]))prev--;if(!prev||(!idchar(out[prev-1])&&out[prev-1]!='*'))continue;
+  I q=skip(out,p+1,N),r=ident(out,q,N),u=skip(out,r,N);
+  if(r==q||u>=N||out[u]!=')')continue;
+  I v=skip(out,u+1,N);if(v>=N||out[v]!='(')continue;
+  out[p]=' ';out[u]=' ';
+ }
+}
 /* Ordered lexical state is required across block comments and literals. */
 static void normalize(I N,const B*s,I n,B*out,U*status){if(*status)return;for(I i=n;i<N;i++)out[i]=0;I p=0;while(p<n){int c=s[p];if(c=='"'||c=='\''){int closed=0;out[p++]=(B)c;while(p<n){int x=s[p];out[p++]=(B)x;if(x=='\n')break;if(x==c){closed=1;break;}if(x=='\\'&&p<n){out[p]=s[p];p++;}}if(!closed){bad(status);return;}}
  else if(c=='/'&&p+1<n&&s[p+1]=='/'){while(p<n&&s[p]!='\n')out[p++]=' ';}
- else if(c=='/'&&p+1<n&&s[p+1]=='*'){out[p++]=' ';out[p++]=' ';int closed=0;while(p<n){if(p+1<n&&s[p]=='*'&&s[p+1]=='/'){out[p++]=' ';out[p++]=' ';closed=1;break;}out[p]=s[p]=='\n'?'\n':' ';p++;}if(!closed){bad(status);return;}}
- else{out[p]=s[p];p++;}}}
+ else if(c=='/'&&p+1<n&&s[p+1]=='*'){out[p++]=' ';out[p++]=' ';int closed=0;while(p<n){if(p+1<n&&s[p]=='*'&&s[p+1]=='/'){out[p++]=' ';out[p++]=' ';closed=1;break;}out[p]=s[p]=='\n'?'\n':' ';p++;}if(!closed){bad_code(status,BAD|BAD_NORMALIZE);return;}}
+ else{out[p]=s[p];p++;}}if(!*status)normalize_direct_declarators(n,out);}
 void ncc_bi_normalize(I N,const B*s,const I*length,B*out,U*status){if(!lane_id())normalize(N,s,*length,out,status);}
 /* kind: 0 not line start, 1 ordinary, 2 define,3 undef,4 ifdef,5 ifndef,
  * 6 if,7 elif,8 else,9 endif,10 unsupported,12 pragma,13 line. */

@@ -27,6 +27,11 @@ static void expand_pack(const E2Runtime*t,E2Result*r,I N,I cap,int win,const B*s
  prefix(t,r,N,counts,work,tmp,scan);emit=1;
  RUN(ncc_bi_expand_pass,lanes,&N,&cap,&lanes,&win,&emit,&s,&rows,&counts,&scan,&dst,&status,&scratch);
  RUN(ncc_bi_finish,1,&N,&scan,&status,&length);
+ /* Macro expansion can introduce API declarations whose direct declarator
+  * was not visible during the first lexical normalization pass.  Reuse the
+  * same device normalizer over the packed output before it enters the lexer;
+  * this is an in-place GPU pass and does not alter production residency. */
+ RUN(ncc_bi_normalize,1,&cap,&dst,&length,&dst,&status);
 }
 int e17bi_preprocess(const E2Runtime*t,const B*raw,I N,I cap,int win,E17BIPreprocess*out){
  if(!t||!t->alloc||!t->release||!t->copy||!t->launch||!t->sync||!raw||!out||N<1||N>4000000||cap<1||cap>4000000||(win!=0&&win!=1))return 1;
