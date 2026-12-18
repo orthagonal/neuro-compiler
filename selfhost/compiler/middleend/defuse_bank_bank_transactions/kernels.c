@@ -1,6 +1,6 @@
 /* R11 train.collect_defuse feature transformation. One lane per window row;
  * matching and certificates are separate from the neural heads. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;
 static int digit(B c){return c>='0'&&c<='9';}
 static int word(B c){return digit(c)||(c>='a'&&c<='z')||(c>='A'&&c<='Z')||c=='_';}

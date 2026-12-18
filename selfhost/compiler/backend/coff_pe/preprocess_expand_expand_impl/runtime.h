@@ -1,6 +1,6 @@
 #ifndef NCC_E17BI_RUNTIME_H
 #define NCC_E17BI_RUNTIME_H
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 typedef struct {E2Result storage;E2I capacity;unsigned char*source;E2I*length;unsigned*status;} E17BIPreprocess;
 /* Raw source pointer and results are device pointers. Bounded raw input and
  * output <=2048 bytes (explicit capacity). Bounded C17-style macro expansion, no include IO.

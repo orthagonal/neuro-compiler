@@ -1,6 +1,6 @@
 #ifndef NCC_E17BV_RUNTIME_H
 #define NCC_E17BV_RUNTIME_H
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 #include "layout.h"
 /* Original eight exact G4B17F Win64 regions. No general memory graph search.
  * Frozen affine certificates, exact live binding and neural prediction gate.

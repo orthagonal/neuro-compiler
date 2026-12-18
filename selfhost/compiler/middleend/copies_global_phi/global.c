@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #define INF 0x7fffffffffffffffLL
 /* G4B12 original learned repack, nonvolatile register bank selected by target ABI. */
 static int supported(I r,int win){return r==3||(r>=12&&r<=15)||(win&&(r==6||r==7||(r>=22&&r<=31)));}

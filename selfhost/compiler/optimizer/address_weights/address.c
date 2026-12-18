@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #include "weights.h"
 static float ncc_dev_br_exp(float x){if(x<-80.0f)return 0.0f;if(x>80.0f)x=80.0f;I k=(I)(x*1.4426950408889634f+(x>=0?0.5f:-0.5f));float r=x-(float)k*0.6931471805599453f;float p=1.0f+r*(1.0f+r*(0.5f+r*(0.16666666667f+r*(0.041666666667f+r*(0.0083333333333f+r*0.00138888888889f)))));if(k>=0){for(I i=0;i<k;i++)p*=2.0f;}else{for(I i=0;i>k;i--)p*=0.5f;}return p;}
 static float ncc_dev_br_gelu(float x){float a=x<0?-x*0.7071067811865475f:x*0.7071067811865475f;float t=1.0f/(1.0f+0.3275911f*a);float er=1.0f-(((((1.061405429f*t-1.453152027f)*t+1.421413741f)*t-0.284496736f)*t+0.254829592f)*t)*ncc_dev_br_exp(-a*a);return x*0.5f*(1.0f+(x<0?-er:er));}

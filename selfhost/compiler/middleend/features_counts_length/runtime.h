@@ -1,6 +1,6 @@
 #ifndef NCC_E17AY_RUNTIME_H
 #define NCC_E17AY_RUNTIME_H
-#include "compiler/middleend/native_e13/runtime.h"
+#include "compiler/middleend/banks_transactions/runtime.h"
 typedef struct {const float*w0,*b0,*w1,*b1;} E17AYNet;
 typedef struct {const E2I*count,*length;const unsigned char*shape;E17AYNet locator,selector;} E17AYScheduleAssets;
 typedef struct {E2Result storage;E2I B,C,K;float*features,*locator,*selector;E2I*compatible,*raw_ids,*masked_ids,*certified_ids;unsigned*status;} E17AYResult;

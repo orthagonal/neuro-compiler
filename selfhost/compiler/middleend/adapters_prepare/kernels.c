@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 /* envelope.py bounded_rows + the non-topology checks in resident.prepare_rows.
  * Duplicate sibling order stays with the existing sorted topology stage. */
 void ncc_e17ar_envelope(I A,I C,I T,I S,const I*nodeptr,const I*cc,const I*tc,const I*nodes,const unsigned char*valid,const I*desc,const I*cst,const I*spell,const I*spans,U*status){

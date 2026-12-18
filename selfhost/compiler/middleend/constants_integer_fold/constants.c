@@ -1,5 +1,5 @@
 /* Literal E37 constants.py. Parallel stable sort, scans, pointer doubling and scatter. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 static I ncc_dev_e17z_cl(I v,I n){return imin(imax(v,0),n-1);}
 static void ncc_dev_e17z_add(I*p,I v){ncc_ptx_atomic_add_u64((unsigned long long*)p,(unsigned long long)v);}
 void ncc_e17z_seed(I N,const unsigned char*act,const I*nodes,const I*arity,const I*first,I*en,I*item,I*par,I*anc,I*key){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i;const I*a=nodes+9*b*N;I k=a[9*i],p=ncc_dev_e17z_cl(a[9*i+4],N);int e=act[o]&&k==44&&a[9*i+4]==0,m=act[o]&&k==43&&act[b*N+p]&&a[9*p]==44&&a[9*p+4]==0;en[o]=e;item[o]=m;par[o]=act[o]&&k==30&&arity[o]==1?imax(first[o],0):i;anc[o]=act[o]&&a[9*i+4]>=0&&k!=43?p:i;key[o]=a[9*i+5];}

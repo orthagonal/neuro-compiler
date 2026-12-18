@@ -1,6 +1,6 @@
 /* E37 float_literals.py: 24-bit limb interval arithmetic, exact normal
  * IEEE binary32/64 rounding, no floating host parser or device libm. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #define LM 16777215LL
 static I ncc_dev_e17x_cl(I x,I n){return imin(imax(x,0),n-1);}
 static I ncc_dev_e17x_limb(const I*p,I j){return j>=0&&j<9?p[j]:0;}

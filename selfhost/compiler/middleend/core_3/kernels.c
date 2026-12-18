@@ -3,7 +3,7 @@
  * and all destination uses in one block, no calls/PHIs/opaque operands.
  * The original model decides whether to propose a certified transaction.
  * One commit per unit per invocation; row/block offsets are repaired. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;
 #define MAXL 192
 #define FLAG (1LL<<32)

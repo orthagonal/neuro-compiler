@@ -1,6 +1,6 @@
 /* E37 signatures.py. Stable parameter ordering, prefix counts, declaration
  * namespace join and canonical signature comparison on device lanes. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 static I ncc_dev_e17b_sig_cl(I x,I n){return imin(imax(x,0),n-1);}
 static void ncc_dev_e17b_sig_add(I*p,I v){ncc_ptx_atomic_add_u64((unsigned long long*)p,(unsigned long long)v);}
 static int ncc_dev_e17b_fp(I t){return t>=2097152&&t<2097408;}

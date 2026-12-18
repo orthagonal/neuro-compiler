@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "status": "migration_in_progress",
+  "generated_from": {
+    "repository": "C:/GitHub/neuro-compiler",
+    "ledger": "selfhost/path-mapping.json",
+    "ledger_schema": 2,
+    "source_root": "selfhost",
+    "generated_utc": "2026-12-17"
+  },
+  "rules": {
+    "source_code": "Rename only after dependency and baseline gates pass.",
+    "assets": "Preserve native_* asset directory names; frozen manifests and hashes depend on them.",
+    "legacy_includes": "Native source directories are renamed; preserve historical native_* asset identifiers and provenance entries.",
+    "verification": [
+      "incremental native build",
+      "frozen module and extension verification",
+      "K5 queue check",
+      "hello.c object hash",
+      "qualified MDAnalysis objects and executable"
+    ]
+  },
+  "source_directories": [
+    {
+      "current": "selfhost/compiler/frontend/native_e5b",
+      "role": "active semantic frontend and plan refinement",
+      "proposed": "selfhost/compiler/frontend/semantic_frontend",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "high",
+      "consumers": ["selfhost/CMakeLists.txt", "selfhost/compiler/middleend/core/runtime.h", "legacy/e17_history/native_e5/pipeline_e5.c"]
+    },
+    {
+      "current": "selfhost/compiler/middleend/native_e6",
+      "role": "SSA, MIR, neural lowering, and runtime ABI",
+      "proposed": "selfhost/compiler/middleend/ssa_mir",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "high",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/middleend/native_e15/pipeline_e15.c", "compiler/optimizer/native_e7/runtime.h", "compiler/middleend/initializer_masks_combined/source.h", "compiler/middleend/blocks_emit_masks/source.h"]
+    },
+    {
+      "current": "selfhost/compiler/middleend/native_e10",
+      "role": "schedule, bridge, splice, and whole-plan middleend passes",
+      "proposed": "selfhost/compiler/middleend/scheduling_splice",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "medium",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/middleend/graph_bdd/runtime.h", "compiler/middleend/native_e11/runtime.h", "compiler/middleend/native_e15/pipeline_e15.c"]
+    },
+    {
+      "current": "selfhost/compiler/middleend/native_e11",
+      "role": "region pass",
+      "proposed": "selfhost/compiler/middleend/regions",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "medium",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/middleend/native_e12/runtime.h"]
+    },
+    {
+      "current": "selfhost/compiler/middleend/native_e12",
+      "role": "inlining and tiles",
+      "proposed": "selfhost/compiler/middleend/inlining_tiles",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "medium",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/middleend/native_e15/runtime.h", "compiler/middleend/native_e15/pipeline_e15.c", "compiler/middleend/r20_live/region_compose.h"]
+    },
+    {
+      "current": "selfhost/compiler/middleend/native_e13",
+      "role": "bank and transaction passes",
+      "proposed": "selfhost/compiler/middleend/banks_transactions",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "medium",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/middleend/features_counts_length/runtime.h"]
+    },
+    {
+      "current": "selfhost/compiler/middleend/native_e14",
+      "role": "control-flow graph pass",
+      "proposed": "selfhost/compiler/middleend/control_flow",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "medium",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/middleend/native_e15/runtime.h"]
+    },
+    {
+      "current": "selfhost/compiler/middleend/native_e15",
+      "role": "adapters, chained adapters, and R9 allocation",
+      "proposed": "selfhost/compiler/middleend/adapters_r9",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "very_high",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/cli/gate_backend_plan_trace/backend.h", "compiler/middleend/source_e15/source_e15.h", "compiler/middleend/blocks_emit_masks/source_e15.h", "compiler/middleend/native_e16/integrated.h"]
+    },
+    {
+      "current": "selfhost/compiler/middleend/native_e16",
+      "role": "integrated CUDA runtime and pipeline boundary",
+      "proposed": "selfhost/compiler/middleend/integrated_pipeline",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "very_high",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/cli/gate_backend_plan_trace/preview.c", "compiler/frontend/native_e5b/pipeline_e5b.c", "compiler/middleend/batch/batch.c", "runtime/gpu/native_k5_recovery/integrate.inc", "runtime/gpu/native_k5_recovery/queue_check.c"]
+    },
+    {
+      "current": "selfhost/compiler/optimizer/native_e7",
+      "role": "dataflow, moves, epilogue packing, and spills",
+      "proposed": "selfhost/compiler/optimizer/epilogue_moves_spills",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "high",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/middleend/native_e6/runtime.h", "compiler/middleend/core_4/runtime.h", "compiler/optimizer/fold_caller_frames/runtime.h", "compiler/optimizer/native_e7/runtime.c"]
+    },
+    {
+      "current": "selfhost/compiler/optimizer/native_e8",
+      "role": "register banks, learned cost, and register allocation",
+      "proposed": "selfhost/compiler/optimizer/register_allocation",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "very_high",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/optimizer/native_e9/runtime.h", "compiler/middleend/core_4/runtime.h", "compiler/middleend/memory_cfg_placement_alternative/runtime.h"]
+    },
+    {
+      "current": "selfhost/compiler/optimizer/native_e9",
+      "role": "graph and root optimization",
+      "proposed": "selfhost/compiler/optimizer/graph_roots",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "high",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/optimizer/native_e8/runtime.h", "compiler/middleend/graph_bdd/runtime.h"]
+    },
+    {
+      "current": "selfhost/compiler/optimizer/native_r16",
+      "role": "backend module binding header",
+      "proposed": "selfhost/compiler/optimizer/module_bindings/backend",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "medium",
+      "consumers": ["compiler/cli/gate_backend_plan_trace/preview.c"]
+    },
+    {
+      "current": "selfhost/compiler/optimizer/native_r17",
+      "role": "register allocator module binding header",
+      "proposed": "selfhost/compiler/optimizer/module_bindings/regalloc",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "medium",
+      "consumers": ["compiler/cli/gate_backend_plan_trace/preview.c"]
+    },
+    {
+      "current": "selfhost/compiler/optimizer/native_xr4",
+      "role": "scalar module binding headers",
+      "proposed": "selfhost/compiler/optimizer/module_bindings/scalar",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "medium",
+      "consumers": ["compiler/cli/gate_backend_plan_trace/preview.c", "compiler/middleend/native_e15/pipeline_e15.c"]
+    },
+    {
+      "current": "selfhost/compiler/optimizer/native_xr5",
+      "role": "CFG module binding headers",
+      "proposed": "selfhost/compiler/optimizer/module_bindings/cfg",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "medium",
+      "consumers": ["compiler/cli/gate_backend_plan_trace/preview.c", "compiler/middleend/native_e15/pipeline_e15.c"]
+    },
+    {
+      "current": "selfhost/legacy/e17_history/native_e2",
+      "role": "shared device ABI plus historical MIR/backend implementation",
+      "proposed": ["selfhost/compiler/shared/device_abi", "selfhost/legacy/e17_history/e2_pipeline", "selfhost/legacy/e17_history/e2_backend"],
+      "action": "split_then_rename",
+      "status": "completed",
+      "risk": "extreme",
+      "consumers": ["140+ source/tool references observed", "12 PTX builder tools", "active frontend, optimizer, backend, runtime, and legacy modules"]
+    },
+    {
+      "current": "selfhost/legacy/e17_history/native_e3",
+      "role": "lexer, AST, chart, metadata, and semantic structure",
+      "proposed": "selfhost/compiler/frontend/legacy/ast_lexer",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "high",
+      "consumers": ["legacy/e17_history/native_e4", "legacy/e17_history/agenda_sm75_agenda/agenda.cu", "compiler/middleend/strings/strings.h", "compiler/middleend/adapters_prepare/adapters.h"]
+    },
+    {
+      "current": "selfhost/legacy/e17_history/native_e4",
+      "role": "forest, literals, scope, and type analysis",
+      "proposed": "selfhost/compiler/frontend/legacy/type_forest",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "high",
+      "consumers": ["legacy/e17_history/native_e5", "legacy/e17_history/agenda_sm75_agenda/agenda.cu", "compiler/middleend/core/runtime.h", "compiler/middleend/constants_integer_fold/constants.h", "compiler/middleend/designator_fp/fp.h"]
+    },
+    {
+      "current": "selfhost/legacy/e17_history/native_e5",
+      "role": "partition and region preparation",
+      "proposed": "selfhost/compiler/frontend/legacy/partition_regions",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "high",
+      "consumers": ["compiler/frontend/native_e5b/solver.h", "compiler/frontend/native_e5b/pipeline_e5b.c"]
+    },
+    {
+      "current": "selfhost/legacy/e17_history/native_production",
+      "role": "active production CLI, sizing, and driver glue",
+      "proposed": "selfhost/compiler/cli/production_driver",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "very_high",
+      "consumers": ["compiler/cli/gate_backend_plan_trace/preview.c"]
+    },
+    {
+      "current": "selfhost/runtime/gpu/native_k5_recovery",
+      "role": "GPU queue and K5 recovery runtime",
+      "proposed": "selfhost/runtime/gpu/k5_queue_recovery",
+      "action": "rename_directory",
+      "status": "completed",
+      "risk": "high",
+      "consumers": ["selfhost/CMakeLists.txt", "compiler/middleend/native_e16/runtime.c", "compiler/middleend/graph_bdd/runtime.c"]
+    }
+  ],
+  "asset_directories_preserved": {
+    "manifests": ["native_e7", "native_e8", "native_e9", "native_r15", "native_r16", "native_r17", "native_xr4", "native_xr5"],
+    "ptx_cubin": ["native_e2", "native_e3", "native_e4", "native_e5", "native_e5b", "native_e6", "native_e7", "native_e8", "native_e9", "native_e10", "native_e11", "native_e12", "native_e13", "native_e14", "native_e15", "native_k5_recovery", "native_n17", "native_production", "native_r15", "native_r16", "native_r17", "native_xr4", "native_xr5"],
+    "weights": ["native_e6", "native_e8", "native_e13", "native_e14"],
+    "transformation_banks": ["native_e6", "native_e7", "native_e8", "native_e9", "native_e14"]
+  }
+}

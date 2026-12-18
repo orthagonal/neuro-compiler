@@ -1,6 +1,6 @@
 #ifndef NCC_R20_INLINE_H
 #define NCC_R20_INLINE_H
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 #define R20I_EXTRA 16
 /* All inputs/outputs are device addresses. proposal[b]={call value ID,
  * staged selector ID}; -1 abstains. One selected site per unit per round.

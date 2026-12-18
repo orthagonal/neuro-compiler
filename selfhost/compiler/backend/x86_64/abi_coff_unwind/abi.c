@@ -1,6 +1,6 @@
 /* Literal scalar Win64 ABI adapter from windows_target/abi.py. Device lanes;
  * count arrays here are the original [B] logical SSA/MIR counts, not AoS. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #include "compiler/middleend/members_plan_emit_plan_masks/pointer_ops.h"
 typedef unsigned char B;
 #define BAD (1u<<21)

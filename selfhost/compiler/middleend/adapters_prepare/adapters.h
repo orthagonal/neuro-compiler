@@ -1,7 +1,7 @@
 #ifndef NCC_E17AR_ADAPTERS_H
 #define NCC_E17AR_ADAPTERS_H
 #include "compiler/middleend/arena/arena.h"
-#include "legacy/e17_history/native_e3/semantic_structure.h"
+#include "compiler/frontend/legacy/ast_lexer/semantic_structure.h"
 /* Single-unit E37 envelope view. All tensor descriptors and capacities are
  * host metadata; all pointed-to data, including counts, is device-resident.
  * Caller owns tensor and workspace lifetime through stream completion. */

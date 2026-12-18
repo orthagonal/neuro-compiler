@@ -1,7 +1,7 @@
 /* G4B17F: frozen original generator, exact source-pattern binding and
  * fail-closed resident transaction. The immutable affine proof witness is
  * usable only when all predicted fields equal the original proved fields. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #include "layout.h"
 #define AF(x) ((const float*)(asset+(x)))
 #define AI(x) ((const I*)(asset+(x)))

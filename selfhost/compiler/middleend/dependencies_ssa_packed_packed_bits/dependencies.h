@@ -1,6 +1,6 @@
 #ifndef NCC_E17AS_DEPENDENCIES_H
 #define NCC_E17AS_DEPENDENCIES_H
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 /* E37 packed event dependency strategy, B=1. Input event_rows[N],
  * destinations[N,33], valid[N,33] (Boolean bytes). Outputs src/dst[D],
  * logical count prefix[N] even when D is too small. Caller owns disjoint

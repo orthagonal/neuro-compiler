@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 /* E37 ResidentSSA acceptance with native producer status words. Rejected
  * native Plan/SSA may leave output tensors uninitialized: never inspect them. */
 void ncc_e17au_status(I C,I K,I E,I P,I G,I A,I F,

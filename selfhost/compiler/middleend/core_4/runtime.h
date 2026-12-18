@@ -1,7 +1,7 @@
 #ifndef NCC_E17BN_RUNTIME_H
 #define NCC_E17BN_RUNTIME_H
-#include "compiler/optimizer/native_e7/runtime.h"
-#include "compiler/optimizer/native_e8/runtime.h"
+#include "compiler/optimizer/epilogue_moves_spills/runtime.h"
+#include "compiler/optimizer/register_allocation/runtime.h"
 #include "compiler/middleend/graph_bdd/runtime.h"
 #include "compiler/optimizer/isel_ids_templates/runtime.h"
 #include "compiler/optimizer/address_weights/runtime.h"

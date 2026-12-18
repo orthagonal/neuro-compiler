@@ -11,8 +11,8 @@ using I = long long;
 #define ncc_ptx_atomic_add_u64 atomicAdd
 #define ncc_ptx_atomic_exch_u64 atomicExch
 #define ncc_ptx_atomic_cas_u64 atomicCAS
-#include "legacy/e17_history/native_e3/chart_fact.h"
-#include "legacy/e17_history/native_e4/forest_fact.h"
+#include "compiler/frontend/legacy/ast_lexer/chart_fact.h"
+#include "compiler/frontend/legacy/type_forest/forest_fact.h"
 
 extern "C" __global__ void ncc_chart_chunk(
     I steps,I T,I C,I H,const I *terms,const unsigned char *scope,

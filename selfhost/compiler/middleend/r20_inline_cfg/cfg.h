@@ -1,6 +1,6 @@
 #ifndef R20_CFG_H
 #define R20_CFG_H
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 /* Research ABI only. One proposal per unit. No executable bank IDs or
  * production launch registration. Input is an already validated E2SSA.
  * The certificate is a fixture input, NOT a production legality proof. */

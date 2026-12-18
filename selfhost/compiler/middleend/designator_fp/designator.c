@@ -1,5 +1,5 @@
 /* E37 function_pointers.designators: existing signature IDs only. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #define FC 256
 static unsigned long long ncc_dev_e17w_weight(I j){unsigned long long q=(unsigned long long)(j+1);return ((0x9e3779b97f4a7c15ull*q*q*q+0x94d049bb133111ebull*q)&0x3fffffffffffffffull)|1ull;}
 /* Ignore only scalar parameter top-level const in signature identity. */

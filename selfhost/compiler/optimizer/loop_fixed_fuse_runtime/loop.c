@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #include "layout.h"
 #define A(off) ((const I*)(asset+(off)))
 void ncc_bu_init(I B,const U*status,U*bad){I b=lane_id();if(b<B)bad[b]=status[b]!=0;}

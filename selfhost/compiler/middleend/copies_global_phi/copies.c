@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 /* G2C original 8-copy acyclic schedule and 145-parameter gain head.
  * Each lane certifies one independent edge block. No layout/CFG changes. */
 #define W 8

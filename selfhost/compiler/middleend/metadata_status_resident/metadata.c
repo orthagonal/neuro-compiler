@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 /* Convert already-native row layouts into the original E37 structure-of-arrays
  * metadata. Each lane owns one row; no sorting, inference or host decisions. */
 void ncc_e17au_metadata(I N,I T,const U*status,const I*lex,const I*sig,const I*ordinary,const I*types,const I*strings,const I*fp,I*spans,unsigned char*flags,I*values,unsigned char*valid,I*offset,I*length,I*shortfp){

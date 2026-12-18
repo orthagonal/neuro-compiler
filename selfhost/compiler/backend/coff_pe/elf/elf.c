@@ -1,7 +1,7 @@
 /* Device-side ELF64 static executable linker for the fixed E2 ET_REL ABI.
  * Relocation equations match NeuroLinker native/gpu/compiler/linker_kernels.c.
  * No dynamic linking, arbitrary ELF inputs, TLS, weak symbols or archives. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;typedef unsigned long long W;
 #define BASE 0x400000ull
 #define BAD 0x20000000u

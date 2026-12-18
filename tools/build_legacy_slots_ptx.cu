@@ -2,7 +2,7 @@
 // loads the resulting PTX as an asset; this file is intentionally only the
 // CUDA ABI wrapper around the native source implementation.
 #define NCC_CUDA_BRIDGE
-#include "../selfhost/legacy/e17_history/native_e2/device.h"
+#include "../selfhost/compiler/shared/device_abi/device.h"
 #define ncc_ptx_ctaid_x() ((unsigned)blockIdx.x)
 #define ncc_ptx_ctaid_y() ((unsigned)blockIdx.y)
 #define ncc_ptx_ntid_x() ((unsigned)blockDim.x)

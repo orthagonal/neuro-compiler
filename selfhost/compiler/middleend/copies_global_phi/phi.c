@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 static void ncc_bo_r3_min(I *p,I v){unsigned long long old=*(unsigned long long*)p;while((I)old>v){unsigned long long seen=ncc_ptx_atomic_cas_u64((unsigned long long*)p,old,(unsigned long long)v);if(seen==old)return;old=seen;}}
 static void ncc_bo_r3_max(I *p,I v){unsigned long long old=*(unsigned long long*)p;while((I)old<v){unsigned long long seen=ncc_ptx_atomic_cas_u64((unsigned long long*)p,old,(unsigned long long)v);if(seen==old)return;old=seen;}}
 /* Round-3 scalar-phi simplification. This is the device translation of

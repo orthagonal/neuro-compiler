@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 /* resident_ssa.describe: status = !plan_complete | !ssa_complete<<1 |
  * !all(logically accepted units)<<2 | !count_bounds<<3.
  * Separate fill launch initializes the reduction. All scalar values stay on

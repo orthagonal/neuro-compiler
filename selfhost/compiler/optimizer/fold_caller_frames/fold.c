@@ -1,7 +1,7 @@
 /* Original G4B12 three-row private-reload fold. The E7 metadata producer
  * independently establishes stack slot provenance; no memory aliases are
  * inferred from untrusted opcode names. Preserve label indices. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;
 static int ncc_dev_bs_reg(const I*x){return x[0]==1&&x[1]>=0&&x[1]<16&&x[1]!=4&&x[1]!=5&&(x[2]==32||x[2]==64)&&x[3]==-1&&x[4]==1&&!x[5]&&x[6]==-1;}
 static int ncc_dev_bs_plain(const I*h,const I*a){const I*n=a+14;return !h[3]&&h[4]==-1&&!h[5]&&h[6]==-1&&!n[0]&&!n[1]&&!n[2]&&n[3]==-1&&n[4]==1&&!n[5]&&n[6]==-1;}

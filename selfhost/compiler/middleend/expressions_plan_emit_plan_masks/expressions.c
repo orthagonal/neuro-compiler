@@ -1,5 +1,5 @@
 /* Literal scalar subset of E37 expressions.py. Synchronous per-node lanes. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 static I ncc_dev_e17c_cl(I x,I n){return imin(imax(x,0),n-1);}
 static int ncc_dev_e17c_scalar(I t){return t>=2&&t<=11;}
 static int ncc_dev_e17c_int(I t){return t>=2&&t<=9;}

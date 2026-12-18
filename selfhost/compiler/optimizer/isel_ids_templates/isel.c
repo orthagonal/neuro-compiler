@@ -2,7 +2,7 @@
  * One root/mode lane; one template score lane; independent transaction commit.
  * Retain logical row slots as zero-emission pseudo rows (code 2, no def/uses).
  * Thus SSA/MIR row boundaries survive for the R19 and relocation consumers. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #include "../../../b3/ops.h"
 #define FLAGS (1LL<<32)
 #define LIMIT (1LL<<29)

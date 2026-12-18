@@ -1,6 +1,6 @@
 /* Qualification only: actual C17 lowering and encoding, with a lane shim. */
-#include "../../legacy/e17_history/native_e2/lower_scalar.c"
-#include "../../legacy/e17_history/native_e2/encode.c"
+#include "../../legacy/e17_history/e2_backend/lower_scalar.c"
+#include "../../legacy/e17_history/e2_backend/encode.c"
 #include "../../compiler/backend/x86_64/abi_coff_unwind/unwind.c"
 static unsigned lane;
 unsigned ncc_ptx_ctaid_x(void){return lane;}unsigned ncc_ptx_ctaid_y(void){return 0;}unsigned ncc_ptx_ntid_x(void){return 1;}unsigned ncc_ptx_tid_x(void){return 0;}

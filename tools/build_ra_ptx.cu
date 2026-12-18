@@ -1,5 +1,5 @@
 #define NCC_CUDA_BRIDGE
-#include "../selfhost/legacy/e17_history/native_e2/device.h"
+#include "../selfhost/compiler/shared/device_abi/device.h"
 #define ncc_ptx_ctaid_x() ((unsigned)blockIdx.x)
 #define ncc_ptx_ctaid_y() ((unsigned)blockIdx.y)
 #define ncc_ptx_ntid_x() ((unsigned)blockDim.x)
@@ -38,7 +38,7 @@
 #define ncc_e2_ra_group_starts ncc_e2_ra_group_starts_impl
 #define ncc_e2_ra_layout_finish ncc_e2_ra_layout_finish_impl
 #define ncc_e2_ra_direct_mask ncc_e2_ra_direct_mask_impl
-#include "../selfhost/legacy/e17_history/native_e2/ra.c"
+#include "../selfhost/legacy/e17_history/e2_backend/ra.c"
 #undef ncc_e2_ra_definitions
 #undef ncc_e2_ra_uses
 #undef ncc_e2_ra_edge_count

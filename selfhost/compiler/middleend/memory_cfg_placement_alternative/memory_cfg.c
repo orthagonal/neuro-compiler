@@ -3,7 +3,7 @@
  * frozen graph, including memory token order, scalar stack privacy, reachable
  * block shape and edges. Original normalized matcher + neural selector must
  * return exactly an independently certified target. No sampled proof. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #include "../../b3/ops.h"
 typedef unsigned char B;
 #define META 16

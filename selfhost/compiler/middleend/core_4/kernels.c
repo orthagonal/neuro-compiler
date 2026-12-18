@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 /* Original R6 contract, bounded per-function packet. No change to bank/model. */
 #define CAP 64
 static I scalar(I op,I w){return op==128||op==12||op==(w==32?47:60)||op==(w==32?52:65)||op==(w==32?53:66)||(op>=(w==32?54:67)&&op<=(w==32?59:72))||(op>=94&&op<=96);}

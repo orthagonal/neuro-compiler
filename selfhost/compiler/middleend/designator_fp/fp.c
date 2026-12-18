@@ -1,6 +1,6 @@
 /* E37 function_pointers.resolve, fixed-capacity device stages. Stable
  * signature hash grouping + exact tuple checks, encounter-order IDs. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #define FPBASE 2097152
 #define FPMAX 256
 #define W 67

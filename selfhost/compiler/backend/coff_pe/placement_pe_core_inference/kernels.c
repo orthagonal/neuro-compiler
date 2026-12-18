@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;
 /* Recover W2B admission of record declarations, sizeof and FP type names.
  * Active floating SSA remains rejected by the scalar Windows ABI guard.

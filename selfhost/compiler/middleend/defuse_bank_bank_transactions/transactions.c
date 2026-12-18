@@ -1,7 +1,7 @@
 /* Tensor operations from R11/qualify.py, generalize.py and R10/tensor_stack.py.
  * Input contracts are normalized MIR proof packets, not production ResidentMIR.
  * I is int64. No host count or decision reads. Caller validates capacities. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 void ncc_e13_substitute(I N,I R,const I*refs,const I*active,const I*dst,const I*src,const I*definition,const I*certified,I*out,I*live){
  I b=batch_id(),q=lane_id();if(q>=N*R)return;I j=q/R;I v=refs[b*N*R+q];I allow=certified[b]!=0;
  out[b*N*R+q]=(allow&&v==dst[b])?src[b]:v;

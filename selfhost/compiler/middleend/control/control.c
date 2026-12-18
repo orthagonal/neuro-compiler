@@ -1,6 +1,6 @@
 /* E37 structured_plan.py: literal reordered Euler tour, assertion inputs,
  * readonly projection, termination dependency tree and range queries. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 void ncc_e17ac_parens(I N,const unsigned char*active,const I*nodes,const I*arity,const I*first,I*strip){I b=batch_id(),i=lane_id();if(i<N){I o=b*N+i;strip[o]=active[o]&&nodes[9*o]==30&&arity[o]==1?imax(first[o],0):i;}}
 void ncc_e17ac_shape(I N,I T,const unsigned char*active,const I*nodes,const I*terms,const I*arity,const I*first,const I*next,const I*strip,I*shape){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i,base=b*N,c0=imax(first[o],0),c1=imax(next[base+c0],0),c2=imax(next[base+c1],0),c3=imax(next[base+c2],0),c4=imax(next[base+c3],0),lhs=strip[base+c0];const I*a=nodes+9*base,*t=terms+b*(T+1);I k=a[9*i],op=t[imin(imax(a[9*i+1],0),T-1)],lk=a[9*lhs],lo=t[imin(imax(a[9*lhs+1],0),T-1)];I*z=shape+7*o;z[0]=active[o]&&k==20&&arity[o]==5&&a[9*c1]==57;z[1]=active[o]&&k==2&&op==507&&arity[o]==2&&((lk==37&&lo==487)||lk==1||lk==28);z[2]=c0;z[3]=c1;z[4]=c2;z[5]=c3;z[6]=c4;}
 void ncc_e17ac_reorder(I N,const I*nodes,const I*first,const I*next,const I*shape,I*f,I*nx){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i,p=imax(nodes[9*o+4],0);const I*s=shape+7*o,*q=shape+7*(b*N+p);f[o]=s[1]?s[3]:first[o];nx[o]=q[1]&&i==q[3]?q[2]:q[1]&&i==q[2]?-1:q[0]&&i==q[4]?q[6]:q[0]&&i==q[6]?q[5]:q[0]&&i==q[5]?-1:next[o];}

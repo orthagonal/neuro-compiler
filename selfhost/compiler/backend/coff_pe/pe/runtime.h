@@ -1,6 +1,6 @@
 #ifndef NCC_E17BG_RUNTIME_H
 #define NCC_E17BG_RUNTIME_H
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 /* Device-only fixed-base linking of 1..8 generated four-section COFFs.
  * entry is a device pointer with EN bytes; no intermediate host inspection.
  * Rejects imports, ASLR, archives, COMDAT, and foreign COFF formats. */

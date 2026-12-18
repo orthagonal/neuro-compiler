@@ -1,6 +1,6 @@
 /* Regular GNU/SysV ar and COFF archive member extraction on device. Explicit
  * member selection; no host archive parsing, no thin archive access. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;
 static int match(const B*a,I n,const B*b,I m){if(n!=m)return 0;for(I j=0;j<n;j++)if(a[j]!=b[j])return 0;return 1;}
 static I decimal(const B*p,I n){I v=0;int digits=0,tail=0;for(I j=0;j<n;j++){int c=p[j];if(c==' '){if(digits)tail=1;continue;}if(c<'0'||c>'9'||tail||v>100000000)return -1;digits=1;v=v*10+c-'0';}return digits?v:-1;}

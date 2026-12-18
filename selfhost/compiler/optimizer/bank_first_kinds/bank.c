@@ -1,7 +1,7 @@
 /* Original R13 normalized token-bank equality, constant-role binding and
  * proposal selection. Query canonicalization/semantic proof are distinct
  * production responsibilities. These kernels never write compiler IR. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 void ncc_bt_match(I B,I K,I L,I R,const I*q,const I*kind,const I*n,const I*pattern,const I*roles,const I*types,const I*first,const I*length,I*match){I b=batch_id(),k=lane_id();if(b>=B||k>=K)return;int ok=n[b]>=0&&n[b]<=L&&n[b]==length[k];for(I j=0;ok&&j<L;j++){I r=roles[k*L+j],x=q[b*L+j];if(r>=0){if(r>=R){ok=0;break;}I at=first[k*R+r];ok=at>=0&&at<L&&x>0&&x==q[b*L+at]&&kind[b*L+j]==types[k*L+j];}else ok=x==pattern[k*L+j];}match[b*K+k]=ok;}
 void ncc_bt_select(I B,I K,const float*locator,const float*logits,const I*match,I*choice){I b=lane_id();if(b>=B)return;I best=-1;float score=0;if(locator[b]>0)for(I k=0;k<K;k++){float z=logits[b*K+k];if(match[b*K+k]&&z==z&&(best<0||z>score)){best=k;score=z;}}choice[b]=best;}
 /* Bind arbitrary requested matching IDs. Caller receives the candidate, not

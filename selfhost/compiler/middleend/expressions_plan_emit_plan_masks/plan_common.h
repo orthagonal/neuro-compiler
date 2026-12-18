@@ -3,7 +3,7 @@
 /* Literal E37 scalar_plan.lower_scalar_plan(structured=False) subset.
  * Per-node masks, stable compaction, pointer jumping, fixed event slots.
  * Unsupported programs publish zero logical counts, never a CPU Plan. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #define BIT(n) (1LL<<(n))
 #define HAS(f,n) (((f)&BIT(n))!=0)
 static int ncc_dev_e17c_pscalar(I t){return t>=2&&t<=11;}

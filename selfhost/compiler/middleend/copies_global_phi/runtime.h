@@ -1,6 +1,6 @@
 #ifndef NCC_E17BO_RUNTIME_H
 #define NCC_E17BO_RUNTIME_H
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 /* Original G2A proof-selected identical-incoming PHIs. Independent of G2C
  * learned copy scheduling. Only mutable private finalized SSA is accepted. */
 int e17bo_g2a(const E2Runtime*, E2FinalSSA*);

@@ -1,6 +1,6 @@
 /* Literal windows_target/unwind.py leaf_unwind. One lane per function.
  * Validates actual native instruction rows, including W3 stack probes. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;
 static int check(const I*h,const I*a,I j,I op,I r0,I r1,int two){return h[j*8]==op&&a[j*21+1]==r0&&(!two||a[j*21+8]==r1);}
 void ncc_ax_unwind_init(const I*nf,I F,U*bad){I b=batch_id();if(lane_id())return;bad[b]=(nf[b]<=0||nf[b]>F);}

@@ -1,6 +1,6 @@
 /* Literal bounded E37 array_types.py interning: stable tuple merge,
  * canonical first use, encounter-order scan and descriptor publication. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #define CAP 1024
 static I ncc_dev_e17t_cl(I x,I n){return imin(imax(x,0),n-1);}
 /* Array typedef declarations are not scalar aliases. For the certified direct

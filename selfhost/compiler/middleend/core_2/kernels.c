@@ -1,5 +1,5 @@
 /* Live R11 scheduling bridge. Original bank permutations, with whole-source-row ownership checks. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;
 static void text(B*d,I*n,const char*s){while(*s)d[(*n)++]=(B)*s++;}
 static void dec(B*d,I*n,I x){B buf[24];int k=0;do{buf[k++]=(B)('0'+x%10);x/=10;}while(x);while(k)d[(*n)++]=buf[--k];}

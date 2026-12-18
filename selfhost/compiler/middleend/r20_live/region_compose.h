@@ -1,6 +1,6 @@
 #ifndef NCC_R20_REGION_COMPOSE_H
 #define NCC_R20_REGION_COMPOSE_H
-#include "compiler/middleend/native_e12/runtime.h"
+#include "compiler/middleend/inlining_tiles/runtime.h"
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -8,7 +8,7 @@ void ncc_e17s_addr_refs(I N,const I*target,const I*reference,const I*decl,const 
 void ncc_e17s_spec_marks(I N,I M,I T,const I*sig,const I*glob,const I*decl,const I*cst,I*marks){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i;if((!sig[10*o]||!sig[10*o+2])&&!glob[7*o+1])return;I d=decl[11*o+3];if(d<0||d>=M)return;const I*c=cst+6*(b*M+d);I l=imin(imax(c[1],0),T),h=imin(imax(c[2],0),T);if(h>l){ncc_dev_e17c_add(marks+b*(T+1)+l,1);ncc_dev_e17c_add(marks+b*(T+1)+h,-1);}}
 void ncc_e17s_gate(I N,I T,const I*tc,const I*terms,const I*counts,const I*returns,const I*last,const I*rend,const U*expr_status,const U*static_status,const I*cover,U*status){I b=batch_id(),i=lane_id();if(!i&&(!counts[6*b+1]||(expr_status[b]&~2u)||static_status[b]))ncc_ptx_atomic_or_u32(status+b,16u);if(i<N&&i<counts[6*b+1]&&(returns[b*N+i]!=1||last[b*N+i]!=rend[b*N+i]))ncc_ptx_atomic_or_u32(status+b,32u);if(i<T&&i<tc[b]){I op=terms[b*(T+1)+i];if(op==498||((op==548||op==562)&&cover[b*(T+1)+i]<=0))ncc_ptx_atomic_or_u32(status+b,64u);}}
 /* Device-side source names for external function relocation origins. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;
 void ncc_e17s_origin_names(I N,I T,I S,I L,const I*sig,const I*glob,const I*local,const I*desc,const I*lex,const B*src,I*ids,B*names){I b=batch_id(),i=lane_id();if(i>=N)return;I o=b*N+i;B*out=names+o*L;ids[o]=-1;out[0]=0;if((!sig[10*o]||!sig[10*o+2])&&!glob[7*o+1])return;if(local[o])return;I t=desc[4*o+2];if(t<0||t>=T)return;I l=lex[4*(b*T+t)],r=lex[4*(b*T+t)+1];if(l<0||r<=l||r>S||r-l>=L)return;for(I j=l;j<r;j++)out[j-l]=src[b*S+j];out[r-l]=0;ids[o]=i;}
 

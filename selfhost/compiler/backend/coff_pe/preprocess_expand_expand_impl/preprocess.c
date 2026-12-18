@@ -1,6 +1,6 @@
 /* Bounded device preprocessing port of ptx6/source_cpp.py.
  * Header bundles use device-side conditional inclusion and macro workspaces. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #include "expand.h"
 typedef unsigned char B;
 #define BAD 0x10000000u

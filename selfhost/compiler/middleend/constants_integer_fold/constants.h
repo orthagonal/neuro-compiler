@@ -1,6 +1,6 @@
 #ifndef NCC_E17Z_CONSTANTS_H
 #define NCC_E17Z_CONSTANTS_H
-#include "legacy/e17_history/native_e4/literals.h"
+#include "compiler/frontend/legacy/type_forest/literals.h"
 /* rows: declaration, member, values, reference, bits, ignore. */
 typedef struct {E2Result storage;E2I *rows;} E17ZEnums;
 int e17z_enums(const E2Runtime*,const E3StructureInput*,const E3Structure*,const E4Types*,const E4Literals*,E17ZEnums*);

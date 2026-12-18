@@ -2,7 +2,7 @@
  * The original region compiler retains all SSA identities. Conservatively
  * reserve functions with a nonempty generated region until a finer-grained
  * identity transaction is available. No host reads or new optimization rules. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 void ncc_bf_region_guard(I F,I Q,const I *reason,const I *meta,const I *length,I *guard){
  I f=lane_id();if(f>=F)return;I protected=0;
  for(I q=0;q<Q;q++)if(reason[q]==1&&length[q]>0){I owner=meta[q*7+1];if(owner<0||owner>=F||owner==f){protected=1;break;}}

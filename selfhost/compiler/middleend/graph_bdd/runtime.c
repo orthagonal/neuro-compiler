@@ -26,4 +26,4 @@ if(!rc){void*aa[]={&B,&C,&g,&valid,&alt.op,&alt.width,&alt.value,&alt.refs,&alt.
 
 int e17bp_optimize(const E2Runtime*rt,const E2Runtime*r19,const E10Input*in,const unsigned*eligible,const E17BPAssets*a,E10Result*out){return e17bp_optimize_target(rt,r19,in,eligible,a,out,0);}
 
-#include "runtime/gpu/native_k5_recovery/integrate.inc"
+#include "runtime/gpu/k5_queue_recovery/integrate.inc"

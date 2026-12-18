@@ -1,7 +1,7 @@
 /* K5 bridge from the certified E10 ABI. Exact modular polynomial proof for
  * homogeneous two-input DAGs, total degree <=4. No probabilistic proofs.
  * Unsupported expressions are rejected, not evaluated by a host fallback. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #include "../../b3/ops.h"
 typedef unsigned long long W;
 #define G 197

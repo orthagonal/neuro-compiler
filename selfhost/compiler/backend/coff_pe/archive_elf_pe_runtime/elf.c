@@ -1,7 +1,7 @@
 /* Ordinary ELF64 ET_REL static input adapter. Device-side section validation,
  * layout, exact symbol resolution and relocations. No dynamic linking, TLS,
  * COMDAT, weak/common definitions or GOT construction. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;typedef unsigned long long W;
 #define PG 4096
 #define BASE 0x400000ull

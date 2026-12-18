@@ -1,6 +1,6 @@
 #ifndef NCC_R20_RECOVERY7_PACK_H
 #define NCC_R20_RECOVERY7_PACK_H
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 #ifdef __CUDACC__
 #define R7_HD __host__ __device__
 #else

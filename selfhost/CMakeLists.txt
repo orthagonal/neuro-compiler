@@ -5,7 +5,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 set(ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 option(NCC_QUALIFICATION_DRIVER "Build explicit CUDA API test-double entry point" OFF)
-add_library(ncc_front OBJECT "${ROOT}/compiler/frontend/native_e5b/pipeline_e5b.c")
+add_library(ncc_front OBJECT "${ROOT}/compiler/frontend/semantic_frontend/pipeline_e5b.c")
 set_property(TARGET ncc_front PROPERTY POSITION_INDEPENDENT_CODE ON)
 foreach(fn release run machine_release machine_run symbols_release symbols_run object_release object_run plan_release plan_run compile_release)
   target_compile_definitions(ncc_front PRIVATE "e2_${fn}=e16_front_old_${fn}")
@@ -13,8 +13,8 @@ endforeach()
 target_compile_definitions(ncc_front PRIVATE NCC_E17AZ_FRONTEND)
 include_directories("${ROOT}" "${ROOT}/legacy/e17_history")
 set(RUNTIME_SOURCES
-  "${ROOT}/compiler/middleend/native_e6/runtime.c"
-  "${ROOT}/compiler/optimizer/native_e7/runtime.c"
+  "${ROOT}/compiler/middleend/ssa_mir/runtime.c"
+  "${ROOT}/compiler/optimizer/epilogue_moves_spills/runtime.c"
   "${ROOT}/compiler/middleend/core_4/runtime.c"
   "${ROOT}/compiler/middleend/graph_bdd/runtime.c"
   "${ROOT}/compiler/optimizer/isel_ids_templates/runtime.c"
@@ -27,21 +27,21 @@ set(RUNTIME_SOURCES
   "${ROOT}/compiler/optimizer/regions_layout_dispatch/runtime.c"
   "${ROOT}/compiler/middleend/copies_global_phi/runtime.c"
   "${ROOT}/compiler/middleend/copies_global_phi/global_runtime.c"
-  "${ROOT}/compiler/optimizer/native_e8/runtime.c"
-  "${ROOT}/compiler/optimizer/native_e9/runtime.c"
-  "${ROOT}/compiler/middleend/native_e10/schedule.c"
-  "${ROOT}/compiler/middleend/native_e10/bridge_runtime.c"
-  "${ROOT}/compiler/middleend/native_e10/splice_runtime.c"
-  "${ROOT}/compiler/middleend/native_e10/whole.c"
-  "${ROOT}/compiler/middleend/native_e11/runtime.c"
-  "${ROOT}/compiler/middleend/native_e12/runtime.c"
-  "${ROOT}/compiler/middleend/native_e12/tiles.c"
-  "${ROOT}/compiler/middleend/native_e13/runtime.c"
-  "${ROOT}/compiler/middleend/native_e14/runtime.c"
-  "${ROOT}/compiler/middleend/native_e15/runtime.c"
-  "${ROOT}/compiler/middleend/native_e15/pipeline_e15.c"
-  "${ROOT}/compiler/middleend/native_e16/runtime.c"
-  "${ROOT}/compiler/middleend/native_e16/integrated.c"
+  "${ROOT}/compiler/optimizer/register_allocation/runtime.c"
+  "${ROOT}/compiler/optimizer/graph_roots/runtime.c"
+  "${ROOT}/compiler/middleend/scheduling_splice/schedule.c"
+  "${ROOT}/compiler/middleend/scheduling_splice/bridge_runtime.c"
+  "${ROOT}/compiler/middleend/scheduling_splice/splice_runtime.c"
+  "${ROOT}/compiler/middleend/scheduling_splice/whole.c"
+  "${ROOT}/compiler/middleend/regions/runtime.c"
+  "${ROOT}/compiler/middleend/inlining_tiles/runtime.c"
+  "${ROOT}/compiler/middleend/inlining_tiles/tiles.c"
+  "${ROOT}/compiler/middleend/banks_transactions/runtime.c"
+  "${ROOT}/compiler/middleend/control_flow/runtime.c"
+  "${ROOT}/compiler/middleend/adapters_r9/runtime.c"
+  "${ROOT}/compiler/middleend/adapters_r9/pipeline_e15.c"
+  "${ROOT}/compiler/middleend/integrated_pipeline/runtime.c"
+  "${ROOT}/compiler/middleend/integrated_pipeline/integrated.c"
   "${ROOT}/compiler/middleend/core/runtime.c"
   "${ROOT}/compiler/middleend/layout_signatures/runtime.c"
   "${ROOT}/compiler/middleend/expressions_plan_emit_plan_masks/runtime.c"
@@ -117,7 +117,7 @@ if(NCC_K5_CUDA_GRAPH)
   target_include_directories(ncc_runtime PRIVATE "${NCC_K5_CUDA_INCLUDE}")
   target_compile_definitions(ncc_runtime PRIVATE NCC_K5_CUDA_GRAPH=1)
   target_link_libraries(ncc_runtime PUBLIC "${NCC_K5_CUDA_LIBRARY}")
-  add_executable(ncc_k5_queue_check "${ROOT}/runtime/gpu/native_k5_recovery/queue_check.c")
+  add_executable(ncc_k5_queue_check "${ROOT}/runtime/gpu/k5_queue_recovery/queue_check.c")
   target_link_libraries(ncc_k5_queue_check PRIVATE ncc_runtime)
 endif()
 # K5_DEVICE_QUEUE_END
@@ -129,7 +129,7 @@ option(NCC_R20_INLINE "Build R20 live SSA inlining candidate" ON)
 if(NCC_R20_INLINE AND WIN32)
   enable_language(CXX CUDA)
   find_package(CUDAToolkit REQUIRED)
-  target_sources(ncc_runtime PRIVATE "${ROOT}/compiler/middleend/r20_live/source.c" "${ROOT}/compiler/middleend/r20_live/stage.cu" "${ROOT}/compiler/optimizer/g4b15_branch/branch.cu" "${ROOT}/compiler/optimizer/native_e7/ep_pack.cu" "${ROOT}/compiler/middleend/native_e15/r9_allocate.cu" "${ROOT}/compiler/optimizer/isel_ids_templates/g3c_compact.cu" "${ROOT}/compiler/optimizer/address_weights/g4b16c_core.cu")
+  target_sources(ncc_runtime PRIVATE "${ROOT}/compiler/middleend/r20_live/source.c" "${ROOT}/compiler/middleend/r20_live/stage.cu" "${ROOT}/compiler/optimizer/g4b15_branch/branch.cu" "${ROOT}/compiler/optimizer/epilogue_moves_spills/ep_pack.cu" "${ROOT}/compiler/middleend/adapters_r9/r9_allocate.cu" "${ROOT}/compiler/optimizer/isel_ids_templates/g3c_compact.cu" "${ROOT}/compiler/optimizer/address_weights/g4b16c_core.cu")
   target_compile_definitions(ncc_runtime PRIVATE NCC_R20_INLINE=1)
   set_target_properties(ncc_runtime PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
   if(MSVC AND CMAKE_CUDA_COMPILER_ID STREQUAL "NVIDIA")

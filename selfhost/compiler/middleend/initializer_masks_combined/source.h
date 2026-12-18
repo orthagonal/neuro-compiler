@@ -2,7 +2,7 @@
 #define NCC_E17V_SOURCE_H
 #include "combined.h"
 #include "compiler/middleend/blocks_emit_masks/source.h"
-#include "compiler/middleend/native_e6/runtime.h"
+#include "compiler/middleend/ssa_mir/runtime.h"
 /* Bounds are selected by caller before compilation. B=1, preprocessed bounded
  * source only. No host query of logical Plan counts or symbol names. */
 

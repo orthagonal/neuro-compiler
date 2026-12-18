@@ -1,7 +1,7 @@
 #ifndef NCC_E17AW_BACKEND_H
 #define NCC_E17AW_BACKEND_H
 #include "compiler/middleend/batch/batch.h"
-#include "compiler/middleend/native_e15/runtime.h"
+#include "compiler/middleend/adapters_r9/runtime.h"
 /* Each unit retains its original capacities. Workspace is caller-owned,
  * sized for Q=3*(LC+E) as in E15. All runtimes use one ordered device stream.
  * Batch, workspace and immutable model assets must outlive the output. */

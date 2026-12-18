@@ -1,4 +1,4 @@
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 /* Reference popcount33, bulk SWAR; no variable-length warp walks. */
 #include "packed_bits.h"
 void ncc_e17as_masks(I N,const unsigned char*valid,I*masks,I*counts,U*status){I i=lane_id();if(i>=N)return;I bits=0;for(int j=0;j<33;j++){unsigned char v=valid[33*i+j];if(v>1)ncc_ptx_atomic_or_u32(status,1u);bits|=(I)(v==1)<<j;}masks[i]=bits;counts[i]=ncc_dev_e17as_pop(bits);}

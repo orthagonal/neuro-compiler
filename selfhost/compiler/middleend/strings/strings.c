@@ -1,6 +1,6 @@
 /* Literal E37 string_literals.py packed byte implementation. The original
  * parity scan, next-nonhex scan, range-add consumption and scatter packing. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 static I ncc_dev_e17y_cl(I x,I n){return imin(imax(x,0),n-1);}
 static void ncc_dev_e17y_add(I*p,I v){ncc_ptx_atomic_add_u64((unsigned long long*)p,(unsigned long long)v);}
 static void ncc_dev_e17y_max(I*p,I v){unsigned long long old=*(unsigned long long*)p;while((I)old<v){unsigned long long seen=ncc_ptx_atomic_cas_u64((unsigned long long*)p,old,(unsigned long long)v);if(seen==old)return;old=seen;}}

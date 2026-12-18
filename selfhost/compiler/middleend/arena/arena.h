@@ -1,7 +1,7 @@
 #ifndef NCC_E17AP_ARENA_H
 #define NCC_E17AP_ARENA_H
 #include <stdint.h>
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 /* E19 ResidentBatchArena: host-visible descriptors only. Tensor pointers are
  * opaque device addresses. JSON Pointer paths encode recursive metadata keys
  * without ambiguity (~0 for '~', ~1 for '/'). Rank cap is explicit. */

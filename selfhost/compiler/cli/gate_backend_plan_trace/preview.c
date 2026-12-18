@@ -3,15 +3,15 @@
  * Header catalog compatibility is implemented in the production CLI include. */
 #include "compiler/middleend/masks_prepare_plan/plan.h"
 #include "compiler/middleend/blocks_emit_masks/asset_layout.h"
-#include "compiler/middleend/native_e16/runtime.h"
+#include "compiler/middleend/integrated_pipeline/runtime.h"
 #include "compiler/middleend/sha256/sha256.h"
 #include "backend.h"
 #include "compiler/middleend/source_e15/source_e15.h"
 #include "frozen.h"
-#include "compiler/optimizer/native_xr4/module.h"
-#include "compiler/optimizer/native_xr5/module.h"
-#include "compiler/optimizer/native_r16/module.h"
-#include "compiler/optimizer/native_r17/module.h"
+#include "compiler/optimizer/module_bindings/scalar/module.h"
+#include "compiler/optimizer/module_bindings/cfg/module.h"
+#include "compiler/optimizer/module_bindings/backend/module.h"
+#include "compiler/optimizer/module_bindings/regalloc/module.h"
 #include "compiler/backend/coff_pe/placement_pe_core_inference/runtime.h"
 #include "compiler/backend/coff_pe/placement_pe_core_inference/frozen.h"
 #include "compiler/middleend/core_2/frozen.h"
@@ -350,7 +350,7 @@ static int profile_phase(IO*x,const char*name,double*start){if(!x->profile)retur
 static void profile_stats(IO*x){if(!x->profile||!x->cuda)return;E16Stats s;if(!e16_cuda_stats(x->cuda,&s,1))printf("profile counters launches=%llu allocations=%llu allocated_bytes=%llu releases=%llu syncs=%llu lookup_probes=%llu cache_misses=%llu h2d_calls=%llu h2d_bytes=%llu d2h_calls=%llu d2h_bytes=%llu d2d_calls=%llu d2d_bytes=%llu driver_allocations=%llu driver_releases=%llu pool_hits=%llu pool_cached_bytes=%llu graph_captures=%llu graph_replays=%llu graph_kernel_replays=%llu\n",s.launches,s.allocations,s.allocated_bytes,s.releases,s.syncs,s.lookup_probes,s.cache_misses,s.h2d_calls,s.h2d_bytes,s.d2h_calls,s.d2h_bytes,s.d2d_calls,s.d2d_bytes,s.driver_allocations,s.driver_releases,s.pool_hits,s.pool_cached_bytes,s.graph_captures,s.graph_replays,s.graph_kernel_replays);}
 int e17ca_lower_source(const E2Runtime*,const E17AUSource*,const E6Assets*,const E15Assets*,const E17AWJob*,E2Compilation*,const E17BBSchedule*);
 #include "plan_trace.h"
-#include "legacy/e17_history/native_production/driver.inc"
+#include "compiler/cli/production_driver/driver.inc"
 static int compile(IO*x,int count,char**args,int packed,long tiles,int win,int sched,int defuse,int apply,const char*pe_entry,const char*pe_out){
  if(count<1||count>8||(x->batch_lanes&&count>x->batch_lanes)||count+x->links>8||(!pe_entry&&(x->links||x->imports))||(!win&&x->imports))return 1;int rc=1,rejected=0;E17BBSchedule schedules[8]={{0}};E17AVBatch*batch=NULL;E17AWObjects*objects=NULL;E2Compilation windows[8]={{0}};E2Object image={0};E17BIPreprocess pp[8]={{0}};
  E17ADCompilation *prepared=NULL;int data_only[8]={0};
@@ -577,7 +577,7 @@ static int plan_only(IO*x,const char*override,const char*path){
  done:if(c.completed){int e=e17ad_release(x->rt,&c);if(!rc&&e)rc=1;}free(src);free(zero);{int e=close_cuda(x);if(!rc&&e)rc=1;}return rc;
 }
 /* NCC_PRODUCTION_AUTO_V2 */
-#include "legacy/e17_history/native_production/cli.inc"
+#include "compiler/cli/production_driver/cli.inc"
 
 int main(int argc,char**argv){setvbuf(stdout,NULL,_IONBF,0);IO io={0};const char*override=NULL;int j=1,rc=1;
  if(argc==3&&argv[1][0]!='-'&&argv[2][0]!='-'){char *args[]={"-c",argv[1],"-o",argv[2]};return compile_object(&io,4,args,0,NULL);}

@@ -3,7 +3,7 @@
  * source virtual ID, constant width, constant bit pattern, original opcode ID.
  * Frozen bank rows: ID, relationship kind, class ID, destination opcode, source opcode.
  * A matching ID is a proposal only; whole-CFG certification is still mandatory. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 void ncc_e13_defuse_match(I V,I Q,I K,const I*def,const I*pairs,const I*bank,I*id){
  I b=batch_id(),q=lane_id();if(q>=Q)return;I j=b*Q+q,d=pairs[2*j],s=pairs[2*j+1];id[j]=0;
  if(d<0||d>=V||s<0||s>=V||d==s)return;

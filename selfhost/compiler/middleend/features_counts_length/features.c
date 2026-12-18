@@ -1,7 +1,7 @@
 /* Original R11 generalize.shape + train.feature (ASCII normalized MIR subset).
  * No trained parameters or bank IDs changed. One independent window per lane
  * for shared first-occurrence IDs, then one token lane per hash/scatter. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #include "aliases.h"
 typedef unsigned char B;
 static int digit(B c){return c>='0'&&c<='9';}

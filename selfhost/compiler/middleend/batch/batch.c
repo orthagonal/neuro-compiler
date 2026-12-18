@@ -1,5 +1,5 @@
 #include "batch.h"
-#include "compiler/middleend/native_e16/runtime.h"
+#include "compiler/middleend/integrated_pipeline/runtime.h"
 #include <stdlib.h>
 #include <stdint.h>
 struct E17AVBatch {

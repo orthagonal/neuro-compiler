@@ -2,7 +2,7 @@
  * independent full-function interval certificate. No host data inspection.
  * The research length model is not valid outside its original scalar ABI;
  * this extension guards tied-copy reduction, not total machine-code length. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 #define TILE 64
 /* r6/experiment.py: resident_cpu.pack on the frozen 509-region corpus.
  * Largest original graph = 20 nodes + return, so O = 21 for training. */

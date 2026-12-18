@@ -1,6 +1,6 @@
 /* E37 readonly_pointers: pruned dependency tree, pointer doubling and
  * sorted subtree range sums. Input expression metadata is a device buffer. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 static I ncc_dev_e17aa_ro_cl(I v,I n){return imin(imax(v,0),n-1);}
 static int ncc_dev_e17aa_track(I t){return t>=16||t< -1;}
 /* Input metadata: type,member_binding,array_valid,element_qualifier,matrix_slice. */

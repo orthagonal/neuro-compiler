@@ -1,6 +1,6 @@
 /* Literal E37 layout.py: owner-qualified fields, alignment-transform scan,
  * synchronous record dependency rounds. One lane per row; no host counts. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 static I ncc_dev_e17b_cl(I x,I n){return imin(imax(x,0),n-1);}
 static I ncc_dev_e17b_at(const I*t,I n,I p){return t[ncc_dev_e17b_cl(p,n)];}
 static I ncc_dev_e17b_alignup(I x,I a){return x+(a-x%a)%a;}

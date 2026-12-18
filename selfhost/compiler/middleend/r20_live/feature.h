@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 #include <math.h>
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 #include "b3/ops.h"
 /* R13 graph-v1 token hashing for a restricted native scalar call view.
    No teacher labels, symbol names, phase IDs or absolute SSA IDs in features.

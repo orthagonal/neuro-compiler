@@ -1,7 +1,7 @@
 /* E37 static_objects.py, bounded static storage packing: literal integer,
  * character/null leaves, rank-one arrays, nested record/union descriptors.
  * Floating, enum and string leaves require separate ports. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 static I ncc_dev_e17r_cl(I x,I n){return imin(imax(x,0),n-1);}
 static int ncc_dev_e17r_ptr(I t){I low=t%16777216;return t>=0&&t<134217728&&(low==16||(low>=18&&low<=27)||(low>1048576&&low<2097152));}
 static void ncc_dev_e17r_add(I*p,I v){ncc_ptx_atomic_add_u64((unsigned long long*)p,(unsigned long long)v);}

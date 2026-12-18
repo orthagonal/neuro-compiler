@@ -1,6 +1,6 @@
 #ifndef NCC_E17E_POINTER_OPS_H
 #define NCC_E17E_POINTER_OPS_H
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 /* Literal E37 conversions.py numeric B3 ABI. */
 static int ncc_dev_e17e_fp(I t){return t>=2097152&&t<2097408;}
 static int ncc_dev_e17e_ptr(I t){I low=t%16777216;return t>=0&&t<134217728&&(low==16||(low>=18&&low<=27)||(low>1048576&&low<2097152)||(t>=16777216&&ncc_dev_e17e_fp(low)));}

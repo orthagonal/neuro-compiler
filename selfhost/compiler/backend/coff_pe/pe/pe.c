@@ -3,7 +3,7 @@
  * pdata ordering and PE header fields follow native_e17ba/linker/standalone/
  * pe_link.c. Bounded ordinary objects only, no imports, archives or COMDAT.
  * Every launch is ordered on one stream. No host logical data inspection. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;typedef unsigned long long W;
 #define BAD 0x40000000u
 #define BASE 0x140000000ull

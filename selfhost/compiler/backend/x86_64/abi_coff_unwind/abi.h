@@ -1,6 +1,6 @@
 #ifndef NCC_E17AX_ABI_H
 #define NCC_E17AX_ABI_H
-#include "legacy/e17_history/native_e2/pipeline.h"
+#include "compiler/shared/device_abi/pipeline.h"
 /* Caller-owned disjoint device scratch and results; same ordered E2Runtime.
  * These are scalar Windows adapters, not a full LLP64 compiler. */
 int e17ax_place(const E2Runtime*,E2I B,E2I K,int incoming,const unsigned char*present,const unsigned char*floating,E2I*kind,E2I*location,E2I*bytes,unsigned char*valid);

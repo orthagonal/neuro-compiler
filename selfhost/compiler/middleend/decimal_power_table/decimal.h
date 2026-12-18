@@ -1,6 +1,6 @@
 #ifndef NCC_E17X_DECIMAL_H
 #define NCC_E17X_DECIMAL_H
-#include "legacy/e17_history/native_e3/lexer.h"
+#include "compiler/frontend/legacy/ast_lexer/lexer.h"
 typedef struct {E2Result storage;E2I *rows,*count,*complete;} E17XDecimal;
 /* table is a device-resident immutable 711 x 8 signed 64-bit tensor.
  * rows = valid,bits,type,double_bits,double_valid; capacity is physical. */

@@ -1,6 +1,6 @@
 #ifndef NCC_INTEGER_FOLD_H
 #define NCC_INTEGER_FOLD_H
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned long long NCCIntBits;
 static int ncc_dev_const_int(I t){return (t>=2&&t<=9)||t==12;}
 static I ncc_dev_const_promote(I t){return t==12||t<6?6:t;}

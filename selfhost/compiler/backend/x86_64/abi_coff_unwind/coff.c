@@ -1,7 +1,7 @@
 /* Native translation of windows_target/coff.py, CoffWriter.run.
  * Ordered device stages. All capacities are host metadata; all logical sizes,
  * claims, prefixes, status and payloads remain on device. No ABI conversion. */
-#include "legacy/e17_history/native_e2/device.h"
+#include "compiler/shared/device_abi/device.h"
 typedef unsigned char B;
 #define BAD (1u<<23)
 static void le(B*p,unsigned long long x,int n){for(int k=0;k<n;k++)p[k]=(B)(x>>(8*k));}
