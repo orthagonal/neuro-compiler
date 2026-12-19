@@ -1,0 +1,12 @@
+{
+  "selfhost/CMakeLists.txt": "31c546bd99546e12e637292ff43e1f355b2690560b74199e315a8d6d66f219fc",
+  "selfhost/runtime/gpu/native_ptx/launch.c": "1824271256b6d3be8d95443eacbf8bb9401c5d9948ef804df56720c6675daee8",
+  "selfhost/tools/ptx_emitter/packed_features_native.cu.in": "28156f5760159a22d4780e41e4a4f83c3af9a659425294cd852ac7153197ba09",
+  "selfhost/tools/ptx_emitter/extract_packed_features.py": "2490674019214fd81fd497f927b6e8861935acba29f334e90c8090851c25491f",
+  "selfhost/tools/ptx_emitter/finalize_packed_ptx.py": "ce1aa7121d20d1719dd7311c1d1708d438ea95cce7b793bc84ac2d3378952874",
+  "selfhost/tools/ptx_emitter/ptx_jit_load.h": "7f00e83e2ea672ec4666d97678c7e2ff5ce4784b54c52993ea49d8d126cea7fb",
+  "selfhost/tools/ptx_emitter/test_packed_gpu.cu": "6b93e13701db4571c708d4a3d356df06eaf13c06d05692876463f94e02e32b81",
+  "selfhost/tools/ptx_emitter/qualify_native_production.ps1": "7c21cb05b94cb337599d796fc4b03aade4c1e4eba57c68c2631fe3cbc17a32e5",
+  "selfhost/tools/ptx_emitter/repair_packed_windows.ps1": "004833430c610b209bcef03c333b3f623000d3a15e175824ca0f2b1680fd191a",
+  "Packed_PTX_Repair.md": "628c0c3e451ae25a561cd72b631c6d874e609fca233d35faaec79e38d2447358"
+}

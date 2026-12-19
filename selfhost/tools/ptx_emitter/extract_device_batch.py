@@ -388,6 +388,8 @@ def main():
                 raise ValueError("Unsupported kernel signature: " + kernel[:100])
             name, params = match.groups()
             declarations = [part.strip() for part in params.split(",")]
+            # The host signature can contain one aggregate for many PTX arguments.
+            native_declarations = declarations.copy()
             templates = []
             addresses = None
             if name in lowered:
@@ -405,7 +407,9 @@ def main():
             args_name = local_name("ncc_args")
             args = []
             wide = []
-            for index, decl in enumerate(declarations):
+            if addresses is not None and len(addresses) != len(native_declarations):
+                raise ValueError("Lowered ABI length mismatch: " + name)
+            for index, decl in enumerate(native_declarations):
                 field = re.search(r"(\w+)$", decl)
                 if not field:
                     raise ValueError("Unsupported parameter " + decl)

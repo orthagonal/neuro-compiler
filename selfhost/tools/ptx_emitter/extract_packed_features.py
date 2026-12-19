@@ -21,15 +21,26 @@ def generate(root, template):
     for word,index in ids.items():
         key=word.upper().replace("-","_")
         text=text.replace("@"+key+"@",str(index))
-    text=text.replace("@TEXT@","switch(id){\n"+"\n".join(
-        "case "+str(index)+":"+"".join(f"ncc_dev_tc(t,{ord(c)});" for c in word)+"return;"
-        for word,index in ids.items())+"\n}")
+    lookup=[]
+    for name,start in (("lo",0),("hi",8)):
+        cases=[]
+        for word,index in ids.items():
+            chunk=word.encode("ascii")[start:start+8]
+            if chunk:
+                value=int.from_bytes(chunk,"little")
+                cases.append(f"case {index}:return 0x{value:016x}ULL;")
+        lookup.append(f"__device__ unsigned long long ncc_dev_word_{name}(int id){{switch(id){{"
+                      +"".join(cases)+"}return 0;}\n")
+    text=text.replace("@WORD_LOOKUP@","".join(lookup))
     iv=re.search(r"iv\[8\]=\{([^}]+)\}",feature)[1].split(",")
     text=text.replace("@IV@","switch(i){"+"".join(f"case {i}:return {v};" for i,v in enumerate(iv))+"}return 0;")
     sig=re.search(r"sig\[10\]\[16\]=\{(.*?)\};",feature)[1]
     sigma=[int(v) for v in re.findall(r"\d+",sig)]
     if len(sigma)!=160: raise ValueError("Unexpected BLAKE2 sigma table")
-    text=text.replace("@SIG@","switch(i){"+"".join(f"case {i}:return {v};" for i,v in enumerate(sigma))+"}return 0;")
+    packed=[sum(sigma[r*16+k] << (4*k) for k in range(16)) for r in range(10)]
+    text=text.replace("@SIG@","unsigned long long row=0;switch(i/16){"
+        +"".join(f"case {i}:row=0x{v:016x}ULL;break;" for i,v in enumerate(packed))
+        +"}return (int)((row>>((i%16)*4))&15ULL);")
     text=text.replace("@OPS@","switch(op){"+"".join(
         f"case {constants['OP_'+op]}:return {ids[word]};" for op,word in OPS.items())+"}return 0;")
     for name,value in constants.items(): text=text.replace("@"+name+"@",value)

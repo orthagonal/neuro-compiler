@@ -174,10 +174,13 @@ if(NCC_R20_INLINE AND WIN32)
         --frontend $<TARGET_FILE:neurocc-ptx-front> --emitter $<TARGET_FILE:neurocc-ptx> --output "${BATCH_PTX}"
       COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/embed_batch_ptx.py"
         --source "${BATCH_SOURCE}" --ptx "${BATCH_PTX}" --output "${BATCH_HEADER}"
+      COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/test_launch_abi.py"
+        --source "${BATCH_SOURCE}" --wrappers "${BATCH_DIR}/native_launch_wrappers.cuh" --ptx "${BATCH_PTX}"
       DEPENDS neurocc-ptx neurocc-ptx-front ${BATCH_INPUTS} ${PTX_FRONT_SOURCES}
         "${PTX_TOOLS}/vendor_v060/assets/weights.bin" "${PTX_TOOLS}/vendor_v060/assets/grammar.bin"
         "${PTX_TOOLS}/extract_device_batch.py" "${PTX_TOOLS}/compile_ptx.py"
         "${PTX_TOOLS}/normalize_cuda.py" "${PTX_TOOLS}/embed_batch_ptx.py"
+        "${PTX_TOOLS}/test_launch_abi.py"
       VERBATIM)
     # Generate the remaining frozen neural and R20 feature kernels as separate
     # modules. Separate modules keep the original 49-kernel batch unchanged.
@@ -188,30 +191,43 @@ if(NCC_R20_INLINE AND WIN32)
       "${ROOT}/compiler/optimizer/g4b15_branch/weights.h"
       "${ROOT}/compiler/optimizer/address_weights/g4b16c_weights.h"
       "${ROOT}/compiler/middleend/r20_live/feature.h")
-    add_custom_command(OUTPUT ${NEURAL_SOURCES} "${BATCH_DIR}/neural_wrappers.cuh" "${BATCH_DIR}/packed.cu"
+    add_custom_command(OUTPUT ${NEURAL_SOURCES} "${BATCH_DIR}/neural_wrappers.cuh"
       COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/extract_neural_batch.py"
         --root "${ROOT}" --out "${BATCH_DIR}"
-      COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/extract_packed_features.py"
-        --root "${ROOT}" --output "${BATCH_DIR}/packed.cu"
       DEPENDS ${BATCH_INPUTS} ${NEURAL_INPUTS}
         "${PTX_TOOLS}/extract_neural_batch.py" "${PTX_TOOLS}/extract_neural_probe.py"
         "${PTX_TOOLS}/extract_g15_probe.py" "${PTX_TOOLS}/extract_g15_cert_probe.py"
-        "${PTX_TOOLS}/extract_address_probe.py" "${PTX_TOOLS}/extract_packed_features.py"
-        "${PTX_TOOLS}/packed_features_native.cu.in"
+        "${PTX_TOOLS}/extract_address_probe.py"
+      VERBATIM)
+    add_custom_command(OUTPUT "${BATCH_DIR}/packed.cu"
+      COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/extract_packed_features.py"
+        --root "${ROOT}" --output "${BATCH_DIR}/packed.cu"
+      DEPENDS "${ROOT}/compiler/middleend/r20_live/feature.h" "${ROOT}/b3/ops.h"
+        "${PTX_TOOLS}/extract_packed_features.py" "${PTX_TOOLS}/packed_features_native.cu.in"
       VERBATIM)
     set(EXTRA_HEADERS)
     foreach(module g15 b15b address packed)
       set(module_source "${BATCH_DIR}/${module}.cu")
       set(module_ptx "${BATCH_DIR}/${module}.ptx")
       set(module_header "${BATCH_DIR}/${module}_ptx.h")
+      set(module_finalize)
+      set(module_finalize_deps)
+      if(module STREQUAL "packed")
+        set(module_finalize COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/finalize_packed_ptx.py"
+          --root "${ROOT}" --ptx "${module_ptx}")
+        set(module_finalize_deps "${PTX_TOOLS}/finalize_packed_ptx.py"
+          "${PTX_TOOLS}/extract_packed_features.py" "${ROOT}/b3/ops.h"
+          "${ROOT}/compiler/middleend/r20_live/feature.h")
+      endif()
       add_custom_command(OUTPUT "${module_ptx}" "${module_header}"
         COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/compile_ptx.py" "${module_source}"
           --frontend $<TARGET_FILE:neurocc-ptx-front> --emitter $<TARGET_FILE:neurocc-ptx> --output "${module_ptx}"
+        ${module_finalize}
         COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/embed_batch_ptx.py"
           --source "${module_source}" --ptx "${module_ptx}" --output "${module_header}" --symbol "ncc_${module}_ptx"
         DEPENDS "${module_source}" neurocc-ptx neurocc-ptx-front ${PTX_FRONT_SOURCES}
           "${PTX_TOOLS}/compile_ptx.py" "${PTX_TOOLS}/normalize_cuda.py"
-          "${PTX_TOOLS}/embed_batch_ptx.py"
+          "${PTX_TOOLS}/embed_batch_ptx.py" ${module_finalize_deps}
         VERBATIM)
       list(APPEND EXTRA_HEADERS "${module_header}")
     endforeach()

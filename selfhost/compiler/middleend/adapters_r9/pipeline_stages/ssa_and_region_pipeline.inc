@@ -8,74 +8,13 @@ static int lower_optimized_ssa(const E2Runtime*rt,const E2SymbolInput*in,
     BAUnwind uw={0};
     MachineCodeSplice compact={0};
     RegionalPreparation regional={0};
-    rc=optimize_final_ssa(rt,c,a,cfg,history,&stage);
+    SSAPhaseBankState bank;
+    rc=run_ssa_phase_bank(rt,c,a,cfg,history,original,source,cand,work,
+        &bank,&n,&m,&text,&obj,&stage);
     if(rc)goto fail;
+    a=bank.active;
     E2SSA*s=&c->final.ssa;
- /* The Python fixed-loop adapter observes the completed SSA optimizer before
-  * native backend-only CFG transactions. Keep that ordering exact. */
-    BackendOptimizationAssets fixed_assets={0};
-    RecoveredOptimizationAssets fixed_recovery={0};
-    if(a->recovery&&a->recovery->fixed&&original){
-        fixed_assets=*a;
-        fixed_recovery=*a->recovery;
-        fixed_assets.recovery=&fixed_recovery;
-        a=&fixed_assets;
-        rc=prepare_fixed_loop_gate(rt,&c->final,&fixed_assets,original);
-        if(rc)goto fail;
-    }
-    stage="K5 live";
-    if((rc=report_stage_start(rt,stage)))goto fail;
-    if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){
-        rc=rewrite_live_graphs(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);
-        if(rc)goto fail;
-    }
- /* NCC_XR4_BEGIN: root-preserving learned SSA transaction. */
-    rc=xr4_run(rt,&c->final);
-    if(rc)goto fail;
- /* NCC_XR4_END */
- /* NCC_XR5_BEGIN: proof-linked learned CFG transaction before ISEL. */
-    rc=xr5_run(rt,&c->final);
-    if(rc)goto fail;
- /* NCC_XR5_END */
-
- /* R19 whole-function proof uses the original monotonic SSA view. R20
-  * allocates new row/operand/order storage and retains the original arena
-  * in final.storage until compilation release. R19 admits only call-free
-  * pure bodies, so no admitted body contains an R20 replacement site.
-  * Preserve the existing proof and use the NEW machine for splice/unwind. */
-    E2SSA whole_ssa=*s;
-#ifdef NCC_R20_INLINE
- /* Candidate build: ordinary Win64 source path with all original optimizers
-  * enabled. Advanced legacy region jobs retain their exact allocation contract. */
-    BackendOptimizationAssets r20_assets;
-    RecoveredOptimizationAssets r20_recovery;
-    if(source&&a->recovery&&a->recovery->k5_live_stats&&(!cand&&!work)){
-        I delta=0;
-        stage="R20 live scalar inlining";
-        if((rc=report_stage_start(rt,stage)))goto fail;
-        rc=r20_live_source(rt,source,&c->final,&delta);
-        if(rc)goto fail;
-        s=&c->final.ssa;
-        r20_assets=*a;
-        r20_recovery=*a->recovery;
-        r20_recovery.rep=c->final.rep;
-        r20_recovery.active=c->final.active;
-        r20_assets.recovery=&r20_recovery;
-        a=&r20_assets;
-  /* Host allocation extents only; no inspection of edits or graph rows. */
-        if(delta<0||delta>(2000000-m)/8||delta>(32000000-text)/120||delta>(4000000-n)/4){
-            rc=1;
-            goto fail;
-        }
-        n+=4*delta;
-        m+=8*delta;
-        text+=120*delta;
-        if(delta>(32000000-obj)/240)obj=32000000;
-        else obj+=240*delta;
-    }
-#else
-    (void)source;
-#endif
+    E2SSA whole_ssa=bank.whole_ssa;
     rc=prepare_regional_candidates(rt,c,s,a,source,&regional,&schedule,&cand,&work,&tile,&tiles,&stage);
     if(rc)goto fail;
     stage="ISEL/register allocation";

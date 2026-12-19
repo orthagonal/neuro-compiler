@@ -1,4 +1,4 @@
-// Compare production B15B and address entries with their original CUDA kernels.
+// Compare shared MIR edit and address-mode predictors with their original CUDA kernels.
 #include <cuda.h>
 #include <cuda_runtime.h>
 #include <cstdio>
@@ -88,5 +88,5 @@ int main(int argc,char**argv){
         diffs+=compare(ca,cb,40)+compare(d1,d2,4);
     }
     cuModuleUnload(bm);cuModuleUnload(am);
-    printf("Production B15B/address differences=%d\n",diffs);return diffs?3:0;
+    printf("Shared MIR edit/address-mode predictor differences=%d\n",diffs);return diffs?3:0;
 }

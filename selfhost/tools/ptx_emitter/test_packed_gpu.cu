@@ -26,7 +26,7 @@ int main(int argc,char**argv){
     COK(cudaSetDevice(0));COK(cudaFree(nullptr));
     COK(cudaDeviceSetLimit(cudaLimitStackSize,65536));
     DOK(cuInit(0));CUmodule mod;CUfunction fn;
-    DOK(load_ptx_with_log(&mod,argv[1]));DOK(cuModuleGetFunction(&fn,mod,"ncc_native_packed_features"));
+    DOK(load_ptx_with_log(&mod,argv[1],0));DOK(cuModuleGetFunction(&fn,mod,"ncc_native_packed_features"));
     int total=0;
     for(int trial=0;trial<16;trial++){
         E2I counts[8]={6,0,0,5,0,0,0,2},rows[42]={},args[192],targets[12],mem[6],call[6],order[5]={0,1,2,3,4};

@@ -1,8 +1,11 @@
 // Generated constants are substituted by extract_packed_features.py.
 // Flat device storage mirrors the bounded FGraph and Token in feature.h.
 __device__ void ncc_dev_tc(int*t,int c){if(t[128]>=128){t[129]=0;return;}t[t[128]++]=c;}
+@WORD_LOOKUP@
 __device__ void ncc_dev_text(int*t,int id){
-@TEXT@
+ unsigned long long lo=ncc_dev_word_lo(id),hi=ncc_dev_word_hi(id);
+ for(int k=0;k<8;k++){int c=(int)(lo&255ULL);if(!c)return;ncc_dev_tc(t,c);lo>>=8;}
+ for(int k=0;k<8;k++){int c=(int)(hi&255ULL);if(!c)return;ncc_dev_tc(t,c);hi>>=8;}
 }
 __device__ void ncc_dev_quote(int*t,int id){ncc_dev_tc(t,34);ncc_dev_text(t,id);ncc_dev_tc(t,34);}
 __device__ void ncc_dev_uint(int*t,unsigned long long v){
@@ -58,42 +61,82 @@ __device__ int ncc_dev_edge(long long*e,int*meta,int a,int b,int k,int p){
  if(a<0||b<0||meta[1]>=288)return 0;
  int z=4*meta[1]++;e[z]=a;e[z+1]=b;e[z+2]=k;e[z+3]=p;return 1;
 }
+// Keep each device function's control flow bounded for the PTX assembler.
+__device__ int ncc_dev_add_row(const long long*rows,const long long*args,
+ long long*g,long long*e,int*meta,int*par,long long v){
+ const long long*r=rows+7*v;int op=(int)r[0];
+ if(!ncc_dev_optext(op))return 0;
+ if(op==@OP_call@)return 0;
+ if(meta[0]>=95)return 0;
+ int width=ncc_dev_width(r[1]);if(!width)return 0;
+ if(ncc_dev_localid(g,meta[0],v)>=0)return 0;
+ int id=meta[0]++;long long*a=g+5*id;
+ a[0]=v;a[1]=op;a[2]=width;a[3]=0;a[4]=0;
+ if(op==@OP_arg@){
+  if(r[5]<0)return 0;if(r[5]>=32)return 0;if(par[r[5]]!=-1)return 0;
+  par[r[5]]=id;a[3]=1;a[4]=r[5];
+ }
+ if(op==@OP_const@){a[3]=2;a[4]=width==32?(unsigned)(r[5]):r[5];}
+ int count=2;
+ if(op==@OP_arg@||op==@OP_const@)count=0;
+ else if(op==@OP_cast@||op==@OP_copy@)count=1;
+ for(int k=0;k<32;k++){
+  long long x=args[32*v+k];
+  if(k>=count){if(x!=-1)return 0;}
+  else{
+   int src=ncc_dev_localid(g,meta[0],x);
+   if(src<0)return 0;if(src>=id)return 0;
+   if(!ncc_dev_edge(e,meta,src,id,0,k))return 0;
+  }
+ }
+ return 1;
+}
+__device__ int ncc_dev_finish(const long long*rows,const long long*args,
+ const unsigned char*live,long long site,long long n,int w,long long ret,
+ long long*g,long long*e,int*meta,int*par,int arity){
+ if(ret<0)return 0;if(meta[0]<1)return 0;if(arity<1)return 0;
+ int rv=ncc_dev_localid(g,meta[0],args[32*ret]);if(rv<0)return 0;
+ if(g[5*rv+2]!=w)return 0;
+ for(int k=1;k<32;k++)if(args[32*ret+k]!=-1)return 0;
+ int root=meta[0]++;meta[2]=root;long long*z=g+5*root;
+ z[0]=site;z[1]=@OP_call@;z[2]=w;z[3]=0;z[4]=0;
+ for(int k=0;k<32;k++){
+  long long x=args[32*site+k];
+  if(k>=arity){if(x!=-1)return 0;if(par[k]>=0)return 0;continue;}
+  if(par[k]<0)return 0;if(x<0)return 0;if(x>=n)return 0;if(!live[x])return 0;
+  if(ncc_dev_width(rows[7*x+1])!=g[5*par[k]+2])return 0;
+  if(!ncc_dev_edge(e,meta,par[k],root,0,k))return 0;
+ }
+ return ncc_dev_edge(e,meta,rv,root,1,0);
+}
 __device__ int ncc_dev_extract(long long B,long long C,long long E,long long F,
  const long long*counts,const long long*rows,const long long*args,const long long*targets,
  const long long*mem,const long long*call,const long long*order,const unsigned char*live,
  const unsigned*producer,long long site,long long*g,long long*e,int*meta){
  meta[0]=0;meta[1]=0;meta[2]=-1;
- if(B!=1||producer[0])return 0;
+ if(B!=1)return 0;if(producer[0])return 0;
  long long n=counts[0],nl=counts[1],ne=counts[3],nf=counts[7];
- if(n<1||n>C||nl<0||nl>n||ne<0||ne>E||nf<1||nf>F||site<0||site>=n||!live[site]||rows[7*site]!=@OP_call@)return 0;
+ if(n<1)return 0;if(n>C)return 0;if(nl<0)return 0;if(nl>n)return 0;
+ if(ne<0)return 0;if(ne>E)return 0;if(nf<1)return 0;if(nf>F)return 0;
+ if(site<0)return 0;if(site>=n)return 0;if(!live[site])return 0;
+ if(rows[7*site]!=@OP_call@)return 0;
  long long callee=call[site],caller=rows[7*site+3];int w=ncc_dev_width(rows[7*site+1]);
- if(callee<0||callee>=nf||callee==caller||!w)return 0;
+ if(callee<0)return 0;if(callee>=nf)return 0;if(callee==caller)return 0;if(!w)return 0;
  long long body=-1,ret=-1;int par[32];for(int j=0;j<32;j++)par[j]=-1;
  int arity=0,seen=0;
  for(long long j=0;j<n;j++)if(live[j]&&rows[7*j+3]==callee){if(j<nl)return 0;seen++;}
  for(long long j=0;j<ne;j++){
-  long long v=order[j];if(v<0||v>=n||v<nl)return 0;
-  if(!live[v]||rows[7*v+3]!=callee)continue;seen--;
+  long long v=order[j];if(v<0)return 0;if(v>=n)return 0;if(v<nl)return 0;
+  if(!live[v])continue;if(rows[7*v+3]!=callee)continue;seen--;
   const long long*r=rows+7*v;int op=(int)r[0];if(body==-1)body=r[2];
-  if(r[2]!=body||ret!=-1||mem[v]!=-1||call[v]!=-1||targets[2*v]!=-1||targets[2*v+1]!=-1)return 0;
+  if(r[2]!=body)return 0;if(ret!=-1)return 0;if(mem[v]!=-1)return 0;
+  if(call[v]!=-1)return 0;if(targets[2*v]!=-1)return 0;if(targets[2*v+1]!=-1)return 0;
   if(op==@OP_ret@){ret=v;continue;}
-  if(!ncc_dev_optext(op)||op==@OP_call@||meta[0]>=95||!ncc_dev_width(r[1])||ncc_dev_localid(g,meta[0],v)>=0)return 0;
-  int id=meta[0]++;long long*a=g+5*id;int width=ncc_dev_width(r[1]);
-  a[0]=v;a[1]=op;a[2]=width;a[3]=0;a[4]=0;
-  if(op==@OP_arg@){if(r[5]<0||r[5]>=32||par[r[5]]!=-1)return 0;par[r[5]]=id;arity++;a[3]=1;a[4]=r[5];}
-  if(op==@OP_const@){a[3]=2;a[4]=width==32?(unsigned)(r[5]):r[5];}
-  int count=op==@OP_arg@||op==@OP_const@?0:op==@OP_cast@||op==@OP_copy@?1:2;
-  for(int k=0;k<32;k++){long long x=args[32*v+k];if(k>=count){if(x!=-1)return 0;}else{
-   int src=ncc_dev_localid(g,meta[0],x);if(src<0||src>=id||!ncc_dev_edge(e,meta,src,id,0,k))return 0;}}
+  if(!ncc_dev_add_row(rows,args,g,e,meta,par,v))return 0;
+  if(op==@OP_arg@)arity++;
  }
- if(seen||ret<0||meta[0]<1||arity<1)return 0;
- int rv=ncc_dev_localid(g,meta[0],args[32*ret]);if(rv<0||g[5*rv+2]!=w)return 0;
- for(int k=1;k<32;k++)if(args[32*ret+k]!=-1)return 0;
- int root=meta[0]++;meta[2]=root;long long*z=g+5*root;z[0]=site;z[1]=@OP_call@;z[2]=w;z[3]=0;z[4]=0;
- for(int k=0;k<32;k++){long long x=args[32*site+k];if(k<arity){
-  if(par[k]<0||x<0||x>=n||!live[x]||ncc_dev_width(rows[7*x+1])!=g[5*par[k]+2]||!ncc_dev_edge(e,meta,par[k],root,0,k))return 0;
- }else if(x!=-1||par[k]>=0)return 0;}
- return ncc_dev_edge(e,meta,rv,root,1,0);
+ if(seen)return 0;
+ return ncc_dev_finish(rows,args,live,site,n,w,ret,g,e,meta,par,arity);
 }
 __device__ void ncc_dev_path(int*t,long long*g,long long*e,int id){
  long long*p=e+4*id;long long*a=g+5*p[0];ncc_dev_tc(t,91);ncc_dev_quote(t,p[2]?@CALLEE_RETURN@:@OPERAND@);

@@ -47,9 +47,12 @@ static const unsigned char *module_data(int index) {
 }
 static CUresult load_module(CUmodule *module, int index) {
     char error[16384] = {0};
-    CUjit_option options[] = {CU_JIT_ERROR_LOG_BUFFER, CU_JIT_ERROR_LOG_BUFFER_SIZE_BYTES};
-    void *values[] = {error, (void *)(uintptr_t)sizeof(error)};
-    CUresult result = cuModuleLoadDataEx(module, module_data(index), 2, options, values);
+    CUjit_option options[] = {CU_JIT_ERROR_LOG_BUFFER, CU_JIT_ERROR_LOG_BUFFER_SIZE_BYTES,
+                              CU_JIT_OPTIMIZATION_LEVEL};
+    /* Packed features have deeply nested control flow. Keep its JIT compilation
+       at level zero to limit compiler resource use on the Windows driver. */
+    void *values[] = {error, (void *)(uintptr_t)sizeof(error), (void *)(uintptr_t)0};
+    CUresult result = cuModuleLoadDataEx(module, module_data(index), index == 4 ? 3 : 2, options, values);
     error[sizeof(error)-1] = 0;
     if (result != CUDA_SUCCESS && error[0]) fprintf(stderr, "Native PTX JIT: %s\n", error);
     return result;

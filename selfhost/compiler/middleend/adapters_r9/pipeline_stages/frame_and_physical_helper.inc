@@ -151,7 +151,7 @@ static void layout_frame_and_emit_physical_mir(
         &valid,&errors,&pn,&pv,&pb,&pf,&status);
     RUN(ncc_e2_active_blocks,K+GG,B,&K,&GG,&rcount,&edge_active,&active);
     if(win64&&B==1&&!r->error)capture_allocation_snapshot(rt,r,"preframe_");
-    if(asset&&asset->recovery&&asset->recovery->g2_ranker&&!r->error)r->error=e17bo_g2c(rt,s,r,asset->recovery->g2_ranker);
+    run_regalloc_phi_bank(rt,s,r,asset);
     if(win64&&B==1&&!r->error)capture_allocation_snapshot(rt,r,"postg2_");
     if(win64&&!r->error){
         I *res=PTR(I,B*F),*downs=PTR(I,B*F),*ups=PTR(I,B*F),*ncalls=PTR(I,B*F),*net=PTR(I,B*H),*ns=PTR(I,B*H);

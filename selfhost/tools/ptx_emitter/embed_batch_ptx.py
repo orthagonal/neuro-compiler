@@ -13,10 +13,11 @@ a = p.parse_args()
 if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", a.symbol):
     raise SystemExit("Invalid C symbol")
 source = a.source.read_text(encoding="ascii")
-ptx = a.ptx.read_bytes()
+# Normalize Windows line endings before checking and embedding PTX.
+ptx = a.ptx.read_bytes().replace(b"\r\n", b"\n")
 text = ptx.decode("ascii")
 if not text.startswith(".version 7.0\n.target sm_75\n.address_size 64\n"):
-    raise SystemExit("Unexpected PTX target")
+    raise SystemExit("Unexpected PTX target: " + repr(text[:80]))
 expected = {}
 for name, params in re.findall(r"__global__ void (\w+)\((.*?)\)\{", source, re.S):
     types = []

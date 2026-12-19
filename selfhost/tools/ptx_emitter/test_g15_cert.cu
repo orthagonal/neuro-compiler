@@ -1,4 +1,4 @@
-// Compare the complete native G15 candidate with CUDA on a legal SSA fixture.
+// Compare the native conditional-branch edit candidate with CUDA on a legal SSA fixture.
 #include <cuda.h>
 #include <cuda_runtime.h>
 #include <cstdio>
@@ -100,7 +100,7 @@ int main(int argc,char**argv) {
     CUDA_OK(cudaMemcpy(hsb,sb,sizeof(hsb),cudaMemcpyDeviceToHost));
     int diff=0;for(int i=0;i<7;i++)diff+=ha[i]!=hb[i];
     for(int i=0;i<4;i++)diff+=hsa[i]!=hsb[i];
-    printf("G15 full candidate differences=%d reference legal=%u native legal=%u\n",diff,hsa[1],hsb[1]);
+    printf("Conditional-branch edit candidate differences=%d reference legal=%u native legal=%u\n",diff,hsa[1],hsb[1]);
     cuModuleUnload(module);
     return diff||hsa[1]!=1?3:0;
 }

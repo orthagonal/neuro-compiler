@@ -30,7 +30,10 @@ foreach ($Module in @('device_batch','g15','b15b','address','packed')) {
 }
 if (Get-Command ptxas -ErrorAction SilentlyContinue) {
     foreach ($Module in @('device_batch','g15','b15b','address','packed')) {
-        Invoke-CheckedCommand ptxas @('-arch=sm_75',(Join-Path $Batch ($Module + '.ptx')),'-o',(Join-Path $Run ($Module + '.cubin')))
+        $PtxArgs = @('-arch=sm_75')
+        if ($Module -eq 'packed') { $PtxArgs += '-O0' }
+        $PtxArgs += @((Join-Path $Batch ($Module + '.ptx')),'-o',(Join-Path $Run ($Module + '.cubin')))
+        Invoke-CheckedCommand ptxas $PtxArgs
     }
 }
 Invoke-CheckedCommand python @((Join-Path $Tools 'test_launch_wrappers.py'),(Join-Path $Batch 'native_launch_wrappers.cuh'))
