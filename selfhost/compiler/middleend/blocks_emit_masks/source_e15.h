@@ -4,5 +4,5 @@
 #include "compiler/middleend/adapters_r9/runtime.h"
 /* The caller owns CFG assets/history and E11/E12 capacity-sized workspace.
  * Same device and stream across the three runtime interfaces. */
-int e17d_compile_source_e15(const E2Runtime*,const E2Runtime*,const E2Runtime*,const E17Input*,const E17DCapacity*,const E6Assets*,const E15Assets*,E2I*,E11Candidates*,E12Inline*,int,E2I,E17DCompilation*);
+int e17d_compile_source_e15(const E2Runtime*,const E2Runtime*,const E2Runtime*,const FrontendInput*,const CompilationCapacity*,const BackendOptimizationAssets*,const ControlFlowRewriteAssets*,E2I*,RegionalCandidates*,InlineTileWorkspace*,int,E2I,SourceCompilation*);
 #endif

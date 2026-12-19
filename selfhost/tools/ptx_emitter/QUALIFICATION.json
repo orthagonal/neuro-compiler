@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "frontend": "archived AST",
+  "groups": {
+    "math": {
+      "ptx_sha256": "113d56e8fb69cceada4ffce74e2b6f40968e9c206440fcf63e6eaeef2693d6bb",
+      "metadata_sha256": "cbab140215257f74c8fb89175a8a2631cd58b3cda9fa024b3011674f94c1c474"
+    },
+    "live": {
+      "ptx_sha256": "5ed304c529ce65c89f10d29ed55eee6a22ace3e71b0c03595b5724e94d5682eb",
+      "metadata_sha256": "3a182694279d3e3914f299a24a0e4797df067ae17469bf0784d255585b6260b0"
+    },
+    "records": {
+      "ptx_sha256": "74d49ffc154c17e8d822466153fe9a2010047b3eff9b276496005d265ffc4f57",
+      "metadata_sha256": "4d05af4754fa8d9bd55a0ab33defa48b4be1c36999d36a2e753bfaa7decc97ae"
+    },
+    "search": {
+      "ptx_sha256": "eb95e3630340ce26718bcd7a1c45ace43bb8aad9c7bfdc8baea61db4c4519439",
+      "metadata_sha256": "f8ec1e78a45902c603b93589d7182b7efb1d158697db46abe8f71be4c920fe9e"
+    },
+    "neural": {
+      "ptx_sha256": "5ae69051319cad7977b52e0feab3dad11156d19d25c0494482fbc1f2035d374f",
+      "metadata_sha256": "039414b7c7013538c7cf916a3d5ebb59fe20aab5e69f98c41eca45099e471795"
+    },
+    "fused": {
+      "ptx_sha256": "965ca4fb5d4e700a666908dd36cc67285d8a9461e4a8ff2af67850abfe12bc23",
+      "metadata_sha256": "2a7043a16d557d0c730169cced36150cd70e8ba13132af0d315b950eddc72988"
+    },
+    "history": {
+      "ptx_sha256": "367402ec323ca2a0fb488b141744f9fc4e3d5fe36c95d282fb0afb31092c1a99",
+      "metadata_sha256": "a8679b46f0f0f62965c4e26445c48041ce075501ff37a2709e6ce790a65cf5d7"
+    },
+    "neural_local": {
+      "ptx_sha256": "df709edd71b8307700569ca44ddfb4fada57e6ec9dcaa8b67b7ed192b942a64a",
+      "metadata_sha256": "d22d0891bdf1a43367c62a4dc7fa830a204c0c3ab8757095a16e4980d28287c9"
+    },
+    "chunk4": {
+      "ptx_sha256": "27abde2aa386a6fd58de8eaa6b0a5a4980394d002d024c12e07a8805ba9f9d7e",
+      "metadata_sha256": "f422a565ef85c1ff9b88c45cf24ae13a8df7b59311663a04fa2ab58609fcf6fe"
+    },
+    "chunk8": {
+      "ptx_sha256": "679d280a77c2177410fcafc64c336fc094b2f051032941c42a7ede6286c9b3e9",
+      "metadata_sha256": "723f02089cb5eb2ed045db4ba4d7e5ca68b78c19e54daaad1c1e9fd52cf45906"
+    },
+    "chunk16": {
+      "ptx_sha256": "34da37f6b14fda6d21c9c805b2d2e5e8b272ef9a27790a29dbd76b1049c50b15",
+      "metadata_sha256": "f81330394be6e7886d408974f0e46b6e1b8cb2f89d35637dd8a9cbcbde9becef"
+    }
+  },
+  "combined_sha256": "f6e6e0892d0ce7b0a0bc07c8eb9ef6386b6336c6ec7182c8201851c4d291bd57",
+  "hardware_tested": false
+}

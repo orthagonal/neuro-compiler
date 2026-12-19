@@ -6,9 +6,9 @@
  * already-batched metadata. Plan and metadata storage must outlive the view.
  * No host reads or copies of compiler data. */
 typedef struct E17AUResident E17AUResident;
-int e17au_finalize_packet(const E2Runtime*,uintptr_t,const E2Plan*,const unsigned*,const E17AQMap*,const E17AQMap*,int,int,int,int,E17AUResident**);
+int e17au_finalize_packet(const E2Runtime*,uintptr_t,const E2Plan*,const unsigned*,const StatusPacketMap*,const StatusPacketMap*,int,int,int,int,E17AUResident**);
 const E2FinalSSA*e17au_final(const E17AUResident*);
-const E17APPacket*e17au_packet(const E17AUResident*);
+const ResidentTensorPacket*e17au_packet(const E17AUResident*);
 /* Release only after all consumer launches have completed; existing SSA
  * release also synchronizes. */
 int e17au_release(E17AUResident*);

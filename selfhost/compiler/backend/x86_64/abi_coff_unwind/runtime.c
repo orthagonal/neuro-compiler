@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <limits.h>
 #include <stdio.h>
+#include <stdlib.h>
 typedef E2I I;typedef unsigned U;typedef unsigned char B;
 static void *take(const E2Runtime*r,E2Object*o,size_t n,size_t width){E2Result*s=&o->storage;void*p=0;if(s->error)return 0;if(!n)n=1;if(n>SIZE_MAX/width||s->allocation_count>=128||n*width>SIZE_MAX-s->allocated){s->error=1;return 0;}int rc=r->alloc(r->user,&p,n*width);if(rc||!p){s->error=rc?rc:1;return 0;}s->allocated+=n*width;s->allocations[s->allocation_count++]=p;return p;}
 static void call(const E2Runtime*r,E2Object*o,const char*name,I n,I b,void**a){if(o->storage.error||!n)return;if(n>INT_MAX||b>65535){o->storage.error=1;return;}o->storage.error=r->launch(r->user,name,(unsigned)n,(unsigned)b,a);o->storage.launches++;}

@@ -2,11 +2,12 @@
 #include "g3c_compact.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <math.h>
 typedef E2I I;typedef unsigned U;
 /* Native tensor orchestration only. No device-derived decision is read back. */
 static void g3c_diag_dump(const E2Runtime*t,const char*dir,const char*name,const void*p,size_t n){if(!dir||!*dir||!t||!t->read_bytes||!p||!n||t->sync(t->user))return;void*x=malloc(n);if(!x||t->read_bytes(t->user,x,p,n)){free(x);return;}char path[1024];if(snprintf(path,sizeof path,"%s\\%s",dir,name)>0&&strlen(path)<sizeof path){FILE*f=fopen(path,"wb");if(f){fwrite(x,1,n,f);fclose(f);}}free(x);}
-int e17bq_isel(const E2Runtime*t,const E2SSA*s,E2Result*r,const E17BQAssets*m,const I*guard){
+int rewrite_instruction_selection(const E2Runtime*t,const E2SSA*s,E2Result*r,const InstructionSelectionAssets*m,const I*guard){
  if(!t||!s||!r||!m||!m->templates||!m->cost||!t->alloc||!t->release||!t->launch||!t->sync)return 1;
  I C=s->C,O=r->O,P=s->P;if(s->B!=1||C<1||O<1||P<0||C>1000000)return 1;
  /* Match the existing Win64 scheduled backend limit. All arrays and

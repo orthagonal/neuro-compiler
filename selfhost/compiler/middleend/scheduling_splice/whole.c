@@ -6,21 +6,21 @@
 /* Projection and final splice are unit-wide; R19 inference is independent per
  * graph. Slice only the fixed-capacity device tensors, preserving lane order,
  * the original recipes, eligibility and one global relocation-aware splice. */
-static int optimize_tiles(const E2Runtime*rt,const E2Runtime*r19,const E10Input*x,const unsigned*eligible,E10Result*o,const E17BPAssets*k5,int win){
+static int optimize_tiles(const E2Runtime*rt,const E2Runtime*r19,const PackedMachineGraph*x,const unsigned*eligible,MachineGraphCode*o,const GraphRewriteAssets*k5,int win){
  enum{TILE=32};int C=x->C,rc=0;
  for(int start=0;start<x->B&&!rc;start+=TILE){
   int n=x->B-start<TILE?x->B-start:TILE;size_t at=(size_t)start*C;
-  E10Input in={n,C,x->op+at,x->width+at,x->value+at,x->refs+2*at,x->count+start};
-  E10Result out={o->bytes+64*at,o->length+start,o->recipe+start,o->kind+start,0,0};
-  rc=k5?e17bp_optimize_target(rt,r19,&in,eligible+start,k5,&out,win):(win?e10_optimize_win64(r19,&in,&out):e10_optimize(r19,&in,&out));
+  PackedMachineGraph in={n,C,x->op+at,x->width+at,x->value+at,x->refs+2*at,x->count+start};
+  MachineGraphCode out={o->bytes+64*at,o->length+start,o->recipe+start,o->kind+start,0,0};
+  rc=k5?optimize_packed_machine_graph_for_target(rt,r19,&in,eligible+start,k5,&out,win):(win?e10_optimize_win64(r19,&in,&out):e10_optimize(r19,&in,&out));
   if(!rc)rc=e10_mask_result(rt,n,eligible+start,&out);
  }
  return rc;
 }
-int e10_whole_object_k5_report(const E2Runtime *rt,const E2Runtime *r19,const E2SSA *s,const E2Machine *m,const E2Symbols *sy,const E2SymbolInput *in,E2I cap,E2Object *obj,const E17BPAssets*k5,unsigned*used){
+int e10_whole_object_k5_report(const E2Runtime *rt,const E2Runtime *r19,const E2SSA *s,const E2Machine *m,const E2Symbols *sy,const E2SymbolInput *in,E2I cap,E2Object *obj,const GraphRewriteAssets*k5,unsigned*used){
  if(!rt||!r19||!s||!m||!sy||!in||!obj||s->B!=1||s->F<1||s->F>4096)return 1;
  enum{C=32};int B=(int)s->F;
- E10Input x={.B=B,.C=C};E10Result o={0};E10Splice splice={0};unsigned *eligible=0;
+ PackedMachineGraph x={.B=B,.C=C};MachineGraphCode o={0};MachineCodeSplice splice={0};unsigned *eligible=0;
  void **p[]={(void**)&x.op,(void**)&x.width,(void**)&x.value,(void**)&x.refs,(void**)&x.count,(void**)&o.bytes,(void**)&o.length,(void**)&o.recipe,(void**)&o.kind,(void**)&eligible};
  size_t n=(size_t)B*C,sz[]={n*4,n*4,n*8,n*8,(size_t)B*4,n*64,(size_t)B*4,(size_t)B*4,(size_t)B*4,(size_t)B*4};int rc=0,object_done=0;
  for(int j=0;j<10&&!rc;j++)rc=rt->alloc(rt->user,p[j],sz[j]);
@@ -36,15 +36,15 @@ int e10_whole_object_k5_report(const E2Runtime *rt,const E2Runtime *r19,const E2
  return rc;
 }
 
-int e10_whole_object_k5(const E2Runtime *rt,const E2Runtime *r19,const E2SSA *s,const E2Machine *m,const E2Symbols *sy,const E2SymbolInput *in,E2I cap,E2Object *obj,const E17BPAssets*k5){return e10_whole_object_k5_report(rt,r19,s,m,sy,in,cap,obj,k5,0);}
+int e10_whole_object_k5(const E2Runtime *rt,const E2Runtime *r19,const E2SSA *s,const E2Machine *m,const E2Symbols *sy,const E2SymbolInput *in,E2I cap,E2Object *obj,const GraphRewriteAssets*k5){return e10_whole_object_k5_report(rt,r19,s,m,sy,in,cap,obj,k5,0);}
 
 int e10_whole_object(const E2Runtime *rt,const E2Runtime *r19,const E2SSA *s,const E2Machine *m,const E2Symbols *sy,const E2SymbolInput *in,E2I cap,E2Object *obj){return e10_whole_object_k5(rt,r19,s,m,sy,in,cap,obj,0);}
 
 /* Same verified SSA projection and original optimizer as ELF. Target binding
  * happens before final instruction encoding; install smaller bodies only. */
-int e10_whole_win64_k5(const E2Runtime*rt,const E2SSA*s,const E2Machine*m,unsigned char*uw,E2I stride,E10Splice*splice,const E17BPAssets*k5){
+int e10_whole_win64_k5(const E2Runtime*rt,const E2SSA*s,const E2Machine*m,unsigned char*uw,E2I stride,MachineCodeSplice*splice,const GraphRewriteAssets*k5){
  if(!rt||!s||!m||!uw||!splice||s->B!=1||s->F<1||s->F>4096||(stride!=20&&stride!=64))return 1;
- enum{C=32};int B=(int)s->F;E10Input x={.B=B,.C=C};E10Result o={0};unsigned*eligible=0;int rc=0;
+ enum{C=32};int B=(int)s->F;PackedMachineGraph x={.B=B,.C=C};MachineGraphCode o={0};unsigned*eligible=0;int rc=0;
  void**p[]={(void**)&x.op,(void**)&x.width,(void**)&x.value,(void**)&x.refs,(void**)&x.count,(void**)&o.bytes,(void**)&o.length,(void**)&o.recipe,(void**)&o.kind,(void**)&eligible};
  size_t n=(size_t)B*C,sz[]={n*4,n*4,n*8,n*8,(size_t)B*4,n*64,(size_t)B*4,(size_t)B*4,(size_t)B*4,(size_t)B*4};
  for(int j=0;j<10&&!rc;j++)rc=rt->alloc(rt->user,p[j],sz[j]);
@@ -58,4 +58,4 @@ int e10_whole_win64_k5(const E2Runtime*rt,const E2SSA*s,const E2Machine*m,unsign
  return rc;
 }
 
-int e10_whole_win64(const E2Runtime*rt,const E2SSA*s,const E2Machine*m,unsigned char*uw,E2I stride,E10Splice*splice){return e10_whole_win64_k5(rt,s,m,uw,stride,splice,0);}
+int e10_whole_win64(const E2Runtime*rt,const E2SSA*s,const E2Machine*m,unsigned char*uw,E2I stride,MachineCodeSplice*splice){return e10_whole_win64_k5(rt,s,m,uw,stride,splice,0);}

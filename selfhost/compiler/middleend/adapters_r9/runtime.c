@@ -8,13 +8,13 @@ static void* take(const E2Runtime*t,E2Result*r,size_t n,size_t width){void*p=0;i
 #define AL(T,n) ((T*)take(t,&store,(size_t)(n),sizeof(T)))
 #define RUN(n,g,...) do{if((g)>0){void*aa[]={__VA_ARGS__};rc=t->launch(t->user,#n,(unsigned)(g),1,aa);if(rc)goto done;}}while(0)
 #define CP(d,s,n) do{if((n)>0){rc=t->copy(t->user,d,s,n);if(rc)goto done;}}while(0)
-int e15_cfg_run(const E2Runtime*t,E2FinalSSA*f,const E15Assets*a,I*history){
+int rewrite_control_flow(const E2Runtime*t,E2FinalSSA*f,const ControlFlowRewriteAssets*a,I*history){
  if(!t||!t->alloc||!t->release||!t->copy||!t->launch||!t->sync||!f||!a||!a->bank||!history||a->rounds<1||a->rounds>64)return 1;
  E2SSA*s=&f->ssa;I K=s->K,C=s->C,E=s->E,F=s->F,G=s->G,P=s->P,N=K+1,R=C+1,Q=C*33;
  if(s->B!=1||K<1||K>4096||C<1||C>1000000||R*N>268435455||Q>268435455||F<1||F>K||E<0||E>C||G<0||G>65536||P<0||P>65536||!f->active||!f->reach)return 1;
  E2Result store;memset(&store,0,sizeof store);int rc=0;
  I*entry=AL(I,1),*offset=AL(I,N),*blocks=AL(I,N*2),*rows=AL(I,R*5),*vals=AL(I,C*2),*map=AL(I,C),*rev=AL(I,R),*refs=AL(I,Q*3),*active=AL(I,N),*succ=AL(I,N*2),*phi=AL(I,R*N),*ao=AL(I,N),*so=AL(I,N*2),*po=AL(I,R*N),*edit=AL(I,3),*edges2=AL(I,G*2),*phi2=AL(I,P*3);U*bad=AL(U,1);
- E14Graph graph={N,R,C,Q,0,blocks,rows,vals,refs,a->bank};E14State input={active,succ,phi},output={ao,so,po};E14Scratch w;memset(&w,0,sizeof w);
+ ControlFlowGraph graph={N,R,C,Q,0,blocks,rows,vals,refs,a->bank};ControlFlowState input={active,succ,phi},output={ao,so,po};ControlFlowScratch w;memset(&w,0,sizeof w);
  w.reach[0]=AL(I,N);w.reach[1]=AL(I,N);w.dom[0]=AL(I,N*N);w.dom[1]=AL(I,N*N);w.ids=AL(I,N);w.chosen=AL(I,1);w.accepted=AL(I,1);w.bad=AL(U,1);w.proposal.active=AL(I,N);w.proposal.succ=AL(I,N*2);w.proposal.phi=AL(I,R*N);
  float*features=0,*h0=0,*h1=0,*loc=0,*logits=0;I*top=0;
  if(a->neural){features=AL(float,N*128);h0=AL(float,N*96);h1=AL(float,N*96);loc=AL(float,N);logits=AL(float,N*4);top=AL(I,N);}

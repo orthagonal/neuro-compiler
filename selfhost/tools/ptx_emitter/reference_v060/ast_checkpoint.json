@@ -1,0 +1,71 @@
+{
+  "scope": "original verified ASTs; PTX7 reference regenerated with corrected emitter and compared to physically qualified module hashes",
+  "groups": {
+    "math": {
+      "source_sha256": "6636223b7521eb5024dd93b0753474fd675f2d95eef03ed2a396619f1c66b6b4",
+      "ast_sha256": "f7d68c9f05cd632ee694ec4167af9ec9d166e2dd09644353ca0a7e6b7b3db83f",
+      "ptx_sha256": "113d56e8fb69cceada4ffce74e2b6f40968e9c206440fcf63e6eaeef2693d6bb",
+      "metadata_sha256": "cbab140215257f74c8fb89175a8a2631cd58b3cda9fa024b3011674f94c1c474"
+    },
+    "live": {
+      "source_sha256": "c7effdf18b14b4a3669e4fee729531778330182d79dcb25a52069f5f4c4d5d80",
+      "ast_sha256": "50e91261b4ec00de4c472f224165dc18d46fd726bf849e3265ec2fc549524b2f",
+      "ptx_sha256": "5ed304c529ce65c89f10d29ed55eee6a22ace3e71b0c03595b5724e94d5682eb",
+      "metadata_sha256": "3a182694279d3e3914f299a24a0e4797df067ae17469bf0784d255585b6260b0"
+    },
+    "records": {
+      "source_sha256": "ea9e4086a0d1b331d655187b02b33ad865587ca4f76b85134b2fed66aa0ee455",
+      "ast_sha256": "45a1d27aaa6a7884a01bc26f48a8b42af4d03d7917770e9a326dea1fbb7b3934",
+      "ptx_sha256": "74d49ffc154c17e8d822466153fe9a2010047b3eff9b276496005d265ffc4f57",
+      "metadata_sha256": "4d05af4754fa8d9bd55a0ab33defa48b4be1c36999d36a2e753bfaa7decc97ae"
+    },
+    "search": {
+      "source_sha256": "da5888cafc30584436e912afb9ffc3e86bb63ff80920bd0ec725d230441174b2",
+      "ast_sha256": "09b89f4144c68971a08a65717b7d2a656725db0aa4d295efe096fc3514584167",
+      "ptx_sha256": "eb95e3630340ce26718bcd7a1c45ace43bb8aad9c7bfdc8baea61db4c4519439",
+      "metadata_sha256": "f8ec1e78a45902c603b93589d7182b7efb1d158697db46abe8f71be4c920fe9e"
+    },
+    "neural": {
+      "source_sha256": "420cd86aae849c07c510794a288b5f56e9a7a30df46cca0238cfacd1045dd1b8",
+      "ast_sha256": "800b5eb11f0ff98fbe242bce0398b6ae870c064278dbe476d0d81810cf1aee6f",
+      "ptx_sha256": "5ae69051319cad7977b52e0feab3dad11156d19d25c0494482fbc1f2035d374f",
+      "metadata_sha256": "039414b7c7013538c7cf916a3d5ebb59fe20aab5e69f98c41eca45099e471795"
+    },
+    "fused": {
+      "source_sha256": "b23db333eb56b4c2b35ed30c63387e719acd4cc1a2568d30ebcd0cf14e6dc238",
+      "ast_sha256": "68ad62ac06f4107f827402254af158116a39c15c3eaa9956360cb2fde76c0aee",
+      "ptx_sha256": "965ca4fb5d4e700a666908dd36cc67285d8a9461e4a8ff2af67850abfe12bc23",
+      "metadata_sha256": "2a7043a16d557d0c730169cced36150cd70e8ba13132af0d315b950eddc72988"
+    },
+    "history": {
+      "source_sha256": "636617fa8b46c945704814eece63384d3902baf44757ec29744791a481b888c8",
+      "ast_sha256": "6624625dd1a085807081672a8aeaac9f165cc941abb305e248323f4a0988563b",
+      "ptx_sha256": "367402ec323ca2a0fb488b141744f9fc4e3d5fe36c95d282fb0afb31092c1a99",
+      "metadata_sha256": "a8679b46f0f0f62965c4e26445c48041ce075501ff37a2709e6ce790a65cf5d7"
+    },
+    "neural_local": {
+      "source_sha256": "139ce8a884adbb93f44e5e3512556b243189ad10901fbdf8e6ff41ad2dc7d4dc",
+      "ast_sha256": "d6f09a0cfc7c43572b75ed56a90c5ce1559a36de0251008c1efebe51cb05d6fd",
+      "ptx_sha256": "df709edd71b8307700569ca44ddfb4fada57e6ec9dcaa8b67b7ed192b942a64a",
+      "metadata_sha256": "d22d0891bdf1a43367c62a4dc7fa830a204c0c3ab8757095a16e4980d28287c9"
+    },
+    "chunk4": {
+      "source_sha256": "69f6a325a83659429e721fe1a6c6284cc121ac8d6cffc80b0c1ac3774d873ee1",
+      "ast_sha256": "0998a2ce7b566195060039f09bb085e4573fbd3396d281b0dfa15f5cd9a56fd3",
+      "ptx_sha256": "27abde2aa386a6fd58de8eaa6b0a5a4980394d002d024c12e07a8805ba9f9d7e",
+      "metadata_sha256": "f422a565ef85c1ff9b88c45cf24ae13a8df7b59311663a04fa2ab58609fcf6fe"
+    },
+    "chunk8": {
+      "source_sha256": "bbc46303c10b84e1ba6e78cb4ddf22a8903ef074b8ae1b67cd6dd631d0f47554",
+      "ast_sha256": "c352ce58f832c01e730c7154734602070cefbfdfa6c410ae06267a6c3f0b68eb",
+      "ptx_sha256": "679d280a77c2177410fcafc64c336fc094b2f051032941c42a7ede6286c9b3e9",
+      "metadata_sha256": "723f02089cb5eb2ed045db4ba4d7e5ca68b78c19e54daaad1c1e9fd52cf45906"
+    },
+    "chunk16": {
+      "source_sha256": "75bac1b3e3e9c891129175bf741d4e234efb215d2626856bcad97959edd0d46b",
+      "ast_sha256": "edfd24f3312f83016f16265857814ce34c0b2b186388cfa2d202b6b49ea81003",
+      "ptx_sha256": "34da37f6b14fda6d21c9c805b2d2e5e8b272ef9a27790a29dbd76b1049c50b15",
+      "metadata_sha256": "f81330394be6e7886d408974f0e46b6e1b8cb2f89d35637dd8a9cbcbde9becef"
+    }
+  }
+}

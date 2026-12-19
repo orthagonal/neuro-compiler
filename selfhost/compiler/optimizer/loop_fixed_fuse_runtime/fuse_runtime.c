@@ -1,7 +1,7 @@
 #include "runtime.h"
 #include <limits.h>
 typedef E2I I;typedef unsigned U;
-int e17bu_fuse(const E2Runtime*t,const E2SSA*s,E2Result*r,const I*good,const I*bind,I*stats){if(!t||!s||!r||!good||!bind||!stats||!t->alloc||!t->release||!t->copy||!t->launch||!t->sync)return 1;I C=s->C,O=r->O,K=s->K;if(s->B!=1||C<1||C>1000000||O<1||O>1000000||K<1||K>4096)return 1;int rc=0,na=0,mode=0;void*owned[16];I zero=0,one=1;U uz=0;
+int fuse_fixed_loop_instructions(const E2Runtime*t,const E2SSA*s,E2Result*r,const I*good,const I*bind,I*stats){if(!t||!s||!r||!good||!bind||!stats||!t->alloc||!t->release||!t->copy||!t->launch||!t->sync)return 1;I C=s->C,O=r->O,K=s->K;if(s->B!=1||C<1||C>1000000||O<1||O>1000000||K<1||K>4096)return 1;int rc=0,na=0,mode=0;void*owned[16];I zero=0,one=1;U uz=0;
 #define AL(ty,p,N) ty*p=0;do{rc=t->alloc(t->user,(void**)&p,(size_t)(N)*sizeof(*p));if(rc||!p){if(!rc)rc=1;goto done;}owned[na++]=p;}while(0)
 #define RUN(name,N,...) do{void*av[]={__VA_ARGS__};rc=t->launch(t->user,#name,(unsigned)(N),1,av);if(rc)goto done;}while(0)
 #define FILL(p,N) do{I _n=N;RUN(ncc_e2_fill,_n,&_n,&zero,&p);}while(0)

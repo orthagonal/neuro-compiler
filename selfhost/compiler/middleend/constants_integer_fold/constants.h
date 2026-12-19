@@ -2,11 +2,11 @@
 #define NCC_E17Z_CONSTANTS_H
 #include "compiler/frontend/legacy/type_forest/literals.h"
 /* rows: declaration, member, values, reference, bits, ignore. */
-typedef struct {E2Result storage;E2I *rows;} E17ZEnums;
-int e17z_enums(const E2Runtime*,const E3StructureInput*,const E3Structure*,const E4Types*,const E4Literals*,E17ZEnums*);
-int e17z_enums_release(const E2Runtime*,E17ZEnums*);
+typedef struct {E2Result storage;E2I *rows;} EnumAnalysis;
+int analyze_enums(const E2Runtime*,const StructureAnalysisInput*,const SyntaxStructure*,const TypeAnalysis*,const LiteralAnalysis*,EnumAnalysis*);
+int release_enum_analysis(const E2Runtime*,EnumAnalysis*);
 /* Assertions use the original expression opcode/immediate and declaration type-expression mask. */
-typedef struct {E2Result storage;E2I *rows,*values;} E17ZAssertions;
-int e17z_assertions(const E2Runtime*,const E3StructureInput*,const E3Structure*,const E4Literals*,const E2I*,const E2I*,const E2I*,const E2I*,E17ZAssertions*);
-int e17z_assertions_release(const E2Runtime*,E17ZAssertions*);
+typedef struct {E2Result storage;E2I *rows,*values;} StaticAssertionAnalysis;
+int analyze_static_assertions(const E2Runtime*,const StructureAnalysisInput*,const SyntaxStructure*,const LiteralAnalysis*,const E2I*,const E2I*,const E2I*,const E2I*,StaticAssertionAnalysis*);
+int e17z_assertions_release(const E2Runtime*,StaticAssertionAnalysis*);
 #endif

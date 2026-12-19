@@ -1,0 +1,943 @@
+.version 7.0
+.target sm_75
+.address_size 64
+
+.visible .entry ncc_g3c_keep_kernel(
+    .param .u64 arg0,
+    .param .u64 arg1,
+    .param .u64 arg2,
+    .param .u64 arg3
+)
+{
+    .reg .pred %p;
+    .reg .b64 %off;
+    .reg .b32 %bits;
+    .reg .b64 %v52;
+    .reg .b64 %t52;
+    .reg .b64 %v53;
+    .reg .b64 %t53;
+    .reg .b32 %v54;
+    .reg .b32 %t54;
+    .reg .b64 %v76;
+    .reg .b64 %t76;
+    .reg .b64 %v77;
+    .reg .b64 %t77;
+    .reg .b32 %v79;
+    .reg .b32 %t79;
+    .reg .b64 %v520;
+    .reg .b64 %v522;
+    .reg .b64 %v524;
+    .reg .b64 %v526;
+    .reg .b32 %v529;
+    .reg .b64 %v531;
+    .reg .b32 %v533;
+    .reg .b64 %v535;
+    .reg .b64 %v536;
+    .reg .b32 %v538;
+    .reg .b64 %v540;
+    .reg .b64 %v541;
+    .reg .b32 %v545;
+    .reg .b32 %v546;
+    .reg .b32 %v550;
+    .reg .b64 %v551;
+    .reg .b64 %v552;
+    .reg .b64 %v554;
+    .reg .b32 %v556;
+    .reg .b32 %v557;
+    .reg .b32 %v560;
+    .reg .b64 %v562;
+    .reg .b64 %v563;
+    .reg .b64 %v564;
+    .reg .b64 %v566;
+    .reg .b32 %v568;
+    .reg .b64 %v569;
+    .reg .b32 %v570;
+    .reg .b32 %v571;
+    .reg .b32 %v574;
+    .reg .b32 %v578;
+    .reg .b32 %v580;
+    .reg .b32 %v581;
+    .reg .b64 %v589;
+    .reg .b64 %v590;
+    bra B0;
+B0:
+    ld.param.u64 %v520, [arg0];
+    ld.param.u64 %v522, [arg1];
+    ld.param.u64 %v524, [arg2];
+    ld.param.u64 %v526, [arg3];
+    mov.u32 %v529, %ctaid.x;
+    cvt.s64.u32 %v531, %v529;
+    mov.u32 %v533, %ntid.x;
+    cvt.s64.u32 %v535, %v533;
+    mul.lo.s64 %v536, %v531, %v535;
+    mov.u32 %v538, %tid.x;
+    cvt.s64.u32 %v540, %v538;
+    add.s64 %v541, %v536, %v540;
+    setp.lt.s64 %p, %v541, %v520;
+    selp.u32 %v545, 1, 0, %p;
+    setp.ne.s32 %p, %v545, 0;
+    selp.u32 %v546, 1, 0, %p;
+    setp.ne.s32 %p, %v546, 0;
+    @%p bra E547_0;
+    bra E547_1;
+E547_0:
+    bra B1;
+E547_1:
+    bra B2;
+B1:
+    mov.b32 %v550, 0x00000000;
+    cvt.s64.s32 %v551, %v550;
+    mul.lo.s64 %off, %v551, 8;
+    add.u64 %v552, %v522, %off;
+    ld.s64 %v554, [%v552];
+    setp.lt.s64 %p, %v541, %v554;
+    selp.u32 %v556, 1, 0, %p;
+    setp.ne.s32 %p, %v556, 0;
+    selp.u32 %v557, 1, 0, %p;
+    setp.ne.s32 %p, %v557, 0;
+    @%p bra E558_0;
+    bra E558_1;
+E558_0:
+    bra B4;
+E558_1:
+    bra B5;
+B2:
+    bra B3;
+B3:
+    ret;
+B4:
+    mov.b32 %v560, 0x00000010;
+    cvt.s64.s32 %v562, %v560;
+    mul.lo.s64 %v563, %v562, %v541;
+    mul.lo.s64 %off, %v563, 8;
+    add.u64 %v564, %v524, %off;
+    ld.s64 %v566, [%v564];
+    mov.b32 %v568, 0x00000002;
+    cvt.s64.s32 %v569, %v568;
+    setp.ne.s64 %p, %v566, %v569;
+    selp.u32 %v570, 1, 0, %p;
+    setp.ne.s32 %p, %v570, 0;
+    selp.u32 %v571, 1, 0, %p;
+    mov.b64 %t52, %v526;
+    mov.b64 %t53, %v541;
+    mov.b32 %t54, %v571;
+    mov.b64 %v52, %t52;
+    mov.b64 %v53, %t53;
+    mov.b32 %v54, %t54;
+    bra B6;
+B5:
+    mov.b32 %v574, 0x00000000;
+    mov.b64 %t52, %v526;
+    mov.b64 %t53, %v541;
+    mov.b32 %t54, %v574;
+    mov.b64 %v52, %t52;
+    mov.b64 %v53, %t53;
+    mov.b32 %v54, %t54;
+    bra B6;
+B6:
+    setp.ne.s32 %p, %v54, 0;
+    selp.u32 %v578, 1, 0, %p;
+    setp.ne.s32 %p, %v578, 0;
+    @%p bra E579_0;
+    bra E579_1;
+E579_0:
+    bra B7;
+E579_1:
+    bra B8;
+B7:
+    mov.b32 %v580, 0x00000001;
+    mov.b64 %t76, %v52;
+    mov.b64 %t77, %v53;
+    mov.b32 %t79, %v580;
+    mov.b64 %v76, %t76;
+    mov.b64 %v77, %t77;
+    mov.b32 %v79, %t79;
+    bra B9;
+B8:
+    mov.b32 %v581, 0x00000000;
+    mov.b64 %t76, %v52;
+    mov.b64 %t77, %v53;
+    mov.b32 %t79, %v581;
+    mov.b64 %v76, %t76;
+    mov.b64 %v77, %t77;
+    mov.b32 %v79, %t79;
+    bra B9;
+B9:
+    mul.lo.s64 %off, %v77, 8;
+    add.u64 %v589, %v76, %off;
+    cvt.s64.s32 %v590, %v79;
+    st.s64 [%v589], %v590;
+    bra B3;
+}
+
+.visible .entry ncc_g3c_snapshot_kernel(
+    .param .u64 arg0,
+    .param .u64 arg1,
+    .param .u64 arg2,
+    .param .u64 arg3
+)
+{
+    .reg .pred %p;
+    .reg .b64 %off;
+    .reg .b32 %bits;
+    .reg .b64 %v132;
+    .reg .b64 %t132;
+    .reg .b64 %v133;
+    .reg .b64 %t133;
+    .reg .b32 %v134;
+    .reg .b32 %t134;
+    .reg .b64 %v156;
+    .reg .b64 %t156;
+    .reg .b64 %v157;
+    .reg .b64 %t157;
+    .reg .b32 %v159;
+    .reg .b32 %t159;
+    .reg .b64 %v599;
+    .reg .b64 %v601;
+    .reg .b64 %v603;
+    .reg .b64 %v605;
+    .reg .b32 %v608;
+    .reg .b64 %v610;
+    .reg .b32 %v612;
+    .reg .b64 %v614;
+    .reg .b64 %v615;
+    .reg .b32 %v617;
+    .reg .b64 %v619;
+    .reg .b64 %v620;
+    .reg .b32 %v624;
+    .reg .b32 %v625;
+    .reg .b32 %v629;
+    .reg .b64 %v630;
+    .reg .b64 %v631;
+    .reg .b64 %v633;
+    .reg .b32 %v635;
+    .reg .b32 %v636;
+    .reg .b32 %v639;
+    .reg .b64 %v641;
+    .reg .b64 %v642;
+    .reg .b64 %v643;
+    .reg .b64 %v645;
+    .reg .b32 %v647;
+    .reg .b64 %v648;
+    .reg .b32 %v649;
+    .reg .b32 %v650;
+    .reg .b32 %v653;
+    .reg .b32 %v657;
+    .reg .b32 %v659;
+    .reg .b32 %v660;
+    .reg .b64 %v668;
+    .reg .b64 %v669;
+    bra B10;
+B10:
+    ld.param.u64 %v599, [arg0];
+    ld.param.u64 %v601, [arg1];
+    ld.param.u64 %v603, [arg2];
+    ld.param.u64 %v605, [arg3];
+    mov.u32 %v608, %ctaid.x;
+    cvt.s64.u32 %v610, %v608;
+    mov.u32 %v612, %ntid.x;
+    cvt.s64.u32 %v614, %v612;
+    mul.lo.s64 %v615, %v610, %v614;
+    mov.u32 %v617, %tid.x;
+    cvt.s64.u32 %v619, %v617;
+    add.s64 %v620, %v615, %v619;
+    setp.lt.s64 %p, %v620, %v599;
+    selp.u32 %v624, 1, 0, %p;
+    setp.ne.s32 %p, %v624, 0;
+    selp.u32 %v625, 1, 0, %p;
+    setp.ne.s32 %p, %v625, 0;
+    @%p bra E626_0;
+    bra E626_1;
+E626_0:
+    bra B11;
+E626_1:
+    bra B12;
+B11:
+    mov.b32 %v629, 0x00000000;
+    cvt.s64.s32 %v630, %v629;
+    mul.lo.s64 %off, %v630, 8;
+    add.u64 %v631, %v601, %off;
+    ld.s64 %v633, [%v631];
+    setp.lt.s64 %p, %v620, %v633;
+    selp.u32 %v635, 1, 0, %p;
+    setp.ne.s32 %p, %v635, 0;
+    selp.u32 %v636, 1, 0, %p;
+    setp.ne.s32 %p, %v636, 0;
+    @%p bra E637_0;
+    bra E637_1;
+E637_0:
+    bra B14;
+E637_1:
+    bra B15;
+B12:
+    bra B13;
+B13:
+    ret;
+B14:
+    mov.b32 %v639, 0x00000010;
+    cvt.s64.s32 %v641, %v639;
+    mul.lo.s64 %v642, %v641, %v620;
+    mul.lo.s64 %off, %v642, 8;
+    add.u64 %v643, %v603, %off;
+    ld.s64 %v645, [%v643];
+    mov.b32 %v647, 0x00000002;
+    cvt.s64.s32 %v648, %v647;
+    setp.eq.s64 %p, %v645, %v648;
+    selp.u32 %v649, 1, 0, %p;
+    setp.ne.s32 %p, %v649, 0;
+    selp.u32 %v650, 1, 0, %p;
+    mov.b64 %t132, %v605;
+    mov.b64 %t133, %v620;
+    mov.b32 %t134, %v650;
+    mov.b64 %v132, %t132;
+    mov.b64 %v133, %t133;
+    mov.b32 %v134, %t134;
+    bra B16;
+B15:
+    mov.b32 %v653, 0x00000000;
+    mov.b64 %t132, %v605;
+    mov.b64 %t133, %v620;
+    mov.b32 %t134, %v653;
+    mov.b64 %v132, %t132;
+    mov.b64 %v133, %t133;
+    mov.b32 %v134, %t134;
+    bra B16;
+B16:
+    setp.ne.s32 %p, %v134, 0;
+    selp.u32 %v657, 1, 0, %p;
+    setp.ne.s32 %p, %v657, 0;
+    @%p bra E658_0;
+    bra E658_1;
+E658_0:
+    bra B17;
+E658_1:
+    bra B18;
+B17:
+    mov.b32 %v659, 0x00000001;
+    mov.b64 %t156, %v132;
+    mov.b64 %t157, %v133;
+    mov.b32 %t159, %v659;
+    mov.b64 %v156, %t156;
+    mov.b64 %v157, %t157;
+    mov.b32 %v159, %t159;
+    bra B19;
+B18:
+    mov.b32 %v660, 0x00000000;
+    mov.b64 %t156, %v132;
+    mov.b64 %t157, %v133;
+    mov.b32 %t159, %v660;
+    mov.b64 %v156, %t156;
+    mov.b64 %v157, %t157;
+    mov.b32 %v159, %t159;
+    bra B19;
+B19:
+    mul.lo.s64 %off, %v157, 8;
+    add.u64 %v668, %v156, %off;
+    cvt.s64.s32 %v669, %v159;
+    st.s64 [%v668], %v669;
+    bra B13;
+}
+
+.visible .entry ncc_g3c_preserve_kernel(
+    .param .u64 arg0,
+    .param .u64 arg1,
+    .param .u64 arg2,
+    .param .u64 arg3,
+    .param .u64 arg4
+)
+{
+    .reg .pred %p;
+    .reg .b64 %off;
+    .reg .b32 %bits;
+    .reg .b64 %v225;
+    .reg .b64 %t225;
+    .reg .b64 %v226;
+    .reg .b64 %t226;
+    .reg .b32 %v227;
+    .reg .b32 %t227;
+    .reg .b64 %v255;
+    .reg .b64 %t255;
+    .reg .b64 %v256;
+    .reg .b64 %t256;
+    .reg .b32 %v258;
+    .reg .b32 %t258;
+    .reg .b64 %v285;
+    .reg .b64 %t285;
+    .reg .b64 %v286;
+    .reg .b64 %t286;
+    .reg .b32 %v289;
+    .reg .b32 %t289;
+    .reg .b64 %v678;
+    .reg .b64 %v680;
+    .reg .b64 %v682;
+    .reg .b64 %v684;
+    .reg .b64 %v686;
+    .reg .b32 %v689;
+    .reg .b64 %v691;
+    .reg .b32 %v693;
+    .reg .b64 %v695;
+    .reg .b64 %v696;
+    .reg .b32 %v698;
+    .reg .b64 %v700;
+    .reg .b64 %v701;
+    .reg .b32 %v705;
+    .reg .b32 %v706;
+    .reg .b32 %v710;
+    .reg .b64 %v711;
+    .reg .b64 %v712;
+    .reg .b64 %v714;
+    .reg .b32 %v716;
+    .reg .b32 %v717;
+    .reg .b64 %v721;
+    .reg .b64 %v723;
+    .reg .b32 %v725;
+    .reg .b32 %v728;
+    .reg .b64 %v730;
+    .reg .b64 %v731;
+    .reg .b64 %v732;
+    .reg .b64 %v734;
+    .reg .b32 %v736;
+    .reg .b64 %v737;
+    .reg .b32 %v738;
+    .reg .b32 %v739;
+    .reg .b32 %v742;
+    .reg .b32 %v746;
+    .reg .b32 %v749;
+    .reg .b32 %v753;
+    .reg .b32 %v755;
+    .reg .b32 %v756;
+    .reg .b64 %v764;
+    .reg .b64 %v765;
+    bra B20;
+B20:
+    ld.param.u64 %v678, [arg0];
+    ld.param.u64 %v680, [arg1];
+    ld.param.u64 %v682, [arg2];
+    ld.param.u64 %v684, [arg3];
+    ld.param.u64 %v686, [arg4];
+    mov.u32 %v689, %ctaid.x;
+    cvt.s64.u32 %v691, %v689;
+    mov.u32 %v693, %ntid.x;
+    cvt.s64.u32 %v695, %v693;
+    mul.lo.s64 %v696, %v691, %v695;
+    mov.u32 %v698, %tid.x;
+    cvt.s64.u32 %v700, %v698;
+    add.s64 %v701, %v696, %v700;
+    setp.lt.s64 %p, %v701, %v678;
+    selp.u32 %v705, 1, 0, %p;
+    setp.ne.s32 %p, %v705, 0;
+    selp.u32 %v706, 1, 0, %p;
+    setp.ne.s32 %p, %v706, 0;
+    @%p bra E707_0;
+    bra E707_1;
+E707_0:
+    bra B21;
+E707_1:
+    bra B22;
+B21:
+    mov.b32 %v710, 0x00000000;
+    cvt.s64.s32 %v711, %v710;
+    mul.lo.s64 %off, %v711, 8;
+    add.u64 %v712, %v680, %off;
+    ld.s64 %v714, [%v712];
+    setp.lt.s64 %p, %v701, %v714;
+    selp.u32 %v716, 1, 0, %p;
+    setp.ne.s32 %p, %v716, 0;
+    selp.u32 %v717, 1, 0, %p;
+    setp.ne.s32 %p, %v717, 0;
+    @%p bra E718_0;
+    bra E718_1;
+E718_0:
+    bra B24;
+E718_1:
+    bra B25;
+B22:
+    bra B23;
+B23:
+    ret;
+B24:
+    mul.lo.s64 %off, %v701, 8;
+    add.u64 %v721, %v682, %off;
+    ld.s64 %v723, [%v721];
+    setp.ne.s64 %p, %v723, 0;
+    selp.u32 %v725, 1, 0, %p;
+    setp.ne.s32 %p, %v725, 0;
+    @%p bra E726_0;
+    bra E726_1;
+E726_0:
+    bra B28;
+E726_1:
+    bra B27;
+B25:
+    mov.b32 %v749, 0x00000000;
+    mov.b64 %t225, %v686;
+    mov.b64 %t226, %v701;
+    mov.b32 %t227, %v749;
+    mov.b64 %v225, %t225;
+    mov.b64 %v226, %t226;
+    mov.b32 %v227, %t227;
+    bra B26;
+B26:
+    setp.ne.s32 %p, %v227, 0;
+    selp.u32 %v753, 1, 0, %p;
+    setp.ne.s32 %p, %v753, 0;
+    @%p bra E754_0;
+    bra E754_1;
+E754_0:
+    bra B30;
+E754_1:
+    bra B31;
+B27:
+    mov.b32 %v728, 0x00000010;
+    cvt.s64.s32 %v730, %v728;
+    mul.lo.s64 %v731, %v730, %v701;
+    mul.lo.s64 %off, %v731, 8;
+    add.u64 %v732, %v684, %off;
+    ld.s64 %v734, [%v732];
+    mov.b32 %v736, 0x00000002;
+    cvt.s64.s32 %v737, %v736;
+    setp.ne.s64 %p, %v734, %v737;
+    selp.u32 %v738, 1, 0, %p;
+    setp.ne.s32 %p, %v738, 0;
+    selp.u32 %v739, 1, 0, %p;
+    mov.b64 %t255, %v686;
+    mov.b64 %t256, %v701;
+    mov.b32 %t258, %v739;
+    mov.b64 %v255, %t255;
+    mov.b64 %v256, %t256;
+    mov.b32 %v258, %t258;
+    bra B29;
+B28:
+    mov.b32 %v742, 0x00000001;
+    mov.b64 %t255, %v686;
+    mov.b64 %t256, %v701;
+    mov.b32 %t258, %v742;
+    mov.b64 %v255, %t255;
+    mov.b64 %v256, %t256;
+    mov.b32 %v258, %t258;
+    bra B29;
+B29:
+    setp.ne.s32 %p, %v258, 0;
+    selp.u32 %v746, 1, 0, %p;
+    mov.b64 %t225, %v255;
+    mov.b64 %t226, %v256;
+    mov.b32 %t227, %v746;
+    mov.b64 %v225, %t225;
+    mov.b64 %v226, %t226;
+    mov.b32 %v227, %t227;
+    bra B26;
+B30:
+    mov.b32 %v755, 0x00000001;
+    mov.b64 %t285, %v225;
+    mov.b64 %t286, %v226;
+    mov.b32 %t289, %v755;
+    mov.b64 %v285, %t285;
+    mov.b64 %v286, %t286;
+    mov.b32 %v289, %t289;
+    bra B32;
+B31:
+    mov.b32 %v756, 0x00000000;
+    mov.b64 %t285, %v225;
+    mov.b64 %t286, %v226;
+    mov.b32 %t289, %v756;
+    mov.b64 %v285, %t285;
+    mov.b64 %v286, %t286;
+    mov.b32 %v289, %t289;
+    bra B32;
+B32:
+    mul.lo.s64 %off, %v286, 8;
+    add.u64 %v764, %v285, %off;
+    cvt.s64.s32 %v765, %v289;
+    st.s64 [%v764], %v765;
+    bra B23;
+}
+
+.visible .entry ncc_r20_ep_pack_kernel(
+    .param .u64 arg0,
+    .param .u64 arg1,
+    .param .u64 arg2,
+    .param .u64 arg3,
+    .param .u64 arg4
+)
+{
+    .reg .pred %p;
+    .reg .b64 %off;
+    .reg .b32 %bits;
+    .reg .b64 %v327;
+    .reg .b64 %t327;
+    .reg .b64 %v328;
+    .reg .b64 %t328;
+    .reg .b64 %v329;
+    .reg .b64 %t329;
+    .reg .b64 %v330;
+    .reg .b64 %t330;
+    .reg .b64 %v331;
+    .reg .b64 %t331;
+    .reg .b64 %v332;
+    .reg .b64 %t332;
+    .reg .b32 %v333;
+    .reg .b32 %t333;
+    .reg .b64 %v363;
+    .reg .b64 %t363;
+    .reg .b64 %v364;
+    .reg .b64 %t364;
+    .reg .b64 %v366;
+    .reg .b64 %t366;
+    .reg .b64 %v367;
+    .reg .b64 %t367;
+    .reg .b64 %v368;
+    .reg .b64 %t368;
+    .reg .b32 %v370;
+    .reg .b32 %t370;
+    .reg .b64 %v400;
+    .reg .b64 %t400;
+    .reg .b64 %v402;
+    .reg .b64 %t402;
+    .reg .b64 %v403;
+    .reg .b64 %t403;
+    .reg .b64 %v404;
+    .reg .b64 %t404;
+    .reg .b32 %v407;
+    .reg .b32 %t407;
+    .reg .b64 %v436;
+    .reg .b64 %t436;
+    .reg .b64 %v438;
+    .reg .b64 %t438;
+    .reg .b64 %v439;
+    .reg .b64 %t439;
+    .reg .b64 %v440;
+    .reg .b64 %t440;
+    .reg .b32 %v444;
+    .reg .b32 %t444;
+    .reg .b64 %v474;
+    .reg .b64 %t474;
+    .reg .b64 %v475;
+    .reg .b64 %t475;
+    .reg .b64 %v476;
+    .reg .b64 %t476;
+    .reg .b32 %v481;
+    .reg .b32 %t481;
+    .reg .b64 %v774;
+    .reg .b64 %v776;
+    .reg .b64 %v778;
+    .reg .b64 %v780;
+    .reg .b64 %v782;
+    .reg .b32 %v785;
+    .reg .b64 %v787;
+    .reg .b32 %v789;
+    .reg .b64 %v791;
+    .reg .b64 %v792;
+    .reg .b32 %v794;
+    .reg .b64 %v796;
+    .reg .b64 %v797;
+    .reg .b32 %v800;
+    .reg .b64 %v801;
+    .reg .b32 %v802;
+    .reg .b32 %v803;
+    .reg .b32 %v807;
+    .reg .b32 %v808;
+    .reg .b32 %v811;
+    .reg .b32 %v815;
+    .reg .b64 %v819;
+    .reg .b64 %v821;
+    .reg .b32 %v823;
+    .reg .b64 %v824;
+    .reg .b32 %v825;
+    .reg .b32 %v826;
+    .reg .b32 %v829;
+    .reg .b32 %v833;
+    .reg .b32 %v837;
+    .reg .b64 %v838;
+    .reg .b64 %v839;
+    .reg .b64 %v840;
+    .reg .b64 %v842;
+    .reg .b32 %v845;
+    .reg .b32 %v846;
+    .reg .b32 %v849;
+    .reg .b32 %v853;
+    .reg .b64 %v857;
+    .reg .b64 %v859;
+    .reg .b32 %v861;
+    .reg .b64 %v862;
+    .reg .b32 %v863;
+    .reg .b32 %v864;
+    .reg .b32 %v867;
+    .reg .b32 %v871;
+    .reg .b64 %v875;
+    .reg .b64 %v877;
+    .reg .b32 %v880;
+    .reg .b32 %v881;
+    .reg .b32 %v884;
+    .reg .b32 %v888;
+    .reg .b64 %v894;
+    .reg .b64 %v896;
+    .reg .b32 %v898;
+    .reg .b64 %v899;
+    .reg .b64 %v900;
+    .reg .b64 %v901;
+    bra B33;
+B33:
+    ld.param.u64 %v774, [arg0];
+    ld.param.u64 %v776, [arg1];
+    ld.param.u64 %v778, [arg2];
+    ld.param.u64 %v780, [arg3];
+    ld.param.u64 %v782, [arg4];
+    mov.u32 %v785, %ctaid.x;
+    cvt.s64.u32 %v787, %v785;
+    mov.u32 %v789, %ntid.x;
+    cvt.s64.u32 %v791, %v789;
+    mul.lo.s64 %v792, %v787, %v791;
+    mov.u32 %v794, %tid.x;
+    cvt.s64.u32 %v796, %v794;
+    add.s64 %v797, %v792, %v796;
+    mov.b32 %v800, 0x00000000;
+    cvt.s64.s32 %v801, %v800;
+    setp.ge.s64 %p, %v797, %v801;
+    selp.u32 %v802, 1, 0, %p;
+    setp.ne.s32 %p, %v802, 0;
+    selp.u32 %v803, 1, 0, %p;
+    setp.ne.s32 %p, %v803, 0;
+    @%p bra E804_0;
+    bra E804_1;
+E804_0:
+    bra B34;
+E804_1:
+    bra B35;
+B34:
+    setp.lt.s64 %p, %v797, %v774;
+    selp.u32 %v807, 1, 0, %p;
+    setp.ne.s32 %p, %v807, 0;
+    selp.u32 %v808, 1, 0, %p;
+    mov.b64 %t327, %v774;
+    mov.b64 %t328, %v776;
+    mov.b64 %t329, %v778;
+    mov.b64 %t330, %v780;
+    mov.b64 %t331, %v782;
+    mov.b64 %t332, %v797;
+    mov.b32 %t333, %v808;
+    mov.b64 %v327, %t327;
+    mov.b64 %v328, %t328;
+    mov.b64 %v329, %t329;
+    mov.b64 %v330, %t330;
+    mov.b64 %v331, %t331;
+    mov.b64 %v332, %t332;
+    mov.b32 %v333, %t333;
+    bra B36;
+B35:
+    mov.b32 %v811, 0x00000000;
+    mov.b64 %t327, %v774;
+    mov.b64 %t328, %v776;
+    mov.b64 %t329, %v778;
+    mov.b64 %t330, %v780;
+    mov.b64 %t331, %v782;
+    mov.b64 %t332, %v797;
+    mov.b32 %t333, %v811;
+    mov.b64 %v327, %t327;
+    mov.b64 %v328, %t328;
+    mov.b64 %v329, %t329;
+    mov.b64 %v330, %t330;
+    mov.b64 %v331, %t331;
+    mov.b64 %v332, %t332;
+    mov.b32 %v333, %t333;
+    bra B36;
+B36:
+    setp.ne.s32 %p, %v333, 0;
+    selp.u32 %v815, 1, 0, %p;
+    setp.ne.s32 %p, %v815, 0;
+    @%p bra E816_0;
+    bra E816_1;
+E816_0:
+    bra B37;
+E816_1:
+    bra B38;
+B37:
+    mul.lo.s64 %off, %v332, 8;
+    add.u64 %v819, %v329, %off;
+    ld.s64 %v821, [%v819];
+    mov.b32 %v823, 0x00000001;
+    cvt.s64.s32 %v824, %v823;
+    setp.eq.s64 %p, %v821, %v824;
+    selp.u32 %v825, 1, 0, %p;
+    setp.ne.s32 %p, %v825, 0;
+    selp.u32 %v826, 1, 0, %p;
+    mov.b64 %t363, %v327;
+    mov.b64 %t364, %v328;
+    mov.b64 %t366, %v330;
+    mov.b64 %t367, %v331;
+    mov.b64 %t368, %v332;
+    mov.b32 %t370, %v826;
+    mov.b64 %v363, %t363;
+    mov.b64 %v364, %t364;
+    mov.b64 %v366, %t366;
+    mov.b64 %v367, %t367;
+    mov.b64 %v368, %t368;
+    mov.b32 %v370, %t370;
+    bra B39;
+B38:
+    mov.b32 %v829, 0x00000000;
+    mov.b64 %t363, %v327;
+    mov.b64 %t364, %v328;
+    mov.b64 %t366, %v330;
+    mov.b64 %t367, %v331;
+    mov.b64 %t368, %v332;
+    mov.b32 %t370, %v829;
+    mov.b64 %v363, %t363;
+    mov.b64 %v364, %t364;
+    mov.b64 %v366, %t366;
+    mov.b64 %v367, %t367;
+    mov.b64 %v368, %t368;
+    mov.b32 %v370, %t370;
+    bra B39;
+B39:
+    setp.ne.s32 %p, %v370, 0;
+    selp.u32 %v833, 1, 0, %p;
+    setp.ne.s32 %p, %v833, 0;
+    @%p bra E834_0;
+    bra E834_1;
+E834_0:
+    bra B40;
+E834_1:
+    bra B41;
+B40:
+    mov.b32 %v837, 0x00000001;
+    cvt.s64.s32 %v838, %v837;
+    sub.s64 %v839, %v363, %v838;
+    mul.lo.s64 %off, %v839, 8;
+    add.u64 %v840, %v366, %off;
+    ld.s64 %v842, [%v840];
+    setp.le.s64 %p, %v842, %v364;
+    selp.u32 %v845, 1, 0, %p;
+    setp.ne.s32 %p, %v845, 0;
+    selp.u32 %v846, 1, 0, %p;
+    mov.b64 %t400, %v364;
+    mov.b64 %t402, %v366;
+    mov.b64 %t403, %v367;
+    mov.b64 %t404, %v368;
+    mov.b32 %t407, %v846;
+    mov.b64 %v400, %t400;
+    mov.b64 %v402, %t402;
+    mov.b64 %v403, %t403;
+    mov.b64 %v404, %t404;
+    mov.b32 %v407, %t407;
+    bra B42;
+B41:
+    mov.b32 %v849, 0x00000000;
+    mov.b64 %t400, %v364;
+    mov.b64 %t402, %v366;
+    mov.b64 %t403, %v367;
+    mov.b64 %t404, %v368;
+    mov.b32 %t407, %v849;
+    mov.b64 %v400, %t400;
+    mov.b64 %v402, %t402;
+    mov.b64 %v403, %t403;
+    mov.b64 %v404, %t404;
+    mov.b32 %v407, %t407;
+    bra B42;
+B42:
+    setp.ne.s32 %p, %v407, 0;
+    selp.u32 %v853, 1, 0, %p;
+    setp.ne.s32 %p, %v853, 0;
+    @%p bra E854_0;
+    bra E854_1;
+E854_0:
+    bra B43;
+E854_1:
+    bra B44;
+B43:
+    mul.lo.s64 %off, %v404, 8;
+    add.u64 %v857, %v402, %off;
+    ld.s64 %v859, [%v857];
+    mov.b32 %v861, 0x00000000;
+    cvt.s64.s32 %v862, %v861;
+    setp.gt.s64 %p, %v859, %v862;
+    selp.u32 %v863, 1, 0, %p;
+    setp.ne.s32 %p, %v863, 0;
+    selp.u32 %v864, 1, 0, %p;
+    mov.b64 %t436, %v400;
+    mov.b64 %t438, %v402;
+    mov.b64 %t439, %v403;
+    mov.b64 %t440, %v404;
+    mov.b32 %t444, %v864;
+    mov.b64 %v436, %t436;
+    mov.b64 %v438, %t438;
+    mov.b64 %v439, %t439;
+    mov.b64 %v440, %t440;
+    mov.b32 %v444, %t444;
+    bra B45;
+B44:
+    mov.b32 %v867, 0x00000000;
+    mov.b64 %t436, %v400;
+    mov.b64 %t438, %v402;
+    mov.b64 %t439, %v403;
+    mov.b64 %t440, %v404;
+    mov.b32 %t444, %v867;
+    mov.b64 %v436, %t436;
+    mov.b64 %v438, %t438;
+    mov.b64 %v439, %t439;
+    mov.b64 %v440, %t440;
+    mov.b32 %v444, %t444;
+    bra B45;
+B45:
+    setp.ne.s32 %p, %v444, 0;
+    selp.u32 %v871, 1, 0, %p;
+    setp.ne.s32 %p, %v871, 0;
+    @%p bra E872_0;
+    bra E872_1;
+E872_0:
+    bra B46;
+E872_1:
+    bra B47;
+B46:
+    mul.lo.s64 %off, %v440, 8;
+    add.u64 %v875, %v438, %off;
+    ld.s64 %v877, [%v875];
+    setp.le.s64 %p, %v877, %v436;
+    selp.u32 %v880, 1, 0, %p;
+    setp.ne.s32 %p, %v880, 0;
+    selp.u32 %v881, 1, 0, %p;
+    mov.b64 %t474, %v438;
+    mov.b64 %t475, %v439;
+    mov.b64 %t476, %v440;
+    mov.b32 %t481, %v881;
+    mov.b64 %v474, %t474;
+    mov.b64 %v475, %t475;
+    mov.b64 %v476, %t476;
+    mov.b32 %v481, %t481;
+    bra B48;
+B47:
+    mov.b32 %v884, 0x00000000;
+    mov.b64 %t474, %v438;
+    mov.b64 %t475, %v439;
+    mov.b64 %t476, %v440;
+    mov.b32 %t481, %v884;
+    mov.b64 %v474, %t474;
+    mov.b64 %v475, %t475;
+    mov.b64 %v476, %t476;
+    mov.b32 %v481, %t481;
+    bra B48;
+B48:
+    setp.ne.s32 %p, %v481, 0;
+    selp.u32 %v888, 1, 0, %p;
+    setp.ne.s32 %p, %v888, 0;
+    @%p bra E889_0;
+    bra E889_1;
+E889_0:
+    bra B49;
+E889_1:
+    bra B50;
+B49:
+    mul.lo.s64 %off, %v476, 8;
+    add.u64 %v894, %v474, %off;
+    ld.s64 %v896, [%v894];
+    mov.b32 %v898, 0x00000001;
+    cvt.s64.s32 %v899, %v898;
+    sub.s64 %v900, %v896, %v899;
+    mul.lo.s64 %off, %v900, 8;
+    add.u64 %v901, %v475, %off;
+    st.s64 [%v901], %v476;
+    bra B51;
+B50:
+    bra B51;
+B51:
+    ret;
+}

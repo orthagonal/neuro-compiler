@@ -8,7 +8,7 @@
 #endif
 /* Pure legality prefilter: every admitted candidate must still pass the
  * original E12 machine proof. The original bank chooses the rewrite. */
-static R20_R_HD E2I r20_region_flag(E2I q,const E11Candidates&c){
+static R20_R_HD E2I r20_region_flag(E2I q,const RegionalCandidates&c){
  return c.reason[q]==1 && c.meta[q*7+6]==0 && c.meta[q*7+3]>0 && c.meta[q*7+3]==c.meta[q*7+5];
 }
 /* Compare exact MIR bundles in their stable SSA-row order. Return function

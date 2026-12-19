@@ -3,7 +3,7 @@
 /* Borrow live semantic tensors from the same source transaction. */
 int r20_live_source(const E2Runtime *rt,const E17AUSource *source,E2FinalSSA *final,E2I *added){
  if(!source||!final||!added)return 1;
- const E17ADCompilation *c=e17au_source_compilation(source);
+ const PlannedSourceCompilation *c=e17au_source_compilation(source);
  const E2FinalSSA *f=e17au_source_final(source);
  const E2Plan *p=e17au_source_plan(source);
  const E2SymbolInput *sy=e17au_source_symbols(source);

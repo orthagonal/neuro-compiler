@@ -6,17 +6,17 @@
 #define E9_GRAPH_FIELDS 197
 #define E9_ROOT_FIELDS 5
 #define E9_SCRATCH_FIELDS 2048
-typedef struct {E2Result storage;E2I B,C;E2I *canonical,*canonical_ok,*roots,*count,*overflow,*graphs,*ids,*valid,*order;E8Graph packed;} E9Crops;
-typedef struct {E2Result storage;E2I B;E2I *graph,*valid;} E9Graphs;
-typedef struct {E2Result storage;E2I B;E2I *graph,*selected,*cost;} E9Choice;
-typedef struct {E2Result storage;E2I B;E2I *ids;} E9IDs;
-typedef struct {E2I C;const E2I *kind,*literal,*same,*widths,*length,*dst;} E9RootAssets;
+typedef struct {E2Result storage;E2I B,C;E2I *canonical,*canonical_ok,*roots,*count,*overflow,*graphs,*ids,*valid,*order;PackedRewriteGraph packed;} GraphSlices;
+typedef struct {E2Result storage;E2I B;E2I *graph,*valid;} GraphBatch;
+typedef struct {E2Result storage;E2I B;E2I *graph,*selected,*cost;} GraphSelection;
+typedef struct {E2Result storage;E2I B;E2I *ids;} RewriteIDColumn;
+typedef struct {E2I C;const E2I *kind,*literal,*same,*widths,*length,*dst;} RootRewriteAssets;
 /* Capacity C is chosen by caller, never read from logical device counts.
  * B*C <= 2047 for direct E8 use. Overflow invalidates the entire graph. */
-int e9_crops(const E2Runtime*,E2I B,E2I C,const E2I*,E9Crops*);
-int e9_materialize(const E2Runtime*,E2I B,const E2I*,const E2I*,const E8Edit*,E9Graphs*);
-int e9_splice(const E2Runtime*,const E9Crops*,const E9Graphs*,E9Graphs*);
-int e9_root_apply(const E2Runtime*,E2I B,const E2I*,const E2I*,const E2I*,const E2I*,const E9RootAssets*,E9Graphs*);
-int e9_choose(const E2Runtime*,E2I B,E2I C,const E2I*,const E2I*,const E2I*,const E2I*,const E2I*,E9Choice*);
-int e9_column(const E2Runtime*,const E8Proposals*,E2I slot,const E2I*valid,E9IDs*);
+int slice_rewrite_graphs(const E2Runtime*,E2I B,E2I C,const E2I*,GraphSlices*);
+int materialize_rewrite_graphs(const E2Runtime*,E2I B,const E2I*,const E2I*,const GraphRewriteResult*,GraphBatch*);
+int splice_rewrite_graphs(const E2Runtime*,const GraphSlices*,const GraphBatch*,GraphBatch*);
+int apply_root_rewrite(const E2Runtime*,E2I B,const E2I*,const E2I*,const E2I*,const E2I*,const RootRewriteAssets*,GraphBatch*);
+int choose_rewrite_graph(const E2Runtime*,E2I B,E2I C,const E2I*,const E2I*,const E2I*,const E2I*,const E2I*,GraphSelection*);
+int extract_rewrite_id_column(const E2Runtime*,const RewriteProposals*,E2I slot,const E2I*valid,RewriteIDColumn*);
 #endif

@@ -1,7 +1,7 @@
 #include "runtime.h"
 typedef E2I I;typedef unsigned U;typedef unsigned char B;
-static int net(const E17AYNet*n){return n->w0&&n->b0&&n->w1&&n->b1;}
-int e17bd_live_guarded_mode(const E2Runtime*t,const E2SSA*s,E2Result*r,const E17BCAssets*m,I*stats,int apply,const I*guard,int identity){
+static int net(const PackedDecisionNetwork*n){return n->w0&&n->b0&&n->w1&&n->b1;}
+int rewrite_live_def_use_guarded_mode(const E2Runtime*t,const E2SSA*s,E2Result*r,const DefUseRewriteAssets*m,I*stats,int apply,const I*guard,int identity){
  if(!t||!t->alloc||!t->release||!t->launch||!t->sync||!s||!r||!m||!stats||!m->bank||!net(&m->locator)||!net(&m->selector)||!s->producer||!s->counts||!s->blocks||!r->headers||!r->operands||!r->count||!r->mir_status||!r->row_offsets||!r->block_offsets)return 1;
  I b=s->B,O=s->O,C=s->C,K=s->K,V=r->V,N=5,L=192,D=6,T=4;
  if(b<1||b>65535||O<1||O>1000000||C<1||C>1000000||K<1||K>1000000||V<1||V>1000000||b*V>4000000||b*C>4000000||b*K>4000000||(apply!=0&&apply!=1)||r->B!=b||r->O!=O||r->C!=C||r->K!=K)return 1;
@@ -43,6 +43,6 @@ int e17bd_live_guarded_mode(const E2Runtime*t,const E2SSA*s,E2Result*r,const E17
  done:{int e=t->sync(t->user);if(!rc)rc=e;while(n){e=t->release(t->user,owned[--n]);if(!rc)rc=e;}}return rc;
 }
 
-int e17bd_live(const E2Runtime*t,const E2SSA*s,E2Result*r,const E17BCAssets*m,I*stats,int apply){return e17bd_live_guarded(t,s,r,m,stats,apply,0);}
+int rewrite_live_def_use(const E2Runtime*t,const E2SSA*s,E2Result*r,const DefUseRewriteAssets*m,I*stats,int apply){return rewrite_live_def_use_guarded(t,s,r,m,stats,apply,0);}
 
-int e17bd_live_guarded(const E2Runtime*t,const E2SSA*s,E2Result*r,const E17BCAssets*m,I*stats,int apply,const I*guard){return e17bd_live_guarded_mode(t,s,r,m,stats,apply,guard,0);}
+int rewrite_live_def_use_guarded(const E2Runtime*t,const E2SSA*s,E2Result*r,const DefUseRewriteAssets*m,I*stats,int apply,const I*guard){return rewrite_live_def_use_guarded_mode(t,s,r,m,stats,apply,guard,0);}

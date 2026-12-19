@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 typedef unsigned long long DP;
-static const E2Runtime *rt;static E10Result *res;static DP allocs[128];static int ac,err,B,C,N;
+static const E2Runtime *rt;static MachineGraphCode *res;static DP allocs[128];static int ac,err,B,C,N;
 static DP make(unsigned long bytes){void *d=0;if(err)return 0;if(ac>=128||!bytes){err=1;return 0;}err=rt->alloc(rt->user,&d,bytes);if(err||!d){if(!err)err=1;return 0;}allocs[ac++]=(DP)(uintptr_t)d;res->requested_bytes+=bytes;return (DP)(uintptr_t)d;}
 static void flip(DP*a,DP*b){DP q=*a;*a=*b;*b=q;}
 static void copy(DP a,DP b,unsigned long n){if(!err)err=rt->copy(rt->user,(void*)(uintptr_t)a,(const void*)(uintptr_t)b,n);}
@@ -36,7 +36,7 @@ static void buffers(void){int m=N*18,b=B*18,pairs=m*C;unsigned long a=N*4UL;
  o=make(a);w=make(a);v=make(a*2);r=make(a*2);l=make(a);count=make(B*4UL);oo=make(a);vv=make(a*2);rr=make(a*2);ll=make(a);baseo=make(a);basev=make(a*2);baser=make(a*2);basel=make(a);u=make(m*4UL);end=make(m*4UL);p1=make(N*48UL);p2=make(N*40UL);pick=make(B*4UL);rule=make(a);tmp1=make(a);tmp2=make(a);bit0=make(a*64);bit1=make(a*64);bit2=make(a*64);hit=make(a);coef1=make(N*(C+1)*8UL);coef2=make(N*(C+1)*8UL);stats=make(a*4);flags=make(a);
  ao=make(m*4UL);aw=make(m*4UL);av=make(m*8UL);ar=make(m*8UL);al=make(m*4UL);af=make(m*4UL);home=make(m*4UL);home2=make(m*4UL);comm=make(m*4UL);chain=make(m*4UL);chain2=make(m*4UL);ret=make(b*4UL);variant=make(b*4UL);priority=make(m*4UL);pred=make(m*4UL);conf=make(pairs*4UL);succ=make(pairs*4UL);state=make(m*36UL);score=make(m*36UL);cand=make(m*4UL);rows=make(m*96UL);mask=make(m*8UL);rc=make(m*8UL);valid=make(b*4UL);zero=make(b*4UL);tot=make(b*4UL);choice=make(B*4UL);bcost=make(B*4UL);brows=make(N*96UL);bmask=make(N*8UL);best=make(B*4UL);recipe=make(B*4UL);kind=make(B*4UL);crows=make(N*96UL);cmask=make(N*8UL);raw=make(N*64UL);size=make(N*8UL);offset=make(N*8UL);len=make(B*4UL);code=make(N*64UL);clear(zero,b*4UL);clear(code,N*64UL);clear(flags,a);}
 
-static int optimize_target(const E2Runtime *runtime,const E10Input *in,E10Result *out,int win){
+static int optimize_target(const E2Runtime *runtime,const PackedMachineGraph *in,MachineGraphCode *out,int win){
  if(!runtime||!runtime->alloc||!runtime->release||!runtime->launch||!runtime->copy||!runtime->sync||!in||!out||!in->op||!in->width||!in->value||!in->refs||!in->count||!out->bytes||!out->length||!out->recipe||!out->kind)return 1;
  if(in->B<1||in->B>512||in->C<2||in->C>128||(long long)in->B*in->C*in->C*18>8000000)return 1;
  rt=runtime;res=out;out->requested_bytes=0;out->launches=0;ac=0;err=0;B=in->B;C=in->C;N=B*C;
@@ -56,5 +56,5 @@ static int optimize_target(const E2Runtime *runtime,const E10Input *in,E10Result
  int rc=rt->sync(rt->user);if(!err)err=rc;while(ac){rc=rt->release(rt->user,(void*)(uintptr_t)allocs[--ac]);if(!err)err=rc;}return err;
 }
 
-int e10_optimize(const E2Runtime*r,const E10Input*i,E10Result*o){return optimize_target(r,i,o,0);}
-int e10_optimize_win64(const E2Runtime*r,const E10Input*i,E10Result*o){return optimize_target(r,i,o,1);}
+int e10_optimize(const E2Runtime*r,const PackedMachineGraph*i,MachineGraphCode*o){return optimize_target(r,i,o,0);}
+int e10_optimize_win64(const E2Runtime*r,const PackedMachineGraph*i,MachineGraphCode*o){return optimize_target(r,i,o,1);}

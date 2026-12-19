@@ -119,18 +119,18 @@ extern "C" int r20_live_cuda(const E2Runtime*rt,E2FinalSSA*f,R20ISemantic sem,I*
  * optimizer. Frozen E11/E12 and model/proof kernels are not altered. */
 #include "region_core.h"
 #include <cub/device/device_scan.cuh>
-__global__ void r20_region_flags(E2I Q,E11Candidates c,E2I*flags){E2I q=(E2I)blockIdx.x*blockDim.x+threadIdx.x;if(q<Q)flags[q]=r20_region_flag(q,c);}
+__global__ void r20_region_flags(E2I Q,RegionalCandidates c,E2I*flags){E2I q=(E2I)blockIdx.x*blockDim.x+threadIdx.x;if(q<Q)flags[q]=r20_region_flag(q,c);}
 __global__ void r20_region_diff(E2SSA s,E2Result m,const E2I*old_n,const E2I*old_order,const E2I*old_ro,const E2I*old_h,const E2I*old_o,unsigned*changed,unsigned*bad){E2I j=(E2I)blockIdx.x*blockDim.x+threadIdx.x;if(j>=s.C)return;E2I fn=r20_region_difference(j,s,m,old_n,old_order,old_ro,old_h,old_o);if(fn==-2)atomicOr(bad,1u);else if(fn>=0)atomicOr(changed+fn,1u);}
 __global__ void r20_region_mask(E2I Q,E2I F,const E2I*meta,const unsigned*changed,const unsigned*bad,E2I*length){E2I q=(E2I)blockIdx.x*blockDim.x+threadIdx.x;if(q<Q&&length[q]&&r20_region_blocked(q,F,meta,changed,bad))length[q]=0;}
 #define REGION_CUDA(call) do{cudaError_t er=(call);if(er!=cudaSuccess){fprintf(stderr,"R20 regional CUDA %s: %s\n",#call,cudaGetErrorString(er));return (int)er;}}while(0)
-extern "C" int r20_region_filter(const E2Runtime*rt,const E2SSA*s,E11Candidates*c){
+extern "C" int r20_region_filter(const E2Runtime*rt,const E2SSA*s,RegionalCandidates*c){
  if(!rt||!rt->sync||!s||!c||s->B!=1||s->C<1||s->C>1000000||!c->reason||!c->meta||!c->prefix)return 1;
  int rc=rt->sync(rt->user);if(rc)return rc;E2I Q=3*s->C;Scratch sc;E2I*flags=nullptr;unsigned char*tmp=nullptr;if(!sc.alloc(&flags,(size_t)Q))return 1;
  r20_region_flags<<<(unsigned)((Q+127)/128),128>>>(Q,*c,flags);REGION_CUDA(cudaPeekAtLastError());size_t bytes=0;
  REGION_CUDA(cub::DeviceScan::InclusiveSum(nullptr,bytes,flags,c->prefix,(int)Q));if(!sc.alloc(&tmp,bytes?bytes:1))return 1;
  REGION_CUDA(cub::DeviceScan::InclusiveSum(tmp,bytes,flags,c->prefix,(int)Q));REGION_CUDA(cudaDeviceSynchronize());return 0;
 }
-extern "C" int r20_region_prune(const E2Runtime*rt,const E2SSA*s,const E2Result*m,const E2I*old_n,const E2I*old_order,const E2I*old_ro,const E2I*old_h,const E2I*old_o,const E11Candidates*c,E12Inline*w){
+extern "C" int r20_region_prune(const E2Runtime*rt,const E2SSA*s,const E2Result*m,const E2I*old_n,const E2I*old_order,const E2I*old_ro,const E2I*old_h,const E2I*old_o,const RegionalCandidates*c,InlineTileWorkspace*w){
  if(!rt||!rt->sync||!s||!m||!c||!w||!old_n||!old_order||!old_ro||!old_h||!old_o||!w->length||!c->meta||s->B!=1||s->C<1||s->C>1000000||s->F<1||s->F>s->C)return 1;
  int rc=rt->sync(rt->user);if(rc)return rc;Scratch sc;unsigned *changed=nullptr,*bad=nullptr;if(!sc.alloc(&changed,(size_t)s->F)||!sc.alloc(&bad,1))return 1;
  REGION_CUDA(cudaMemset(changed,0,(size_t)s->F*sizeof(unsigned)));REGION_CUDA(cudaMemset(bad,0,sizeof(unsigned)));

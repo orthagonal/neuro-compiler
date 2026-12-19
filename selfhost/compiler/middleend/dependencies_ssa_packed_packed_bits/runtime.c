@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <limits.h>
 #define RUN(k,n,...) do{void*argv[]={__VA_ARGS__};int rc=r->launch(r->user,k,(unsigned)(n),1,argv);if(rc)return rc;}while(0)
-int e17as_pack(const E2Runtime*r,E2I N,E2I D,E2I sentinel,const E2I*events,const E2I*dest,const unsigned char*valid,E17ASWork*w,E2I*src,E2I*dst,const E2I**count){
+int e17as_pack(const E2Runtime*r,E2I N,E2I D,E2I sentinel,const E2I*events,const E2I*dest,const unsigned char*valid,DependencyPackingWorkspace*w,E2I*src,E2I*dst,const E2I**count){
  if(!count)return 1;
  *count=NULL;
  if(!r||!r->launch||!w||N<1||N>UINT_MAX-128u||D<0||D>UINT_MAX-127u||(unsigned long long)N>SIZE_MAX/(33u*8u)||(unsigned long long)D>SIZE_MAX/8u)return 1;

@@ -1,0 +1,4 @@
+C:/GitHub/neuro-compiler/selfhost/tools/ptx_emitter/build-windows-smoke/CMakeFiles/neurocc-ptx.dir
+C:/GitHub/neuro-compiler/selfhost/tools/ptx_emitter/build-windows-smoke/CMakeFiles/neurocc-ptx-front.dir
+C:/GitHub/neuro-compiler/selfhost/tools/ptx_emitter/build-windows-smoke/CMakeFiles/edit_cache.dir
+C:/GitHub/neuro-compiler/selfhost/tools/ptx_emitter/build-windows-smoke/CMakeFiles/rebuild_cache.dir

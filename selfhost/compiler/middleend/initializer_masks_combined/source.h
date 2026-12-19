@@ -6,8 +6,8 @@
 /* Bounds are selected by caller before compilation. B=1, preprocessed bounded
  * source only. No host query of logical Plan counts or symbol names. */
 
-typedef struct {E2Compilation compiled;E2Result symbols;E17Frontend front;E17BLayout layout;E17BSignatures signatures;E17EMembers members;E17EExpressions expressions;E17CPlan plan;E17RStatic static_data;int completed;} E17VCompilation;
-int e17v_prepare_source(const E2Runtime*,const E17Input*,const E17DCapacity*,E17VCompilation*,E2Plan*,E2SymbolInput*);
-int e17v_compile_source(const E2Runtime*,const E17Input*,const E17DCapacity*,const E6Assets*,E17VCompilation*);
-int e17v_compile_release(const E2Runtime*,E17VCompilation*);
+typedef struct {E2Compilation compiled;E2Result symbols;FrontendResult front;RecordLayoutAnalysis layout;FunctionSignatureAnalysis signatures;MemberAnalysis members;MemberExpressionAnalysis expressions;ExpressionPlan plan;StaticDataAnalysis static_data;int completed;} InitializerCompilation;
+int prepare_initializer_compilation(const E2Runtime*,const FrontendInput*,const CompilationCapacity*,InitializerCompilation*,E2Plan*,E2SymbolInput*);
+int compile_with_initializers(const E2Runtime*,const FrontendInput*,const CompilationCapacity*,const BackendOptimizationAssets*,InitializerCompilation*);
+int release_initializer_compilation(const E2Runtime*,InitializerCompilation*);
 #endif

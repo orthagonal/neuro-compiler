@@ -129,11 +129,109 @@ option(NCC_R20_INLINE "Build R20 live SSA inlining candidate" ON)
 if(NCC_R20_INLINE AND WIN32)
   enable_language(CXX CUDA)
   find_package(CUDAToolkit REQUIRED)
-  target_sources(ncc_runtime PRIVATE "${ROOT}/compiler/middleend/r20_live/source.c" "${ROOT}/compiler/middleend/r20_live/stage.cu" "${ROOT}/compiler/optimizer/g4b15_branch/branch.cu" "${ROOT}/compiler/optimizer/epilogue_moves_spills/ep_pack.cu" "${ROOT}/compiler/middleend/adapters_r9/r9_allocate.cu" "${ROOT}/compiler/optimizer/isel_ids_templates/g3c_compact.cu" "${ROOT}/compiler/optimizer/address_weights/g4b16c_core.cu")
+  add_subdirectory("${ROOT}/tools/ptx_emitter" "${CMAKE_CURRENT_BINARY_DIR}/ptx_emitter")
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  set(COMPACT_DIR "${ROOT}/compiler/optimizer/isel_ids_templates/ptx")
+  set(PTX_TOOLS "${ROOT}/tools/ptx_emitter")
+  set(COMPACT_PTX "${CMAKE_CURRENT_BINARY_DIR}/generated/compact.ptx")
+  set(COMPACT_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/compact_ptx.h")
+  file(GLOB_RECURSE PTX_FRONT_SOURCES CONFIGURE_DEPENDS "${PTX_TOOLS}/vendor_v060/*.c" "${PTX_TOOLS}/vendor_v060/*.h")
+  add_custom_command(OUTPUT "${COMPACT_HEADER}" "${COMPACT_PTX}"
+    COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/compile_ptx.py" "${COMPACT_DIR}/compact.cu"
+      --frontend $<TARGET_FILE:neurocc-ptx-front> --emitter $<TARGET_FILE:neurocc-ptx> --output "${COMPACT_PTX}"
+    COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/embed_ptx.py" "${COMPACT_PTX}" "${COMPACT_HEADER}"
+    DEPENDS neurocc-ptx neurocc-ptx-front "${COMPACT_DIR}/compact.cu"
+      "${PTX_TOOLS}/compile_ptx.py" "${PTX_TOOLS}/normalize_cuda.py" "${PTX_TOOLS}/embed_ptx.py"
+      "${PTX_TOOLS}/vendor_v060/assets/weights.bin" "${PTX_TOOLS}/vendor_v060/assets/grammar.bin" ${PTX_FRONT_SOURCES}
+    VERBATIM)
+  target_include_directories(ncc_runtime PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
+  target_sources(ncc_runtime PRIVATE "${COMPACT_HEADER}" "${COMPACT_DIR}/compact_driver.c"
+    "${ROOT}/compiler/middleend/r20_live/source.c")
+  option(NCC_NATIVE_PTX_BATCH "Emit selected device kernels with NeuroCompiler" ON)
+  if(NCC_NATIVE_PTX_BATCH)
+    set(BATCH_DIR "${CMAKE_CURRENT_BINARY_DIR}/native_batch")
+    set(BATCH_SOURCE "${BATCH_DIR}/device_batch.cu")
+    set(BATCH_PTX "${BATCH_DIR}/device_batch.ptx")
+    set(BATCH_HEADER "${BATCH_DIR}/native_batch_ptx.h")
+    set(BATCH_HOSTS "${BATCH_DIR}/r9_host.cu" "${BATCH_DIR}/r20_host.cu"
+      "${BATCH_DIR}/branch_host.cu" "${BATCH_DIR}/address_host.cu")
+    set(BATCH_INPUTS "${ROOT}/compiler/middleend/adapters_r9/r9_allocate.cu"
+      "${ROOT}/compiler/middleend/r20_live/stage.cu"
+      "${ROOT}/compiler/middleend/r20_live/model.cuh"
+      "${ROOT}/compiler/middleend/r20_live/recovery7_pack.h"
+      "${ROOT}/compiler/middleend/r20_live/region_core.h"
+      "${ROOT}/compiler/middleend/r20_live/kernels.h"
+      "${ROOT}/compiler/middleend/r20_live/stable.h"
+      "${ROOT}/b3/ops.h"
+      "${ROOT}/compiler/optimizer/g4b15_branch/branch_core.h"
+      "${ROOT}/compiler/optimizer/g4b15_branch/branch.cu"
+      "${ROOT}/compiler/optimizer/address_weights/g4b16c_core.cu")
+    add_custom_command(OUTPUT ${BATCH_HOSTS} "${BATCH_SOURCE}" "${BATCH_PTX}"
+      "${BATCH_HEADER}" "${BATCH_DIR}/native_launch_wrappers.cuh" "${BATCH_DIR}/model_host.cuh" "${BATCH_DIR}/inventory.json"
+      COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/extract_device_batch.py"
+        --root "${ROOT}" --out "${BATCH_DIR}"
+      COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/compile_ptx.py" "${BATCH_SOURCE}"
+        --frontend $<TARGET_FILE:neurocc-ptx-front> --emitter $<TARGET_FILE:neurocc-ptx> --output "${BATCH_PTX}"
+      COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/embed_batch_ptx.py"
+        --source "${BATCH_SOURCE}" --ptx "${BATCH_PTX}" --output "${BATCH_HEADER}"
+      DEPENDS neurocc-ptx neurocc-ptx-front ${BATCH_INPUTS} ${PTX_FRONT_SOURCES}
+        "${PTX_TOOLS}/vendor_v060/assets/weights.bin" "${PTX_TOOLS}/vendor_v060/assets/grammar.bin"
+        "${PTX_TOOLS}/extract_device_batch.py" "${PTX_TOOLS}/compile_ptx.py"
+        "${PTX_TOOLS}/normalize_cuda.py" "${PTX_TOOLS}/embed_batch_ptx.py"
+      VERBATIM)
+    # Generate the remaining frozen neural and R20 feature kernels as separate
+    # modules. Separate modules keep the original 49-kernel batch unchanged.
+    set(NEURAL_SOURCES "${BATCH_DIR}/g15.cu" "${BATCH_DIR}/b15b.cu" "${BATCH_DIR}/address.cu")
+    set(NEURAL_INPUTS
+      "${ROOT}/compiler/optimizer/g4b15_branch/shared_core.cuh"
+      "${ROOT}/compiler/optimizer/g4b15_branch/shared_weights.h"
+      "${ROOT}/compiler/optimizer/g4b15_branch/weights.h"
+      "${ROOT}/compiler/optimizer/address_weights/g4b16c_weights.h"
+      "${ROOT}/compiler/middleend/r20_live/feature.h")
+    add_custom_command(OUTPUT ${NEURAL_SOURCES} "${BATCH_DIR}/neural_wrappers.cuh" "${BATCH_DIR}/packed.cu"
+      COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/extract_neural_batch.py"
+        --root "${ROOT}" --out "${BATCH_DIR}"
+      COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/extract_packed_features.py"
+        --root "${ROOT}" --output "${BATCH_DIR}/packed.cu"
+      DEPENDS ${BATCH_INPUTS} ${NEURAL_INPUTS}
+        "${PTX_TOOLS}/extract_neural_batch.py" "${PTX_TOOLS}/extract_neural_probe.py"
+        "${PTX_TOOLS}/extract_g15_probe.py" "${PTX_TOOLS}/extract_g15_cert_probe.py"
+        "${PTX_TOOLS}/extract_address_probe.py" "${PTX_TOOLS}/extract_packed_features.py"
+        "${PTX_TOOLS}/packed_features_native.cu.in"
+      VERBATIM)
+    set(EXTRA_HEADERS)
+    foreach(module g15 b15b address packed)
+      set(module_source "${BATCH_DIR}/${module}.cu")
+      set(module_ptx "${BATCH_DIR}/${module}.ptx")
+      set(module_header "${BATCH_DIR}/${module}_ptx.h")
+      add_custom_command(OUTPUT "${module_ptx}" "${module_header}"
+        COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/compile_ptx.py" "${module_source}"
+          --frontend $<TARGET_FILE:neurocc-ptx-front> --emitter $<TARGET_FILE:neurocc-ptx> --output "${module_ptx}"
+        COMMAND "${Python3_EXECUTABLE}" "${PTX_TOOLS}/embed_batch_ptx.py"
+          --source "${module_source}" --ptx "${module_ptx}" --output "${module_header}" --symbol "ncc_${module}_ptx"
+        DEPENDS "${module_source}" neurocc-ptx neurocc-ptx-front ${PTX_FRONT_SOURCES}
+          "${PTX_TOOLS}/compile_ptx.py" "${PTX_TOOLS}/normalize_cuda.py"
+          "${PTX_TOOLS}/embed_batch_ptx.py"
+        VERBATIM)
+      list(APPEND EXTRA_HEADERS "${module_header}")
+    endforeach()
+    add_custom_target(ncc_native_ptx_batch DEPENDS ${BATCH_HOSTS} "${BATCH_HEADER}"
+      "${BATCH_DIR}/native_launch_wrappers.cuh" "${BATCH_DIR}/neural_wrappers.cuh" ${EXTRA_HEADERS})
+    add_dependencies(ncc_runtime ncc_native_ptx_batch)
+    target_include_directories(ncc_runtime PRIVATE "${BATCH_DIR}")
+    set_source_files_properties("${BATCH_DIR}/r9_host.cu" PROPERTIES INCLUDE_DIRECTORIES "${ROOT}/compiler/middleend/adapters_r9")
+    set_source_files_properties("${BATCH_DIR}/r20_host.cu" PROPERTIES INCLUDE_DIRECTORIES "${ROOT}/compiler/middleend/r20_live")
+    set_source_files_properties("${BATCH_DIR}/branch_host.cu" PROPERTIES INCLUDE_DIRECTORIES "${ROOT}/compiler/optimizer/g4b15_branch")
+    set_source_files_properties("${BATCH_DIR}/address_host.cu" PROPERTIES INCLUDE_DIRECTORIES "${ROOT}/compiler/optimizer/address_weights")
+    target_sources(ncc_runtime PRIVATE ${BATCH_HOSTS} "${BATCH_HEADER}" ${EXTRA_HEADERS}
+      "${ROOT}/runtime/gpu/native_ptx/launch.c")
+  else()
+    target_sources(ncc_runtime PRIVATE ${BATCH_INPUTS})
+  endif()
   target_compile_definitions(ncc_runtime PRIVATE NCC_R20_INLINE=1)
   set_target_properties(ncc_runtime PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
   if(MSVC AND CMAKE_CUDA_COMPILER_ID STREQUAL "NVIDIA")
     target_compile_options(ncc_runtime PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/Zc:preprocessor>)
   endif()
-  target_link_libraries(ncc_runtime PUBLIC CUDA::cudart CUDA::cublas)
+  target_link_libraries(ncc_runtime PUBLIC CUDA::cudart CUDA::cublas CUDA::cuda_driver)
 endif()

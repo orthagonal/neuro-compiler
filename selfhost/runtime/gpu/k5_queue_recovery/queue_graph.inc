@@ -6,7 +6,7 @@
 #include <cuda.h>
 #include <stdio.h>
 typedef struct {void*p;size_t n;int busy;} K5Scratch;
-typedef struct {E16Cuda*c;CUgraph graph;CUgraphNode last;K5Scratch*buf;size_t n,cap;} K5Record;
+typedef struct {CudaRuntime*c;CUgraph graph;CUgraphNode last;K5Scratch*buf;size_t n,cap;} K5Record;
 static int k5_rec_alloc(void*u,void**out,size_t n){K5Record*r=u;size_t best=r->n;if(!n)return 1;
  for(size_t j=0;j<r->n;j++)if(!r->buf[j].busy&&r->buf[j].n>=n&&(best==r->n||r->buf[j].n<r->buf[best].n))best=j;
  if(best==r->n){if(r->n==r->cap){size_t cap=r->cap?r->cap*2:128;if(cap<r->cap||cap>SIZE_MAX/sizeof(K5Scratch))return 2;void*p=realloc(r->buf,cap*sizeof(K5Scratch));if(!p)return 2;r->buf=p;r->cap=cap;}void*p=0;int rc=allocate(r->c,&p,n);if(rc)return rc;r->buf[r->n++]=(K5Scratch){p,n,0};}
@@ -23,9 +23,9 @@ static int k5_rec_copy(void*u,void*d,const void*s,size_t n){K5Record*r=u;if(!n||
  CUDA_MEMCPY3D p={0};p.srcMemoryType=p.dstMemoryType=CU_MEMORYTYPE_DEVICE;p.srcDevice=(CUdeviceptr)(uintptr_t)s;p.dstDevice=(CUdeviceptr)(uintptr_t)d;p.srcPitch=p.dstPitch=p.WidthInBytes=n;p.Height=p.Depth=1;
  CUgraphNode node=0;CUresult rc=cuGraphAddMemcpyNode(&node,r->graph,r->last?&r->last:NULL,r->last?1:0,&p,(CUcontext)r->c->context);if(!rc)r->last=node;return (int)rc;
 }
-int e16_cuda_queue_loop(const E2Runtime*rt,E2I*cursor,const E2I*stats,E2I capacity,E2I tile,int(*body)(const E2Runtime*,void*),void*u){
+int run_cuda_queue_loop(const E2Runtime*rt,E2I*cursor,const E2I*stats,E2I capacity,E2I tile,int(*body)(const E2Runtime*,void*),void*u){
  if(!rt||rt->launch!=launch||!cursor||!stats||!body||capacity<1||tile<1)return 1;
- E16Cuda*c=rt->user;int rc=same_context(c),launched=0;void*module=0,*gate=0;CUgraph graph=0;CUgraphExec exec=0;CUgraphConditionalHandle handle=0;K5Record r={0};r.c=c;
+ CudaRuntime*c=rt->user;int rc=same_context(c),launched=0;void*module=0,*gate=0;CUgraph graph=0;CUgraphExec exec=0;CUgraphConditionalHandle handle=0;K5Record r={0};r.c=c;
  if(!rc)rc=c->load(&module,"assets/ptx_cubin/native_k5_recovery/ptx/queue_control.cubin");
  if(!rc)rc=c->function(&gate,module,"ncc_k5_queue_gate");
  if(!rc)rc=(int)cuGraphCreate(&graph,0);
@@ -47,5 +47,5 @@ int e16_cuda_queue_loop(const E2Runtime*rt,E2I*cursor,const E2I*stats,E2I capaci
  if(rc)fprintf(stderr,"K5 device queue graph failed: %d (no CPU fallback)\n",rc);return rc;
 }
 #else
-int e16_cuda_queue_loop(const E2Runtime*rt,E2I*cursor,const E2I*stats,E2I capacity,E2I tile,int(*body)(const E2Runtime*,void*),void*u){(void)rt;(void)cursor;(void)stats;(void)capacity;(void)tile;(void)body;(void)u;return 801;}
+int run_cuda_queue_loop(const E2Runtime*rt,E2I*cursor,const E2I*stats,E2I capacity,E2I tile,int(*body)(const E2Runtime*,void*),void*u){(void)rt;(void)cursor;(void)stats;(void)capacity;(void)tile;(void)body;(void)u;return 801;}
 #endif

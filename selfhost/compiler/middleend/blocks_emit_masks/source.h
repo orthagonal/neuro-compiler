@@ -4,9 +4,9 @@
 #include "compiler/middleend/ssa_mir/runtime.h"
 /* Bounds are selected by caller before compilation. B=1, preprocessed scalar
  * source only. No host query of logical Plan counts or symbol names. */
-typedef struct {E2I K,F,V,E,G,LC,P,O,N,M,TEXT,OBJ,L;} E17DCapacity;
-typedef struct {E2Compilation compiled;E2Result symbols;E17Frontend front;E17BLayout layout;E17BSignatures signatures;E17CExpressions expressions;E17CPlan plan;int completed;} E17DCompilation;
-int e17d_prepare_source(const E2Runtime*,const E17Input*,const E17DCapacity*,E17DCompilation*,E2Plan*,E2SymbolInput*);
-int e17d_compile_source(const E2Runtime*,const E17Input*,const E17DCapacity*,const E6Assets*,E17DCompilation*);
-int e17d_compile_release(const E2Runtime*,E17DCompilation*);
+typedef struct {E2I K,F,V,E,G,LC,P,O,N,M,TEXT,OBJ,L;} CompilationCapacity;
+typedef struct {E2Compilation compiled;E2Result symbols;FrontendResult front;RecordLayoutAnalysis layout;FunctionSignatureAnalysis signatures;ScalarExpressionAnalysis expressions;ExpressionPlan plan;int completed;} SourceCompilation;
+int prepare_source_compilation(const E2Runtime*,const FrontendInput*,const CompilationCapacity*,SourceCompilation*,E2Plan*,E2SymbolInput*);
+int compile_prepared_source(const E2Runtime*,const FrontendInput*,const CompilationCapacity*,const BackendOptimizationAssets*,SourceCompilation*);
+int release_source_compilation(const E2Runtime*,SourceCompilation*);
 #endif
