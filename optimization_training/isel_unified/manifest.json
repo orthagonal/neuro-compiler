@@ -1,0 +1,364 @@
+{
+  "all_prior_model_rows_retained": true,
+  "all_source_rows_retained": true,
+  "coverage": {
+    "R11_live_candidate_rows": {
+      "count": 2275,
+      "heldout_function": 14,
+      "heldout_positive": 20,
+      "heldout_rows": 714,
+      "negative_candidates": 2250,
+      "positive": 25,
+      "train_positive": 5,
+      "train_rows": 1561
+    },
+    "R11_raw_assets": {
+      "R10_catalog_entries": 17,
+      "bank_i32_values": 63,
+      "native_table_entries": 7,
+      "proof_files": 7
+    },
+    "R7_research_variants": {
+      "count": 5,
+      "path": "optimization_training\\banks\\legacy\\isel\\R7_isel_research\\bank.json",
+      "sha256": "b58f19b69e741008a8f69851ebc32452a963054b3729ea4ef9d3ccc37acd1996"
+    },
+    "frozen_and_legacy_artifacts": [
+      {
+        "path": "selfhost/assets/weights/address_weights/assets/weights.f32",
+        "sha256": "da9d30efebdb7f80324c77c637b4a353bb6787e355b247df9c014651be85ce03",
+        "size_bytes": 317828
+      },
+      {
+        "path": "selfhost/assets/manifests/address_weights/assets/provenance.json",
+        "sha256": "e83fedf2bc74103ec9ba0f830c9d5fae6d1c81e873c87392064422138d84d495",
+        "size_bytes": 747
+      },
+      {
+        "path": "selfhost/assets/weights/isel_ids_templates/assets/cost.f32",
+        "sha256": "29781b40f9ab6f1fa7327d74c70936f9a2b60c00b4207da297cdb5436163588f",
+        "size_bytes": 53764
+      },
+      {
+        "path": "selfhost/assets/transformation_banks/isel_ids_templates/assets/ids.i64",
+        "sha256": "26201f776ff745b375f685dbc8fcf06d82479738431424b2a0118eb83bdd721a",
+        "size_bytes": 192
+      },
+      {
+        "path": "selfhost/assets/transformation_banks/isel_ids_templates/assets/templates.i64",
+        "sha256": "4d446f1ba2be9e643158c05a58d590eb5ba24948f84a64b0a3b86afc65f5eb18",
+        "size_bytes": 2880
+      },
+      {
+        "path": "selfhost/assets/manifests/isel_ids_templates/assets/provenance.json",
+        "sha256": "1475aef743be198fa51eba76aaf4ddaf055f2873208d6903da30cf82ab768bc9",
+        "size_bytes": 463
+      },
+      {
+        "path": "optimization_training/banks/legacy/isel/R11/checkpoint.pt",
+        "sha256": "cb78c24cfb3528f71cbbc5f2865ce06c471a8009bce2e127fd6c9bcdef3da0ec",
+        "size_bytes": 11959
+      },
+      {
+        "path": "optimization_training/banks/legacy/isel/R11/locator.f32",
+        "sha256": "82f79a8118810619f42681453aeb3bdb2c5c71541562ec4d4c7d3aad5dd00c86",
+        "size_bytes": 3076
+      },
+      {
+        "path": "optimization_training/banks/legacy/isel/R11/selector.f32",
+        "sha256": "6ed92b42436c642dec8a3f0451537cca29209eeeb49ef52beb715eecd38eb866",
+        "size_bytes": 5188
+      },
+      {
+        "path": "optimization_training/banks/legacy/isel/R7_isel_research/checkpoint.pt",
+        "sha256": "bf8fd2fc36de124ed0823fc3d5731a02a0880e83165eed63cbded14d66a82615",
+        "size_bytes": 529655
+      },
+      {
+        "path": "optimization_training/banks/isel/locator.pt",
+        "sha256": "7319eab453aa53223906629b5e19eaf1712d9dd6b39f92d6eec1caf920fcd127",
+        "size_bytes": 527645
+      },
+      {
+        "path": "optimization_training/banks/isel/selector.pt",
+        "sha256": "b38cbf93b12cf65f69f2aa18610cb2818bf02de8de7d0ca0e679856544766003",
+        "size_bytes": 551143
+      }
+    ],
+    "graph_examples": {
+      "historical_patterns.jsonl": 162,
+      "negative_candidates.jsonl": 225,
+      "training.jsonl": 103
+    },
+    "legacy_native_tensor_bundles": [
+      {
+        "arrays": [
+          {
+            "dtype": "int64",
+            "name": "rows",
+            "role": "native_input",
+            "shape": [
+              5127,
+              7
+            ]
+          },
+          {
+            "dtype": "int64",
+            "name": "args",
+            "role": "native_input",
+            "shape": [
+              5127,
+              32
+            ]
+          },
+          {
+            "dtype": "uint8",
+            "name": "live",
+            "role": "native_input",
+            "shape": [
+              5127
+            ]
+          },
+          {
+            "dtype": "int32",
+            "name": "labels",
+            "role": "native_output",
+            "shape": [
+              5127
+            ]
+          },
+          {
+            "dtype": "int32",
+            "name": "expected",
+            "role": "native_output",
+            "shape": [
+              5127
+            ]
+          }
+        ],
+        "path": "optimization_training\\banks\\legacy\\isel\\R11\\fixture.npz",
+        "sha256": "447499686f8881b82dfa5b7dd21bb411ed7ae3de5a675ce1c70fc3f024049311"
+      },
+      {
+        "arrays": [
+          {
+            "dtype": "int64",
+            "name": "headers",
+            "role": "native_input",
+            "shape": [
+              2487,
+              16
+            ]
+          },
+          {
+            "dtype": "int64",
+            "name": "operands",
+            "role": "native_input",
+            "shape": [
+              2487,
+              14
+            ]
+          },
+          {
+            "dtype": "int64",
+            "name": "phi",
+            "role": "native_input",
+            "shape": [
+              772,
+              3
+            ]
+          },
+          {
+            "dtype": "int64",
+            "name": "mem",
+            "role": "native_input",
+            "shape": [
+              5127
+            ]
+          },
+          {
+            "dtype": "int64",
+            "name": "expected",
+            "role": "native_output",
+            "shape": [
+              5127,
+              9
+            ]
+          }
+        ],
+        "path": "optimization_training\\banks\\legacy\\isel\\R11\\mir-fixture.npz",
+        "sha256": "008e06addb16f3eda67c8206e1376f8ab4f1c0422ee08c75e01057676eaaa61b"
+      }
+    ],
+    "prior_model_tensor_rows": {
+      "count": 300,
+      "feature_dim": 1024,
+      "holdout_count": 59,
+      "path": "optimization_training\\banks\\isel\\training_features.npz",
+      "sha256": "6b338d26935441221a6be87b1f8e6342d736fb877afca0a5b0a26a8eacfa092e",
+      "trained_id_count": 46
+    },
+    "source_teacher_observations": {
+      "count": 107,
+      "path": "optimization_training\\banks\\legacy\\R12_catalogs\\isel\\training.jsonl",
+      "retained_as_opaque": 4,
+      "sha256": "e648d20ef5f3bf4440d90646d969481428e6b7f208bde905ca6231234d96e96c",
+      "translated": 103
+    },
+    "transformation_entries": {
+      "added_native_address_mode_entry": 1,
+      "count": 51,
+      "deferred_untrained_phase_ids": [
+        0,
+        1,
+        2,
+        3,
+        50
+      ],
+      "phase_catalog_entries": 50
+    },
+    "unavailable_original_training_sources": [
+      {
+        "available": "24 frozen IDs/templates, cost weights, 162 derived algebraic prototypes",
+        "bank": "G3C",
+        "missing": "original programs.json / per-example teacher corpus"
+      },
+      {
+        "available": "frozen weights and provenance manifest",
+        "bank": "G4B16C address_weights",
+        "missing": "original training examples and labels"
+      },
+      {
+        "available": "all fixture tensors, 25 translated observations, 7 table entries and proof files",
+        "bank": "R11/rotate",
+        "missing": "source capture graph per each of the 5,127 tensor fixture rows"
+      }
+    ]
+  },
+  "limits": [
+    "The common graph view is derived when an adapter exists; raw typed payloads remain authoritative for opaque/deferred cases.",
+    "Missing historical training corpora for frozen banks are recorded explicitly; frozen weights and lookup assets cannot reconstruct their original examples.",
+    "This format provides complete available-data coverage; it does not claim that all source cases are presently trainable or qualified."
+  ],
+  "packet_count": 3263,
+  "packet_kind_counts": {
+    "graph_example": 2765,
+    "model_tensor_example": 300,
+    "source_record": 13,
+    "teacher_observation": 107,
+    "tensor_bundle": 3,
+    "transformation_entry": 75
+  },
+  "packet_schema": "isel-training-packet-v1",
+  "production_assets_modified": false,
+  "schema": "isel-training-dataset-manifest-v1",
+  "teacher_conversion_outcomes": {
+    "0": "retained_raw_no_shared_graph_adapter",
+    "1": "retained_raw_no_shared_graph_adapter",
+    "10": "translated_to_shared_graph",
+    "100": "translated_to_shared_graph",
+    "101": "translated_to_shared_graph",
+    "102": "translated_to_shared_graph",
+    "103": "translated_to_shared_graph",
+    "104": "translated_to_shared_graph",
+    "105": "translated_to_shared_graph",
+    "106": "translated_to_shared_graph",
+    "11": "translated_to_shared_graph",
+    "12": "translated_to_shared_graph",
+    "13": "translated_to_shared_graph",
+    "14": "translated_to_shared_graph",
+    "15": "translated_to_shared_graph",
+    "16": "translated_to_shared_graph",
+    "17": "translated_to_shared_graph",
+    "18": "translated_to_shared_graph",
+    "19": "translated_to_shared_graph",
+    "2": "retained_raw_no_shared_graph_adapter",
+    "20": "translated_to_shared_graph",
+    "21": "translated_to_shared_graph",
+    "22": "translated_to_shared_graph",
+    "23": "translated_to_shared_graph",
+    "24": "translated_to_shared_graph",
+    "25": "translated_to_shared_graph",
+    "26": "translated_to_shared_graph",
+    "27": "translated_to_shared_graph",
+    "28": "translated_to_shared_graph",
+    "29": "translated_to_shared_graph",
+    "3": "retained_raw_no_shared_graph_adapter",
+    "30": "translated_to_shared_graph",
+    "31": "translated_to_shared_graph",
+    "32": "translated_to_shared_graph",
+    "33": "translated_to_shared_graph",
+    "34": "translated_to_shared_graph",
+    "35": "translated_to_shared_graph",
+    "36": "translated_to_shared_graph",
+    "37": "translated_to_shared_graph",
+    "38": "translated_to_shared_graph",
+    "39": "translated_to_shared_graph",
+    "4": "translated_to_shared_graph",
+    "40": "translated_to_shared_graph",
+    "41": "translated_to_shared_graph",
+    "42": "translated_to_shared_graph",
+    "43": "translated_to_shared_graph",
+    "44": "translated_to_shared_graph",
+    "45": "translated_to_shared_graph",
+    "46": "translated_to_shared_graph",
+    "47": "translated_to_shared_graph",
+    "48": "translated_to_shared_graph",
+    "49": "translated_to_shared_graph",
+    "5": "translated_to_shared_graph",
+    "50": "translated_to_shared_graph",
+    "51": "translated_to_shared_graph",
+    "52": "translated_to_shared_graph",
+    "53": "translated_to_shared_graph",
+    "54": "translated_to_shared_graph",
+    "55": "translated_to_shared_graph",
+    "56": "translated_to_shared_graph",
+    "57": "translated_to_shared_graph",
+    "58": "translated_to_shared_graph",
+    "59": "translated_to_shared_graph",
+    "6": "translated_to_shared_graph",
+    "60": "translated_to_shared_graph",
+    "61": "translated_to_shared_graph",
+    "62": "translated_to_shared_graph",
+    "63": "translated_to_shared_graph",
+    "64": "translated_to_shared_graph",
+    "65": "translated_to_shared_graph",
+    "66": "translated_to_shared_graph",
+    "67": "translated_to_shared_graph",
+    "68": "translated_to_shared_graph",
+    "69": "translated_to_shared_graph",
+    "7": "translated_to_shared_graph",
+    "70": "translated_to_shared_graph",
+    "71": "translated_to_shared_graph",
+    "72": "translated_to_shared_graph",
+    "73": "translated_to_shared_graph",
+    "74": "translated_to_shared_graph",
+    "75": "translated_to_shared_graph",
+    "76": "translated_to_shared_graph",
+    "77": "translated_to_shared_graph",
+    "78": "translated_to_shared_graph",
+    "79": "translated_to_shared_graph",
+    "8": "translated_to_shared_graph",
+    "80": "translated_to_shared_graph",
+    "81": "translated_to_shared_graph",
+    "82": "translated_to_shared_graph",
+    "83": "translated_to_shared_graph",
+    "84": "translated_to_shared_graph",
+    "85": "translated_to_shared_graph",
+    "86": "translated_to_shared_graph",
+    "87": "translated_to_shared_graph",
+    "88": "translated_to_shared_graph",
+    "89": "translated_to_shared_graph",
+    "9": "translated_to_shared_graph",
+    "90": "translated_to_shared_graph",
+    "91": "translated_to_shared_graph",
+    "92": "translated_to_shared_graph",
+    "93": "translated_to_shared_graph",
+    "94": "translated_to_shared_graph",
+    "95": "translated_to_shared_graph",
+    "96": "translated_to_shared_graph",
+    "97": "translated_to_shared_graph",
+    "98": "translated_to_shared_graph",
+    "99": "translated_to_shared_graph"
+  }
+}

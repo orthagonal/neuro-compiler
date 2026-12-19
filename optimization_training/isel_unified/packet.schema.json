@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neurocompiler.local/schemas/isel-training-packet-v1.json",
+  "title": "NeuroCompiler ISEL common training packet v1",
+  "type": "object",
+  "required": ["schema", "packet_id", "kind", "provenance", "input", "target"],
+  "properties": {
+    "schema": {"const": "isel-training-packet-v1"},
+    "packet_id": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["teacher_observation", "graph_example", "model_tensor_example", "tensor_bundle", "transformation_entry", "source_record"]},
+    "provenance": {"type": "object", "required": ["source_path", "source_sha256"], "properties": {"source_path": {"type": "string"}, "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "source_bank": {"type": ["string", "null"]}, "source_row": {"type": ["integer", "null"]}, "teacher_record_id": {"type": ["string", "null"]}}, "additionalProperties": true},
+    "input": {"type": "object", "required": ["representations"], "properties": {"representations": {"type": "array", "items": {"type": "object", "required": ["role", "format", "data"], "properties": {"role": {"enum": ["source", "context", "feature_tensor", "native_input", "transformation_recipe"]}, "format": {"type": "string"}, "data": {}}, "additionalProperties": true}}, "graph_view": {"type": ["object", "null"], "description": "Canonical typed graph when the source can be parsed; never replaces source representations."}}, "additionalProperties": true},
+    "target": {"type": "object", "required": ["status", "transformation_ids", "representations"], "properties": {"status": {"enum": ["transformation", "negative_candidate", "deferred", "pattern", "unknown"]}, "transformation_ids": {"type": "array", "items": {"type": "object", "required": ["namespace", "local_id"], "properties": {"namespace": {"type": "string"}, "local_id": {}, "phase_id": {"type": ["integer", "null"]}}, "additionalProperties": true}}, "representations": {"type": "array", "items": {"type": "object", "required": ["role", "format", "data"], "properties": {"role": {"enum": ["teacher_output", "teacher_label", "legality", "proof", "native_output"]}, "format": {"type": "string"}, "data": {}}, "additionalProperties": true}}}, "additionalProperties": true}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "regalloc-deterministic-tensor-v1",
+  "feature_dim": 1024,
+  "hidden": 128,
+  "seed": 43117,
+  "epochs": 25,
+  "selector_ids": [
+    10,
+    12,
+    13,
+    15,
+    17,
+    19,
+    21,
+    22,
+    24,
+    26,
+    43,
+    44,
+    45,
+    46,
+    47,
+    50,
+    51
+  ],
+  "source_tensor_sha256": "bc110acd9e84d73a3fa226a1019160bd203144c5787048762a7d4ba2b8a571fb",
+  "production_ready": false
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "regalloc-unified-bank-v1",
+  "phase": "regalloc",
+  "selector": "deterministic_tensor_exact_match",
+  "feature_dim": 1024,
+  "abstain_id": null,
+  "entries": [
+    {
+      "phase_id": 0,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 10
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 1,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 12
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 2,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 13
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 3,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 15
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 4,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 17
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 5,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 19
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 6,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 21
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 7,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 22
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 8,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 24
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 9,
+      "transformation_id": {
+        "namespace": "R10/regalloc",
+        "local_id": 26
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 10,
+      "transformation_id": {
+        "namespace": "R7/regalloc_research",
+        "local_id": 43
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 11,
+      "transformation_id": {
+        "namespace": "R7/regalloc_research",
+        "local_id": 44
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 12,
+      "transformation_id": {
+        "namespace": "R7/regalloc_research",
+        "local_id": 45
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 13,
+      "transformation_id": {
+        "namespace": "R7/regalloc_research",
+        "local_id": 46
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 14,
+      "transformation_id": {
+        "namespace": "R7/regalloc_research",
+        "local_id": 47
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 15,
+      "transformation_id": {
+        "namespace": "R7/regalloc_research",
+        "local_id": 50
+      },
+      "state": "observed_training_match"
+    },
+    {
+      "phase_id": 16,
+      "transformation_id": {
+        "namespace": "R7/regalloc_research",
+        "local_id": 51
+      },
+      "state": "observed_training_match"
+    }
+  ],
+  "match_tensor": {
+    "326ce5d39c201b90d9368556a14dcca08431847f80a1429d72559ee044e54cd0": [
+      "{\"local_id\":24,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":50,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "54ab5cc1762e1cb1486b4d6ccb7cb438c2374e1a59220a01877ff34cf783faab": [
+      "{\"local_id\":43,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "652e1e48f667d4da0dfceecdf0efdbd5c4e234d40d92d670c40980e399fec3f6": [
+      "{\"local_id\":12,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":45,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "69e944f63fa8d65e44d6ad175fd34773af5fa0b2d21fb7ef569df1ab91240f66": [
+      "{\"local_id\":13,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":47,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "8dfdf3fc7337bef0a709ad935826d80d3fed543b68e3882119f2b326ddabeff8": [
+      "{\"local_id\":15,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":50,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "aa791a7ad292379cb28ee957834dbad15076af2a53cdebdcaad5ee3f59ae3ff4": [
+      "{\"local_id\":22,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":47,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "aeba3afaaece34abad122759bc5755e1c66293e3f2ab69ab365986cbe30653b0": [
+      "{\"local_id\":10,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":46,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "d807771e8cc82dbdf5e38307d8256cf8e91d58852b6f4cd90641d60635865299": [
+      "{\"local_id\":17,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":44,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "ddbcd98c8650057c0618ef58fb8867945818a97512c4647ee535345cb6dfc982": [
+      "{\"local_id\":19,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":51,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "df864a9ebff80388a717eea4f23ad26579f8d066c48ec2c1754cdfee7d11c755": [
+      "{\"local_id\":26,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":44,\"namespace\":\"R7/regalloc_research\"}"
+    ],
+    "ee52069cb6158118a18473c122a175a5775ef458a42693add1fb36f8d93749ca": [
+      "{\"local_id\":21,\"namespace\":\"R10/regalloc\"}",
+      "{\"local_id\":45,\"namespace\":\"R7/regalloc_research\"}"
+    ]
+  },
+  "production_ready": false
+}

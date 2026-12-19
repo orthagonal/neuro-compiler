@@ -32,10 +32,20 @@ def save(path, data):
 
 
 def stage(work, variant):
-    """Use an isolated copy and rebuild only the changed translation units."""
+    """Stage each variant from a clean project copy before isolated rebuild."""
+    staged = work/"selfhost"
+    if staged.exists():
+        shutil.rmtree(staged)
+    shutil.copytree(ROOT/"selfhost", staged)
+    shutil.copyfile(ROOT/"build.ps1", work/"build.ps1")
     if variant == "original":
-        shutil.copytree(ROOT/"selfhost", work/"selfhost")
-        shutil.copyfile(ROOT/"build.ps1", work/"build.ps1")
+        # The reference pipeline still calls the pre-rename G4B15 entry
+        # points. Pair it with the archived pre-rename implementation so the
+        # reconstructed baseline does not mix old declarations with the
+        # current descriptive API.
+        branch = staged/"compiler/optimizer/g4b15_branch"
+        for name in ("branch.h", "branch.cu"):
+            shutil.copyfile(branch/(name+".names-backup"), branch/name)
     for rel in FILES:
         dest = work/"selfhost/compiler"/rel
         source = ROOT/"selfhost/compiler"/rel
@@ -101,14 +111,15 @@ def qualify(work, out, cases, report):
         dest = out/variant
         dest.mkdir()
         stage(work, variant)
+        build_dir = work/("build_"+variant)
         print(f"Building {variant} and running asset and K5 checks", flush=True)
         run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-             work/"build.ps1"], work, dest/"build.log", env, 1800)
-        exe = work/"build/neurocc.exe"
-        cache = (work/"build/CMakeCache.txt").read_text(errors="replace")
+             work/"build.ps1", "-BuildDir", build_dir.name], work, dest/"build.log", env, 1800)
+        exe = build_dir/"neurocc.exe"
+        cache = (build_dir/"CMakeCache.txt").read_text(errors="replace")
         if not all(k+":BOOL=ON" in cache for k in ("NCC_R20_INLINE","NCC_K5_CUDA_GRAPH")):
             raise RuntimeError("R20 or K5 disabled")
-        shutil.copyfile(work/"build/CMakeCache.txt", dest/"CMakeCache.txt")
+        shutil.copyfile(build_dir/"CMakeCache.txt", dest/"CMakeCache.txt")
         shutil.copyfile(exe, dest/"neurocc.exe")
         results = report["variants"][variant] = dict(compiler=digest(exe.read_bytes()), cases={})
         for src in cases:

@@ -1,0 +1,14 @@
+{
+  "data": "C:\\GitHub\\neuro-compiler\\optimization_training\\isel_unified\\dataset.jsonl",
+  "device": "cuda",
+  "epochs": 120,
+  "feature_dim": 1024,
+  "hidden_dim": 128,
+  "locator_batch_size": 64,
+  "locator_learning_rate": 0.003,
+  "out": "C:\\GitHub\\neuro-compiler\\optimization_training\\isel_unified\\experimental_bank",
+  "resume_from": null,
+  "seed": 43117,
+  "selector": "exact packet graph/feature tensor lookup; train-side patterns only",
+  "split": "group_sha256_mod_100_lt_20 plus forced native:14 holdout"
+}

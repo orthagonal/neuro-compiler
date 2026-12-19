@@ -1,0 +1,60 @@
+{
+  "bank_count": 1,
+  "learned_network_count": 1,
+  "locator": {
+    "file": "locator.pt",
+    "sha256": "23678cc3e22da0a951f1aba3a597fd91d47f1ddbf69330afc0c374005df28a9c"
+  },
+  "phase": "isel",
+  "production_ready": false,
+  "schema": "isel-unified-bank-v1",
+  "selector": {
+    "feature_tensor_patterns": 124,
+    "file": "selector_tensors.npz",
+    "graph_patterns": 128,
+    "kind": "deterministic_exact_tensor_lookup",
+    "selector_ids": [
+      5,
+      7,
+      8,
+      9,
+      16,
+      18,
+      19,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "sha256": "8eae96a19e301bc420fd35ec9164dae3f5242fc02f147da2168e0af1fcb10ef9"
+  },
+  "selector_id_map": "selector_id_map.json",
+  "source_dataset_sha256": "698f300c1b229b1f5d0744b1a6ff3c069b6a4b8b4916b19cc5815cdfcd1f8683",
+  "transformation_lookup": {
+    "entry_count": 51,
+    "file": "transformation_lookup.json"
+  }
+}

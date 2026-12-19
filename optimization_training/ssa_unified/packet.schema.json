@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neurocompiler.local/schema/ssa-packet-graph-v1.json",
+  "title": "Lossless E2 SSA packet with common typed graph view",
+  "type": "object",
+  "required": ["schema", "extents", "raw", "sites", "relations", "provenance"],
+  "properties": {
+    "schema": {"const": "ssa-packet-graph-v1"},
+    "extents": {
+      "type": "object",
+      "required": ["B", "C", "E", "K", "F", "G", "P", "O"],
+      "properties": {
+        "B": {"type": "integer", "minimum": 1}, "C": {"type": "integer", "minimum": 1},
+        "A": {"type": "integer", "minimum": 0},
+        "E": {"type": "integer", "minimum": 0}, "K": {"type": "integer", "minimum": 1},
+        "F": {"type": "integer", "minimum": 1}, "G": {"type": "integer", "minimum": 0},
+        "P": {"type": "integer", "minimum": 0}, "O": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "raw": {
+      "type": "object",
+      "required": ["counts", "rows", "args", "targets", "mem", "call", "order", "edges", "blocks", "phi", "live", "producer"],
+      "properties": {
+        "counts": {"$ref": "#/$defs/i64array"}, "rows": {"$ref": "#/$defs/i64array"},
+        "args": {"$ref": "#/$defs/i64array"}, "targets": {"$ref": "#/$defs/i64array"},
+        "mem": {"$ref": "#/$defs/i64array"}, "call": {"$ref": "#/$defs/i64array"},
+        "order": {"$ref": "#/$defs/i64array"}, "edges": {"$ref": "#/$defs/i64array"},
+        "blocks": {"$ref": "#/$defs/i64array"}, "phi": {"$ref": "#/$defs/i64array"},
+        "live": {"$ref": "#/$defs/u8array"}, "producer": {"$ref": "#/$defs/u32array"},
+        "active": {"$ref": "#/$defs/u8array"}, "reach": {"$ref": "#/$defs/u8array"},
+        "rep": {"$ref": "#/$defs/i64array"}, "accepted": {"$ref": "#/$defs/u8array"}
+      },
+      "additionalProperties": false
+    },
+    "sites": {"type": "array", "items": {"$ref": "#/$defs/site"}},
+    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}},
+    "provenance": {
+      "type": "object",
+      "required": ["program_id", "source_family", "source_sha256", "teacher_bank", "teacher_transform_id", "split"],
+      "properties": {
+        "program_id": {"type": "string"}, "source_family": {"type": "string"},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "teacher_bank": {"type": "string"}, "teacher_transform_id": {"type": ["string", "integer", "null"]},
+        "split": {"enum": ["train", "validation", "heldout"]},
+        "teacher_outcome": {"enum": ["applied", "no_change", "illegal", "conflict", "unknown"]}
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "i64array": {"type": "array", "items": {"type": "integer"}},
+    "u8array": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 255}},
+    "u32array": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 4294967295}},
+    "site": {
+      "type": "object", "required": ["site_id", "kind", "source_index"],
+      "properties": {"site_id": {"type": "integer", "minimum": 0}, "kind": {"enum": ["instruction", "edge", "block", "function", "subgraph", "acceptance"]}, "source_index": {"type": "integer", "minimum": 0}, "anchor_row": {"type": ["integer", "null"]}},
+      "additionalProperties": true
+    },
+    "relation": {
+      "type": "object", "required": ["kind", "src", "dst"],
+      "properties": {"kind": {"enum": ["operand", "def_use", "memory", "call_target", "branch_target", "cfg", "phi_input", "event_order", "function_member"]}, "src": {"type": "integer", "minimum": 0}, "dst": {"type": "integer", "minimum": 0}, "port": {"type": "integer", "minimum": 0}, "source_index": {"type": "integer", "minimum": 0}},
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

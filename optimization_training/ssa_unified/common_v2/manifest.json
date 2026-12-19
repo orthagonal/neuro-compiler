@@ -1,0 +1,468 @@
+{
+  "schema": "ssa-common-dataset-v2",
+  "description": "Lossless SSA example envelope; open typed graph, exact scalar tree and binary tensor views.",
+  "example_count": 73890,
+  "coverage": [
+    {
+      "source": "optimization_training/banks/legacy/R12_catalogs/ssa/training.jsonl",
+      "kind": "json_records",
+      "source_rows": 615,
+      "represented_rows": 615,
+      "example_start": 0,
+      "example_end_exclusive": 615,
+      "source_sha256": "96f68dc1a20f6275ed1fa9d184312de7ff61b52167ec0d9823535f8fa3af1206"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/cfg_native/cfg_xr5/labels.jsonl",
+      "kind": "json_records",
+      "source_rows": 6,
+      "represented_rows": 6,
+      "example_start": 615,
+      "example_end_exclusive": 621,
+      "source_sha256": "df8f1dc932017e81ffddee0fa97546e06766a2413f23ed8705f74e729a90ba49"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/memory_r13/labels.jsonl",
+      "kind": "json_records",
+      "source_rows": 0,
+      "represented_rows": 0,
+      "example_start": 621,
+      "example_end_exclusive": 621,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/R7_cfg/bank.json",
+      "kind": "json_records",
+      "source_rows": 2,
+      "represented_rows": 2,
+      "example_start": 621,
+      "example_end_exclusive": 623,
+      "source_sha256": "f886287219c5d7bd7b96bc7825848e7896803c66f035e9a103dfd65015b4011d"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/R7_ssa/bank.json",
+      "kind": "json_records",
+      "source_rows": 235,
+      "represented_rows": 235,
+      "example_start": 623,
+      "example_end_exclusive": 858,
+      "source_sha256": "676aa5096dd024296bececfce8b0893c726d8f31b2a82f6d2adbbe70bda1c681"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/R9/candidate-ledger.jsonl",
+      "kind": "json_records",
+      "source_rows": 235,
+      "represented_rows": 235,
+      "example_start": 858,
+      "example_end_exclusive": 1093,
+      "source_sha256": "403f22472be861d1bfa9cb96772ef8d3564bb81a09ddf213bcd93db30eabab47"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/R9/phase-routing.jsonl",
+      "kind": "json_records",
+      "source_rows": 4320,
+      "represented_rows": 4320,
+      "example_start": 1093,
+      "example_end_exclusive": 5413,
+      "source_sha256": "fe3658d11ef27cd22b54874df9b11e812178b6bd8ff1b81466ae870f38f6a859"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/R9/ssa_xr4/labels.jsonl",
+      "kind": "json_records",
+      "source_rows": 26,
+      "represented_rows": 26,
+      "example_start": 5413,
+      "example_end_exclusive": 5439,
+      "source_sha256": "ab2951e2ebd76dd0b4c51a56484624427f92a8f3499fc027186a866f495003fb"
+    },
+    {
+      "source": "optimization_training/banks/ssa/historical_patterns.jsonl",
+      "kind": "json_records",
+      "source_rows": 16291,
+      "represented_rows": 16291,
+      "example_start": 5439,
+      "example_end_exclusive": 21730,
+      "source_sha256": "58e95ee67108d542a6163a587ebe22484a94718d33152c26934d2f13b59c9a02"
+    },
+    {
+      "source": "optimization_training/banks/ssa/negative_candidates.jsonl",
+      "kind": "json_records",
+      "source_rows": 16676,
+      "represented_rows": 16676,
+      "example_start": 21730,
+      "example_end_exclusive": 38406,
+      "source_sha256": "ceb53e776e599af0ea8b73143612159d82d1f25b249f2e4a4bf610c4f6d0187c"
+    },
+    {
+      "source": "optimization_training/banks/ssa/training.jsonl",
+      "kind": "json_records",
+      "source_rows": 531,
+      "represented_rows": 531,
+      "example_start": 38406,
+      "example_end_exclusive": 38937,
+      "source_sha256": "c3d50cfade48743bf7a0021463bd9530457e5f42de26e99ec29025528ed1f0bd"
+    },
+    {
+      "source": "optimization_training/hard/ssa/records.jsonl",
+      "kind": "json_records",
+      "source_rows": 84,
+      "represented_rows": 84,
+      "example_start": 38937,
+      "example_end_exclusive": 39021,
+      "source_sha256": "185aa43c317d8059f99bc0ca32f07ea7e4e93ee021adc7dd1fd910cc8c5afe0e"
+    },
+    {
+      "source": "optimization_training/hard/ssa/table_entries.jsonl",
+      "kind": "json_records",
+      "source_rows": 855,
+      "represented_rows": 855,
+      "example_start": 39021,
+      "example_end_exclusive": 39876,
+      "source_sha256": "627881ed45ba7fcd85366b38911ba6c65458d381af7071ba4d0b29e798c0e6bb"
+    },
+    {
+      "source": "runs/ssa_unified_training/r13_e14_teacher.jsonl",
+      "kind": "json_records",
+      "source_rows": 128,
+      "represented_rows": 128,
+      "example_start": 39876,
+      "example_end_exclusive": 40004,
+      "source_sha256": "49bbcd40c310f36ed4b3f07fe4138b5dc906f3791193f9eaa33d4521c9a727b0"
+    },
+    {
+      "source": "runs/ssa_unified_training_e6_k5/r13_e14_e6_k5_teacher.base.jsonl",
+      "kind": "json_records",
+      "source_rows": 344,
+      "represented_rows": 344,
+      "example_start": 40004,
+      "example_end_exclusive": 40348,
+      "source_sha256": "aa222470b9fe082201122c7347774ae3cfdcb0c0277d1d2da26da15c788c9c32"
+    },
+    {
+      "source": "runs/ssa_unified_training_e6_k5/r13_e14_e6_k5_teacher.jsonl",
+      "kind": "json_records",
+      "source_rows": 344,
+      "represented_rows": 344,
+      "example_start": 40348,
+      "example_end_exclusive": 40692,
+      "source_sha256": "aa222470b9fe082201122c7347774ae3cfdcb0c0277d1d2da26da15c788c9c32"
+    },
+    {
+      "source": "optimization_training/banks/ssa/training_features.npz",
+      "kind": "npz_rows",
+      "source_rows": 32416,
+      "represented_rows": 32416,
+      "tensor_arrays": [
+        "features",
+        "positive",
+        "selector_targets",
+        "selector_ids",
+        "holdout",
+        "graph_sha256"
+      ],
+      "shapes": {
+        "features": [
+          32416,
+          1024
+        ],
+        "positive": [
+          32416
+        ],
+        "selector_targets": [
+          32416,
+          549
+        ],
+        "selector_ids": [
+          4390
+        ],
+        "holdout": [
+          32416
+        ],
+        "graph_sha256": [
+          32416
+        ]
+      },
+      "example_start": 40692,
+      "example_end_exclusive": 73108
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/cfg_native/cfg_xr5/features.npy",
+      "kind": "npy_rows",
+      "source_rows": 6,
+      "represented_rows": 6,
+      "labels_source": "optimization_training/banks/legacy/ssa/cfg_native/cfg_xr5/labels.jsonl",
+      "tensor_shape": [
+        6,
+        3
+      ],
+      "dtype": "<f4",
+      "example_start": 73108,
+      "example_end_exclusive": 73114
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/R9/ssa_xr4/features.npy",
+      "kind": "npy_rows",
+      "source_rows": 26,
+      "represented_rows": 26,
+      "labels_source": "optimization_training/banks/legacy/ssa/R9/ssa_xr4/labels.jsonl",
+      "tensor_shape": [
+        26,
+        3350
+      ],
+      "dtype": "<f4",
+      "example_start": 73114,
+      "example_end_exclusive": 73140
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/memory_r13/*.i64",
+      "kind": "unlabeled_bank_slots",
+      "source_rows": 750,
+      "represented_rows": 750,
+      "labeled_rows": 0,
+      "tensor_shapes": {
+        "first": [
+          750,
+          12
+        ],
+        "length": [
+          750
+        ],
+        "kinds": [
+          750,
+          511
+        ],
+        "pattern": [
+          750,
+          511
+        ],
+        "roles": [
+          750,
+          511
+        ],
+        "target": [
+          750,
+          460
+        ],
+        "target_roles": [
+          750,
+          460
+        ],
+        "outlen": [
+          750
+        ]
+      },
+      "example_start": 73140,
+      "example_end_exclusive": 73890
+    }
+  ],
+  "catalog_inventory": [
+    {
+      "source": "optimization_training/banks/ssa/bank.json",
+      "entry_count": 5245,
+      "source_sha256": "42e6393e4d52d9c2af41afd422f034cd75a4f314117b4b8ad2a704930f243264",
+      "kind": "transformation_catalog"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/memory_r13/expanded-bank.json",
+      "entry_count": 0,
+      "source_sha256": "12215e732cfda5e0039d3c073d9c67186576c9d3529171d119af035cd04bb4d0",
+      "kind": "transformation_catalog"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/R7_cfg/bank.json",
+      "entry_count": 2,
+      "source_sha256": "f886287219c5d7bd7b96bc7825848e7896803c66f035e9a103dfd65015b4011d",
+      "kind": "transformation_catalog"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/R7_ssa/bank.json",
+      "entry_count": 235,
+      "source_sha256": "676aa5096dd024296bececfce8b0893c726d8f31b2a82f6d2adbbe70bda1c681",
+      "kind": "transformation_catalog"
+    },
+    {
+      "source": "optimization_training/banks/legacy/ssa/R9/expanded-bank.json",
+      "entry_count": 22,
+      "source_sha256": "f889c6bd0f7ba05178b4f404b50f98c8800314840cf1c8aa4ad756e1f45d6a7a",
+      "kind": "transformation_catalog"
+    },
+    {
+      "source": "optimization_training/banks/legacy/R12_catalogs/ssa/bank.json",
+      "entry_count": 5245,
+      "source_sha256": "642bbd7b884162d2fcf9afd7c0fe87c6138f16cf88c4e14dec9a22340e35661e",
+      "kind": "transformation_catalog"
+    }
+  ],
+  "tensor_inventory": [
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/legacy__a2f7e498d572b984.npy",
+      "dtype": "<f4",
+      "shape": [
+        6,
+        3
+      ],
+      "data_sha256": "46416b2fae95e1e38dce59b5f11f4ac4a0a07c040ab04dda9e3ad97a799523d7",
+      "file_sha256": "a2467ff073c7f46204537ee476cc2048f196d5706502641e0d8f0430143e9b20",
+      "bytes": 200
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/legacy__de6d6187aea477c5.npy",
+      "dtype": "<f4",
+      "shape": [
+        26,
+        3350
+      ],
+      "data_sha256": "946b53b11f0640695db47bad8bec79cfa11d93a0b4889bf2da36814d3aa4ea74",
+      "file_sha256": "02e3e450cb935f6a20c521d12306f42ff05ca4d876dc44993c615c88cfc72ddd",
+      "bytes": 348528
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/r13__first.npy",
+      "dtype": "<i8",
+      "shape": [
+        750,
+        12
+      ],
+      "data_sha256": "0c475df7326dbf788e17c21bdf7c6a54237adb60115e949cd2bef23843d67ca8",
+      "file_sha256": "a8af30b9444e1ac3351b230ded443e709f2c694f0a54680b1f438db0ae475e99",
+      "bytes": 72128
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/r13__kinds.npy",
+      "dtype": "<i8",
+      "shape": [
+        750,
+        511
+      ],
+      "data_sha256": "b459f496690c94f8775c04cc6df16bb77556ca3fb527882e04d2b77a8e7951d9",
+      "file_sha256": "e8ee5010b89d8b091234ea6b129d712654b87f41fc951f8bf6db95ab7712983e",
+      "bytes": 3066128
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/r13__length.npy",
+      "dtype": "<i8",
+      "shape": [
+        750
+      ],
+      "data_sha256": "7c3d8b7cfb89bdc38505badb38e2e9329107545bcbfee46aacd4b43aff8b1d2d",
+      "file_sha256": "f6a7e6630761e348ddbb85644a339a70d057324635653eb9baa502c3d51dd0e2",
+      "bytes": 6128
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/r13__outlen.npy",
+      "dtype": "<i8",
+      "shape": [
+        750
+      ],
+      "data_sha256": "9758445f4ffe7c11e821cccffd9c73e7e439152b79409aad39db332000a1e681",
+      "file_sha256": "b06cf9d3fa729b0c5b5e6a596a44a89e5765053f076bfe432e6ec308f1a82027",
+      "bytes": 6128
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/r13__pattern.npy",
+      "dtype": "<i8",
+      "shape": [
+        750,
+        511
+      ],
+      "data_sha256": "21734a9d3fe29c0c51cfb40e13a6976759e2250b1fd1ddb750f48a8b84e3f004",
+      "file_sha256": "6559e59b1263e4983ad32a0f83b97ae366df03626a295cb5e5cdaddfbfab7d38",
+      "bytes": 3066128
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/r13__roles.npy",
+      "dtype": "<i8",
+      "shape": [
+        750,
+        511
+      ],
+      "data_sha256": "72514466edef55041f7fc8d1d3ba2b200e324ea1d67063a49c382b36cf33e431",
+      "file_sha256": "fe1cd49e89f4045da7423a53307e5d9fbe2e064ce5abe3d8f94e4c7802119a77",
+      "bytes": 3066128
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/r13__target.npy",
+      "dtype": "<i8",
+      "shape": [
+        750,
+        460
+      ],
+      "data_sha256": "e2316d02eb1bdb5389301eec20da9c34832b06eb286d5bc60e474fc6deb4b000",
+      "file_sha256": "5dcbdc5b2b9a705adb970410f99a8da0eead8a66f657fb33e58c95d50aa4db9f",
+      "bytes": 2760128
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/r13__target_roles.npy",
+      "dtype": "<i8",
+      "shape": [
+        750,
+        460
+      ],
+      "data_sha256": "0a153e53e728448e1737b895292dc75a2e0b25e191699b309cb7648383de2b49",
+      "file_sha256": "ef016ca41965af3c8a01cd410e801200362d67633356fa3310fbcfb2da06617c",
+      "bytes": 2760128
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/ssa_training_features__features.npy",
+      "dtype": "<f4",
+      "shape": [
+        32416,
+        1024
+      ],
+      "data_sha256": "4d048970e73a6053a9a148432142dc84c917303d015a2041732eb0816e73fe76",
+      "file_sha256": "032ca88b163d6d6df32914e6898ca10da97058896d44cfca5884cc7bdc274a5c",
+      "bytes": 132776064
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/ssa_training_features__graph_sha256.npy",
+      "dtype": "<U64",
+      "shape": [
+        32416
+      ],
+      "data_sha256": "305edc6acbcb35c69fa769bc6d6719167b6eefa743cbc56e4f91a0f01bc9d6d6",
+      "file_sha256": "ce7f625a54c341843b60934931292fcbd5cf180c21df3a6536509e5cb0475818",
+      "bytes": 8298624
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/ssa_training_features__holdout.npy",
+      "dtype": "|b1",
+      "shape": [
+        32416
+      ],
+      "data_sha256": "ec55ebe97d282515585be0c0433f0e4826b82efd92c1a8eeed7af05d19b5c9a9",
+      "file_sha256": "ba5f6ca452b0d3e2153e11e81cdf546756cb002702582320f538547f78068190",
+      "bytes": 32544
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/ssa_training_features__positive.npy",
+      "dtype": "|b1",
+      "shape": [
+        32416
+      ],
+      "data_sha256": "43909b7d91654289a84c850ded3f223f8979cfced429ac855951cef4f02e0ca0",
+      "file_sha256": "7000c25eeb5fdbed8fda65b5abc13530a32f356b34eada09b74df8ce5fe95b63",
+      "bytes": 32544
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/ssa_training_features__selector_ids.npy",
+      "dtype": "<i8",
+      "shape": [
+        4390
+      ],
+      "data_sha256": "644f4f561b157a3af82a2a73e3c76e3d7d8aeb0ee9f56a9c4ac73cbd8b50c817",
+      "file_sha256": "4b3f9f3414d70939efa4df730333376db3f8b90fd8c806f74fdb815aba9c6fe0",
+      "bytes": 35248
+    },
+    {
+      "path": "optimization_training/ssa_unified/common_v2/tensors/ssa_training_features__selector_targets.npy",
+      "dtype": "|u1",
+      "shape": [
+        32416,
+        549
+      ],
+      "data_sha256": "e6823ec7b45da546d0e69171a6e9f3aa9f3c14428abbd9f77212facf504c3749",
+      "file_sha256": "86bec38a95966399c1fc355a2344b17c8005e0f5da26de7a7ee7cdb4a095808f",
+      "bytes": 17796512
+    }
+  ]
+}

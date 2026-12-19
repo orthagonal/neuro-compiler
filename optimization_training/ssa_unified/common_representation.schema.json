@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ssa-common-example-v2",
+  "title": "SSA Common Example v2",
+  "type": "object",
+  "required": ["schema", "example_id", "provenance", "labels", "input"],
+  "properties": {
+    "schema": {"const": "ssa-common-example-v2"},
+    "example_id": {"type": "string", "minLength": 1},
+    "provenance": {
+      "type": "object",
+      "required": ["source_path", "source_index", "bank_id", "source_record_sha256"],
+      "properties": {
+        "source_path": {"type": "string"}, "source_index": {"type": "integer", "minimum": 0},
+        "bank_id": {"type": "string"}, "source_record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }, "additionalProperties": false
+    },
+    "labels": {"type": "object"},
+    "input": {
+      "type": "object", "required": ["value", "graph", "semantic_graphs", "tensor_views"],
+      "properties": {
+        "value": {},
+        "graph": {
+          "type": "object", "required": ["encoding", "root", "relation_vocabulary", "edge_role_encoding"],
+          "properties": {"encoding": {"const": "typed-value-containment-v1"},
+            "root": {"const": "$"},
+            "edge_role_encoding": {"const": "object-key-or-list-index"},
+            "relation_vocabulary": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false
+        },
+        "semantic_graphs": {"type": "array", "items": {"type": "object", "required": ["view_path", "nodes", "relations", "unresolved_links", "relation_vocabulary"], "properties": {"view_path": {"type": "string"}, "nodes": {"type": "array", "items": {"type": "object"}}, "relations": {"type": "array", "items": {"type": "object"}}, "unresolved_links": {"type": "array", "items": {"type": "object"}}, "relation_vocabulary": {"type": "array", "items": {"type": "string"}}}}},
+        "tensor_views": {"type": "array", "items": {"type": "object"}}
+      }, "additionalProperties": false
+    }
+  }, "additionalProperties": false,
+  "$defs": {
+    "value": {
+      "oneOf": [
+        {"type": "object", "required": ["type"], "properties": {"type": {"const": "null"}}, "additionalProperties": false},
+        {"type": "object", "required": ["type", "value"], "properties": {"type": {"const": "bool"}, "value": {"type": "boolean"}}, "additionalProperties": false},
+        {"type": "object", "required": ["type", "decimal"], "properties": {"type": {"const": "integer"}, "decimal": {"type": "string", "pattern": "^-?[0-9]+$"}}, "additionalProperties": false},
+        {"type": "object", "required": ["type", "hex"], "properties": {"type": {"const": "float64"}, "hex": {"type": "string"}}, "additionalProperties": false},
+        {"type": "object", "required": ["type", "value"], "properties": {"type": {"const": "string"}, "value": {"type": "string"}}, "additionalProperties": false},
+        {"type": "object", "required": ["type", "items"], "properties": {"type": {"const": "list"}, "items": {"type": "array", "items": {"$ref": "#/$defs/value"}}}, "additionalProperties": false},
+        {"type": "object", "required": ["type", "fields"], "properties": {"type": {"const": "object"}, "fields": {"type": "array", "items": {"type": "object", "required": ["key", "value"], "properties": {"key": {"type": "string"}, "value": {"$ref": "#/$defs/value"}}, "additionalProperties": false}}}, "additionalProperties": false}
+      ]
+    }
+  }
+}

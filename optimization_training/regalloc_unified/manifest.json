@@ -1,0 +1,204 @@
+{
+  "schema": "regalloc-training-packet-v1",
+  "packet_count": 325,
+  "source_coverage": [
+    {
+      "source": "optimization_training/banks/regalloc/training.jsonl",
+      "sha256": "f2558f17c8c12407e5b9a555812975010f724f26670ca53cac868edf5ff2d380",
+      "source_rows": 21,
+      "represented_rows": 21,
+      "packet_start": 0,
+      "packet_end": 21
+    },
+    {
+      "source": "optimization_training/banks/regalloc/negative_candidates.jsonl",
+      "sha256": "a952fbea42bb63bf0623a9b4a54a4c45d09bb96e61414ad0ab0f4c4286b2809b",
+      "source_rows": 38,
+      "represented_rows": 38,
+      "packet_start": 21,
+      "packet_end": 59
+    },
+    {
+      "source": "optimization_training/banks/regalloc/historical_patterns.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_rows": 0,
+      "represented_rows": 0,
+      "packet_start": 59,
+      "packet_end": 59
+    },
+    {
+      "source": "optimization_training/hard/regalloc/records.jsonl",
+      "sha256": "79cb79f618fd510c5e50fc57721c00a8c8c295448ee4ce93785290f32f2785d4",
+      "source_rows": 37,
+      "represented_rows": 37,
+      "packet_start": 59,
+      "packet_end": 96
+    },
+    {
+      "source": "optimization_training/hard/regalloc/table_entries.jsonl",
+      "sha256": "5c0459f66a4bd0e2538ac0f703ba685fc3a734780f511cae456b53439fcc1920",
+      "source_rows": 50,
+      "represented_rows": 50,
+      "packet_start": 96,
+      "packet_end": 146
+    },
+    {
+      "source": "optimization_training/native_regalloc_bank/records.json",
+      "sha256": "63b878166261e0a16a6912da4c724668f2b71ab613ad27ee89f4829bfd198929",
+      "source_rows": 43,
+      "represented_rows": 43,
+      "packet_start": 146,
+      "packet_end": 189
+    },
+    {
+      "source": "optimization_training/banks/regalloc/training_features.npz",
+      "sha256": "bc110acd9e84d73a3fa226a1019160bd203144c5787048762a7d4ba2b8a571fb",
+      "source_rows": 6,
+      "represented_rows": 6,
+      "packet_start": 189,
+      "packet_end": 190
+    },
+    {
+      "source": "optimization_training/native_regalloc_bank/features.npz",
+      "sha256": "8f1ba06dbede59e45233a31b1dc907d189cab64578c26eec941d39b11ce1e90f",
+      "source_rows": 3,
+      "represented_rows": 3,
+      "packet_start": 190,
+      "packet_end": 191
+    },
+    {
+      "source": "optimization_training/banks/legacy/R12_catalogs/regalloc/training.jsonl",
+      "sha256": "2af7bc667e842ec381f6026ad680d73f2a79dcf8b055cf5c24373516f5d6666d",
+      "source_rows": 58,
+      "represented_rows": 58,
+      "packet_start": 191,
+      "packet_end": 249
+    },
+    {
+      "source": "optimization_training/banks/legacy/R12_catalogs/regalloc/bank.json",
+      "sha256": "6807d10e74209a10408f46d4c659035f01ab08fea5e6ae0b5742ef2f768aacf1",
+      "source_rows": 67,
+      "represented_rows": 67,
+      "packet_start": 249,
+      "packet_end": 316
+    },
+    {
+      "source": "optimization_training/banks/legacy/regalloc/R7_regalloc_research/bank.json",
+      "sha256": "b1f5bc36d80dbb57a306a7c127721d6e42333140fd66c725b74cdfd87b8d9294",
+      "source_rows": 9,
+      "represented_rows": 9,
+      "packet_start": 316,
+      "packet_end": 325
+    }
+  ],
+  "status_counts": {
+    "transformation": 166,
+    "unknown": 43,
+    "negative_candidate": 38,
+    "catalog": 76
+  },
+  "graph_tensor_rows": 59,
+  "unique_graphs": 39,
+  "exact_selector_graphs": 11,
+  "transformation_ids": 17,
+  "tensor_inventory": [
+    {
+      "path": "optimization_training/regalloc_unified/tensors/features.f32.npy",
+      "dtype": "<f4",
+      "shape": [
+        59,
+        1024
+      ],
+      "sha256": "916d15fa09ae285158a7ecda631e444b569848def390d35f67a5cb4c747691ca"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/features__ids.npy",
+      "dtype": "<i8",
+      "shape": [
+        43
+      ],
+      "sha256": "bec282da2dd7cfa2b445f6cb1ea2881b2b78aaec4f05e9fed210a41c8f77a51c"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/features__negative.npy",
+      "dtype": "<f4",
+      "shape": [
+        129,
+        1024
+      ],
+      "sha256": "182a15faf64661812ce23fbb659e725c65f6d371db684d7e8b15f8941a31e465"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/features__positive.npy",
+      "dtype": "<f4",
+      "shape": [
+        43,
+        1024
+      ],
+      "sha256": "9fdda864ea56f6dc1a2d75d189a23d0939fe42bbfb80f105dec7fc78486df436"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/target_ids.i64.npy",
+      "dtype": "<U512",
+      "shape": [
+        59
+      ],
+      "sha256": "25afad720daf72d077021a8c93e9d302146ad0198d585e001e43a3a75155bf69"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/training_features__features.npy",
+      "dtype": "<f4",
+      "shape": [
+        39,
+        1024
+      ],
+      "sha256": "e56a3b4d7a15fd0c5d987835606ab2b11daca054d4eb360b55526d1b15d1be6f"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/training_features__graph_sha256.npy",
+      "dtype": "<U64",
+      "shape": [
+        39
+      ],
+      "sha256": "be7f0793da4e5aea036518b28a1571b1ea971b3e03e23ef290a090a2b7a1538b"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/training_features__holdout.npy",
+      "dtype": "|b1",
+      "shape": [
+        39
+      ],
+      "sha256": "8104d55399011d3334f61ff0644fc6097235c34c24d089e6807271a3b7822ffa"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/training_features__positive.npy",
+      "dtype": "|b1",
+      "shape": [
+        39
+      ],
+      "sha256": "06fef6706fdeee4cf5e2f520428fba99284d7d2d7894d4224b73f2e5f67294df"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/training_features__selector_ids.npy",
+      "dtype": "<i8",
+      "shape": [
+        17
+      ],
+      "sha256": "2336321f52398e599d04cb7c7301e7c3f284295a846594ace208b1c8c7e5f08c"
+    },
+    {
+      "path": "optimization_training/regalloc_unified/tensors/training_features__selector_targets.npy",
+      "dtype": "|u1",
+      "shape": [
+        39,
+        3
+      ],
+      "sha256": "b43ecc7847b8f2081d1df7afbbc9d5ce332737dec47f0304953b4acbb3cc522f"
+    }
+  ],
+  "limitations": [
+    "catalog-only records are represented but are not teacher labels",
+    "native snapshots require legality adapters",
+    "exact graph hash lookup does not generalize to unseen graphs"
+  ]
+}
