@@ -8,8 +8,6 @@
 #include "backend.h"
 #include "compiler/middleend/source_e15/source_e15.h"
 #include "frozen.h"
-#include "compiler/optimizer/module_bindings/scalar/module.h"
-#include "compiler/optimizer/module_bindings/cfg/module.h"
 #include "compiler/optimizer/module_bindings/backend/module.h"
 #include "compiler/optimizer/module_bindings/regalloc/module.h"
 #include "compiler/backend/coff_pe/placement_pe_core_inference/runtime.h"

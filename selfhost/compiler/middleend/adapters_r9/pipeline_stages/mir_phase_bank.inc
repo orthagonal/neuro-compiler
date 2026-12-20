@@ -94,7 +94,8 @@ if(before.allocation_count){
 }
 #endif
 #ifdef NCC_R20_INLINE
- /* The Python learned MIR sequence runs before ABI adaptation and scheduling. */
+ /* The unified ISEL selector is the only ISEL bank. It supplies the exact
+  * template mask; the native transaction runner applies only those matches. */
 run_isel_phase_bank(rt,s,r,asset,win64,schedule,headers,operands,total,O);
 if(win64&&B==1&&asset&&asset->recovery&&!r->error)r->error=rewrite_mir_branch_edits(rt,s,r,schedule?schedule->region_guard:NULL);
 capture_mir_stage(rt,"post_branch",headers,operands,total,O);

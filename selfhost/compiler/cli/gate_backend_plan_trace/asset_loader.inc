@@ -1,24 +1,4 @@
 /* Validate digests, open CUDA, cache device assets and construct models. */
-/* NCC_XR4_BEGIN */
-static int xr4_verify_module(void) {
-    char got[65];
-    if (ak_sha256_file(XR4_MODULE, got) || strcmp(got, XR4_SHA)) {
-        fprintf(stderr, "missing or changed XR4 module: %s\n", XR4_MODULE);
-        return 1;
-    }
-    return 0;
-}
-
-/* NCC_XR5_BEGIN */
-static int xr5_verify_module(void) {
-    char got[65];
-    if (ak_sha256_file(XR5_MODULE, got) || strcmp(got, XR5_SHA)) {
-        fprintf(stderr, "missing or changed XR5 module: %s\n", XR5_MODULE);
-        return 1;
-    }
-    return 0;
-}
-
 static int r16_verify_module(void) {
     char got[65];
     if (ak_sha256_file(R16_MODULE, got) || strcmp(got, R16_SHA)) {
@@ -38,7 +18,7 @@ static int r17_verify_module(void) {
 }
 
 static int verify(void) {
-    if (xr4_verify_module() || xr5_verify_module() || r16_verify_module() || r17_verify_module()) return 1;
+    if (r16_verify_module() || r17_verify_module()) return 1;
     for (size_t i = 0; i<LEN(ak_files); i++) {
         char got[65];
         if (ak_sha256_file(ak_files[i].path, got) || strcmp(got, ak_files[i].sha)) {
@@ -52,7 +32,7 @@ static int verify(void) {
 }
 
 static int open_cuda(IO*x, const char*override, int win, int sched, int defuse, int pe) {
-    const char*modules[LEN(ak_modules)+LEN(ba_modules)+LEN(bb_modules)+LEN(bd_modules)+LEN(bg_modules)+LEN(bh_modules)+LEN(bi_modules)+LEN(bk_modules)+1+1+1+1+1];
+    const char*modules[LEN(ak_modules)+LEN(ba_modules)+LEN(bb_modules)+LEN(bd_modules)+LEN(bg_modules)+LEN(bh_modules)+LEN(bi_modules)+LEN(bk_modules)+1+1+1];
     memcpy(modules, ak_modules, sizeof ak_modules);
     size_t nm = LEN(ak_modules);
     if (win) {
@@ -113,10 +93,6 @@ static int open_cuda(IO*x, const char*override, int win, int sched, int defuse, 
         }
         modules[nm++] = path;
     }
-    if (xr4_verify_module()) return 1;
-    modules[nm++] = XR4_MODULE;
-    if (xr5_verify_module()) return 1;
-    modules[nm++] = XR5_MODULE;
     if (r16_verify_module()) return 1;
     modules[nm++] = R16_MODULE;
     if (r17_verify_module()) return 1;
@@ -127,28 +103,6 @@ static int open_cuda(IO*x, const char*override, int win, int sched, int defuse, 
         return rc;
     }
     x->rt = cuda_device_runtime(x->cuda);
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr4_init"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr4_context"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr4_propose"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr4_commit"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr4_report"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_init"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_header"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_rank"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_index"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_edges"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_propose"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_reach"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_validate"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_flags"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_scan"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_clear_output"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_pack"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_commit_rows"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_commit_meta"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_xr5_report"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_r15_isel"))) return rc;
-    if ((rc = resolve_cuda_kernel(x->cuda, "ncc_r15_isel_report"))) return rc;
     if ((rc = resolve_cuda_kernel(x->cuda, "ncc_r16_rotate_plan"))) return rc;
     if ((rc = resolve_cuda_kernel(x->cuda, "ncc_r16_rotate_commit"))) return rc;
     if ((rc = resolve_cuda_kernel(x->cuda, "ncc_r16_rotate_report"))) return rc;
@@ -166,8 +120,6 @@ static int open_cuda(IO*x, const char*override, int win, int sched, int defuse, 
     if ((rc = resolve_cuda_kernel(x->cuda, "ncc_r16_ra_teacher_capture"))) return rc;
     if ((rc = resolve_cuda_kernel(x->cuda, "ncc_r17_ra_propose"))) return rc;
     if ((rc = resolve_cuda_kernel(x->cuda, "ncc_r17_ra_report"))) return rc;
-    /* NCC_XR5_END */
-    /* NCC_XR4_END */
     if (x->chain_ssa && (rc = enable_cuda_ssa_chaining(x->cuda))) return rc;
     if (x->graphs && (rc = enable_cuda_graphs(x->cuda))) {
         fprintf(stderr, "CUDA graph setup failed: %d (no fallback)\n", rc);

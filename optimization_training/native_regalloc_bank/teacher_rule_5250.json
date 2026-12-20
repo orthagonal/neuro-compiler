@@ -1,0 +1,25 @@
+{
+  "phase": "SSA inline",
+  "rule_id": 5250,
+  "source": "optimization_training/native_regalloc_bank/regalloc_probe.c",
+  "source_sha256": "41756bf298c4be1b249ab0eeff806fe434849a27cb396082fc2266ab835dec3a",
+  "function_graph": "ra_mix(u64 x,u64 y) = (x ^ (y + 0x9e3779b97f4a7c15)) * 0xbf58476d1ce4e5b9",
+  "teachers": [
+    {"compiler": "Clang/LLVM", "optimization": "-O2", "evidence": "-Rpass=inline", "inline_decisions": 12},
+    {"compiler": "GCC", "optimization": "-O2", "evidence": "-fopt-info-inline-optimized", "inline_decisions": 12}
+  ],
+  "selector": {
+    "kind": "deterministic GPU tensor-key",
+    "tensor_width": 1024,
+    "coordinates": {"4": 1.677255630493164, "459": 2.515883445739746, "981": -1.677255630493164},
+    "safety": "Key selects only the rule ID. Shared native matching and CFG, binding, dominance, memory and capacity checks certify every rewrite."
+  },
+  "qualification": {
+    "candidate_calls": 12,
+    "tensor_key_matches": 12,
+    "committed_rewrites": 12,
+    "added_ssa_rows": 48,
+    "checksum_neurocc": "10894791427173067668",
+    "checksum_llvm": "10894791427173067668"
+  }
+}

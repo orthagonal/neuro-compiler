@@ -4,42 +4,18 @@ static int lower_prepared_plan(const E2Runtime*rt,const E2Runtime*region,
     I obj,const BackendOptimizationAssets*a,const ControlFlowRewriteAssets*cfg,I*history,RegionalCandidates*cand,
     InlineTileWorkspace*inline_work,int tile,I tiles,E2Compilation*c,const LiveSchedulingAssets*schedule){
     int rc=0;
-    if(a->recovery&&a->recovery->r13){
-        rc=report_function_decisions(rt,&c->final,a->recovery->r13,a->recovery->r13_used);
-        if(rc)goto fail;
-    }
-    if((rc=report_stage_start(rt,"CFG optimization")))goto fail;
-    if(cfg){
-        rc=rewrite_control_flow(rt,&c->final,cfg,history);
-        if(rc)goto fail;
-    }
+    (void)cfg;
+    (void)history;
     if(a->recovery){
         rc=e17bo_g2a(rt,&c->final);
         if(rc)goto fail;
     }
-    if((rc=report_stage_start(rt,"SSA rewrite")))goto fail;
-    SSARewriteResult rewritten;
-    rc=rewrite_ssa_branch_conditions(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);
-    if(rc)goto fail;
     E2SSA*s=&c->final.ssa;
-    rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);
-    if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);
-    {int x=release_ssa_rewrite(rt,&rewritten);
-        if(!rc)rc=x;
-    }
+    if(a->recovery){rc=e17bo_r3(rt,&c->final);if(rc)goto fail;}
+    if(!getenv("NCC_SKIP_E15_OPT")){E2Result opt={0};rc=optimize_ssa(rt,&c->final,&opt);if(rc)goto fail;}
+    if((rc=report_stage_start(rt,"Unified SSA bank")))goto fail;
+    rc=run_unified_ssa_bank(rt,&c->final,a,cfg,history);
     if(rc)goto fail;
-    if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){
-        rc=rewrite_live_graphs(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);
-        if(rc)goto fail;
-    }
- /* NCC_XR4_BEGIN: root-preserving learned SSA transaction. */
-    rc=xr4_run(rt,&c->final);
-    if(rc)goto fail;
- /* NCC_XR4_END */
- /* NCC_XR5_BEGIN: proof-linked learned CFG transaction before ISEL. */
-    rc=xr5_run(rt,&c->final);
-    if(rc)goto fail;
- /* NCC_XR5_END */
 
  /* Generate the original R19 candidates before allocation if R11 may
   * remove MIR values. Both passes remain enabled; only SSA identities consumed by generated R19 regions are

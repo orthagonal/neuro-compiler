@@ -1,0 +1,1 @@
+-D__CUDA_ARCH__=750 -D__CUDA_ARCH_LIST__=750 -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"     "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.cudafe1.cpp" 

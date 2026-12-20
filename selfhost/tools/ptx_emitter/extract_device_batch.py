@@ -16,7 +16,7 @@ MODULES = {
     "r20": ("compiler/middleend/r20_live/stage.cu", (
         "r20_fixed_finish", "r7_r13_unmap", "r7_region_free", "choose_next",
         "r7_region_flags", "r7_region_choose", "r7_r13_flags", "r7_r13_scatter", "r20_region_mask",
-        "collect_calls", "capacity_gate", "stage_write", "stage_commit", "r20_region_flags", "r20_region_diff", "r20_fixed_check")),
+        "collect_calls", "capacity_gate", "stage_write", "stage_commit", "ncc_unified_ssa_cfg_literal", "ncc_unified_ssa_r13_flags", "r20_region_flags", "r20_region_diff", "r20_fixed_check")),
     "model": ("compiler/middleend/r20_live/model.cuh", ("biasrelu", "locator_decision", "selector_decision")),
     "branch": ("compiler/optimizer/g4b15_branch/branch.cu", (
         "g15_keep", "g15_pack", "g15_commit", "g15b_imm_drop", "g15b_imm_keep", "g15b_imm_pack", "g15_refs")),
@@ -355,7 +355,7 @@ def main():
     aggregate_code, helper_calls = aggregate_helpers(a.root)
     for group, (path, names) in MODULES.items():
         kernels, host, lowered = extract((a.root / path).read_text(encoding="utf-8-sig"), names, constants,
-                                         group == "model", helper_calls, a.root)
+                                     group in ("model", "r20"), helper_calls, a.root)
         if group == "r20":
             host = replace_additional_kernels(host, ("packed_features",))
             host = host.replace('#include "feature.h"', '')

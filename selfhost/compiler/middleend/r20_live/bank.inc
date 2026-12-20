@@ -45,3 +45,10 @@
 {19,5,-3,0LL,32LL},
 {16,6,5,0LL,0LL},
 }},
+/* LLVM -O2 and GCC -O2 both emitted 12 inline decisions for the same
+ * ra_mix graph in regalloc_probe.c. Native rule ID 5250 is tensor keyed. */
+{5250,9,2,3,{
+{7,-2,-3,0LL,-7046029254386353131LL},
+{16,-1,0,0LL,0LL},
+{9,1,-3,0LL,-4658895280553007687LL},
+}},

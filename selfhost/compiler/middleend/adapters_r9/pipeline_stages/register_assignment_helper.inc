@@ -1,4 +1,4 @@
-/* Baseline placement followed by R9, R6, G2 and global refinement.
+/* Baseline placement followed by the unified RegAlloc bank's home actions.
  * All returned pointers borrow device storage owned by E2Result. */
 typedef struct {
     I *calls;
@@ -46,7 +46,7 @@ static void assign_registers(
         scan(rt,r,B,V,2,gather,suffix,scanbuf);
         RUN(ncc_e2_ra_choose,V,B,&O,&V,&perm,&sorted,&prefix,&suffix,&endkeys,&begin,&owner,&candidate,&home);
     }
-    run_regalloc_homes_bank(rt,s,r,asset,win64,B,O,V,K,W,F,
+    run_unified_regalloc_bank(rt,s,r,asset,win64,B,O,V,K,W,F,
         counts,headers,operands,total,rows,phi,live,begin,end,owner,bank,width,
         block,first,last,objsize,objowner,li,lo,use,defs,eu,home);
     out->calls = calls;

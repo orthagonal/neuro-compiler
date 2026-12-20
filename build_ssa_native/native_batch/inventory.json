@@ -1,0 +1,63 @@
+{
+  "r9": [
+    "r9_compact_marks",
+    "r9_compact_finish",
+    "r9_compact_inverse",
+    "r9_compact_i64",
+    "r9_compact_u8",
+    "r9_compact_bits",
+    "r9_compact_phi",
+    "r9_compact_home",
+    "r9_bounds",
+    "r9_base_order",
+    "r9_base_filter_values",
+    "r9_base_filter_apply",
+    "r9_commit",
+    "r9_mark_phi",
+    "r9_compact_hulls",
+    "r9_exclude",
+    "r9_base_prepare",
+    "r9_base_choose",
+    "r9_safe",
+    "r9_prepare",
+    "r9_gather",
+    "r9_run_block"
+  ],
+  "r20": [
+    "r20_fixed_finish",
+    "r7_r13_unmap",
+    "r7_region_free",
+    "choose_next",
+    "r7_region_flags",
+    "r7_region_choose",
+    "r7_r13_flags",
+    "r7_r13_scatter",
+    "r20_region_mask",
+    "collect_calls",
+    "capacity_gate",
+    "stage_write",
+    "stage_commit",
+    "ncc_unified_ssa_cfg_literal",
+    "ncc_unified_ssa_r13_flags",
+    "r20_region_flags",
+    "r20_region_diff",
+    "r20_fixed_check"
+  ],
+  "model": [
+    "biasrelu",
+    "locator_decision",
+    "selector_decision"
+  ],
+  "branch": [
+    "g15_keep",
+    "g15_pack",
+    "g15_commit",
+    "g15b_imm_drop",
+    "g15b_imm_keep",
+    "g15b_imm_pack",
+    "g15_refs"
+  ],
+  "address": [
+    "ncc_g4b16c_keep_kernel"
+  ]
+}

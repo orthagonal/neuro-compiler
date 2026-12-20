@@ -18,7 +18,6 @@ set(RUNTIME_SOURCES
   "${ROOT}/compiler/middleend/core_4/runtime.c"
   "${ROOT}/compiler/middleend/graph_bdd/runtime.c"
   "${ROOT}/compiler/optimizer/isel_ids_templates/runtime.c"
-  "${ROOT}/compiler/optimizer/address_weights/runtime.c"
   "${ROOT}/compiler/optimizer/fold_caller_frames/runtime.c"
   "${ROOT}/compiler/optimizer/bank_first_kinds/runtime.c"
   "${ROOT}/compiler/middleend/memory_cfg_placement_alternative/runtime.c"
@@ -131,6 +130,29 @@ if(NCC_R20_INLINE AND WIN32)
   find_package(CUDAToolkit REQUIRED)
   add_subdirectory("${ROOT}/tools/ptx_emitter" "${CMAKE_CURRENT_BINARY_DIR}/ptx_emitter")
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  set(UNIFIED_SSA_RULE_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/unified_ssa_rules.h")
+  set(UNIFIED_ISEL_RULE_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/unified_isel_rules.h")
+  add_custom_command(OUTPUT "${UNIFIED_SSA_RULE_HEADER}"
+    COMMAND "${Python3_EXECUTABLE}" "${ROOT}/tools/ptx_emitter/generate_unified_ssa_rules.py"
+      --root "${ROOT}/.." --output "${UNIFIED_SSA_RULE_HEADER}"
+    DEPENDS "${ROOT}/tools/ptx_emitter/generate_unified_ssa_rules.py"
+      "${ROOT}/../optimization_training/ssa_unified/deterministic_selector.py"
+      "${ROOT}/../optimization_training/ssa_unified/common_packet.py"
+      "${ROOT}/../optimization_training/ssa_unified/transformation_table.json"
+    VERBATIM)
+  add_custom_command(OUTPUT "${UNIFIED_ISEL_RULE_HEADER}"
+    COMMAND "${Python3_EXECUTABLE}" "${ROOT}/tools/ptx_emitter/generate_unified_isel_rules.py"
+      --root "${ROOT}/.." --output "${UNIFIED_ISEL_RULE_HEADER}"
+    DEPENDS "${ROOT}/tools/ptx_emitter/generate_unified_isel_rules.py"
+      "${ROOT}/../optimization_training/isel_unified/train_bank.py"
+      "${ROOT}/../optimization_training/isel_unified/experimental_bank/locator.pt"
+      "${ROOT}/../optimization_training/isel_unified/experimental_bank/selector_tensors.npz"
+      "${ROOT}/../optimization_training/isel_unified/experimental_bank/transformation_lookup.json"
+    VERBATIM)
+  target_sources(ncc_runtime PRIVATE "${UNIFIED_SSA_RULE_HEADER}" "${UNIFIED_ISEL_RULE_HEADER}"
+    "${ROOT}/compiler/middleend/adapters_r9/unified_scalar_bank.cu"
+    "${ROOT}/compiler/optimizer/isel_ids_templates/unified_isel_bank.cu")
+  target_include_directories(ncc_runtime PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
   set(COMPACT_DIR "${ROOT}/compiler/optimizer/isel_ids_templates/ptx")
   set(PTX_TOOLS "${ROOT}/tools/ptx_emitter")
   set(COMPACT_PTX "${CMAKE_CURRENT_BINARY_DIR}/generated/compact.ptx")

@@ -1,7 +1,5 @@
 /* E6 source SHA256 d16bb6458905263a8974ab927b3169b94024142f4219f6ea4d33e3c0c4c5d258; new entry generated, original functions retained. */
 #include "compiler/middleend/ssa_mir/runtime.h"
-#include "compiler/optimizer/module_bindings/scalar/launcher.h"
-#include "compiler/optimizer/module_bindings/cfg/launcher.h"
 #include "compiler/middleend/scheduling_splice/runtime.h"
 #include "compiler/middleend/inlining_tiles/runtime.h"
 #include "compiler/middleend/core_4/runtime.h"
@@ -27,6 +25,7 @@
 #include <stdlib.h>
 #include "pipeline_stages/runtime_support.inc"
 #include "pipeline_stages/ssa_optimization.inc"
+#include "pipeline_stages/unified_ssa_bank.inc"
 #include "pipeline_stages/stage_diagnostics.inc"
 #include "pipeline_stages/isel_phase_bank.inc"
 #include "pipeline_stages/mir_phase_bank.inc"

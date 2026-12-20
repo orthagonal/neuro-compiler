@@ -145,6 +145,7 @@ static int xxtrace_ssa(IO*x, const char*dir, int unit, const char*prefix, const 
     XXS("edges.i64", s->edges, (size_t) s->G*2*8);
     XXS("order.i64", s->order, (size_t) s->E*8);
     XXS("phi.i64", s->phi, (size_t) s->P*3*8);
+    XXS("producer.u32", s->producer, (size_t) s->B*4);
 #undef XXS
     return rc;
 }
@@ -170,6 +171,8 @@ static void xxtrace_compilation(IO*x, int unit, const E2FinalSSA*before, const E
     rc|=xxtrace_ssa(x, dir, unit, "after", &c->final.ssa);
     if (before && before->active) rc|=xxtrace_blob(x, dir, unit, "before_active.u8", before->active, (size_t) bc[0]);
     if (c->final.active) rc|=xxtrace_blob(x, dir, unit, "after_active.u8", c->final.active, (size_t) ac[0]);
+    if (c->final.reach) rc|=xxtrace_blob(x, dir, unit, "after_reach.u8", c->final.reach, (size_t) c->final.ssa.K);
+    if (c->final.rep) rc|=xxtrace_blob(x, dir, unit, "after_rep.i64", c->final.rep, (size_t) ac[0]*8);
     if (before && before->lp) rc|=xxtrace_blob(x, dir, unit, "before_lp.i64", before->lp, (size_t)(before->ssa.K+1)*8);
     if (before && before->rep) rc|=xxtrace_blob(x, dir, unit, "before_rep.i64", before->rep, (size_t) bc[0]*8);
 #define XXM(name,ptr,bytes) rc|=xxtrace_blob(x,dir,unit,name,ptr,bytes)

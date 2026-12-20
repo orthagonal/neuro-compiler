@@ -39,3 +39,21 @@ joint 0/1 and full replay joint 11/11. Those figures match the existing baseline
 including its poor single-positive holdout result; they demonstrate metric
 parity, not improved generalization. R17's 43 native decisions use a separate
 feature contract and remain a separately reported qualification set.
+
+## Native compiler integration
+
+The live compiler now has one RegAlloc bank dispatch in
+`selfhost/compiler/middleend/adapters_r9/pipeline_stages/regalloc_phase_bank.inc`.
+The home checkpoint dispatches the existing native R9, R17/R6, G2 affinity,
+and G4B12 global-live adapters. The G2C phi adapter runs through the same bank
+after physical MIR is materialized, since that adapter needs physical move
+records. Frame layout, spill-slot reuse, ABI assignment, and legality checks
+remain RegAlloc processing and safety machinery.
+
+The `experimental_bank` deterministic tensor selector itself is not installed
+in the compiler. Its exact graph signatures have no runtime feature adapter or
+action mapping to the native adapters above, and its report marks it
+`production_ready: false`. The integrated dispatch therefore uses the existing
+native adapters; it does not claim that the experimental selector replaces
+them. A C stress probe and xxhash qualification for the dispatch are in the
+worktree/evidence captured with this integration.

@@ -1,8 +1,5 @@
-/* One production entry point for the SSA optimization phase.
- * The constituent GPU transactions retain their qualified models, order and
- * legality checks. The state owns asset views for the remainder of lowering.
- * This is orchestration consolidation; it does not replace frozen models.
- */
+/* SSA phase flow: process input tensors, apply the unified native GPU bank,
+ * then expose the resulting tensors to ISEL/register allocation. */
 typedef struct {
     BackendOptimizationAssets fixed_assets, inline_assets;
     RecoveredOptimizationAssets fixed_recovery, inline_recovery;
@@ -22,7 +19,7 @@ static int run_ssa_phase_bank(const E2Runtime *rt,E2Compilation *c,
     rc=optimize_final_ssa(rt,c,a,cfg,history,stage);
     if(rc)return rc;
 
-    /* Preserve the fixed-loop witness boundary before the live rewrites. */
+    /* Preserve the fixed-loop witness boundary before unified-bank edits. */
     if(a->recovery&&a->recovery->fixed&&original){
         bank->fixed_assets=*a;
         bank->fixed_recovery=*a->recovery;
@@ -31,15 +28,10 @@ static int run_ssa_phase_bank(const E2Runtime *rt,E2Compilation *c,
         rc=prepare_fixed_loop_gate(rt,&c->final,&bank->fixed_assets,original);
         if(rc)return rc;
     }
-    *stage="K5 live";
+    *stage="Unified SSA bank";
     if((rc=report_stage_start(rt,*stage)))return rc;
-    if(a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){
-        rc=rewrite_live_graphs(rt,&c->final,a->recovery->k5,a->recovery->k5_live_stats);
-        if(rc)return rc;
-    }
-    rc=xr4_run(rt,&c->final);
-    if(rc)return rc;
-    rc=xr5_run(rt,&c->final);
+    /* The unified bank consumes the processed SSA tensors before ISEL. */
+    rc=run_unified_ssa_bank(rt,&c->final,a,cfg,history);
     if(rc)return rc;
 
     /* Whole-region proof consumes the pre-inlining SSA view. */

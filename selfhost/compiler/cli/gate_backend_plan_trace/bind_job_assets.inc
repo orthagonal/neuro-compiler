@@ -17,7 +17,6 @@ PartitionOptions opts = {32, 64, 128, 513, 16640, 4096, 96, ASSET_ROOT, 96} ;
 BackendOptimizationAssets a = {w, sa, mi, md, 0} ;
 RecoveredOptimizationAssets recovery = {0} ;
 GraphRewriteAssets k5 = {0} ;
-InstructionSelectionAssets g3c = {0} ;
 AllocationRefinementModel r6 = {0} ;
 FunctionDecisionAssets r13 = {0} ;
 E2I *rs[8] = {0} , *ps[8] = {0} , *ks[8] = {0} ;
@@ -65,12 +64,6 @@ if (x->recover) {
         if (load_r13(x, &r13)) goto done;
         recovery.r13 = &r13;
     }
-    g3c.templates = asset(x, "assets/transformation_banks/isel_ids_templates/assets/templates.i64", 2880);
-    g3c.cost = asset(x, "assets/weights/isel_ids_templates/assets/cost.f32", 53764);
-    if (!g3c.templates || !g3c.cost) goto done;
-    recovery.g3c = &g3c;
-    recovery.address = asset(x, "assets/weights/address_weights/assets/weights.f32", 317828);
-    if (!recovery.address) goto done;
     recovery.g2_ranker = asset(x, "assets/weights/copies_global_phi/assets/g2_ranker.f32", 580);
     recovery.g4b12_cost = asset(x, "assets/weights/copies_global_phi/assets/g4b12_cost.f32", 3588);
     if (!recovery.g2_ranker || !recovery.g4b12_cost) goto done;

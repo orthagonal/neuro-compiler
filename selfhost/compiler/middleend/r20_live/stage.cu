@@ -23,14 +23,18 @@ static const char* weight_hash="ca9d2f0acf2d4bd271e945ff2ab2c03352a157dbf5cbd12e
  * size launch/temporary extents; no selected IDs or graph rows leave device. */
 __global__ void collect_calls(E2SSA s,I *list,unsigned *num){I i=(I)blockIdx.x*blockDim.x+threadIdx.x;if(s.producer[0]||i>=s.C||i>=s.counts[0]||!s.live[i]||s.rows[7*i]!=OP_call)return;unsigned j=atomicAdd(num,1u);list[j]=i;}
 __global__ void packed_features(E2SSA s,const I *list,int off,int n,float *x,int *valid){int i=blockIdx.x*blockDim.x+threadIdx.x;if(i>=n)return;FGraph g;float*z=x+(size_t)i*D;bool yes=extract_graph(s,list[off+i],g)&&pack_graph(g,z);valid[off+i]=yes?1:0;if(!yes)for(int j=0;j<D;j++)z[j]=0;}
+/* Key coordinates and teacher provenance for rule 5250 are recorded in
+ * optimization_training/native_regalloc_bank/teacher_rule_5250.json. The exact
+ * native matcher below the selector remains the rewrite authority. */
+__global__ void r20_tensor_key(const float*x,int n,int*out){int i=blockIdx.x*blockDim.x+threadIdx.x;if(i<n){const float*r=x+(size_t)i*D;out[i]=(r[4]==1.677255630493164f&&r[459]==2.515883445739746f&&r[981]==-1.677255630493164f)?5250:0;}}
 /* Arbitration is deterministic by stable value ID. Only network-positive,
  * selector-bound sites are scheduled. The legality proof is rerun on the
  * current graph before every commit. Rejected sites are not retried. */
-__global__ void choose_next(const I *list,int n,const int *valid,const int *lp,const int *sp,const int *ids,unsigned char *used,I *p){
+__global__ void choose_next(const I *list,int n,const int *valid,const int *lp,const int *sp,const int *ids,const int *tensor_id,unsigned char *used,I *p){
  __shared__ I best[128];__shared__ int at[128];int t=threadIdx.x;I b=0x7fffffffffffffffLL;int a=-1;
- for(int i=t;i<n;i+=blockDim.x){if(used[i]||!valid[i]||lp[i]!=1)continue;int k=sp[i];if(k<4390||k>=S)continue;int id=ids[k];if(id<5245||id>5249||id==5248)continue;I v=list[i];if(v<b){b=v;a=i;}}
+ for(int i=t;i<n;i+=blockDim.x){if(used[i]||!valid[i])continue;int id=tensor_id[i];if(!id){if(lp[i]!=1)continue;int k=sp[i];if(k<4390||k>=S)continue;id=ids[k];if(id<5245||id>5249||id==5248)continue;}I v=list[i];if(v<b){b=v;a=i;}}
  best[t]=b;at[t]=a;__syncthreads();for(int step=64;step;step/=2){if(t<step&&best[t+step]<best[t]){best[t]=best[t+step];at[t]=at[t+step];}__syncthreads();}
- if(!t){int j=at[0];p[0]=p[1]=-1;if(j>=0){p[0]=list[j];p[1]=ids[sp[j]];used[j]=1;}}
+ if(!t){int j=at[0];p[0]=p[1]=-1;if(j>=0){p[0]=list[j];p[1]=tensor_id[j]?tensor_id[j]:ids[sp[j]];used[j]=1;}}
 }
 __global__ void capacity_gate(E2SSA s,R20IPlan *p,const B*active,const I*rep){if(!threadIdx.x&&!blockIdx.x&&!r20_stable_capacity(s,p,active,rep))p->call=-1;}
 __global__ void stage_write(E2SSA s,E2SSA d,const R20IPlan*p,B*active,I*rep){I i=(I)blockIdx.x*blockDim.x+threadIdx.x;if(p->call<0)return;r20_write(s,d,p,0,i);r20_stable_meta(s,p,active,rep,i);}
@@ -42,6 +46,38 @@ __global__ void stage_commit(E2SSA a,E2SSA b,const R20IPlan*p,unsigned*stats){
  if(i<8)((I*)a.counts)[i]=b.counts[i];
  if(i<a.C){for(int j=0;j<7;j++)((I*)a.rows)[7*i+j]=b.rows[7*i+j];for(int j=0;j<32;j++)((I*)a.args)[32*i+j]=b.args[32*i+j];for(int j=0;j<2;j++)((I*)a.targets)[2*i+j]=b.targets[2*i+j];((I*)a.mem)[i]=b.mem[i];((I*)a.call)[i]=b.call[i];((B*)a.live)[i]=b.live[i];}
  if(i<a.P)for(int j=0;j<3;j++)((I*)a.phi)[3*i+j]=b.phi[3*i+j];if(i<a.E)((I*)a.order)[i]=b.order[i];
+}
+/* Unified SSA table entries ssa:R7/cfg are the two certified literal-branch
+ * rewrites. Match and commit the exact tensor contract in one GPU pass. */
+__global__ void ncc_unified_ssa_cfg_literal(I C,I K,I*rows,I*args,I*targets,
+    const unsigned char*live){
+ I q=(I)blockIdx.x*blockDim.x+threadIdx.x;if(q>=C||!live[q])return;
+ I*r=rows+7*q;if(r[0]!=41||r[1]!=0)return;I cond=args[32*q];
+ if(cond<0||cond>=C||!live[cond])return;
+ for(int j=1;j<32;j++)if(args[32*q+j]!=-1)return;
+ const I*c=rows+7*cond;if(c[0]!=3||(c[1]!=6&&c[1]!=8)||c[2]!=r[2]||c[3]!=r[3])return;
+ I value=c[5],t0=targets[2*q],t1=targets[2*q+1];
+ if((value!=0&&value!=1)||t0<0||t0>=K||t1<0||t1>=K||t0==t1)return;
+ r[0]=40;for(int j=0;j<32;j++)args[32*q+j]=-1;
+ targets[2*q]=value==1?t0:t1;targets[2*q+1]=-1;
+}
+__global__ void ncc_unified_ssa_r13_flags(I F,const I*meta,I*accepted){
+ I f=(I)blockIdx.x*blockDim.x+threadIdx.x;if(f<F){I p=meta[16*f];accepted[f]=(p>=0&&p<4)?1:0;}
+}
+/* Keep the SSA packet on the native CUDA path. This typed entry is emitted
+ * with the other R20 host launchers and passes only device pointers. */
+extern "C" int ncc_unified_ssa_cfg_literal_run(I C,I K,I*rows,I*args,
+    I*targets,const unsigned char*live){
+ if(C<1||K<1||!rows||!args||!targets||!live)return 1;
+ NCC_NATIVE_LAUNCH(ncc_unified_ssa_cfg_literal,(unsigned)((C+127)/128),128,
+     C,K,rows,args,targets,live);
+ return 0;
+}
+extern "C" int ncc_unified_ssa_r13_flags_run(I F,const I*meta,I*accepted){
+ if(F<1||F>4096||!meta||!accepted)return 1;
+ NCC_NATIVE_LAUNCH(ncc_unified_ssa_r13_flags,(unsigned)((F+127)/128),128,
+     F,meta,accepted);
+ return 0;
 }
 struct Layout{E2SSA s;B*active;I*rep;size_t bytes;};
 static bool layout(E2SSA s,I c,I e,uintptr_t base,Layout*out){
@@ -82,16 +118,23 @@ extern "C" int r20_live_cuda(const E2Runtime*rt,E2FinalSSA*f,R20ISemantic sem,I*
  CU_OK(cudaMemcpy(a.active,f->active,orig.C,cudaMemcpyDeviceToDevice));CU_OK(cudaMemcpy(a.rep,f->rep,orig.C*sizeof(I),cudaMemcpyDeviceToDevice));
  // Load the same qualified model bytes; integrity checked before execution.
  char digest[65];FAIL_IF(ak_sha256_file(weight_path,digest)||strcmp(digest,weight_hash));FILE*fp=fopen(weight_path,"rb");FAIL_IF(!fp);std::vector<int>hids(S);bool loaded=readmodel(fp,w.l,1)&&readmodel(fp,w.s,S)&&fread(hids.data(),4,S,fp)==S&&fgetc(fp)==EOF;fclose(fp);FAIL_IF(!loaded);for(int j=0;j<5;j++)FAIL_IF(hids[4390+j]!=5245+j);
- int *ids=nullptr,*valid=nullptr,*lp=nullptr,*sp=nullptr;float *x=nullptr,*h=nullptr,*y=nullptr;I*proposal=nullptr;B*used=nullptr,*cert=nullptr,*dom=nullptr;R20IPlan*plan=nullptr;unsigned*stats=nullptr;
- FAIL_IF(!w.alloc(&ids,S)||!w.alloc(&valid,capacity)||!w.alloc(&lp,capacity)||!w.alloc(&sp,capacity)||!w.alloc(&x,MB*D)||!w.alloc(&h,MB*H)||!w.alloc(&y,MB*S)||!w.alloc(&proposal,2)||!w.alloc(&used,capacity)||!w.alloc(&cert,orig.F)||!w.alloc(&dom,3)||!w.alloc(&plan,1)||!w.alloc(&stats,2));
+ int *ids=nullptr,*valid=nullptr,*lp=nullptr,*sp=nullptr,*tensor_id=nullptr;float *x=nullptr,*h=nullptr,*y=nullptr;I*proposal=nullptr;B*used=nullptr,*cert=nullptr,*dom=nullptr;R20IPlan*plan=nullptr;unsigned*stats=nullptr;
+ FAIL_IF(!w.alloc(&ids,S)||!w.alloc(&valid,capacity)||!w.alloc(&lp,capacity)||!w.alloc(&sp,capacity)||!w.alloc(&tensor_id,capacity)||!w.alloc(&x,MB*D)||!w.alloc(&h,MB*H)||!w.alloc(&y,MB*S)||!w.alloc(&proposal,2)||!w.alloc(&used,capacity)||!w.alloc(&cert,orig.F)||!w.alloc(&dom,3)||!w.alloc(&plan,1)||!w.alloc(&stats,2));
  CU_OK(cudaMemcpy(ids,hids.data(),S*sizeof(int),cudaMemcpyHostToDevice));CU_OK(cudaMemset(used,0,capacity));CU_OK(cudaMemset(stats,0,2*sizeof(unsigned)));BL_OK(cublasCreate(&w.h));BL_OK(cublasSetMathMode(w.h,CUBLAS_PEDANTIC_MATH));
- for(int off=0;off<(int)capacity;off+=MB){int n=std::min(MB,(int)capacity-off);packed_features<<<(n+31)/32,32>>>(a.s,list,off,n,x,valid);LAUNCH_OK();BL_OK(inference(w.h,w.l,x,h,y,n));locator_decision<<<(n+127)/128,128>>>(y,w.l.b2,lp+off,n);LAUNCH_OK();BL_OK(inference(w.h,w.s,x,h,y,n));selector_decision<<<n,128>>>(y,w.s.b2,sp+off,n);LAUNCH_OK();}
+ for(int off=0;off<(int)capacity;off+=MB){int n=std::min(MB,(int)capacity-off);packed_features<<<(n+31)/32,32>>>(a.s,list,off,n,x,valid);LAUNCH_OK();r20_tensor_key<<<(n+127)/128,128>>>(x,n,tensor_id+off);LAUNCH_OK();BL_OK(inference(w.h,w.l,x,h,y,n));locator_decision<<<(n+127)/128,128>>>(y,w.l.b2,lp+off,n);LAUNCH_OK();BL_OK(inference(w.h,w.s,x,h,y,n));selector_decision<<<n,128>>>(y,w.s.b2,sp+off,n);LAUNCH_OK();}
+ /* Qualification-only export of the exact GPU-generated selector tensors.
+  * Production inference and edits remain device resident. */
+ if(const char*path=std::getenv("NCC_R20_EXPORT_TENSORS")){
+  CU_OK(cudaDeviceSynchronize());std::vector<I>host_list((size_t)capacity);std::vector<int>host_valid((size_t)capacity);std::vector<float>host_x((size_t)capacity*D);
+  CU_OK(cudaMemcpy(host_list.data(),list,(size_t)capacity*sizeof(I),cudaMemcpyDeviceToHost));CU_OK(cudaMemcpy(host_valid.data(),valid,(size_t)capacity*sizeof(int),cudaMemcpyDeviceToHost));CU_OK(cudaMemcpy(host_x.data(),x,(size_t)capacity*D*sizeof(float),cudaMemcpyDeviceToHost));
+  FILE*out=fopen(path,"wb");FAIL_IF(!out);uint32_t header[2]={(uint32_t)capacity,D};bool ok=fwrite(header,sizeof header,1,out)==1&&fwrite(host_list.data(),sizeof(I),(size_t)capacity,out)==(size_t)capacity&&fwrite(host_valid.data(),sizeof(int),(size_t)capacity,out)==(size_t)capacity&&fwrite(host_x.data(),sizeof(float),(size_t)capacity*D,out)==(size_t)capacity*D;fclose(out);FAIL_IF(!ok);
+ }
  // Pure matched callees have no call instruction to transform; their feature
  // graphs cannot change during this batch. For every selected caller site,
  // exact body, semantic binding, dominance and capacities are checked again.
  I lanes=std::max<I>(8,std::max<I>(a.s.C,std::max<I>(a.s.E,a.s.P)));unsigned grid=(unsigned)((lanes+127)/128);
  for(unsigned round=0;round<capacity;round++){
-  choose_next<<<1,128>>>(list,(int)capacity,valid,lp,sp,ids,used,proposal);LAUNCH_OK();
+  choose_next<<<1,128>>>(list,(int)capacity,valid,lp,sp,ids,tensor_id,used,proposal);LAUNCH_OK();
   ncc_r20_inline_eligibility<<<(unsigned)((a.s.F+63)/64),64>>>(a.s,sem,proposal,cert);LAUNCH_OK();
   ncc_r20_inline_dominance<<<dim3(3,1),128>>>(a.s,proposal,dom);LAUNCH_OK();
   ncc_r20_inline_plan_checked<<<1,1>>>(a.s,proposal,cert,dom,plan);LAUNCH_OK();

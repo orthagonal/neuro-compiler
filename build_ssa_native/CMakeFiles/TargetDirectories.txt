@@ -1,0 +1,13 @@
+C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/ncc_front.dir
+C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/ncc_runtime.dir
+C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/neurocc.dir
+C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/neurocc-verify-extensions.dir
+C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/neurold-pe.dir
+C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/ncc_k5_queue_check.dir
+C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/ncc_native_ptx_batch.dir
+C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/edit_cache.dir
+C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/rebuild_cache.dir
+C:/GitHub/neuro-compiler/build_ssa_native/ptx_emitter/CMakeFiles/neurocc-ptx.dir
+C:/GitHub/neuro-compiler/build_ssa_native/ptx_emitter/CMakeFiles/neurocc-ptx-front.dir
+C:/GitHub/neuro-compiler/build_ssa_native/ptx_emitter/CMakeFiles/edit_cache.dir
+C:/GitHub/neuro-compiler/build_ssa_native/ptx_emitter/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,286 @@
+The system is: Windows - 10.0.22631 - AMD64
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler: E:/Visual Studio/Insiders/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe 
+Build flags: 
+Id flags:  
+
+The output was:
+0
+Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36241 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+CMakeCCompilerId.c
+Microsoft (R) Incremental Linker Version 14.51.36241.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+/out:CMakeCCompilerId.exe 
+CMakeCCompilerId.obj 
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.exe"
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+
+The C compiler identification is MSVC, found in "C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/3.22.0-rc3/CompilerIdC/CMakeCCompilerId.exe"
+
+Detecting C compiler ABI info compiled with the following output:
+Change Dir: C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/CMakeTmp
+
+Run Build Command(s):nmake -f Makefile /nologo cmTC_73769\fast && 	"E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64\nmake.exe"  -f CMakeFiles\cmTC_73769.dir\build.make /nologo -L                  CMakeFiles\cmTC_73769.dir\build
+Building C object CMakeFiles/cmTC_73769.dir/CMakeCCompilerABI.c.obj
+	C:\CMake\bin\cmake.exe -E cmake_cl_compile_depends --dep-file=CMakeFiles\cmTC_73769.dir\CMakeCCompilerABI.c.obj.d --working-dir=C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\CMakeTmp --filter-prefix="Note: including file: " -- "E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\cl.exe" @C:\Users\ortha\AppData\Local\Temp\nmD536.tmp
+CMakeCCompilerABI.c
+Linking C executable cmTC_73769.exe
+	C:\CMake\bin\cmake.exe -E vs_link_exe --intdir=CMakeFiles\cmTC_73769.dir --rc=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\rc.exe --mt=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\mt.exe --manifests -- "E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\link.exe" /nologo @CMakeFiles\cmTC_73769.dir\objects1.rsp @C:\Users\ortha\AppData\Local\Temp\nmD5A5.tmp
+
+
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler: E:/Visual Studio/Insiders/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe 
+Build flags: 
+Id flags:  
+
+The output was:
+0
+Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36241 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+CMakeCXXCompilerId.cpp
+Microsoft (R) Incremental Linker Version 14.51.36241.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+/out:CMakeCXXCompilerId.exe 
+CMakeCXXCompilerId.obj 
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CMakeCXXCompilerId.exe"
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CMakeCXXCompilerId.obj"
+
+The CXX compiler identification is MSVC, found in "C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/3.22.0-rc3/CompilerIdCXX/CMakeCXXCompilerId.exe"
+
+Checking whether the CUDA compiler is NVIDIA using "" matched "nvcc: NVIDIA \(R\) Cuda compiler driver":
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Sun_Sep_01_02:23:07_Pacific_Standard_Time_2026
+Cuda compilation tools, release 13.4, V13.4.92
+Build cuda_13.4.r13.4/compiler.38855100_0
+Compiling the CUDA compiler identification source file "CMakeCUDACompilerId.cu" succeeded.
+Compiler: C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/nvcc.exe 
+Build flags: 
+Id flags: --keep;--keep-dir;tmp -v
+
+The output was:
+0
+#$ PATH=E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64;C:\Program Files\PowerShell\7;C:\Users\ortha\.codex\tmp\arg0-windows\codex-arg066zWhu;C:\Users\ortha\AppData\Local\Zed\external_agents\registry\npx\codex-acp\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\codex-path;C:\Program Files\PowerShell\7;C:\Program Files\nodejs;E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64;E:\Visual Studio\Insiders\Common7\IDE\VC\VCPackages;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\TestWindow;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;E:\Visual Studio\Insiders\MSBuild\Current\bin\Roslyn;E:\Visual Studio\Insiders\Team Tools\DiagnosticsHub\Collector;E:\Visual Studio\Insiders\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;E:\Visual Studio\Insiders\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;E:\Visual Studio\Insiders\Common7\IDE\;E:\Visual Studio\Insiders\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin;C:\Python314\Scripts\;C:\Python314\;E:\Python312\Scripts\;E:\Python312\;C:\Program Files\Rio\;E:\Python311\Scripts\;E:\Python311\;C:\Program Files\Alacritty\;C:\Program Files\ImageMagick;E:\Elixir\bin;C:\Program Files (x86)\Common Files\Intel\Shared Libraries\redist\intel64\compiler;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Program Files\NVIDIA\CUDNN\v8.x\bin;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\php;C:\ProgramData\ComposerSetup\bin;C:\Users\ortha\.mix\escripts;C:\your-path\zig-windows-x86_64-your-version;C:\zig;C:\CMake\bin;C:\Program Files\GitHub CLI\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\xampp\php;C:\Users\ortha\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Program Files\nodejs\;C:\Program Files\PowerToys\DSCModules\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\PowerShell\7\;C:\Program Files\LLVM\bin;C:\Users\ortha\.local\bin;C:\Users\ortha\AppData\Local\pnpm;C:\Program Files\NVIDIA\CUDNN\v8.x\bin;C:\Users\ortha\.cargo\bin;C:\Users\ortha\AppData\Local\GitHubDesktop\bin;C:\Users\ortha\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\ortha\AppData\Roaming\Composer\vendor\bin;c:\zig;C:\Users\ortha\AppData\Local\Programs\oh-my-posh\bin;C:\Users\ortha\AppData\Local\Programs\oh-my-posh\themes;C:\nim-1.6.2\bin;C:\Users\ortha\.nimble\bin;E:\Elixir\lib\;C:\Users\ortha\AppData\Local\Microsoft\WindowsApps;C:\Users\ortha\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Windows\system32;"C:\Windows;";"C:\Windows\system32\Wbem;";C:\Users\ortha\AppData\Local\Programs\cursor\resources\app\bin;e:\sim;C:\Users\ortha\AppData\Roaming\npm;C:\Users\ortha\.cargo\bin;C:\Users\ortha\.bun\bin;E:\Apps\Ollama;e:\Elixir\bin;E:\Erlang OTP\bin;C:\Users\ortha\AppData\Local\cursor-agent;E:\Zed\bin;c:\users\ortha\appdata\roaming\python\python314\scripts;C:\Users\ortha\AppData\Local\Programs\DockerDesktop\resources\bin;C:\Users\ortha\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.2_Microsoft.Winget.Source_8wekyb3d8bbwe;E:\nim-1.6.2\dist\mingw64\bin;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;E:\Visual Studio\Insiders\Common7\IDE\VC\Linux\bin\ConnectionManagerExe
+#$ _NVVM_BRANCH_=nvvm
+#$ _SPACE_= 
+#$ _CUDART_=cudart
+#$ CUDA_ROOT=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4
+#$ _HERE_=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin
+#$ _THERE_=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin
+#$ _TARGET_SIZE_=
+#$ _TARGET_DIR_=
+#$ _TARGET_SIZE_=64
+#$ _WIN_PLATFORM_=x64
+#$ TOP=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/..
+#$ CICC_PATH=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../nvvm/bin
+#$ NVVMIR_LIBRARY_DIR=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../nvvm/libdevice
+#$ PATH=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../nvvm/bin;C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin;C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib;E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64;C:\Program Files\PowerShell\7;C:\Users\ortha\.codex\tmp\arg0-windows\codex-arg066zWhu;C:\Users\ortha\AppData\Local\Zed\external_agents\registry\npx\codex-acp\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\codex-path;C:\Program Files\PowerShell\7;C:\Program Files\nodejs;E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64;E:\Visual Studio\Insiders\Common7\IDE\VC\VCPackages;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\TestWindow;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;E:\Visual Studio\Insiders\MSBuild\Current\bin\Roslyn;E:\Visual Studio\Insiders\Team Tools\DiagnosticsHub\Collector;E:\Visual Studio\Insiders\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;E:\Visual Studio\Insiders\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;E:\Visual Studio\Insiders\Common7\IDE\;E:\Visual Studio\Insiders\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin;C:\Python314\Scripts\;C:\Python314\;E:\Python312\Scripts\;E:\Python312\;C:\Program Files\Rio\;E:\Python311\Scripts\;E:\Python311\;C:\Program Files\Alacritty\;C:\Program Files\ImageMagick;E:\Elixir\bin;C:\Program Files (x86)\Common Files\Intel\Shared Libraries\redist\intel64\compiler;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Program Files\NVIDIA\CUDNN\v8.x\bin;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\php;C:\ProgramData\ComposerSetup\bin;C:\Users\ortha\.mix\escripts;C:\your-path\zig-windows-x86_64-your-version;C:\zig;C:\CMake\bin;C:\Program Files\GitHub CLI\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\xampp\php;C:\Users\ortha\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Program Files\nodejs\;C:\Program Files\PowerToys\DSCModules\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\PowerShell\7\;C:\Program Files\LLVM\bin;C:\Users\ortha\.local\bin;C:\Users\ortha\AppData\Local\pnpm;C:\Program Files\NVIDIA\CUDNN\v8.x\bin;C:\Users\ortha\.cargo\bin;C:\Users\ortha\AppData\Local\GitHubDesktop\bin;C:\Users\ortha\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\ortha\AppData\Roaming\Composer\vendor\bin;c:\zig;C:\Users\ortha\AppData\Local\Programs\oh-my-posh\bin;C:\Users\ortha\AppData\Local\Programs\oh-my-posh\themes;C:\nim-1.6.2\bin;C:\Users\ortha\.nimble\bin;E:\Elixir\lib\;C:\Users\ortha\AppData\Local\Microsoft\WindowsApps;C:\Users\ortha\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Windows\system32;"C:\Windows;";"C:\Windows\system32\Wbem;";C:\Users\ortha\AppData\Local\Programs\cursor\resources\app\bin;e:\sim;C:\Users\ortha\AppData\Roaming\npm;C:\Users\ortha\.cargo\bin;C:\Users\ortha\.bun\bin;E:\Apps\Ollama;e:\Elixir\bin;E:\Erlang OTP\bin;C:\Users\ortha\AppData\Local\cursor-agent;E:\Zed\bin;c:\users\ortha\appdata\roaming\python\python314\scripts;C:\Users\ortha\AppData\Local\Programs\DockerDesktop\resources\bin;C:\Users\ortha\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.2_Microsoft.Winget.Source_8wekyb3d8bbwe;E:\nim-1.6.2\dist\mingw64\bin;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;E:\Visual Studio\Insiders\Common7\IDE\VC\Linux\bin\ConnectionManagerExe
+#$ INCLUDES="-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"  
+#$ SYSTEM_INCLUDES= 
+#$ LIBRARIES=  "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"
+#$ CUDAFE_FLAGS=
+#$ PTXAS_FLAGS=
+#$ erase tmp/a_dlink.reg.c
+CMakeCUDACompilerId.cu
+#$ resource file tmp/CMakeCUDACompilerId.cpp4.ii.res: [-D__CUDA_ARCH_LIST__=750 -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__  "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"      -D__CUDACC_VER_MAJOR__=13 -D__CUDACC_VER_MINOR__=4 -D__CUDACC_VER_BUILD__=92 -D__CUDA_API_VER_MAJOR__=13 -D__CUDA_API_VER_MINOR__=4 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" "CMakeCUDACompilerId.cu" ]
+#$ cl.exe @"tmp/CMakeCUDACompilerId.cpp4.ii.res" > "tmp/CMakeCUDACompilerId.cpp4.ii" 
+CMakeCUDACompilerId.cu
+#$ cudafe++ --ms_c++14 --static-host-stub --device-hidden-visibility --microsoft_version=1951 --msvc_target_version=1951 --compiler_bindir "E:/Visual Studio/Insiders/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/../../../../../../.." --sdk_dir "C:/Program Files (x86)/Windows Kits/10/" --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\CMakeCUDACompilerId.cu" --allow_managed --m64 --parse_templates --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --simt-only "tmp/CMakeCUDACompilerId.cpp4.ii" 
+#$ resource file tmp/CMakeCUDACompilerId.cpp1.ii.res: [-D__CUDA_ARCH__=750 -D__CUDA_ARCH_LIST__=750 -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__  "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"      -D__CUDACC_VER_MAJOR__=13 -D__CUDACC_VER_MINOR__=4 -D__CUDACC_VER_BUILD__=92 -D__CUDA_API_VER_MAJOR__=13 -D__CUDA_API_VER_MINOR__=4 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" "CMakeCUDACompilerId.cu" ]
+#$ cl.exe @"tmp/CMakeCUDACompilerId.cpp1.ii.res" > "tmp/CMakeCUDACompilerId.cpp1.ii" 
+CMakeCUDACompilerId.cu
+#$ ""%CICC_PATH%\cicc" --ms_c++14 --static-host-stub --device-hidden-visibility --microsoft_version=1951 --msvc_target_version=1951 --compiler_bindir "E:/Visual Studio/Insiders/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/../../../../../../.." --sdk_dir "C:/Program Files (x86)/Windows Kits/10/" --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\CMakeCUDACompilerId.cu" --allow_managed  -arch compute_75 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "CMakeCUDACompilerId.fatbin.c"  -tused --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.c" --stub_file_name "tmp/CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "tmp/CMakeCUDACompilerId.cudafe1.gpu"  "tmp/CMakeCUDACompilerId.cpp1.ii" --simt-only -o "tmp/CMakeCUDACompilerId.ptx""
+#$ ptxas -arch=sm_75 -m64 "tmp/CMakeCUDACompilerId.ptx"  -o "tmp/CMakeCUDACompilerId.sm_75.cubin" 
+#$ fatbinary --create="tmp/CMakeCUDACompilerId.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " "--image3=kind=elf,sm=75,file=tmp/CMakeCUDACompilerId.sm_75.cubin" "--image3=kind=ptx,sm=75,file=tmp/CMakeCUDACompilerId.ptx" --embedded-fatbin="tmp/CMakeCUDACompilerId.fatbin.c" 
+#$ resource file tmp/CMakeCUDACompilerId.obj.res: [-D__CUDA_ARCH__=750 -D__CUDA_ARCH_LIST__=750 -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"     "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.cudafe1.cpp" ]
+#$ cl.exe @"tmp/CMakeCUDACompilerId.obj.res" -Fo"tmp/CMakeCUDACompilerId.obj" 
+CMakeCUDACompilerId.cudafe1.cpp
+#$ resource file tmp/a_dlink.sm_75.cubin.optf: [-m64 --arch=sm_75 --register-link-binaries="tmp/a_dlink.reg.c"    "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.obj"  cudadevrt.lib  -o "tmp/a_dlink.sm_75.cubin"]
+#$ nvlink -optf "tmp/a_dlink.sm_75.cubin.optf"
+#$ fatbinary --create="tmp/a_dlink.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -link "--image3=kind=elf,sm=75,file=tmp/a_dlink.sm_75.cubin" --embedded-fatbin="tmp/a_dlink.fatbin.c" 
+#$ resource file tmp/a_dlink.obj.res: [-D__CUDA_ARCH_LIST__=750 -nologo -c -TP -EHsc -DFATBINFILE="\"tmp/a_dlink.fatbin.c\"" -DREGISTERLINKBINARYFILE="\"tmp/a_dlink.reg.c\""  -I. -D__NV_EXTRA_INITIALIZATION= -D__NV_EXTRA_FINALIZATION= -D__CUDA_INCLUDE_COMPILER_INTERNAL_HEADERS__  "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"      -D__CUDACC_VER_MAJOR__=13 -D__CUDACC_VER_MINOR__=4 -D__CUDACC_VER_BUILD__=92 -D__CUDA_API_VER_MAJOR__=13 -D__CUDA_API_VER_MINOR__=4 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\crt\link.stub" ]
+#$ cl.exe @"tmp/a_dlink.obj.res" -Fo"tmp/a_dlink.obj" 
+link.stub
+#$ resource file tmp/a.exe.res: [-D__CUDA_ARCH_LIST__=750 -nologo "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj" "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"  cudadevrt.lib  cudart.lib]
+#$ cl.exe @"tmp/a.exe.res" -Fe"a.exe" 
+
+
+Compilation of the CUDA compiler identification source "CMakeCUDACompilerId.cu" produced "a.exe"
+
+The CUDA compiler identification is NVIDIA, found in "C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/3.22.0-rc3/CompilerIdCUDA/a.exe"
+
+Parsed CUDA nvcc implicit link information from above output:
+  found 'PATH=' string: [E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64;C:\Program Files\PowerShell\7;C:\Users\ortha\.codex\tmp\arg0-windows\codex-arg066zWhu;C:\Users\ortha\AppData\Local\Zed\external_agents\registry\npx\codex-acp\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\codex-path;C:\Program Files\PowerShell\7;C:\Program Files\nodejs;E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64;E:\Visual Studio\Insiders\Common7\IDE\VC\VCPackages;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\TestWindow;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;E:\Visual Studio\Insiders\MSBuild\Current\bin\Roslyn;E:\Visual Studio\Insiders\Team Tools\DiagnosticsHub\Collector;E:\Visual Studio\Insiders\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;E:\Visual Studio\Insiders\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;E:\Visual Studio\Insiders\Common7\IDE\;E:\Visual Studio\Insiders\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin;C:\Python314\Scripts\;C:\Python314\;E:\Python312\Scripts\;E:\Python312\;C:\Program Files\Rio\;E:\Python311\Scripts\;E:\Python311\;C:\Program Files\Alacritty\;C:\Program Files\ImageMagick;E:\Elixir\bin;C:\Program Files (x86)\Common Files\Intel\Shared Libraries\redist\intel64\compiler;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Program Files\NVIDIA\CUDNN\v8.x\bin;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\php;C:\ProgramData\ComposerSetup\bin;C:\Users\ortha\.mix\escripts;C:\your-path\zig-windows-x86_64-your-version;C:\zig;C:\CMake\bin;C:\Program Files\GitHub CLI\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\xampp\php;C:\Users\ortha\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Program Files\nodejs\;C:\Program Files\PowerToys\DSCModules\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\PowerShell\7\;C:\Program Files\LLVM\bin;C:\Users\ortha\.local\bin;C:\Users\ortha\AppData\Local\pnpm;C:\Program Files\NVIDIA\CUDNN\v8.x\bin;C:\Users\ortha\.cargo\bin;C:\Users\ortha\AppData\Local\GitHubDesktop\bin;C:\Users\ortha\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\ortha\AppData\Roaming\Composer\vendor\bin;c:\zig;C:\Users\ortha\AppData\Local\Programs\oh-my-posh\bin;C:\Users\ortha\AppData\Local\Programs\oh-my-posh\themes;C:\nim-1.6.2\bin;C:\Users\ortha\.nimble\bin;E:\Elixir\lib\;C:\Users\ortha\AppData\Local\Microsoft\WindowsApps;C:\Users\ortha\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Windows\system32;"C:\Windows;";"C:\Windows\system32\Wbem;";C:\Users\ortha\AppData\Local\Programs\cursor\resources\app\bin;e:\sim;C:\Users\ortha\AppData\Roaming\npm;C:\Users\ortha\.cargo\bin;C:\Users\ortha\.bun\bin;E:\Apps\Ollama;e:\Elixir\bin;E:\Erlang OTP\bin;C:\Users\ortha\AppData\Local\cursor-agent;E:\Zed\bin;c:\users\ortha\appdata\roaming\python\python314\scripts;C:\Users\ortha\AppData\Local\Programs\DockerDesktop\resources\bin;C:\Users\ortha\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.2_Microsoft.Winget.Source_8wekyb3d8bbwe;E:\nim-1.6.2\dist\mingw64\bin;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;E:\Visual Studio\Insiders\Common7\IDE\VC\Linux\bin\ConnectionManagerExe]
+  found 'LIBRARIES=' string: ["/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"]
+  considering line: [#$ erase tmp/a_dlink.reg.c]
+  considering line: [CMakeCUDACompilerId.cu]
+  considering line: [resource file tmp/CMakeCUDACompilerId.cpp4.ii.res: [-D__CUDA_ARCH_LIST__=750 -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__  "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"      -D__CUDACC_VER_MAJOR__=13 -D__CUDACC_VER_MINOR__=4 -D__CUDACC_VER_BUILD__=92 -D__CUDA_API_VER_MAJOR__=13 -D__CUDA_API_VER_MINOR__=4 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" "CMakeCUDACompilerId.cu" ]]
+  considering line: [cl.exe @"tmp/CMakeCUDACompilerId.cpp4.ii.res" > "tmp/CMakeCUDACompilerId.cpp4.ii" ]
+  considering line: [CMakeCUDACompilerId.cu]
+  considering line: [cudafe++ --ms_c++14 --static-host-stub --device-hidden-visibility --microsoft_version=1951 --msvc_target_version=1951 --compiler_bindir "E:/Visual Studio/Insiders/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/../../../../../../.." --sdk_dir "C:/Program Files (x86)/Windows Kits/10/" --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\CMakeCUDACompilerId.cu" --allow_managed --m64 --parse_templates --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --simt-only "tmp/CMakeCUDACompilerId.cpp4.ii" ]
+  considering line: [resource file tmp/CMakeCUDACompilerId.cpp1.ii.res: [-D__CUDA_ARCH__=750 -D__CUDA_ARCH_LIST__=750 -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__  "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"      -D__CUDACC_VER_MAJOR__=13 -D__CUDACC_VER_MINOR__=4 -D__CUDACC_VER_BUILD__=92 -D__CUDA_API_VER_MAJOR__=13 -D__CUDA_API_VER_MINOR__=4 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" "CMakeCUDACompilerId.cu" ]]
+  considering line: [cl.exe @"tmp/CMakeCUDACompilerId.cpp1.ii.res" > "tmp/CMakeCUDACompilerId.cpp1.ii" ]
+  considering line: [CMakeCUDACompilerId.cu]
+  considering line: [""%CICC_PATH%\cicc" --ms_c++14 --static-host-stub --device-hidden-visibility --microsoft_version=1951 --msvc_target_version=1951 --compiler_bindir "E:/Visual Studio/Insiders/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/../../../../../../.." --sdk_dir "C:/Program Files (x86)/Windows Kits/10/" --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\CMakeCUDACompilerId.cu" --allow_managed  -arch compute_75 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "CMakeCUDACompilerId.fatbin.c"  -tused --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.c" --stub_file_name "tmp/CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "tmp/CMakeCUDACompilerId.cudafe1.gpu"  "tmp/CMakeCUDACompilerId.cpp1.ii" --simt-only -o "tmp/CMakeCUDACompilerId.ptx""]
+  considering line: [ptxas -arch=sm_75 -m64 "tmp/CMakeCUDACompilerId.ptx"  -o "tmp/CMakeCUDACompilerId.sm_75.cubin" ]
+  considering line: [fatbinary --create="tmp/CMakeCUDACompilerId.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " "--image3=kind=elf,sm=75,file=tmp/CMakeCUDACompilerId.sm_75.cubin" "--image3=kind=ptx,sm=75,file=tmp/CMakeCUDACompilerId.ptx" --embedded-fatbin="tmp/CMakeCUDACompilerId.fatbin.c" ]
+  considering line: [resource file tmp/CMakeCUDACompilerId.obj.res: [-D__CUDA_ARCH__=750 -D__CUDA_ARCH_LIST__=750 -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"     "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.cudafe1.cpp" ]]
+  considering line: [cl.exe @"tmp/CMakeCUDACompilerId.obj.res" -Fo"tmp/CMakeCUDACompilerId.obj" ]
+  considering line: [CMakeCUDACompilerId.cudafe1.cpp]
+  considering line: [resource file tmp/a_dlink.sm_75.cubin.optf: [-m64 --arch=sm_75 --register-link-binaries="tmp/a_dlink.reg.c"    "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.obj"  cudadevrt.lib  -o "tmp/a_dlink.sm_75.cubin"]]
+    extracted link line: [resource file tmp/a_dlink.sm_75.cubin.optf: [-m64 --arch=sm_75 --register-link-binaries="tmp/a_dlink.reg.c"    "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.obj"  cudadevrt.lib  -o "tmp/a_dlink.sm_75.cubin"]]
+  considering line: [nvlink -optf "tmp/a_dlink.sm_75.cubin.optf"]
+    ignoring nvlink line
+  considering line: [fatbinary --create="tmp/a_dlink.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -link "--image3=kind=elf,sm=75,file=tmp/a_dlink.sm_75.cubin" --embedded-fatbin="tmp/a_dlink.fatbin.c" ]
+  considering line: [resource file tmp/a_dlink.obj.res: [-D__CUDA_ARCH_LIST__=750 -nologo -c -TP -EHsc -DFATBINFILE="\"tmp/a_dlink.fatbin.c\"" -DREGISTERLINKBINARYFILE="\"tmp/a_dlink.reg.c\""  -I. -D__NV_EXTRA_INITIALIZATION= -D__NV_EXTRA_FINALIZATION= -D__CUDA_INCLUDE_COMPILER_INTERNAL_HEADERS__  "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"      -D__CUDACC_VER_MAJOR__=13 -D__CUDACC_VER_MINOR__=4 -D__CUDACC_VER_BUILD__=92 -D__CUDA_API_VER_MAJOR__=13 -D__CUDA_API_VER_MINOR__=4 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\crt\link.stub" ]]
+  considering line: [cl.exe @"tmp/a_dlink.obj.res" -Fo"tmp/a_dlink.obj" ]
+  considering line: [link.stub]
+  considering line: [resource file tmp/a.exe.res: [-D__CUDA_ARCH_LIST__=750 -nologo "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj" "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"  cudadevrt.lib  cudart.lib]]
+    extracted link line: [resource file tmp/a.exe.res: [-D__CUDA_ARCH_LIST__=750 -nologo "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj" "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"  cudadevrt.lib  cudart.lib]]
+  considering line: [cl.exe @"tmp/a.exe.res" -Fe"a.exe" ]
+    extracted link line: [cl.exe -D__CUDA_ARCH_LIST__=750 -nologo "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj" "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"  cudadevrt.lib  cudart.lib -Fe"a.exe" ]
+  considering line: []
+
+  link line regex: [^( *|.*[/\])(link\.exe|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  link line: [cuda-fake-ld cl.exe -D__CUDA_ARCH_LIST__=750 -nologo "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj" "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"  cudadevrt.lib  cudart.lib -Fe"a.exe" ]
+    arg [cuda-fake-ld] ==> ignore
+    arg [cl.exe] ==> recognize MSVC cl
+    arg [-D__CUDA_ARCH_LIST__=750] ==> ignore
+    arg [-nologo] ==> ignore
+    arg [C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj] ==> ignore
+    arg [C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj] ==> ignore
+    arg [-link] ==> ignore MSVC cl option
+    arg [-INCREMENTAL:NO] ==> ignore
+    arg [/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64] ==> dir [C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64]
+    arg [cudadevrt.lib] ==> lib [cudadevrt.lib]
+    arg [cudart.lib] ==> lib [cudart.lib]
+    arg [-Fea.exe] ==> ignore
+  collapse library dir [C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64] ==> [C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/lib/x64]
+  implicit libs: [cudadevrt.lib;cudart.lib]
+  implicit objs: []
+  implicit dirs: [C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/lib/x64]
+  implicit fwks: []
+
+
+Parsed CUDA nvcc include information from above output:
+  found 'PATH=' string: [E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64;C:\Program Files\PowerShell\7;C:\Users\ortha\.codex\tmp\arg0-windows\codex-arg066zWhu;C:\Users\ortha\AppData\Local\Zed\external_agents\registry\npx\codex-acp\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\codex-path;C:\Program Files\PowerShell\7;C:\Program Files\nodejs;E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64;E:\Visual Studio\Insiders\Common7\IDE\VC\VCPackages;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\TestWindow;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;E:\Visual Studio\Insiders\MSBuild\Current\bin\Roslyn;E:\Visual Studio\Insiders\Team Tools\DiagnosticsHub\Collector;E:\Visual Studio\Insiders\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;E:\Visual Studio\Insiders\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;E:\Visual Studio\Insiders\Common7\IDE\;E:\Visual Studio\Insiders\Common7\Tools\;C:\Program Files\PowerShell\7;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin;C:\Python314\Scripts\;C:\Python314\;E:\Python312\Scripts\;E:\Python312\;C:\Program Files\Rio\;E:\Python311\Scripts\;E:\Python311\;C:\Program Files\Alacritty\;C:\Program Files\ImageMagick;E:\Elixir\bin;C:\Program Files (x86)\Common Files\Intel\Shared Libraries\redist\intel64\compiler;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Program Files\NVIDIA\CUDNN\v8.x\bin;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\php;C:\ProgramData\ComposerSetup\bin;C:\Users\ortha\.mix\escripts;C:\your-path\zig-windows-x86_64-your-version;C:\zig;C:\CMake\bin;C:\Program Files\GitHub CLI\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\xampp\php;C:\Users\ortha\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Program Files\nodejs\;C:\Program Files\PowerToys\DSCModules\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\PowerShell\7\;C:\Program Files\LLVM\bin;C:\Users\ortha\.local\bin;C:\Users\ortha\AppData\Local\pnpm;C:\Program Files\NVIDIA\CUDNN\v8.x\bin;C:\Users\ortha\.cargo\bin;C:\Users\ortha\AppData\Local\GitHubDesktop\bin;C:\Users\ortha\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\ortha\AppData\Roaming\Composer\vendor\bin;c:\zig;C:\Users\ortha\AppData\Local\Programs\oh-my-posh\bin;C:\Users\ortha\AppData\Local\Programs\oh-my-posh\themes;C:\nim-1.6.2\bin;C:\Users\ortha\.nimble\bin;E:\Elixir\lib\;C:\Users\ortha\AppData\Local\Microsoft\WindowsApps;C:\Users\ortha\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Windows\system32;"C:\Windows;";"C:\Windows\system32\Wbem;";C:\Users\ortha\AppData\Local\Programs\cursor\resources\app\bin;e:\sim;C:\Users\ortha\AppData\Roaming\npm;C:\Users\ortha\.cargo\bin;C:\Users\ortha\.bun\bin;E:\Apps\Ollama;e:\Elixir\bin;E:\Erlang OTP\bin;C:\Users\ortha\AppData\Local\cursor-agent;E:\Zed\bin;c:\users\ortha\appdata\roaming\python\python314\scripts;C:\Users\ortha\AppData\Local\Programs\DockerDesktop\resources\bin;C:\Users\ortha\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.2_Microsoft.Winget.Source_8wekyb3d8bbwe;E:\nim-1.6.2\dist\mingw64\bin;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;E:\Visual Studio\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;E:\Visual Studio\Insiders\Common7\IDE\VC\Linux\bin\ConnectionManagerExe]
+  found 'LIBRARIES=' string: ["/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"]
+  considering line: [#$ erase tmp/a_dlink.reg.c]
+  considering line: [CMakeCUDACompilerId.cu]
+  considering line: [resource file tmp/CMakeCUDACompilerId.cpp4.ii.res: [-D__CUDA_ARCH_LIST__=750 -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__  "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"      -D__CUDACC_VER_MAJOR__=13 -D__CUDACC_VER_MINOR__=4 -D__CUDACC_VER_BUILD__=92 -D__CUDA_API_VER_MAJOR__=13 -D__CUDA_API_VER_MINOR__=4 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" "CMakeCUDACompilerId.cu" ]]
+  considering line: [cl.exe @"tmp/CMakeCUDACompilerId.cpp4.ii.res" > "tmp/CMakeCUDACompilerId.cpp4.ii" ]
+  considering line: [CMakeCUDACompilerId.cu]
+  considering line: [cudafe++ --ms_c++14 --static-host-stub --device-hidden-visibility --microsoft_version=1951 --msvc_target_version=1951 --compiler_bindir "E:/Visual Studio/Insiders/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/../../../../../../.." --sdk_dir "C:/Program Files (x86)/Windows Kits/10/" --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\CMakeCUDACompilerId.cu" --allow_managed --m64 --parse_templates --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --simt-only "tmp/CMakeCUDACompilerId.cpp4.ii" ]
+  considering line: [resource file tmp/CMakeCUDACompilerId.cpp1.ii.res: [-D__CUDA_ARCH__=750 -D__CUDA_ARCH_LIST__=750 -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__  "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"      -D__CUDACC_VER_MAJOR__=13 -D__CUDACC_VER_MINOR__=4 -D__CUDACC_VER_BUILD__=92 -D__CUDA_API_VER_MAJOR__=13 -D__CUDA_API_VER_MINOR__=4 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" "CMakeCUDACompilerId.cu" ]]
+  considering line: [cl.exe @"tmp/CMakeCUDACompilerId.cpp1.ii.res" > "tmp/CMakeCUDACompilerId.cpp1.ii" ]
+  considering line: [CMakeCUDACompilerId.cu]
+  considering line: [""%CICC_PATH%\cicc" --ms_c++14 --static-host-stub --device-hidden-visibility --microsoft_version=1951 --msvc_target_version=1951 --compiler_bindir "E:/Visual Studio/Insiders/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/../../../../../../.." --sdk_dir "C:/Program Files (x86)/Windows Kits/10/" --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\CMakeCUDACompilerId.cu" --allow_managed  -arch compute_75 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "CMakeCUDACompilerId.fatbin.c"  -tused --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.c" --stub_file_name "tmp/CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "tmp/CMakeCUDACompilerId.cudafe1.gpu"  "tmp/CMakeCUDACompilerId.cpp1.ii" --simt-only -o "tmp/CMakeCUDACompilerId.ptx""]
+  considering line: [ptxas -arch=sm_75 -m64 "tmp/CMakeCUDACompilerId.ptx"  -o "tmp/CMakeCUDACompilerId.sm_75.cubin" ]
+  considering line: [fatbinary --create="tmp/CMakeCUDACompilerId.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " "--image3=kind=elf,sm=75,file=tmp/CMakeCUDACompilerId.sm_75.cubin" "--image3=kind=ptx,sm=75,file=tmp/CMakeCUDACompilerId.ptx" --embedded-fatbin="tmp/CMakeCUDACompilerId.fatbin.c" ]
+  considering line: [resource file tmp/CMakeCUDACompilerId.obj.res: [-D__CUDA_ARCH__=750 -D__CUDA_ARCH_LIST__=750 -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"     "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.cudafe1.cpp" ]]
+  considering line: [cl.exe @"tmp/CMakeCUDACompilerId.obj.res" -Fo"tmp/CMakeCUDACompilerId.obj" ]
+  considering line: [CMakeCUDACompilerId.cudafe1.cpp]
+  considering line: [resource file tmp/a_dlink.sm_75.cubin.optf: [-m64 --arch=sm_75 --register-link-binaries="tmp/a_dlink.reg.c"    "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.obj"  cudadevrt.lib  -o "tmp/a_dlink.sm_75.cubin"]]
+    extracted link line: [resource file tmp/a_dlink.sm_75.cubin.optf: [-m64 --arch=sm_75 --register-link-binaries="tmp/a_dlink.reg.c"    "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.obj"  cudadevrt.lib  -o "tmp/a_dlink.sm_75.cubin"]]
+  considering line: [nvlink -optf "tmp/a_dlink.sm_75.cubin.optf"]
+    ignoring nvlink line
+  considering line: [fatbinary --create="tmp/a_dlink.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -link "--image3=kind=elf,sm=75,file=tmp/a_dlink.sm_75.cubin" --embedded-fatbin="tmp/a_dlink.fatbin.c" ]
+  considering line: [resource file tmp/a_dlink.obj.res: [-D__CUDA_ARCH_LIST__=750 -nologo -c -TP -EHsc -DFATBINFILE="\"tmp/a_dlink.fatbin.c\"" -DREGISTERLINKBINARYFILE="\"tmp/a_dlink.reg.c\""  -I. -D__NV_EXTRA_INITIALIZATION= -D__NV_EXTRA_FINALIZATION= -D__CUDA_INCLUDE_COMPILER_INTERNAL_HEADERS__  "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"      -D__CUDACC_VER_MAJOR__=13 -D__CUDACC_VER_MINOR__=4 -D__CUDACC_VER_BUILD__=92 -D__CUDA_API_VER_MAJOR__=13 -D__CUDA_API_VER_MINOR__=4 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\crt\link.stub" ]]
+  considering line: [cl.exe @"tmp/a_dlink.obj.res" -Fo"tmp/a_dlink.obj" ]
+  considering line: [link.stub]
+  considering line: [resource file tmp/a.exe.res: [-D__CUDA_ARCH_LIST__=750 -nologo "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj" "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"  cudadevrt.lib  cudart.lib]]
+    extracted link line: [resource file tmp/a.exe.res: [-D__CUDA_ARCH_LIST__=750 -nologo "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj" "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"  cudadevrt.lib  cudart.lib]]
+  considering line: [cl.exe @"tmp/a.exe.res" -Fe"a.exe" ]
+    extracted link line: [cl.exe -D__CUDA_ARCH_LIST__=750 -nologo "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj" "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"  cudadevrt.lib  cudart.lib -Fe"a.exe" ]
+  considering line: []
+  found 'INCLUDES=' string: ["-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include" "-IC:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../include/cccl"  ]
+
+  link line regex: [^( *|.*[/\])(link\.exe|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  link line: [cuda-fake-ld cl.exe -D__CUDA_ARCH_LIST__=750 -nologo "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj" "C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64"  cudadevrt.lib  cudart.lib -Fe"a.exe" ]
+    arg [cuda-fake-ld] ==> ignore
+    arg [cl.exe] ==> recognize MSVC cl
+    arg [-D__CUDA_ARCH_LIST__=750] ==> ignore
+    arg [-nologo] ==> ignore
+    arg [C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\a_dlink.obj] ==> ignore
+    arg [C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\3.22.0-rc3\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj] ==> ignore
+    arg [-link] ==> ignore MSVC cl option
+    arg [-INCREMENTAL:NO] ==> ignore
+    arg [/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64] ==> dir [C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64]
+    arg [cudadevrt.lib] ==> lib [cudadevrt.lib]
+    arg [cudart.lib] ==> lib [cudart.lib]
+    arg [-Fea.exe] ==> ignore
+  collapse library dir [C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/bin/../lib/x64] ==> [C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/lib/x64]
+  implicit libs: [cudadevrt.lib;cudart.lib]
+  implicit objs: []
+  implicit dirs: [C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.4/lib/x64]
+  implicit fwks: []
+
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/CMakeTmp
+
+Run Build Command(s):nmake -f Makefile /nologo cmTC_f2f8e\fast && 	"E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64\nmake.exe"  -f CMakeFiles\cmTC_f2f8e.dir\build.make /nologo -L                  CMakeFiles\cmTC_f2f8e.dir\build
+Building CXX object CMakeFiles/cmTC_f2f8e.dir/CMakeCXXCompilerABI.cpp.obj
+	C:\CMake\bin\cmake.exe -E cmake_cl_compile_depends --dep-file=CMakeFiles\cmTC_f2f8e.dir\CMakeCXXCompilerABI.cpp.obj.d --working-dir=C:\GitHub\neuro-compiler\build_ssa_native\CMakeFiles\CMakeTmp --filter-prefix="Note: including file: " -- "E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\cl.exe" @C:\Users\ortha\AppData\Local\Temp\nmDEEB.tmp
+CMakeCXXCompilerABI.cpp
+Linking CXX executable cmTC_f2f8e.exe
+	C:\CMake\bin\cmake.exe -E vs_link_exe --intdir=CMakeFiles\cmTC_f2f8e.dir --rc=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\rc.exe --mt=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\mt.exe --manifests -- "E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\link.exe" /nologo @CMakeFiles\cmTC_f2f8e.dir\objects1.rsp @C:\Users\ortha\AppData\Local\Temp\nmDF59.tmp
+
+
+
+Detecting CUDA compiler ABI info compiled with the following output:
+Change Dir: C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/CMakeTmp
+
+Run Build Command(s):nmake -f Makefile /nologo cmTC_84b96\fast && 	"E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64\nmake.exe"  -f CMakeFiles\cmTC_84b96.dir\build.make /nologo -L                  CMakeFiles\cmTC_84b96.dir\build
+Building CUDA object CMakeFiles/cmTC_84b96.dir/CMakeCUDACompilerABI.cu.obj
+	C:\PROGRA~1\NVIDIA~2\CUDA\v13.4\bin\nvcc.exe -forward-unknown-to-host-compiler   -D_WINDOWS -Xcompiler=" /GR /EHsc"  -Xcompiler="-Zi -Ob0 -Od /RTC1" -Xcompiler=-MDd   -Xcompiler=-v -MD -MT CMakeFiles\cmTC_84b96.dir\CMakeCUDACompilerABI.cu.obj -MF CMakeFiles\cmTC_84b96.dir\CMakeCUDACompilerABI.cu.obj.d -x cu -c C:\CMake\share\cmake-3.22\Modules\CMakeCUDACompilerABI.cu -o CMakeFiles\cmTC_84b96.dir\CMakeCUDACompilerABI.cu.obj -Xcompiler=-FdCMakeFiles\cmTC_84b96.dir\,-FS
+cl : Command line warning D9002 : ignoring unknown option '-v'
+CMakeCUDACompilerABI.cu
+cl : Command line warning D9002 : ignoring unknown option '-v'
+CMakeCUDACompilerABI.cu
+CMakeCUDACompilerABI.cu
+cl : Command line warning D9002 : ignoring unknown option '-v'
+Linking CUDA executable cmTC_84b96.exe
+	C:\CMake\bin\cmake.exe -E vs_link_exe --intdir=CMakeFiles\cmTC_84b96.dir --rc=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\rc.exe --mt=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\mt.exe --manifests -- "E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\link.exe" /nologo "CMakeFiles\cmTC_84b96.dir\CMakeCUDACompilerABI.cu.obj"  @C:\Users\ortha\AppData\Local\Temp\nmE5A1.tmp
+
+
+
+Parsed CUDA implicit include dir info from above output: rv=start
+  warn: unable to parse implicit include dirs!
+
+
+Parsed CUDA implicit link information from above output:
+  link line regex: [^( *|.*[/\])(link\.exe|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: C:/GitHub/neuro-compiler/build_ssa_native/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):nmake -f Makefile /nologo cmTC_84b96\fast && 	"E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64\nmake.exe"  -f CMakeFiles\cmTC_84b96.dir\build.make /nologo -L                  CMakeFiles\cmTC_84b96.dir\build]
+  ignore line: [Building CUDA object CMakeFiles/cmTC_84b96.dir/CMakeCUDACompilerABI.cu.obj]
+  ignore line: [	C:\PROGRA~1\NVIDIA~2\CUDA\v13.4\bin\nvcc.exe -forward-unknown-to-host-compiler   -D_WINDOWS -Xcompiler=" /GR /EHsc"  -Xcompiler="-Zi -Ob0 -Od /RTC1" -Xcompiler=-MDd   -Xcompiler=-v -MD -MT CMakeFiles\cmTC_84b96.dir\CMakeCUDACompilerABI.cu.obj -MF CMakeFiles\cmTC_84b96.dir\CMakeCUDACompilerABI.cu.obj.d -x cu -c C:\CMake\share\cmake-3.22\Modules\CMakeCUDACompilerABI.cu -o CMakeFiles\cmTC_84b96.dir\CMakeCUDACompilerABI.cu.obj -Xcompiler=-FdCMakeFiles\cmTC_84b96.dir\ -FS]
+  ignore line: [cl : Command line warning D9002 : ignoring unknown option '-v']
+  ignore line: [CMakeCUDACompilerABI.cu]
+  ignore line: [cl : Command line warning D9002 : ignoring unknown option '-v']
+  ignore line: [CMakeCUDACompilerABI.cu]
+  ignore line: [CMakeCUDACompilerABI.cu]
+  ignore line: [cl : Command line warning D9002 : ignoring unknown option '-v']
+  ignore line: [Linking CUDA executable cmTC_84b96.exe]
+  ignore line: [	C:\CMake\bin\cmake.exe -E vs_link_exe --intdir=CMakeFiles\cmTC_84b96.dir --rc=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\rc.exe --mt=C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\mt.exe --manifests -- "E:\Visual Studio\Insiders\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\link.exe" /nologo "CMakeFiles\cmTC_84b96.dir\CMakeCUDACompilerABI.cu.obj"  @C:\Users\ortha\AppData\Local\Temp\nmE5A1.tmp]
+  ignore line: []
+  ignore line: []
+  implicit libs: []
+  implicit objs: []
+  implicit dirs: []
+  implicit fwks: []
+
+

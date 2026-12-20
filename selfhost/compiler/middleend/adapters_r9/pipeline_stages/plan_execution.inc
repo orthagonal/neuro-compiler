@@ -271,15 +271,11 @@ int compile_plan_with_backend_rewrites(const E2Runtime*rt,const E2Plan*p,const E
     int rc=e2_plan_run(rt,p,256,128,128,&c->final);
     if(rc)return rc;
     c->completed=1;
-    SSARewriteResult rewritten;
-    rc=rewrite_ssa_branch_conditions(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);
-    if(rc)goto fail;
     E2SSA*s=&c->final.ssa;
-    rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);
-    if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);
-    {int x=release_ssa_rewrite(rt,&rewritten);
-        if(!rc)rc=x;
-    }
+    if(a->recovery){rc=e17bo_g2a(rt,&c->final);if(rc)goto fail;}
+    if(a->recovery){rc=e17bo_r3(rt,&c->final);if(rc)goto fail;}
+    if(!getenv("NCC_SKIP_E15_OPT")){E2Result opt={0};rc=optimize_ssa(rt,&c->final,&opt);if(rc)goto fail;}
+    rc=run_unified_ssa_bank(rt,&c->final,a,NULL,NULL);
     if(rc)goto fail;
     rc=e6_run_internal(rt,s,8,&c->allocated,a,0,NULL,NULL,NULL,NULL);
     if(rc)goto fail;
@@ -310,15 +306,11 @@ int e12_compile_plan(const E2Runtime*rt,const E2Runtime*region,
     int rc=e2_plan_run(rt,p,256,128,128,&c->final);
     if(rc)return rc;
     c->completed=1;
-    SSARewriteResult rewritten;
-    rc=rewrite_ssa_branch_conditions(rt,&c->final.ssa,a->weights,a->ssa_program,a->lookup,&rewritten);
-    if(rc)goto fail;
     E2SSA*s=&c->final.ssa;
-    rc=rt->copy(rt->user,(void*)s->args,rewritten.ssa.args,(size_t)s->B*s->C*32*8);
-    if(!rc)rc=rt->copy(rt->user,(void*)s->live,rewritten.ssa.live,(size_t)s->B*s->C);
-    {int x=release_ssa_rewrite(rt,&rewritten);
-        if(!rc)rc=x;
-    }
+    if(a->recovery){rc=e17bo_g2a(rt,&c->final);if(rc)goto fail;}
+    if(a->recovery){rc=e17bo_r3(rt,&c->final);if(rc)goto fail;}
+    if(!getenv("NCC_SKIP_E15_OPT")){E2Result opt={0};rc=optimize_ssa(rt,&c->final,&opt);if(rc)goto fail;}
+    rc=run_unified_ssa_bank(rt,&c->final,a,NULL,NULL);
     if(rc)goto fail;
     rc=e6_run_internal(rt,s,8,&c->allocated,a,0,NULL,NULL,NULL,NULL);
     if(rc)goto fail;
