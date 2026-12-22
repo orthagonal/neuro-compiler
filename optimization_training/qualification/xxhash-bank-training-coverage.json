@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-20",
+  "scope": "Audit of archived GCC/LLVM xxhash optimization observations against current phase-bank training rows and xxhash-only research experiments.",
+  "teacher_evidence": {
+    "records": 2589,
+    "by_compiler": {"gcc": 1315, "llvm": 1274},
+    "proof_status": {"proved": 165, "proved_conditional": 93, "unknown": 2331}
+  },
+  "existing_phase_bank_rows_with_xxhash_groups": {
+    "ssa": {"rows": 505, "unique_evidence_records": 87, "rows_by_teacher": {"gcc": 360, "llvm": 139, "unlinked": 6}},
+    "isel": {"rows": 78, "unique_evidence_records": 10, "rows_by_teacher": {"llvm": 78}},
+    "mir": {"rows": 1, "unique_evidence_records": 1, "rows_by_teacher": {"llvm": 1}},
+    "regalloc": {"rows": 21, "unique_evidence_records": 11, "rows_by_teacher": {"llvm": 21}},
+    "unique_evidence_records_across_phases": 107,
+    "linked_records_with_proof_status": {"proved": 32, "proved_conditional": 4, "unknown": 71}
+  },
+  "xxhash_research_only": {
+    "r2_scalar_patterns_trained": 21,
+    "r3_backend_variants": {"total": 20, "mir": 11, "rtl": 4, "isel": 5},
+    "r3_snapshot_training": {"train_rows": 26, "train_positives": 12, "train_negatives": 14, "held_out_rows": 16, "held_out_positives": 8, "held_out_negatives": 8},
+    "native_production_weights_updated": false,
+    "native_transaction_qualification": false
+  },
+  "known_uncovered_scope": {
+    "unlinked_proved_records": 133,
+    "unlinked_conditional_records": 89,
+    "unknown_records_not_valid_positive_labels": 2331,
+    "latest_v5_xxhash_llvm_proofs": 8,
+    "latest_v5_xxhash_native_training_rows": 0
+  },
+  "conclusion": "The current corpora contain substantial xxhash training data, including GCC and LLVM SSA rows, but they do not cover all compiler evidence. Most teacher records are unknown or lack phase-native before/after training graphs; research checkpoints are not production bank weights. Do not claim all GCC/LLVM xxhash optimizations are trained or executable."
+}

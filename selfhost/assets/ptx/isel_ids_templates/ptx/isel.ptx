@@ -961,7 +961,7 @@ $L__BB5_48:
 	setp.ne.s64 	%p69, %rd241, %rd42;
 	@%p69 bra 	$L__BB5_65;
 	ld.global.u64 	%rd243, [%rd67+80];
-	setp.ne.s64 	%p70, %rd243, 0;
+	setp.ne.s64 	%p70, %rd243, 8;
 	@%p70 bra 	$L__BB5_65;
 	ld.global.u64 	%rd245, [%rd67+112];
 	setp.ne.s64 	%p71, %rd245, 0;
@@ -1312,13 +1312,13 @@ $L__BB5_97:
 	setp.ne.s64 	%p11, %rd37, -1;
 	@%p11 bra 	$L__BB6_33;
 	ld.u64 	%rd38, [%rd1+80];
-	setp.ne.s64 	%p12, %rd38, 64;
+	setp.ne.s64 	%p12, %rd38, 8;
 	@%p12 bra 	$L__BB6_33;
 	ld.u64 	%rd39, [%rd1+112];
 	setp.ne.s64 	%p13, %rd39, 0;
 	@%p13 bra 	$L__BB6_33;
 	ld.u64 	%rd40, [%rd1+120];
-	setp.ne.s64 	%p14, %rd40, 4294967296;
+	setp.ne.s64 	%p14, %rd40, 0;
 	@%p14 bra 	$L__BB6_33;
 	ld.param.u64 	%rd20, [ncc_dev_bq_arith_param_7];
 	shl.b64 	%rd41, %rd21, 2;
@@ -2327,7 +2327,7 @@ $L__BB7_7:
 $L__BB7_6:
 	ld.global.u64 	%rd64, [%rd6+8];
 	setp.eq.s64 	%p10, %rd64, 32;
-	selp.b64 	%rd74, 56, 69, %p10;
+	selp.b64 	%rd74, 111, 117, %p10;
 
 $L__BB7_8:
 	mov.u64 	%rd75, 0;

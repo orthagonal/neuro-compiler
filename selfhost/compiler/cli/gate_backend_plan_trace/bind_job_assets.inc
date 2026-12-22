@@ -12,7 +12,7 @@ if (!base || !w || !sa || !mi || !md || !pow) {
 #define T(k) ((const E2I*)((uintptr_t)base+ASSET_##k))
 ChartGrammar g = {T(g0), T(g1), T(g2), T(g3), T(g4), T(g5), T(g6), T(g7), !x->full_chart, x->cooperative} ;
 TypeForestGrammar f = {T(f0), T(f1), T(f2), T(f3), T(f4), T(f5), T(f6)} ;
-PartitionOptions opts = {32, 64, 128, 513, 16640, 4096, 96, ASSET_ROOT, 96} ;
+PartitionOptions opts = {32, 64, 128, 513, 16640, 4096, 4096, ASSET_ROOT, 96} ;
 #undef T
 BackendOptimizationAssets a = {w, sa, mi, md, 0} ;
 RecoveredOptimizationAssets recovery = {0} ;

@@ -6,54 +6,45 @@
 #define NCC_UNIFIED_TABLE_STORAGE __device__ const
 #include "unified_ssa_rules.h"
 
-static __device__ int ncc_us_match(const NccUnifiedRule *rule,
-    const NccUnifiedRuleNode *nodes,int root,int C,const long long *rows,
-    const long long *args,const unsigned char *live,int *map){
-    int sp[64],sa[64],top=0,inputs[16];
-    for(int i=0;i<32;i++)map[i]=-1;
-    for(int i=0;i<16;i++)inputs[i]=-1;
-    sp[top]=rule->before_root;sa[top++]=root;
-    long long function=rows[root*7+3],block=rows[root*7+2];
-    while(top){
-        int p=sp[--top],a=sa[top];
-        if(p<0||p>=rule->before_n||a<0||a>=C||!live[a])return 0;
-        if(map[p]>=0){if(map[p]!=a)return 0;continue;}
-        const NccUnifiedRuleNode *n=nodes+rule->before+p;
-        const long long *r=rows+7*a;
-        if(r[1]!=n->type||r[2]!=block||r[3]!=function)return 0;
-        if(n->op<0){
-            if(n->port<0||n->port>=16)return 0;
-            if(inputs[n->port]>=0&&inputs[n->port]!=a)return 0;
-            inputs[n->port]=a;map[p]=a;continue;
-        }
-        if(r[0]!=n->op)return 0;
-        if(n->op==3&&r[5]!=n->value)return 0;
-        if(n->op==2&&(r[5]!=n->port))return 0;
-        int arity=0;
-        for(int k=0;k<32;k++)arity+=args[a*32+k]>=0;
-        if(arity!=n->arity||top+n->arity>64)return 0;
-        map[p]=a;
-        if(n->arity>0){sp[top]=n->a;sa[top++]=args[a*32];}
-        if(n->arity>1){sp[top]=n->b;sa[top++]=args[a*32+1];}
+#ifdef NCC_ENABLE_R13_CFG_TABLE
+__global__ static void ncc_us_cfg_match_probe(int C,int E,int K,int G,int P,
+    const long long *rows,const long long *args,const long long *targets,
+    const long long *order,const long long *edges,const long long *blocks,
+    const long long *phi,const unsigned char *live,int *matched_rule){
+    int q=(int)blockIdx.x*blockDim.x+threadIdx.x;if(q>=C)return;
+    matched_rule[q]=-1;if(!live[q])return;
+    for(int ri=0;ri<NCC_UNIFIED_CFG_RULE_COUNT;ri++){
+        const NccE2CfgRuleRecord *r=ncc_unified_cfg_rules+ri;
+        if(!r->native_shape)continue;
+        const NccE2CfgSnapshotRecord *p=ncc_unified_cfg_snapshots+r->before_snapshot;
+        const NccE2CfgRowRecord *first=ncc_unified_cfg_rows+p->row_start;
+        if(rows[q*7]!=first->op||(first->type>=0&&rows[q*7+1]!=first->type))continue;
+        int row_map[128],block_map[32];
+        if(ncc_e2_cfg_snapshot_match(p,q,C,E,K,G,P,rows,args,targets,order,edges,
+            blocks,phi,live,ncc_unified_cfg_rows,ncc_unified_cfg_uses,
+            ncc_unified_cfg_blocks,ncc_unified_cfg_edges,ncc_unified_cfg_arg_types,
+            row_map,block_map)){matched_rule[q]=ri;return;}
     }
-    for(int i=0;i<rule->before_n;i++)if(map[i]<0)return 0;
-    if(rule->exact_fn){
-        int count=0;for(int i=0;i<C;i++)count+=live[i]&&rows[i*7+3]==function;
-        if(count!=rule->before_n+1)return 0;
-    }
-    return 1;
 }
+#endif
 
-__global__ static void ncc_us_propose(int C,const long long *rows,
-    const long long *args,const unsigned char *live,int *choice,int *matches){
+__global__ static void ncc_us_propose(int C,int K,int G,int P,const long long *rows,
+    const long long *args,const long long *targets,const long long *edges,
+    const long long *blocks,const long long *phi,const unsigned char *live,int disable_r13,
+    int *choice,int *matches){
     int q=(int)blockIdx.x*blockDim.x+threadIdx.x;if(q>=C)return;
     choice[q]=-1;for(int j=0;j<32;j++)matches[q*32+j]=-1;
     if(!live[q])return;
     for(int ri=0;ri<NCC_UNIFIED_SCALAR_RULE_COUNT;ri++){
         const NccUnifiedRule *r=ncc_unified_scalar_rules+ri;
+        if(!r->active)continue;
+        if(disable_r13&&r->bank==3)continue;
         const NccUnifiedRuleNode *root=ncc_unified_scalar_nodes+r->before+r->before_root;
         if(rows[q*7]!=root->op||rows[q*7+1]!=root->type)continue;
-        int local[32];if(!ncc_us_match(r,ncc_unified_scalar_nodes,q,C,rows,args,live,local))continue;
+        NccE2GraphPattern pattern={ncc_unified_scalar_nodes+r->before,
+            r->before_n,r->before_root,r->exact_fn,0,0,nullptr,nullptr,0,nullptr,0,nullptr};
+        int local[32];if(!ncc_e2_graph_match(&pattern,q,C,K,G,P,rows,args,targets,
+            edges,blocks,phi,live,local))continue;
         choice[q]=ri;for(int j=0;j<r->before_n;j++)matches[q*32+j]=local[j];return;
     }
 }
@@ -78,6 +69,7 @@ __global__ static void ncc_us_apply(int C,int P,long long *rows,long long *args,
     int q=(int)blockIdx.x*blockDim.x+threadIdx.x;if(q>=C||choice[q]<0)return;
     atomicAdd(stats,1u);
     const NccUnifiedRule *r=ncc_unified_scalar_rules+choice[q];
+    if(r->bank==3)atomicAdd(stats+2,1u);
     for(int j=0;j<r->before_n;j++){int v=matches[q*32+j];if(v<0||claims[v]!=q)return;}
     const NccUnifiedRuleNode *before=ncc_unified_scalar_nodes+r->before;
     const NccUnifiedRuleNode *after=ncc_unified_scalar_nodes+r->after;
@@ -132,6 +124,7 @@ __global__ static void ncc_us_apply(int C,int P,long long *rows,long long *args,
         order[rank[v]]=v;
     }
     atomicAdd(stats+1,1u);
+    if(r->bank==3)atomicAdd(stats+3,1u);
 }
 
 extern "C" int ncc_unified_scalar_rules_apply(const E2SSA *s){
@@ -141,12 +134,34 @@ extern "C" int ncc_unified_scalar_rules_apply(const E2SSA *s){
        cudaMalloc(&matches,(size_t)s->C*32*sizeof(int))!=cudaSuccess||
        cudaMalloc(&claims,(size_t)s->C*sizeof(int))!=cudaSuccess||
        cudaMalloc(&rank,(size_t)s->C*sizeof(int))!=cudaSuccess||
-       cudaMalloc(&stats,2*sizeof(unsigned))!=cudaSuccess){if(choice)cudaFree(choice);if(matches)cudaFree(matches);if(claims)cudaFree(claims);if(rank)cudaFree(rank);if(stats)cudaFree(stats);return 1;}
+       cudaMalloc(&stats,4*sizeof(unsigned))!=cudaSuccess){if(choice)cudaFree(choice);if(matches)cudaFree(matches);if(claims)cudaFree(claims);if(rank)cudaFree(rank);if(stats)cudaFree(stats);return 1;}
     unsigned grid=(unsigned)((s->C+127)/128);
-    cudaMemset(stats,0,2*sizeof(unsigned));
+    cudaMemset(stats,0,4*sizeof(unsigned));
     cudaMemset(rank,0xff,(size_t)s->C*sizeof(int));
     if(s->E>0)ncc_us_make_rank<<<(unsigned)((s->E+127)/128),128>>>((int)s->E,(int)s->C,s->order,rank);
-    ncc_us_propose<<<grid,128>>>( (int)s->C,s->rows,s->args,s->live,choice,matches);
+#ifdef NCC_ENABLE_R13_CFG_TABLE
+    if(getenv("NCC_SSA_CFG_MATCH_PROBE")){
+        int *cfg_match=nullptr;int *host=nullptr;
+        if(cudaMalloc(&cfg_match,(size_t)s->C*sizeof(int))==cudaSuccess){
+            ncc_us_cfg_match_probe<<<grid,128>>>((int)s->C,(int)s->E,(int)s->K,(int)s->G,(int)s->P,
+                s->rows,s->args,s->targets,s->order,s->edges,s->blocks,s->phi,s->live,cfg_match);
+            if(cudaDeviceSynchronize()==cudaSuccess){
+                host=(int*)malloc((size_t)s->C*sizeof(int));
+                if(host&&cudaMemcpy(host,cfg_match,(size_t)s->C*sizeof(int),cudaMemcpyDeviceToHost)==cudaSuccess){
+                    unsigned hits=0;for(int i=0;i<s->C;i++)hits+=(unsigned)(host[i]>=0);
+                    fprintf(stderr,"SSA unified CFG matcher whole-function matches=%u",hits);
+                    for(int i=0;i<s->C&&i<32;i++)if(host[i]>=0)fprintf(stderr," row%d:cfg_rule%d",i,host[i]);
+                    fputc('\n',stderr);
+                }
+                free(host);
+            }
+            cudaFree(cfg_match);
+        }
+    }
+#endif
+    int disable_r13=getenv("NCC_DISABLE_R13_SCALAR_CANDIDATES")!=NULL;
+    ncc_us_propose<<<grid,128>>>((int)s->C,(int)s->K,(int)s->G,(int)s->P,
+        s->rows,s->args,s->targets,s->edges,s->blocks,s->phi,s->live,disable_r13,choice,matches);
     if(getenv("NCC_SSA_UNIFIED_DIAGNOSTICS")){
         int *host=(int*)malloc((size_t)s->C*sizeof(int));
         if(host&&cudaMemcpy(host,choice,(size_t)s->C*sizeof(int),cudaMemcpyDeviceToHost)==cudaSuccess){
@@ -163,7 +178,7 @@ extern "C" int ncc_unified_scalar_rules_apply(const E2SSA *s){
         (long long*)s->mem,(long long*)s->call,(long long*)s->order,s->phi,(unsigned char*)s->live,
         rank,choice,matches,claims,stats);
     cudaError_t err=cudaDeviceSynchronize();
-    if(err==cudaSuccess&&getenv("NCC_SSA_UNIFIED_DIAGNOSTICS")){unsigned h[2]={0};if(cudaMemcpy(h,stats,sizeof h,cudaMemcpyDeviceToHost)==cudaSuccess)fprintf(stderr,"SSA unified scalar executor attempted=%u applied=%u\n",h[0],h[1]);}
+    if(err==cudaSuccess&&getenv("NCC_SSA_UNIFIED_DIAGNOSTICS")){unsigned h[4]={0};if(cudaMemcpy(h,stats,sizeof h,cudaMemcpyDeviceToHost)==cudaSuccess)fprintf(stderr,"SSA unified scalar executor attempted=%u applied=%u R13_selected=%u R13_applied=%u R13_disabled=%d\n",h[0],h[1],h[2],h[3],disable_r13);}
     cudaFree(stats);cudaFree(rank);cudaFree(claims);cudaFree(matches);cudaFree(choice);
     return err==cudaSuccess?0:(int)err;
 }

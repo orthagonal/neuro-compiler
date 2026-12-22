@@ -1,0 +1,29 @@
+{
+  "scope": "Exact recovery of archived pass snapshots; not semantic proof, profitability measurement, or bank integration.",
+  "trace_root": "C:\\GitHub\\neuro-compiler\\optimization_training\\runs\\xxhash_trace_v2",
+  "raw_manifest_files": 266,
+  "counts": {
+    "records": 4320,
+    "paired_and_hash_verified": 2985,
+    "changed_pairs": 2105,
+    "proved_changed_pairs": 160,
+    "conditional_changed_pairs": 66,
+    "unknown_changed_pairs": 1879,
+    "not_recovered": 1335
+  },
+  "by_compiler": {
+    "gcc": 2209,
+    "llvm": 2111
+  },
+  "by_existing_proof_status": {
+    "proved": 165,
+    "unknown": 4089,
+    "proved_conditional": 66
+  },
+  "snapshot_failure_reasons": {
+    "missing_side": 1335
+  },
+  "proved_changed_record_ids": 160,
+  "verified_trainable_output": "recovered_pairs.jsonl entries with training_candidate=true",
+  "all_recovered_pairs_still_require_phase_graph_conversion_and_native_legality": true
+}

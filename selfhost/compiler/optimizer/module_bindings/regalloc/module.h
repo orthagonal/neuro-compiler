@@ -1,5 +1,5 @@
 #ifndef NCC_R17_MODULE_H
 #define NCC_R17_MODULE_H
 #define R17_MODULE "assets/ptx_cubin/native_r17/regalloc.sm75.cubin"
-#define R17_SHA "320038e8be2befd66bb1a513174b2a56359514d07d92de969e622847cf1d844c"
+#define R17_SHA "973d9ddf0a626d2b77bd23f9bf26767e3fd1a939033a0af0ee12d22c494b6739"
 #endif

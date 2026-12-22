@@ -1,0 +1,13 @@
+{
+  "schema": "ssa-rewrite-validation-v1",
+  "rules": 750,
+  "passed_by_category": {
+    "exact": 332,
+    "parameterized": 261,
+    "cross_teacher": 157
+  },
+  "parameter_role_replays": 1044,
+  "failed": 0,
+  "failures": [],
+  "qualification": "normalized graph interpreter replay only; native E2 remains unqualified"
+}

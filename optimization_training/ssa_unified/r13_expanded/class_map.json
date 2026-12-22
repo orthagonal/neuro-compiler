@@ -1,0 +1,5252 @@
+[
+  {
+    "transformation_id": "ssa:G4B19R13:000",
+    "global_id": 0,
+    "category": "exact",
+    "source_local_id": 0,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:001",
+    "global_id": 1,
+    "category": "exact",
+    "source_local_id": 1,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:002",
+    "global_id": 2,
+    "category": "exact",
+    "source_local_id": 2,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:003",
+    "global_id": 3,
+    "category": "exact",
+    "source_local_id": 3,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:004",
+    "global_id": 4,
+    "category": "exact",
+    "source_local_id": 4,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:005",
+    "global_id": 5,
+    "category": "exact",
+    "source_local_id": 5,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:006",
+    "global_id": 6,
+    "category": "exact",
+    "source_local_id": 6,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:007",
+    "global_id": 7,
+    "category": "exact",
+    "source_local_id": 7,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:008",
+    "global_id": 8,
+    "category": "exact",
+    "source_local_id": 8,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:009",
+    "global_id": 9,
+    "category": "exact",
+    "source_local_id": 9,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:010",
+    "global_id": 10,
+    "category": "exact",
+    "source_local_id": 10,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:011",
+    "global_id": 11,
+    "category": "exact",
+    "source_local_id": 11,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:012",
+    "global_id": 12,
+    "category": "exact",
+    "source_local_id": 12,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:013",
+    "global_id": 13,
+    "category": "exact",
+    "source_local_id": 13,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:014",
+    "global_id": 14,
+    "category": "exact",
+    "source_local_id": 14,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:015",
+    "global_id": 15,
+    "category": "exact",
+    "source_local_id": 15,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:016",
+    "global_id": 16,
+    "category": "exact",
+    "source_local_id": 16,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:017",
+    "global_id": 17,
+    "category": "exact",
+    "source_local_id": 17,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:018",
+    "global_id": 18,
+    "category": "exact",
+    "source_local_id": 18,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:019",
+    "global_id": 19,
+    "category": "exact",
+    "source_local_id": 19,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:020",
+    "global_id": 20,
+    "category": "exact",
+    "source_local_id": 20,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:021",
+    "global_id": 21,
+    "category": "exact",
+    "source_local_id": 21,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:022",
+    "global_id": 22,
+    "category": "exact",
+    "source_local_id": 22,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:023",
+    "global_id": 23,
+    "category": "exact",
+    "source_local_id": 23,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:024",
+    "global_id": 24,
+    "category": "exact",
+    "source_local_id": 24,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:025",
+    "global_id": 25,
+    "category": "exact",
+    "source_local_id": 25,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:026",
+    "global_id": 26,
+    "category": "exact",
+    "source_local_id": 26,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:027",
+    "global_id": 27,
+    "category": "exact",
+    "source_local_id": 27,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:028",
+    "global_id": 28,
+    "category": "exact",
+    "source_local_id": 28,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:029",
+    "global_id": 29,
+    "category": "exact",
+    "source_local_id": 29,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:030",
+    "global_id": 30,
+    "category": "exact",
+    "source_local_id": 30,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:031",
+    "global_id": 31,
+    "category": "exact",
+    "source_local_id": 31,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:032",
+    "global_id": 32,
+    "category": "exact",
+    "source_local_id": 32,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:033",
+    "global_id": 33,
+    "category": "exact",
+    "source_local_id": 33,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:034",
+    "global_id": 34,
+    "category": "exact",
+    "source_local_id": 34,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:035",
+    "global_id": 35,
+    "category": "exact",
+    "source_local_id": 35,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:036",
+    "global_id": 36,
+    "category": "exact",
+    "source_local_id": 36,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:037",
+    "global_id": 37,
+    "category": "exact",
+    "source_local_id": 37,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:038",
+    "global_id": 38,
+    "category": "exact",
+    "source_local_id": 38,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:039",
+    "global_id": 39,
+    "category": "exact",
+    "source_local_id": 39,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:040",
+    "global_id": 40,
+    "category": "exact",
+    "source_local_id": 40,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:041",
+    "global_id": 41,
+    "category": "exact",
+    "source_local_id": 41,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:042",
+    "global_id": 42,
+    "category": "exact",
+    "source_local_id": 42,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:043",
+    "global_id": 43,
+    "category": "exact",
+    "source_local_id": 43,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:044",
+    "global_id": 44,
+    "category": "exact",
+    "source_local_id": 44,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:045",
+    "global_id": 45,
+    "category": "exact",
+    "source_local_id": 45,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:046",
+    "global_id": 46,
+    "category": "exact",
+    "source_local_id": 46,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:047",
+    "global_id": 47,
+    "category": "exact",
+    "source_local_id": 47,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:048",
+    "global_id": 48,
+    "category": "exact",
+    "source_local_id": 48,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:049",
+    "global_id": 49,
+    "category": "exact",
+    "source_local_id": 49,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:050",
+    "global_id": 50,
+    "category": "exact",
+    "source_local_id": 50,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:051",
+    "global_id": 51,
+    "category": "exact",
+    "source_local_id": 51,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:052",
+    "global_id": 52,
+    "category": "exact",
+    "source_local_id": 52,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:053",
+    "global_id": 53,
+    "category": "exact",
+    "source_local_id": 53,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:054",
+    "global_id": 54,
+    "category": "exact",
+    "source_local_id": 54,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:055",
+    "global_id": 55,
+    "category": "exact",
+    "source_local_id": 55,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:056",
+    "global_id": 56,
+    "category": "exact",
+    "source_local_id": 56,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:057",
+    "global_id": 57,
+    "category": "exact",
+    "source_local_id": 57,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:058",
+    "global_id": 58,
+    "category": "exact",
+    "source_local_id": 58,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:059",
+    "global_id": 59,
+    "category": "exact",
+    "source_local_id": 59,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:060",
+    "global_id": 60,
+    "category": "exact",
+    "source_local_id": 60,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:061",
+    "global_id": 61,
+    "category": "exact",
+    "source_local_id": 61,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:062",
+    "global_id": 62,
+    "category": "exact",
+    "source_local_id": 62,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:063",
+    "global_id": 63,
+    "category": "exact",
+    "source_local_id": 63,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:064",
+    "global_id": 64,
+    "category": "exact",
+    "source_local_id": 64,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:065",
+    "global_id": 65,
+    "category": "exact",
+    "source_local_id": 65,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:066",
+    "global_id": 66,
+    "category": "exact",
+    "source_local_id": 66,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:067",
+    "global_id": 67,
+    "category": "exact",
+    "source_local_id": 67,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:068",
+    "global_id": 68,
+    "category": "exact",
+    "source_local_id": 68,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:069",
+    "global_id": 69,
+    "category": "exact",
+    "source_local_id": 69,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:070",
+    "global_id": 70,
+    "category": "exact",
+    "source_local_id": 70,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:071",
+    "global_id": 71,
+    "category": "exact",
+    "source_local_id": 71,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:072",
+    "global_id": 72,
+    "category": "exact",
+    "source_local_id": 72,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:073",
+    "global_id": 73,
+    "category": "exact",
+    "source_local_id": 73,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:074",
+    "global_id": 74,
+    "category": "exact",
+    "source_local_id": 74,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:075",
+    "global_id": 75,
+    "category": "exact",
+    "source_local_id": 75,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:076",
+    "global_id": 76,
+    "category": "exact",
+    "source_local_id": 76,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:077",
+    "global_id": 77,
+    "category": "exact",
+    "source_local_id": 77,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:078",
+    "global_id": 78,
+    "category": "exact",
+    "source_local_id": 78,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:079",
+    "global_id": 79,
+    "category": "exact",
+    "source_local_id": 79,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:080",
+    "global_id": 80,
+    "category": "exact",
+    "source_local_id": 80,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:081",
+    "global_id": 81,
+    "category": "exact",
+    "source_local_id": 81,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:082",
+    "global_id": 82,
+    "category": "exact",
+    "source_local_id": 82,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:083",
+    "global_id": 83,
+    "category": "exact",
+    "source_local_id": 83,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:084",
+    "global_id": 84,
+    "category": "exact",
+    "source_local_id": 84,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:085",
+    "global_id": 85,
+    "category": "exact",
+    "source_local_id": 85,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:086",
+    "global_id": 86,
+    "category": "exact",
+    "source_local_id": 86,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:087",
+    "global_id": 87,
+    "category": "exact",
+    "source_local_id": 87,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:088",
+    "global_id": 88,
+    "category": "exact",
+    "source_local_id": 88,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:089",
+    "global_id": 89,
+    "category": "exact",
+    "source_local_id": 89,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:090",
+    "global_id": 90,
+    "category": "exact",
+    "source_local_id": 90,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:091",
+    "global_id": 91,
+    "category": "exact",
+    "source_local_id": 91,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:092",
+    "global_id": 92,
+    "category": "exact",
+    "source_local_id": 92,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:093",
+    "global_id": 93,
+    "category": "exact",
+    "source_local_id": 93,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:094",
+    "global_id": 94,
+    "category": "exact",
+    "source_local_id": 94,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:095",
+    "global_id": 95,
+    "category": "exact",
+    "source_local_id": 95,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:096",
+    "global_id": 96,
+    "category": "exact",
+    "source_local_id": 96,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:097",
+    "global_id": 97,
+    "category": "exact",
+    "source_local_id": 97,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:098",
+    "global_id": 98,
+    "category": "exact",
+    "source_local_id": 98,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:099",
+    "global_id": 99,
+    "category": "exact",
+    "source_local_id": 99,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:100",
+    "global_id": 100,
+    "category": "exact",
+    "source_local_id": 100,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:101",
+    "global_id": 101,
+    "category": "exact",
+    "source_local_id": 101,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:102",
+    "global_id": 102,
+    "category": "exact",
+    "source_local_id": 102,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:103",
+    "global_id": 103,
+    "category": "exact",
+    "source_local_id": 103,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:104",
+    "global_id": 104,
+    "category": "exact",
+    "source_local_id": 104,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:105",
+    "global_id": 105,
+    "category": "exact",
+    "source_local_id": 105,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:106",
+    "global_id": 106,
+    "category": "exact",
+    "source_local_id": 106,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:107",
+    "global_id": 107,
+    "category": "exact",
+    "source_local_id": 107,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:108",
+    "global_id": 108,
+    "category": "exact",
+    "source_local_id": 108,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:109",
+    "global_id": 109,
+    "category": "exact",
+    "source_local_id": 109,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:110",
+    "global_id": 110,
+    "category": "exact",
+    "source_local_id": 110,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:111",
+    "global_id": 111,
+    "category": "exact",
+    "source_local_id": 111,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:112",
+    "global_id": 112,
+    "category": "exact",
+    "source_local_id": 112,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:113",
+    "global_id": 113,
+    "category": "exact",
+    "source_local_id": 113,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:114",
+    "global_id": 114,
+    "category": "exact",
+    "source_local_id": 114,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:115",
+    "global_id": 115,
+    "category": "exact",
+    "source_local_id": 115,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:116",
+    "global_id": 116,
+    "category": "exact",
+    "source_local_id": 116,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:117",
+    "global_id": 117,
+    "category": "exact",
+    "source_local_id": 117,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:118",
+    "global_id": 118,
+    "category": "exact",
+    "source_local_id": 118,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:119",
+    "global_id": 119,
+    "category": "exact",
+    "source_local_id": 119,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:120",
+    "global_id": 120,
+    "category": "exact",
+    "source_local_id": 120,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:121",
+    "global_id": 121,
+    "category": "exact",
+    "source_local_id": 121,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:122",
+    "global_id": 122,
+    "category": "exact",
+    "source_local_id": 122,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:123",
+    "global_id": 123,
+    "category": "exact",
+    "source_local_id": 123,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:124",
+    "global_id": 124,
+    "category": "exact",
+    "source_local_id": 124,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:125",
+    "global_id": 125,
+    "category": "exact",
+    "source_local_id": 125,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:126",
+    "global_id": 126,
+    "category": "exact",
+    "source_local_id": 126,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:127",
+    "global_id": 127,
+    "category": "exact",
+    "source_local_id": 127,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:128",
+    "global_id": 128,
+    "category": "exact",
+    "source_local_id": 128,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:129",
+    "global_id": 129,
+    "category": "exact",
+    "source_local_id": 129,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:130",
+    "global_id": 130,
+    "category": "exact",
+    "source_local_id": 130,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:131",
+    "global_id": 131,
+    "category": "exact",
+    "source_local_id": 131,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:132",
+    "global_id": 132,
+    "category": "exact",
+    "source_local_id": 132,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:133",
+    "global_id": 133,
+    "category": "exact",
+    "source_local_id": 133,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:134",
+    "global_id": 134,
+    "category": "exact",
+    "source_local_id": 134,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:135",
+    "global_id": 135,
+    "category": "exact",
+    "source_local_id": 135,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:136",
+    "global_id": 136,
+    "category": "exact",
+    "source_local_id": 136,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:137",
+    "global_id": 137,
+    "category": "exact",
+    "source_local_id": 137,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:138",
+    "global_id": 138,
+    "category": "exact",
+    "source_local_id": 138,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:139",
+    "global_id": 139,
+    "category": "exact",
+    "source_local_id": 139,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:140",
+    "global_id": 140,
+    "category": "exact",
+    "source_local_id": 140,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:141",
+    "global_id": 141,
+    "category": "exact",
+    "source_local_id": 141,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:142",
+    "global_id": 142,
+    "category": "exact",
+    "source_local_id": 142,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:143",
+    "global_id": 143,
+    "category": "exact",
+    "source_local_id": 143,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:144",
+    "global_id": 144,
+    "category": "exact",
+    "source_local_id": 144,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:145",
+    "global_id": 145,
+    "category": "exact",
+    "source_local_id": 145,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:146",
+    "global_id": 146,
+    "category": "exact",
+    "source_local_id": 146,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:147",
+    "global_id": 147,
+    "category": "exact",
+    "source_local_id": 147,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:148",
+    "global_id": 148,
+    "category": "exact",
+    "source_local_id": 148,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:149",
+    "global_id": 149,
+    "category": "exact",
+    "source_local_id": 149,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:150",
+    "global_id": 150,
+    "category": "exact",
+    "source_local_id": 150,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:151",
+    "global_id": 151,
+    "category": "exact",
+    "source_local_id": 151,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:152",
+    "global_id": 152,
+    "category": "exact",
+    "source_local_id": 152,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:153",
+    "global_id": 153,
+    "category": "exact",
+    "source_local_id": 153,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:154",
+    "global_id": 154,
+    "category": "exact",
+    "source_local_id": 154,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:155",
+    "global_id": 155,
+    "category": "exact",
+    "source_local_id": 155,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:156",
+    "global_id": 156,
+    "category": "exact",
+    "source_local_id": 156,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:157",
+    "global_id": 157,
+    "category": "exact",
+    "source_local_id": 157,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:158",
+    "global_id": 158,
+    "category": "exact",
+    "source_local_id": 158,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:159",
+    "global_id": 159,
+    "category": "exact",
+    "source_local_id": 159,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:160",
+    "global_id": 160,
+    "category": "exact",
+    "source_local_id": 160,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:161",
+    "global_id": 161,
+    "category": "exact",
+    "source_local_id": 161,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:162",
+    "global_id": 162,
+    "category": "exact",
+    "source_local_id": 162,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:163",
+    "global_id": 163,
+    "category": "exact",
+    "source_local_id": 163,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:164",
+    "global_id": 164,
+    "category": "exact",
+    "source_local_id": 164,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:165",
+    "global_id": 165,
+    "category": "exact",
+    "source_local_id": 165,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:166",
+    "global_id": 166,
+    "category": "exact",
+    "source_local_id": 166,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:167",
+    "global_id": 167,
+    "category": "exact",
+    "source_local_id": 167,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:168",
+    "global_id": 168,
+    "category": "exact",
+    "source_local_id": 168,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:169",
+    "global_id": 169,
+    "category": "exact",
+    "source_local_id": 169,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:170",
+    "global_id": 170,
+    "category": "exact",
+    "source_local_id": 170,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:171",
+    "global_id": 171,
+    "category": "exact",
+    "source_local_id": 171,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:172",
+    "global_id": 172,
+    "category": "exact",
+    "source_local_id": 172,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:173",
+    "global_id": 173,
+    "category": "exact",
+    "source_local_id": 173,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:174",
+    "global_id": 174,
+    "category": "exact",
+    "source_local_id": 174,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:175",
+    "global_id": 175,
+    "category": "exact",
+    "source_local_id": 175,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:176",
+    "global_id": 176,
+    "category": "exact",
+    "source_local_id": 176,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:177",
+    "global_id": 177,
+    "category": "exact",
+    "source_local_id": 177,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:178",
+    "global_id": 178,
+    "category": "exact",
+    "source_local_id": 178,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:179",
+    "global_id": 179,
+    "category": "exact",
+    "source_local_id": 179,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:180",
+    "global_id": 180,
+    "category": "exact",
+    "source_local_id": 180,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:181",
+    "global_id": 181,
+    "category": "exact",
+    "source_local_id": 181,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:182",
+    "global_id": 182,
+    "category": "exact",
+    "source_local_id": 182,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:183",
+    "global_id": 183,
+    "category": "exact",
+    "source_local_id": 183,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:184",
+    "global_id": 184,
+    "category": "exact",
+    "source_local_id": 184,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:185",
+    "global_id": 185,
+    "category": "exact",
+    "source_local_id": 185,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:186",
+    "global_id": 186,
+    "category": "exact",
+    "source_local_id": 186,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:187",
+    "global_id": 187,
+    "category": "exact",
+    "source_local_id": 187,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:188",
+    "global_id": 188,
+    "category": "exact",
+    "source_local_id": 188,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:189",
+    "global_id": 189,
+    "category": "exact",
+    "source_local_id": 189,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:190",
+    "global_id": 190,
+    "category": "exact",
+    "source_local_id": 190,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:191",
+    "global_id": 191,
+    "category": "exact",
+    "source_local_id": 191,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:192",
+    "global_id": 192,
+    "category": "exact",
+    "source_local_id": 192,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:193",
+    "global_id": 193,
+    "category": "exact",
+    "source_local_id": 193,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:194",
+    "global_id": 194,
+    "category": "exact",
+    "source_local_id": 194,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:195",
+    "global_id": 195,
+    "category": "exact",
+    "source_local_id": 195,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:196",
+    "global_id": 196,
+    "category": "exact",
+    "source_local_id": 196,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:197",
+    "global_id": 197,
+    "category": "exact",
+    "source_local_id": 197,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:198",
+    "global_id": 198,
+    "category": "exact",
+    "source_local_id": 198,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:199",
+    "global_id": 199,
+    "category": "exact",
+    "source_local_id": 199,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:200",
+    "global_id": 200,
+    "category": "exact",
+    "source_local_id": 200,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:201",
+    "global_id": 201,
+    "category": "exact",
+    "source_local_id": 201,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:202",
+    "global_id": 202,
+    "category": "exact",
+    "source_local_id": 202,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:203",
+    "global_id": 203,
+    "category": "exact",
+    "source_local_id": 203,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:204",
+    "global_id": 204,
+    "category": "exact",
+    "source_local_id": 204,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:205",
+    "global_id": 205,
+    "category": "exact",
+    "source_local_id": 205,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:206",
+    "global_id": 206,
+    "category": "exact",
+    "source_local_id": 206,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:207",
+    "global_id": 207,
+    "category": "exact",
+    "source_local_id": 207,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:208",
+    "global_id": 208,
+    "category": "exact",
+    "source_local_id": 208,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:209",
+    "global_id": 209,
+    "category": "exact",
+    "source_local_id": 209,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:210",
+    "global_id": 210,
+    "category": "exact",
+    "source_local_id": 210,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:211",
+    "global_id": 211,
+    "category": "exact",
+    "source_local_id": 211,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:212",
+    "global_id": 212,
+    "category": "exact",
+    "source_local_id": 212,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:213",
+    "global_id": 213,
+    "category": "exact",
+    "source_local_id": 213,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:214",
+    "global_id": 214,
+    "category": "exact",
+    "source_local_id": 214,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:215",
+    "global_id": 215,
+    "category": "exact",
+    "source_local_id": 215,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:216",
+    "global_id": 216,
+    "category": "exact",
+    "source_local_id": 216,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:217",
+    "global_id": 217,
+    "category": "exact",
+    "source_local_id": 217,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:218",
+    "global_id": 218,
+    "category": "exact",
+    "source_local_id": 218,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:219",
+    "global_id": 219,
+    "category": "exact",
+    "source_local_id": 219,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:220",
+    "global_id": 220,
+    "category": "exact",
+    "source_local_id": 220,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:221",
+    "global_id": 221,
+    "category": "exact",
+    "source_local_id": 221,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:222",
+    "global_id": 222,
+    "category": "exact",
+    "source_local_id": 222,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:223",
+    "global_id": 223,
+    "category": "exact",
+    "source_local_id": 223,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:224",
+    "global_id": 224,
+    "category": "exact",
+    "source_local_id": 224,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:225",
+    "global_id": 225,
+    "category": "exact",
+    "source_local_id": 225,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:226",
+    "global_id": 226,
+    "category": "exact",
+    "source_local_id": 226,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:227",
+    "global_id": 227,
+    "category": "exact",
+    "source_local_id": 227,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:228",
+    "global_id": 228,
+    "category": "exact",
+    "source_local_id": 228,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:229",
+    "global_id": 229,
+    "category": "exact",
+    "source_local_id": 229,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:230",
+    "global_id": 230,
+    "category": "exact",
+    "source_local_id": 230,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:231",
+    "global_id": 231,
+    "category": "exact",
+    "source_local_id": 231,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:232",
+    "global_id": 232,
+    "category": "exact",
+    "source_local_id": 232,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:233",
+    "global_id": 233,
+    "category": "exact",
+    "source_local_id": 233,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:234",
+    "global_id": 234,
+    "category": "exact",
+    "source_local_id": 234,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:235",
+    "global_id": 235,
+    "category": "exact",
+    "source_local_id": 235,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:236",
+    "global_id": 236,
+    "category": "exact",
+    "source_local_id": 236,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:237",
+    "global_id": 237,
+    "category": "exact",
+    "source_local_id": 237,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:238",
+    "global_id": 238,
+    "category": "exact",
+    "source_local_id": 238,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:239",
+    "global_id": 239,
+    "category": "exact",
+    "source_local_id": 239,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:240",
+    "global_id": 240,
+    "category": "exact",
+    "source_local_id": 240,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:241",
+    "global_id": 241,
+    "category": "exact",
+    "source_local_id": 241,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:242",
+    "global_id": 242,
+    "category": "exact",
+    "source_local_id": 242,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:243",
+    "global_id": 243,
+    "category": "exact",
+    "source_local_id": 243,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:244",
+    "global_id": 244,
+    "category": "exact",
+    "source_local_id": 244,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:245",
+    "global_id": 245,
+    "category": "exact",
+    "source_local_id": 245,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:246",
+    "global_id": 246,
+    "category": "exact",
+    "source_local_id": 246,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:247",
+    "global_id": 247,
+    "category": "exact",
+    "source_local_id": 247,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:248",
+    "global_id": 248,
+    "category": "exact",
+    "source_local_id": 248,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:249",
+    "global_id": 249,
+    "category": "exact",
+    "source_local_id": 249,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:250",
+    "global_id": 250,
+    "category": "exact",
+    "source_local_id": 250,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:251",
+    "global_id": 251,
+    "category": "exact",
+    "source_local_id": 251,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:252",
+    "global_id": 252,
+    "category": "exact",
+    "source_local_id": 252,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:253",
+    "global_id": 253,
+    "category": "exact",
+    "source_local_id": 253,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:254",
+    "global_id": 254,
+    "category": "exact",
+    "source_local_id": 254,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:255",
+    "global_id": 255,
+    "category": "exact",
+    "source_local_id": 255,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:256",
+    "global_id": 256,
+    "category": "exact",
+    "source_local_id": 256,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:257",
+    "global_id": 257,
+    "category": "exact",
+    "source_local_id": 257,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:258",
+    "global_id": 258,
+    "category": "exact",
+    "source_local_id": 258,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:259",
+    "global_id": 259,
+    "category": "exact",
+    "source_local_id": 259,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:260",
+    "global_id": 260,
+    "category": "exact",
+    "source_local_id": 260,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:261",
+    "global_id": 261,
+    "category": "exact",
+    "source_local_id": 261,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:262",
+    "global_id": 262,
+    "category": "exact",
+    "source_local_id": 262,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:263",
+    "global_id": 263,
+    "category": "exact",
+    "source_local_id": 263,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:264",
+    "global_id": 264,
+    "category": "exact",
+    "source_local_id": 264,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:265",
+    "global_id": 265,
+    "category": "exact",
+    "source_local_id": 265,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:266",
+    "global_id": 266,
+    "category": "exact",
+    "source_local_id": 266,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:267",
+    "global_id": 267,
+    "category": "exact",
+    "source_local_id": 267,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:268",
+    "global_id": 268,
+    "category": "exact",
+    "source_local_id": 268,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:269",
+    "global_id": 269,
+    "category": "exact",
+    "source_local_id": 269,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:270",
+    "global_id": 270,
+    "category": "exact",
+    "source_local_id": 270,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:271",
+    "global_id": 271,
+    "category": "exact",
+    "source_local_id": 271,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:272",
+    "global_id": 272,
+    "category": "exact",
+    "source_local_id": 272,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:273",
+    "global_id": 273,
+    "category": "exact",
+    "source_local_id": 273,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:274",
+    "global_id": 274,
+    "category": "exact",
+    "source_local_id": 274,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:275",
+    "global_id": 275,
+    "category": "exact",
+    "source_local_id": 275,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:276",
+    "global_id": 276,
+    "category": "exact",
+    "source_local_id": 276,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:277",
+    "global_id": 277,
+    "category": "exact",
+    "source_local_id": 277,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:278",
+    "global_id": 278,
+    "category": "exact",
+    "source_local_id": 278,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:279",
+    "global_id": 279,
+    "category": "exact",
+    "source_local_id": 279,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:280",
+    "global_id": 280,
+    "category": "exact",
+    "source_local_id": 280,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:281",
+    "global_id": 281,
+    "category": "exact",
+    "source_local_id": 281,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:282",
+    "global_id": 282,
+    "category": "exact",
+    "source_local_id": 282,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:283",
+    "global_id": 283,
+    "category": "exact",
+    "source_local_id": 283,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:284",
+    "global_id": 284,
+    "category": "exact",
+    "source_local_id": 284,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:285",
+    "global_id": 285,
+    "category": "exact",
+    "source_local_id": 285,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:286",
+    "global_id": 286,
+    "category": "exact",
+    "source_local_id": 286,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:287",
+    "global_id": 287,
+    "category": "exact",
+    "source_local_id": 287,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:288",
+    "global_id": 288,
+    "category": "exact",
+    "source_local_id": 288,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:289",
+    "global_id": 289,
+    "category": "exact",
+    "source_local_id": 289,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:290",
+    "global_id": 290,
+    "category": "exact",
+    "source_local_id": 290,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:291",
+    "global_id": 291,
+    "category": "exact",
+    "source_local_id": 291,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:292",
+    "global_id": 292,
+    "category": "exact",
+    "source_local_id": 292,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:293",
+    "global_id": 293,
+    "category": "exact",
+    "source_local_id": 293,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:294",
+    "global_id": 294,
+    "category": "exact",
+    "source_local_id": 294,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:295",
+    "global_id": 295,
+    "category": "exact",
+    "source_local_id": 295,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:296",
+    "global_id": 296,
+    "category": "exact",
+    "source_local_id": 296,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:297",
+    "global_id": 297,
+    "category": "exact",
+    "source_local_id": 297,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:298",
+    "global_id": 298,
+    "category": "exact",
+    "source_local_id": 298,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:299",
+    "global_id": 299,
+    "category": "exact",
+    "source_local_id": 299,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:300",
+    "global_id": 300,
+    "category": "exact",
+    "source_local_id": 300,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:301",
+    "global_id": 301,
+    "category": "exact",
+    "source_local_id": 301,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:302",
+    "global_id": 302,
+    "category": "exact",
+    "source_local_id": 302,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:303",
+    "global_id": 303,
+    "category": "exact",
+    "source_local_id": 303,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:304",
+    "global_id": 304,
+    "category": "exact",
+    "source_local_id": 304,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:305",
+    "global_id": 305,
+    "category": "exact",
+    "source_local_id": 305,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:306",
+    "global_id": 306,
+    "category": "exact",
+    "source_local_id": 306,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:307",
+    "global_id": 307,
+    "category": "exact",
+    "source_local_id": 307,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:308",
+    "global_id": 308,
+    "category": "exact",
+    "source_local_id": 308,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:309",
+    "global_id": 309,
+    "category": "exact",
+    "source_local_id": 309,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:310",
+    "global_id": 310,
+    "category": "exact",
+    "source_local_id": 310,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:311",
+    "global_id": 311,
+    "category": "exact",
+    "source_local_id": 311,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:312",
+    "global_id": 312,
+    "category": "exact",
+    "source_local_id": 312,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:313",
+    "global_id": 313,
+    "category": "exact",
+    "source_local_id": 313,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:314",
+    "global_id": 314,
+    "category": "exact",
+    "source_local_id": 314,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:315",
+    "global_id": 315,
+    "category": "exact",
+    "source_local_id": 315,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:316",
+    "global_id": 316,
+    "category": "exact",
+    "source_local_id": 316,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:317",
+    "global_id": 317,
+    "category": "exact",
+    "source_local_id": 317,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:318",
+    "global_id": 318,
+    "category": "exact",
+    "source_local_id": 318,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:319",
+    "global_id": 319,
+    "category": "exact",
+    "source_local_id": 319,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:320",
+    "global_id": 320,
+    "category": "exact",
+    "source_local_id": 320,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:321",
+    "global_id": 321,
+    "category": "exact",
+    "source_local_id": 321,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:322",
+    "global_id": 322,
+    "category": "exact",
+    "source_local_id": 322,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:323",
+    "global_id": 323,
+    "category": "exact",
+    "source_local_id": 323,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:324",
+    "global_id": 324,
+    "category": "exact",
+    "source_local_id": 324,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:325",
+    "global_id": 325,
+    "category": "exact",
+    "source_local_id": 325,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:326",
+    "global_id": 326,
+    "category": "exact",
+    "source_local_id": 326,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:327",
+    "global_id": 327,
+    "category": "exact",
+    "source_local_id": 327,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:328",
+    "global_id": 328,
+    "category": "exact",
+    "source_local_id": 328,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:329",
+    "global_id": 329,
+    "category": "exact",
+    "source_local_id": 329,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:330",
+    "global_id": 330,
+    "category": "exact",
+    "source_local_id": 330,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:331",
+    "global_id": 331,
+    "category": "exact",
+    "source_local_id": 331,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:332",
+    "global_id": 332,
+    "category": "parameterized",
+    "source_local_id": 0,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:333",
+    "global_id": 333,
+    "category": "parameterized",
+    "source_local_id": 1,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:334",
+    "global_id": 334,
+    "category": "parameterized",
+    "source_local_id": 2,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:335",
+    "global_id": 335,
+    "category": "parameterized",
+    "source_local_id": 3,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:336",
+    "global_id": 336,
+    "category": "parameterized",
+    "source_local_id": 4,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:337",
+    "global_id": 337,
+    "category": "parameterized",
+    "source_local_id": 5,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:338",
+    "global_id": 338,
+    "category": "parameterized",
+    "source_local_id": 6,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:339",
+    "global_id": 339,
+    "category": "parameterized",
+    "source_local_id": 7,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:340",
+    "global_id": 340,
+    "category": "parameterized",
+    "source_local_id": 8,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:341",
+    "global_id": 341,
+    "category": "parameterized",
+    "source_local_id": 9,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:342",
+    "global_id": 342,
+    "category": "parameterized",
+    "source_local_id": 10,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:343",
+    "global_id": 343,
+    "category": "parameterized",
+    "source_local_id": 11,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:344",
+    "global_id": 344,
+    "category": "parameterized",
+    "source_local_id": 12,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:345",
+    "global_id": 345,
+    "category": "parameterized",
+    "source_local_id": 13,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:346",
+    "global_id": 346,
+    "category": "parameterized",
+    "source_local_id": 14,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:347",
+    "global_id": 347,
+    "category": "parameterized",
+    "source_local_id": 15,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:348",
+    "global_id": 348,
+    "category": "parameterized",
+    "source_local_id": 16,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:349",
+    "global_id": 349,
+    "category": "parameterized",
+    "source_local_id": 17,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:350",
+    "global_id": 350,
+    "category": "parameterized",
+    "source_local_id": 18,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:351",
+    "global_id": 351,
+    "category": "parameterized",
+    "source_local_id": 19,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:352",
+    "global_id": 352,
+    "category": "parameterized",
+    "source_local_id": 20,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:353",
+    "global_id": 353,
+    "category": "parameterized",
+    "source_local_id": 21,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:354",
+    "global_id": 354,
+    "category": "parameterized",
+    "source_local_id": 22,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:355",
+    "global_id": 355,
+    "category": "parameterized",
+    "source_local_id": 23,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:356",
+    "global_id": 356,
+    "category": "parameterized",
+    "source_local_id": 24,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:357",
+    "global_id": 357,
+    "category": "parameterized",
+    "source_local_id": 25,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:358",
+    "global_id": 358,
+    "category": "parameterized",
+    "source_local_id": 26,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:359",
+    "global_id": 359,
+    "category": "parameterized",
+    "source_local_id": 27,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:360",
+    "global_id": 360,
+    "category": "parameterized",
+    "source_local_id": 28,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:361",
+    "global_id": 361,
+    "category": "parameterized",
+    "source_local_id": 29,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:362",
+    "global_id": 362,
+    "category": "parameterized",
+    "source_local_id": 30,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:363",
+    "global_id": 363,
+    "category": "parameterized",
+    "source_local_id": 31,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:364",
+    "global_id": 364,
+    "category": "parameterized",
+    "source_local_id": 32,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:365",
+    "global_id": 365,
+    "category": "parameterized",
+    "source_local_id": 33,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:366",
+    "global_id": 366,
+    "category": "parameterized",
+    "source_local_id": 34,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:367",
+    "global_id": 367,
+    "category": "parameterized",
+    "source_local_id": 35,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:368",
+    "global_id": 368,
+    "category": "parameterized",
+    "source_local_id": 36,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:369",
+    "global_id": 369,
+    "category": "parameterized",
+    "source_local_id": 37,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:370",
+    "global_id": 370,
+    "category": "parameterized",
+    "source_local_id": 38,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:371",
+    "global_id": 371,
+    "category": "parameterized",
+    "source_local_id": 39,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:372",
+    "global_id": 372,
+    "category": "parameterized",
+    "source_local_id": 40,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:373",
+    "global_id": 373,
+    "category": "parameterized",
+    "source_local_id": 41,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:374",
+    "global_id": 374,
+    "category": "parameterized",
+    "source_local_id": 42,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:375",
+    "global_id": 375,
+    "category": "parameterized",
+    "source_local_id": 43,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:376",
+    "global_id": 376,
+    "category": "parameterized",
+    "source_local_id": 44,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:377",
+    "global_id": 377,
+    "category": "parameterized",
+    "source_local_id": 45,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:378",
+    "global_id": 378,
+    "category": "parameterized",
+    "source_local_id": 46,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:379",
+    "global_id": 379,
+    "category": "parameterized",
+    "source_local_id": 47,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:380",
+    "global_id": 380,
+    "category": "parameterized",
+    "source_local_id": 48,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:381",
+    "global_id": 381,
+    "category": "parameterized",
+    "source_local_id": 49,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:382",
+    "global_id": 382,
+    "category": "parameterized",
+    "source_local_id": 50,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:383",
+    "global_id": 383,
+    "category": "parameterized",
+    "source_local_id": 51,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:384",
+    "global_id": 384,
+    "category": "parameterized",
+    "source_local_id": 52,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:385",
+    "global_id": 385,
+    "category": "parameterized",
+    "source_local_id": 53,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:386",
+    "global_id": 386,
+    "category": "parameterized",
+    "source_local_id": 54,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:387",
+    "global_id": 387,
+    "category": "parameterized",
+    "source_local_id": 55,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:388",
+    "global_id": 388,
+    "category": "parameterized",
+    "source_local_id": 56,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:389",
+    "global_id": 389,
+    "category": "parameterized",
+    "source_local_id": 57,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:390",
+    "global_id": 390,
+    "category": "parameterized",
+    "source_local_id": 58,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:391",
+    "global_id": 391,
+    "category": "parameterized",
+    "source_local_id": 59,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:392",
+    "global_id": 392,
+    "category": "parameterized",
+    "source_local_id": 60,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:393",
+    "global_id": 393,
+    "category": "parameterized",
+    "source_local_id": 61,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:394",
+    "global_id": 394,
+    "category": "parameterized",
+    "source_local_id": 62,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:395",
+    "global_id": 395,
+    "category": "parameterized",
+    "source_local_id": 63,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:396",
+    "global_id": 396,
+    "category": "parameterized",
+    "source_local_id": 64,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:397",
+    "global_id": 397,
+    "category": "parameterized",
+    "source_local_id": 65,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:398",
+    "global_id": 398,
+    "category": "parameterized",
+    "source_local_id": 66,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:399",
+    "global_id": 399,
+    "category": "parameterized",
+    "source_local_id": 67,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:400",
+    "global_id": 400,
+    "category": "parameterized",
+    "source_local_id": 68,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:401",
+    "global_id": 401,
+    "category": "parameterized",
+    "source_local_id": 69,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:402",
+    "global_id": 402,
+    "category": "parameterized",
+    "source_local_id": 70,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:403",
+    "global_id": 403,
+    "category": "parameterized",
+    "source_local_id": 71,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:404",
+    "global_id": 404,
+    "category": "parameterized",
+    "source_local_id": 72,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:405",
+    "global_id": 405,
+    "category": "parameterized",
+    "source_local_id": 73,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:406",
+    "global_id": 406,
+    "category": "parameterized",
+    "source_local_id": 74,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:407",
+    "global_id": 407,
+    "category": "parameterized",
+    "source_local_id": 75,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:408",
+    "global_id": 408,
+    "category": "parameterized",
+    "source_local_id": 76,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:409",
+    "global_id": 409,
+    "category": "parameterized",
+    "source_local_id": 77,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:410",
+    "global_id": 410,
+    "category": "parameterized",
+    "source_local_id": 78,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:411",
+    "global_id": 411,
+    "category": "parameterized",
+    "source_local_id": 79,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:412",
+    "global_id": 412,
+    "category": "parameterized",
+    "source_local_id": 80,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:413",
+    "global_id": 413,
+    "category": "parameterized",
+    "source_local_id": 81,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:414",
+    "global_id": 414,
+    "category": "parameterized",
+    "source_local_id": 82,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:415",
+    "global_id": 415,
+    "category": "parameterized",
+    "source_local_id": 83,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:416",
+    "global_id": 416,
+    "category": "parameterized",
+    "source_local_id": 84,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:417",
+    "global_id": 417,
+    "category": "parameterized",
+    "source_local_id": 85,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:418",
+    "global_id": 418,
+    "category": "parameterized",
+    "source_local_id": 86,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:419",
+    "global_id": 419,
+    "category": "parameterized",
+    "source_local_id": 87,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:420",
+    "global_id": 420,
+    "category": "parameterized",
+    "source_local_id": 88,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:421",
+    "global_id": 421,
+    "category": "parameterized",
+    "source_local_id": 89,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:422",
+    "global_id": 422,
+    "category": "parameterized",
+    "source_local_id": 90,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:423",
+    "global_id": 423,
+    "category": "parameterized",
+    "source_local_id": 91,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:424",
+    "global_id": 424,
+    "category": "parameterized",
+    "source_local_id": 92,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:425",
+    "global_id": 425,
+    "category": "parameterized",
+    "source_local_id": 93,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:426",
+    "global_id": 426,
+    "category": "parameterized",
+    "source_local_id": 94,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:427",
+    "global_id": 427,
+    "category": "parameterized",
+    "source_local_id": 95,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:428",
+    "global_id": 428,
+    "category": "parameterized",
+    "source_local_id": 96,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:429",
+    "global_id": 429,
+    "category": "parameterized",
+    "source_local_id": 97,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:430",
+    "global_id": 430,
+    "category": "parameterized",
+    "source_local_id": 98,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:431",
+    "global_id": 431,
+    "category": "parameterized",
+    "source_local_id": 99,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:432",
+    "global_id": 432,
+    "category": "parameterized",
+    "source_local_id": 100,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:433",
+    "global_id": 433,
+    "category": "parameterized",
+    "source_local_id": 101,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:434",
+    "global_id": 434,
+    "category": "parameterized",
+    "source_local_id": 102,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:435",
+    "global_id": 435,
+    "category": "parameterized",
+    "source_local_id": 103,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:436",
+    "global_id": 436,
+    "category": "parameterized",
+    "source_local_id": 104,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:437",
+    "global_id": 437,
+    "category": "parameterized",
+    "source_local_id": 105,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:438",
+    "global_id": 438,
+    "category": "parameterized",
+    "source_local_id": 106,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:439",
+    "global_id": 439,
+    "category": "parameterized",
+    "source_local_id": 107,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:440",
+    "global_id": 440,
+    "category": "parameterized",
+    "source_local_id": 108,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:441",
+    "global_id": 441,
+    "category": "parameterized",
+    "source_local_id": 109,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:442",
+    "global_id": 442,
+    "category": "parameterized",
+    "source_local_id": 110,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:443",
+    "global_id": 443,
+    "category": "parameterized",
+    "source_local_id": 111,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:444",
+    "global_id": 444,
+    "category": "parameterized",
+    "source_local_id": 112,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:445",
+    "global_id": 445,
+    "category": "parameterized",
+    "source_local_id": 113,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:446",
+    "global_id": 446,
+    "category": "parameterized",
+    "source_local_id": 114,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:447",
+    "global_id": 447,
+    "category": "parameterized",
+    "source_local_id": 115,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:448",
+    "global_id": 448,
+    "category": "parameterized",
+    "source_local_id": 116,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:449",
+    "global_id": 449,
+    "category": "parameterized",
+    "source_local_id": 117,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:450",
+    "global_id": 450,
+    "category": "parameterized",
+    "source_local_id": 118,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:451",
+    "global_id": 451,
+    "category": "parameterized",
+    "source_local_id": 119,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:452",
+    "global_id": 452,
+    "category": "parameterized",
+    "source_local_id": 120,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:453",
+    "global_id": 453,
+    "category": "parameterized",
+    "source_local_id": 121,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:454",
+    "global_id": 454,
+    "category": "parameterized",
+    "source_local_id": 122,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:455",
+    "global_id": 455,
+    "category": "parameterized",
+    "source_local_id": 123,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:456",
+    "global_id": 456,
+    "category": "parameterized",
+    "source_local_id": 124,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:457",
+    "global_id": 457,
+    "category": "parameterized",
+    "source_local_id": 125,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:458",
+    "global_id": 458,
+    "category": "parameterized",
+    "source_local_id": 126,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:459",
+    "global_id": 459,
+    "category": "parameterized",
+    "source_local_id": 127,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:460",
+    "global_id": 460,
+    "category": "parameterized",
+    "source_local_id": 128,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:461",
+    "global_id": 461,
+    "category": "parameterized",
+    "source_local_id": 129,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:462",
+    "global_id": 462,
+    "category": "parameterized",
+    "source_local_id": 130,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:463",
+    "global_id": 463,
+    "category": "parameterized",
+    "source_local_id": 131,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:464",
+    "global_id": 464,
+    "category": "parameterized",
+    "source_local_id": 132,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:465",
+    "global_id": 465,
+    "category": "parameterized",
+    "source_local_id": 133,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:466",
+    "global_id": 466,
+    "category": "parameterized",
+    "source_local_id": 134,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:467",
+    "global_id": 467,
+    "category": "parameterized",
+    "source_local_id": 135,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:468",
+    "global_id": 468,
+    "category": "parameterized",
+    "source_local_id": 136,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:469",
+    "global_id": 469,
+    "category": "parameterized",
+    "source_local_id": 137,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:470",
+    "global_id": 470,
+    "category": "parameterized",
+    "source_local_id": 138,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:471",
+    "global_id": 471,
+    "category": "parameterized",
+    "source_local_id": 139,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:472",
+    "global_id": 472,
+    "category": "parameterized",
+    "source_local_id": 140,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:473",
+    "global_id": 473,
+    "category": "parameterized",
+    "source_local_id": 141,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:474",
+    "global_id": 474,
+    "category": "parameterized",
+    "source_local_id": 142,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:475",
+    "global_id": 475,
+    "category": "parameterized",
+    "source_local_id": 143,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:476",
+    "global_id": 476,
+    "category": "parameterized",
+    "source_local_id": 144,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:477",
+    "global_id": 477,
+    "category": "parameterized",
+    "source_local_id": 145,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:478",
+    "global_id": 478,
+    "category": "parameterized",
+    "source_local_id": 146,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:479",
+    "global_id": 479,
+    "category": "parameterized",
+    "source_local_id": 147,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:480",
+    "global_id": 480,
+    "category": "parameterized",
+    "source_local_id": 148,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:481",
+    "global_id": 481,
+    "category": "parameterized",
+    "source_local_id": 149,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:482",
+    "global_id": 482,
+    "category": "parameterized",
+    "source_local_id": 150,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:483",
+    "global_id": 483,
+    "category": "parameterized",
+    "source_local_id": 151,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:484",
+    "global_id": 484,
+    "category": "parameterized",
+    "source_local_id": 152,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:485",
+    "global_id": 485,
+    "category": "parameterized",
+    "source_local_id": 153,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:486",
+    "global_id": 486,
+    "category": "parameterized",
+    "source_local_id": 154,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:487",
+    "global_id": 487,
+    "category": "parameterized",
+    "source_local_id": 155,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:488",
+    "global_id": 488,
+    "category": "parameterized",
+    "source_local_id": 156,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:489",
+    "global_id": 489,
+    "category": "parameterized",
+    "source_local_id": 157,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:490",
+    "global_id": 490,
+    "category": "parameterized",
+    "source_local_id": 158,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:491",
+    "global_id": 491,
+    "category": "parameterized",
+    "source_local_id": 159,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:492",
+    "global_id": 492,
+    "category": "parameterized",
+    "source_local_id": 160,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:493",
+    "global_id": 493,
+    "category": "parameterized",
+    "source_local_id": 161,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:494",
+    "global_id": 494,
+    "category": "parameterized",
+    "source_local_id": 162,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:495",
+    "global_id": 495,
+    "category": "parameterized",
+    "source_local_id": 163,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:496",
+    "global_id": 496,
+    "category": "parameterized",
+    "source_local_id": 164,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:497",
+    "global_id": 497,
+    "category": "parameterized",
+    "source_local_id": 165,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:498",
+    "global_id": 498,
+    "category": "parameterized",
+    "source_local_id": 166,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:499",
+    "global_id": 499,
+    "category": "parameterized",
+    "source_local_id": 167,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:500",
+    "global_id": 500,
+    "category": "parameterized",
+    "source_local_id": 168,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:501",
+    "global_id": 501,
+    "category": "parameterized",
+    "source_local_id": 169,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:502",
+    "global_id": 502,
+    "category": "parameterized",
+    "source_local_id": 170,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:503",
+    "global_id": 503,
+    "category": "parameterized",
+    "source_local_id": 171,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:504",
+    "global_id": 504,
+    "category": "parameterized",
+    "source_local_id": 172,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:505",
+    "global_id": 505,
+    "category": "parameterized",
+    "source_local_id": 173,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:506",
+    "global_id": 506,
+    "category": "parameterized",
+    "source_local_id": 174,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:507",
+    "global_id": 507,
+    "category": "parameterized",
+    "source_local_id": 175,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:508",
+    "global_id": 508,
+    "category": "parameterized",
+    "source_local_id": 176,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:509",
+    "global_id": 509,
+    "category": "parameterized",
+    "source_local_id": 177,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:510",
+    "global_id": 510,
+    "category": "parameterized",
+    "source_local_id": 178,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:511",
+    "global_id": 511,
+    "category": "parameterized",
+    "source_local_id": 179,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:512",
+    "global_id": 512,
+    "category": "parameterized",
+    "source_local_id": 180,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:513",
+    "global_id": 513,
+    "category": "parameterized",
+    "source_local_id": 181,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:514",
+    "global_id": 514,
+    "category": "parameterized",
+    "source_local_id": 182,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:515",
+    "global_id": 515,
+    "category": "parameterized",
+    "source_local_id": 183,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:516",
+    "global_id": 516,
+    "category": "parameterized",
+    "source_local_id": 184,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:517",
+    "global_id": 517,
+    "category": "parameterized",
+    "source_local_id": 185,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:518",
+    "global_id": 518,
+    "category": "parameterized",
+    "source_local_id": 186,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:519",
+    "global_id": 519,
+    "category": "parameterized",
+    "source_local_id": 187,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:520",
+    "global_id": 520,
+    "category": "parameterized",
+    "source_local_id": 188,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:521",
+    "global_id": 521,
+    "category": "parameterized",
+    "source_local_id": 189,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:522",
+    "global_id": 522,
+    "category": "parameterized",
+    "source_local_id": 190,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:523",
+    "global_id": 523,
+    "category": "parameterized",
+    "source_local_id": 191,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:524",
+    "global_id": 524,
+    "category": "parameterized",
+    "source_local_id": 192,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:525",
+    "global_id": 525,
+    "category": "parameterized",
+    "source_local_id": 193,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:526",
+    "global_id": 526,
+    "category": "parameterized",
+    "source_local_id": 194,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:527",
+    "global_id": 527,
+    "category": "parameterized",
+    "source_local_id": 195,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:528",
+    "global_id": 528,
+    "category": "parameterized",
+    "source_local_id": 196,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:529",
+    "global_id": 529,
+    "category": "parameterized",
+    "source_local_id": 197,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:530",
+    "global_id": 530,
+    "category": "parameterized",
+    "source_local_id": 198,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:531",
+    "global_id": 531,
+    "category": "parameterized",
+    "source_local_id": 199,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:532",
+    "global_id": 532,
+    "category": "parameterized",
+    "source_local_id": 200,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:533",
+    "global_id": 533,
+    "category": "parameterized",
+    "source_local_id": 201,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:534",
+    "global_id": 534,
+    "category": "parameterized",
+    "source_local_id": 202,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:535",
+    "global_id": 535,
+    "category": "parameterized",
+    "source_local_id": 203,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:536",
+    "global_id": 536,
+    "category": "parameterized",
+    "source_local_id": 204,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:537",
+    "global_id": 537,
+    "category": "parameterized",
+    "source_local_id": 205,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:538",
+    "global_id": 538,
+    "category": "parameterized",
+    "source_local_id": 206,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:539",
+    "global_id": 539,
+    "category": "parameterized",
+    "source_local_id": 207,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:540",
+    "global_id": 540,
+    "category": "parameterized",
+    "source_local_id": 208,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:541",
+    "global_id": 541,
+    "category": "parameterized",
+    "source_local_id": 209,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:542",
+    "global_id": 542,
+    "category": "parameterized",
+    "source_local_id": 210,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:543",
+    "global_id": 543,
+    "category": "parameterized",
+    "source_local_id": 211,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:544",
+    "global_id": 544,
+    "category": "parameterized",
+    "source_local_id": 212,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:545",
+    "global_id": 545,
+    "category": "parameterized",
+    "source_local_id": 213,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:546",
+    "global_id": 546,
+    "category": "parameterized",
+    "source_local_id": 214,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:547",
+    "global_id": 547,
+    "category": "parameterized",
+    "source_local_id": 215,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:548",
+    "global_id": 548,
+    "category": "parameterized",
+    "source_local_id": 216,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:549",
+    "global_id": 549,
+    "category": "parameterized",
+    "source_local_id": 217,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:550",
+    "global_id": 550,
+    "category": "parameterized",
+    "source_local_id": 218,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:551",
+    "global_id": 551,
+    "category": "parameterized",
+    "source_local_id": 219,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:552",
+    "global_id": 552,
+    "category": "parameterized",
+    "source_local_id": 220,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:553",
+    "global_id": 553,
+    "category": "parameterized",
+    "source_local_id": 221,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:554",
+    "global_id": 554,
+    "category": "parameterized",
+    "source_local_id": 222,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:555",
+    "global_id": 555,
+    "category": "parameterized",
+    "source_local_id": 223,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:556",
+    "global_id": 556,
+    "category": "parameterized",
+    "source_local_id": 224,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:557",
+    "global_id": 557,
+    "category": "parameterized",
+    "source_local_id": 225,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:558",
+    "global_id": 558,
+    "category": "parameterized",
+    "source_local_id": 226,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:559",
+    "global_id": 559,
+    "category": "parameterized",
+    "source_local_id": 227,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:560",
+    "global_id": 560,
+    "category": "parameterized",
+    "source_local_id": 228,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:561",
+    "global_id": 561,
+    "category": "parameterized",
+    "source_local_id": 229,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:562",
+    "global_id": 562,
+    "category": "parameterized",
+    "source_local_id": 230,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:563",
+    "global_id": 563,
+    "category": "parameterized",
+    "source_local_id": 231,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:564",
+    "global_id": 564,
+    "category": "parameterized",
+    "source_local_id": 232,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:565",
+    "global_id": 565,
+    "category": "parameterized",
+    "source_local_id": 233,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:566",
+    "global_id": 566,
+    "category": "parameterized",
+    "source_local_id": 234,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:567",
+    "global_id": 567,
+    "category": "parameterized",
+    "source_local_id": 235,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:568",
+    "global_id": 568,
+    "category": "parameterized",
+    "source_local_id": 236,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:569",
+    "global_id": 569,
+    "category": "parameterized",
+    "source_local_id": 237,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:570",
+    "global_id": 570,
+    "category": "parameterized",
+    "source_local_id": 238,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:571",
+    "global_id": 571,
+    "category": "parameterized",
+    "source_local_id": 239,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:572",
+    "global_id": 572,
+    "category": "parameterized",
+    "source_local_id": 240,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:573",
+    "global_id": 573,
+    "category": "parameterized",
+    "source_local_id": 241,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:574",
+    "global_id": 574,
+    "category": "parameterized",
+    "source_local_id": 242,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:575",
+    "global_id": 575,
+    "category": "parameterized",
+    "source_local_id": 243,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:576",
+    "global_id": 576,
+    "category": "parameterized",
+    "source_local_id": 244,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:577",
+    "global_id": 577,
+    "category": "parameterized",
+    "source_local_id": 245,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:578",
+    "global_id": 578,
+    "category": "parameterized",
+    "source_local_id": 246,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:579",
+    "global_id": 579,
+    "category": "parameterized",
+    "source_local_id": 247,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:580",
+    "global_id": 580,
+    "category": "parameterized",
+    "source_local_id": 248,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:581",
+    "global_id": 581,
+    "category": "parameterized",
+    "source_local_id": 249,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:582",
+    "global_id": 582,
+    "category": "parameterized",
+    "source_local_id": 250,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:583",
+    "global_id": 583,
+    "category": "parameterized",
+    "source_local_id": 251,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:584",
+    "global_id": 584,
+    "category": "parameterized",
+    "source_local_id": 252,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:585",
+    "global_id": 585,
+    "category": "parameterized",
+    "source_local_id": 253,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:586",
+    "global_id": 586,
+    "category": "parameterized",
+    "source_local_id": 254,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:587",
+    "global_id": 587,
+    "category": "parameterized",
+    "source_local_id": 255,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:588",
+    "global_id": 588,
+    "category": "parameterized",
+    "source_local_id": 256,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:589",
+    "global_id": 589,
+    "category": "parameterized",
+    "source_local_id": 257,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:590",
+    "global_id": 590,
+    "category": "parameterized",
+    "source_local_id": 258,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:591",
+    "global_id": 591,
+    "category": "parameterized",
+    "source_local_id": 259,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:592",
+    "global_id": 592,
+    "category": "parameterized",
+    "source_local_id": 260,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:593",
+    "global_id": 593,
+    "category": "cross_teacher",
+    "source_local_id": 0,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:594",
+    "global_id": 594,
+    "category": "cross_teacher",
+    "source_local_id": 1,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:595",
+    "global_id": 595,
+    "category": "cross_teacher",
+    "source_local_id": 2,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:596",
+    "global_id": 596,
+    "category": "cross_teacher",
+    "source_local_id": 3,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:597",
+    "global_id": 597,
+    "category": "cross_teacher",
+    "source_local_id": 4,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:598",
+    "global_id": 598,
+    "category": "cross_teacher",
+    "source_local_id": 5,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:599",
+    "global_id": 599,
+    "category": "cross_teacher",
+    "source_local_id": 6,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:600",
+    "global_id": 600,
+    "category": "cross_teacher",
+    "source_local_id": 7,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:601",
+    "global_id": 601,
+    "category": "cross_teacher",
+    "source_local_id": 8,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:602",
+    "global_id": 602,
+    "category": "cross_teacher",
+    "source_local_id": 9,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:603",
+    "global_id": 603,
+    "category": "cross_teacher",
+    "source_local_id": 10,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:604",
+    "global_id": 604,
+    "category": "cross_teacher",
+    "source_local_id": 11,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:605",
+    "global_id": 605,
+    "category": "cross_teacher",
+    "source_local_id": 12,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:606",
+    "global_id": 606,
+    "category": "cross_teacher",
+    "source_local_id": 13,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:607",
+    "global_id": 607,
+    "category": "cross_teacher",
+    "source_local_id": 14,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:608",
+    "global_id": 608,
+    "category": "cross_teacher",
+    "source_local_id": 15,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:609",
+    "global_id": 609,
+    "category": "cross_teacher",
+    "source_local_id": 16,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:610",
+    "global_id": 610,
+    "category": "cross_teacher",
+    "source_local_id": 17,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:611",
+    "global_id": 611,
+    "category": "cross_teacher",
+    "source_local_id": 18,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:612",
+    "global_id": 612,
+    "category": "cross_teacher",
+    "source_local_id": 19,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:613",
+    "global_id": 613,
+    "category": "cross_teacher",
+    "source_local_id": 20,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:614",
+    "global_id": 614,
+    "category": "cross_teacher",
+    "source_local_id": 21,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:615",
+    "global_id": 615,
+    "category": "cross_teacher",
+    "source_local_id": 22,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:616",
+    "global_id": 616,
+    "category": "cross_teacher",
+    "source_local_id": 23,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:617",
+    "global_id": 617,
+    "category": "cross_teacher",
+    "source_local_id": 24,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:618",
+    "global_id": 618,
+    "category": "cross_teacher",
+    "source_local_id": 25,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:619",
+    "global_id": 619,
+    "category": "cross_teacher",
+    "source_local_id": 26,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:620",
+    "global_id": 620,
+    "category": "cross_teacher",
+    "source_local_id": 27,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:621",
+    "global_id": 621,
+    "category": "cross_teacher",
+    "source_local_id": 28,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:622",
+    "global_id": 622,
+    "category": "cross_teacher",
+    "source_local_id": 29,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:623",
+    "global_id": 623,
+    "category": "cross_teacher",
+    "source_local_id": 30,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:624",
+    "global_id": 624,
+    "category": "cross_teacher",
+    "source_local_id": 31,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:625",
+    "global_id": 625,
+    "category": "cross_teacher",
+    "source_local_id": 32,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:626",
+    "global_id": 626,
+    "category": "cross_teacher",
+    "source_local_id": 33,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:627",
+    "global_id": 627,
+    "category": "cross_teacher",
+    "source_local_id": 34,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:628",
+    "global_id": 628,
+    "category": "cross_teacher",
+    "source_local_id": 35,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:629",
+    "global_id": 629,
+    "category": "cross_teacher",
+    "source_local_id": 36,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:630",
+    "global_id": 630,
+    "category": "cross_teacher",
+    "source_local_id": 37,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:631",
+    "global_id": 631,
+    "category": "cross_teacher",
+    "source_local_id": 38,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:632",
+    "global_id": 632,
+    "category": "cross_teacher",
+    "source_local_id": 39,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:633",
+    "global_id": 633,
+    "category": "cross_teacher",
+    "source_local_id": 40,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:634",
+    "global_id": 634,
+    "category": "cross_teacher",
+    "source_local_id": 41,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:635",
+    "global_id": 635,
+    "category": "cross_teacher",
+    "source_local_id": 42,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:636",
+    "global_id": 636,
+    "category": "cross_teacher",
+    "source_local_id": 43,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:637",
+    "global_id": 637,
+    "category": "cross_teacher",
+    "source_local_id": 44,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:638",
+    "global_id": 638,
+    "category": "cross_teacher",
+    "source_local_id": 45,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:639",
+    "global_id": 639,
+    "category": "cross_teacher",
+    "source_local_id": 46,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:640",
+    "global_id": 640,
+    "category": "cross_teacher",
+    "source_local_id": 47,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:641",
+    "global_id": 641,
+    "category": "cross_teacher",
+    "source_local_id": 48,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:642",
+    "global_id": 642,
+    "category": "cross_teacher",
+    "source_local_id": 49,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:643",
+    "global_id": 643,
+    "category": "cross_teacher",
+    "source_local_id": 50,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:644",
+    "global_id": 644,
+    "category": "cross_teacher",
+    "source_local_id": 51,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:645",
+    "global_id": 645,
+    "category": "cross_teacher",
+    "source_local_id": 52,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:646",
+    "global_id": 646,
+    "category": "cross_teacher",
+    "source_local_id": 53,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:647",
+    "global_id": 647,
+    "category": "cross_teacher",
+    "source_local_id": 54,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:648",
+    "global_id": 648,
+    "category": "cross_teacher",
+    "source_local_id": 55,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:649",
+    "global_id": 649,
+    "category": "cross_teacher",
+    "source_local_id": 56,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:650",
+    "global_id": 650,
+    "category": "cross_teacher",
+    "source_local_id": 57,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:651",
+    "global_id": 651,
+    "category": "cross_teacher",
+    "source_local_id": 58,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:652",
+    "global_id": 652,
+    "category": "cross_teacher",
+    "source_local_id": 59,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:653",
+    "global_id": 653,
+    "category": "cross_teacher",
+    "source_local_id": 60,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:654",
+    "global_id": 654,
+    "category": "cross_teacher",
+    "source_local_id": 61,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:655",
+    "global_id": 655,
+    "category": "cross_teacher",
+    "source_local_id": 62,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:656",
+    "global_id": 656,
+    "category": "cross_teacher",
+    "source_local_id": 63,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:657",
+    "global_id": 657,
+    "category": "cross_teacher",
+    "source_local_id": 64,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:658",
+    "global_id": 658,
+    "category": "cross_teacher",
+    "source_local_id": 65,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:659",
+    "global_id": 659,
+    "category": "cross_teacher",
+    "source_local_id": 66,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:660",
+    "global_id": 660,
+    "category": "cross_teacher",
+    "source_local_id": 67,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:661",
+    "global_id": 661,
+    "category": "cross_teacher",
+    "source_local_id": 68,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:662",
+    "global_id": 662,
+    "category": "cross_teacher",
+    "source_local_id": 69,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:663",
+    "global_id": 663,
+    "category": "cross_teacher",
+    "source_local_id": 70,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:664",
+    "global_id": 664,
+    "category": "cross_teacher",
+    "source_local_id": 71,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:665",
+    "global_id": 665,
+    "category": "cross_teacher",
+    "source_local_id": 72,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:666",
+    "global_id": 666,
+    "category": "cross_teacher",
+    "source_local_id": 73,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:667",
+    "global_id": 667,
+    "category": "cross_teacher",
+    "source_local_id": 74,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:668",
+    "global_id": 668,
+    "category": "cross_teacher",
+    "source_local_id": 75,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:669",
+    "global_id": 669,
+    "category": "cross_teacher",
+    "source_local_id": 76,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:670",
+    "global_id": 670,
+    "category": "cross_teacher",
+    "source_local_id": 77,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:671",
+    "global_id": 671,
+    "category": "cross_teacher",
+    "source_local_id": 78,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:672",
+    "global_id": 672,
+    "category": "cross_teacher",
+    "source_local_id": 79,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:673",
+    "global_id": 673,
+    "category": "cross_teacher",
+    "source_local_id": 80,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:674",
+    "global_id": 674,
+    "category": "cross_teacher",
+    "source_local_id": 81,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:675",
+    "global_id": 675,
+    "category": "cross_teacher",
+    "source_local_id": 82,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:676",
+    "global_id": 676,
+    "category": "cross_teacher",
+    "source_local_id": 83,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:677",
+    "global_id": 677,
+    "category": "cross_teacher",
+    "source_local_id": 84,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:678",
+    "global_id": 678,
+    "category": "cross_teacher",
+    "source_local_id": 85,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:679",
+    "global_id": 679,
+    "category": "cross_teacher",
+    "source_local_id": 86,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:680",
+    "global_id": 680,
+    "category": "cross_teacher",
+    "source_local_id": 87,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:681",
+    "global_id": 681,
+    "category": "cross_teacher",
+    "source_local_id": 88,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:682",
+    "global_id": 682,
+    "category": "cross_teacher",
+    "source_local_id": 89,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:683",
+    "global_id": 683,
+    "category": "cross_teacher",
+    "source_local_id": 90,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:684",
+    "global_id": 684,
+    "category": "cross_teacher",
+    "source_local_id": 91,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:685",
+    "global_id": 685,
+    "category": "cross_teacher",
+    "source_local_id": 92,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:686",
+    "global_id": 686,
+    "category": "cross_teacher",
+    "source_local_id": 93,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:687",
+    "global_id": 687,
+    "category": "cross_teacher",
+    "source_local_id": 94,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:688",
+    "global_id": 688,
+    "category": "cross_teacher",
+    "source_local_id": 95,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:689",
+    "global_id": 689,
+    "category": "cross_teacher",
+    "source_local_id": 96,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:690",
+    "global_id": 690,
+    "category": "cross_teacher",
+    "source_local_id": 97,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:691",
+    "global_id": 691,
+    "category": "cross_teacher",
+    "source_local_id": 98,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:692",
+    "global_id": 692,
+    "category": "cross_teacher",
+    "source_local_id": 99,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:693",
+    "global_id": 693,
+    "category": "cross_teacher",
+    "source_local_id": 100,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:694",
+    "global_id": 694,
+    "category": "cross_teacher",
+    "source_local_id": 101,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:695",
+    "global_id": 695,
+    "category": "cross_teacher",
+    "source_local_id": 102,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:696",
+    "global_id": 696,
+    "category": "cross_teacher",
+    "source_local_id": 103,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:697",
+    "global_id": 697,
+    "category": "cross_teacher",
+    "source_local_id": 104,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:698",
+    "global_id": 698,
+    "category": "cross_teacher",
+    "source_local_id": 105,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:699",
+    "global_id": 699,
+    "category": "cross_teacher",
+    "source_local_id": 106,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:700",
+    "global_id": 700,
+    "category": "cross_teacher",
+    "source_local_id": 107,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:701",
+    "global_id": 701,
+    "category": "cross_teacher",
+    "source_local_id": 108,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:702",
+    "global_id": 702,
+    "category": "cross_teacher",
+    "source_local_id": 109,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:703",
+    "global_id": 703,
+    "category": "cross_teacher",
+    "source_local_id": 110,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:704",
+    "global_id": 704,
+    "category": "cross_teacher",
+    "source_local_id": 111,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:705",
+    "global_id": 705,
+    "category": "cross_teacher",
+    "source_local_id": 112,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:706",
+    "global_id": 706,
+    "category": "cross_teacher",
+    "source_local_id": 113,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:707",
+    "global_id": 707,
+    "category": "cross_teacher",
+    "source_local_id": 114,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:708",
+    "global_id": 708,
+    "category": "cross_teacher",
+    "source_local_id": 115,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:709",
+    "global_id": 709,
+    "category": "cross_teacher",
+    "source_local_id": 116,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:710",
+    "global_id": 710,
+    "category": "cross_teacher",
+    "source_local_id": 117,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:711",
+    "global_id": 711,
+    "category": "cross_teacher",
+    "source_local_id": 118,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:712",
+    "global_id": 712,
+    "category": "cross_teacher",
+    "source_local_id": 119,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:713",
+    "global_id": 713,
+    "category": "cross_teacher",
+    "source_local_id": 120,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:714",
+    "global_id": 714,
+    "category": "cross_teacher",
+    "source_local_id": 121,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:715",
+    "global_id": 715,
+    "category": "cross_teacher",
+    "source_local_id": 122,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:716",
+    "global_id": 716,
+    "category": "cross_teacher",
+    "source_local_id": 123,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:717",
+    "global_id": 717,
+    "category": "cross_teacher",
+    "source_local_id": 124,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:718",
+    "global_id": 718,
+    "category": "cross_teacher",
+    "source_local_id": 125,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:719",
+    "global_id": 719,
+    "category": "cross_teacher",
+    "source_local_id": 126,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:720",
+    "global_id": 720,
+    "category": "cross_teacher",
+    "source_local_id": 127,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:721",
+    "global_id": 721,
+    "category": "cross_teacher",
+    "source_local_id": 128,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:722",
+    "global_id": 722,
+    "category": "cross_teacher",
+    "source_local_id": 129,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:723",
+    "global_id": 723,
+    "category": "cross_teacher",
+    "source_local_id": 130,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:724",
+    "global_id": 724,
+    "category": "cross_teacher",
+    "source_local_id": 131,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:725",
+    "global_id": 725,
+    "category": "cross_teacher",
+    "source_local_id": 132,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:726",
+    "global_id": 726,
+    "category": "cross_teacher",
+    "source_local_id": 133,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:727",
+    "global_id": 727,
+    "category": "cross_teacher",
+    "source_local_id": 134,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:728",
+    "global_id": 728,
+    "category": "cross_teacher",
+    "source_local_id": 135,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:729",
+    "global_id": 729,
+    "category": "cross_teacher",
+    "source_local_id": 136,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:730",
+    "global_id": 730,
+    "category": "cross_teacher",
+    "source_local_id": 137,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:731",
+    "global_id": 731,
+    "category": "cross_teacher",
+    "source_local_id": 138,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:732",
+    "global_id": 732,
+    "category": "cross_teacher",
+    "source_local_id": 139,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:733",
+    "global_id": 733,
+    "category": "cross_teacher",
+    "source_local_id": 140,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:734",
+    "global_id": 734,
+    "category": "cross_teacher",
+    "source_local_id": 141,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:735",
+    "global_id": 735,
+    "category": "cross_teacher",
+    "source_local_id": 142,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:736",
+    "global_id": 736,
+    "category": "cross_teacher",
+    "source_local_id": 143,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:737",
+    "global_id": 737,
+    "category": "cross_teacher",
+    "source_local_id": 144,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:738",
+    "global_id": 738,
+    "category": "cross_teacher",
+    "source_local_id": 145,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:739",
+    "global_id": 739,
+    "category": "cross_teacher",
+    "source_local_id": 146,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:740",
+    "global_id": 740,
+    "category": "cross_teacher",
+    "source_local_id": 147,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:741",
+    "global_id": 741,
+    "category": "cross_teacher",
+    "source_local_id": 148,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:742",
+    "global_id": 742,
+    "category": "cross_teacher",
+    "source_local_id": 149,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:743",
+    "global_id": 743,
+    "category": "cross_teacher",
+    "source_local_id": 150,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:744",
+    "global_id": 744,
+    "category": "cross_teacher",
+    "source_local_id": 151,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:745",
+    "global_id": 745,
+    "category": "cross_teacher",
+    "source_local_id": 152,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:746",
+    "global_id": 746,
+    "category": "cross_teacher",
+    "source_local_id": 153,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:747",
+    "global_id": 747,
+    "category": "cross_teacher",
+    "source_local_id": 154,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:748",
+    "global_id": 748,
+    "category": "cross_teacher",
+    "source_local_id": 155,
+    "qualification": "research_only_unqualified"
+  },
+  {
+    "transformation_id": "ssa:G4B19R13:749",
+    "global_id": 749,
+    "category": "cross_teacher",
+    "source_local_id": 156,
+    "qualification": "research_only_unqualified"
+  }
+]

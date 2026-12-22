@@ -10,6 +10,7 @@
 #include "compiler/backend/x86_64/abi_coff_unwind/coff.h"
 #include "compiler/backend/coff_pe/placement_pe_core_inference/runtime.h"
 #include "compiler/middleend/core_2/runtime.h"
+#include "compiler/middleend/graph_bdd/runtime.h"
 #include "compiler/middleend/adapters_prepare/adapters.h"
 #include <stdio.h>
 #ifdef NCC_R20_INLINE

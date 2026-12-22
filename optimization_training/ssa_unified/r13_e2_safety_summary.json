@@ -1,0 +1,102 @@
+{
+  "schema": "r13-e2-safety-summary-v1",
+  "rules": 750,
+  "status_counts": {
+    "unproven": 680,
+    "safe": 70
+  },
+  "proof_counts": {
+    "unproven": 658,
+    "proved": 92
+  },
+  "conversion_counts": {
+    "mapped": 386,
+    "incomplete": 364
+  },
+  "common_reasons": [
+    [
+      "SMT subset requires one block",
+      181
+    ],
+    [
+      "pointer argument outside bit-vector proof subset",
+      89
+    ],
+    [
+      "native opcode mapping and bit-vector equivalence proved",
+      70
+    ],
+    [
+      "SMT subset does not model alloca",
+      41
+    ],
+    [
+      "inst:1: source select has no direct native E2 opcode; OP_ld_eval is not equivalent",
+      21
+    ],
+    [
+      "inst:7: source select has no direct native E2 opcode; OP_ld_eval is not equivalent",
+      18
+    ],
+    [
+      "inst:5: source select has no direct native E2 opcode; OP_ld_eval is not equivalent",
+      10
+    ],
+    [
+      "inst:3: source select has no direct native E2 opcode; OP_ld_eval is not equivalent; inst:4: source select has no direct native E2 opcode; OP_ld_eval is not equivalent",
+      9
+    ],
+    [
+      "inst:2: source select has no direct native E2 opcode; OP_ld_eval is not equivalent; inst:3: source select has no direct native E2 opcode; OP_ld_eval is not equivalent",
+      8
+    ],
+    [
+      "inst:16: source select has no direct native E2 opcode; OP_ld_eval is not equivalent",
+      8
+    ],
+    [
+      "inst:1: cast mode must be represented by source/target signedness in E2 types",
+      8
+    ],
+    [
+      "inst:3: source select has no direct native E2 opcode; OP_ld_eval is not equivalent",
+      8
+    ],
+    [
+      "inst:6: source select has no direct native E2 opcode; OP_ld_eval is not equivalent; inst:7: cast mode must be represented by source/target signedness in E2 types; inst:9: cast mode must be represented by source/target signedness in E2 types",
+      6
+    ],
+    [
+      "inst:2: source select has no direct native E2 opcode; OP_ld_eval is not equivalent; inst:3: cast mode must be represented by source/target signedness in E2 types; inst:6: source select has no direct native E2 opcode; OP_ld_eval is not equivalent; inst:7: cast mode must be represented by source/target signedness in E2 types",
+      6
+    ],
+    [
+      "SMT subset does not model udiv",
+      5
+    ],
+    [
+      "inst:1: cast mode must be represented by source/target signedness in E2 types; inst:4: cast mode must be represented by source/target signedness in E2 types",
+      5
+    ],
+    [
+      "inst:3: cast mode must be represented by source/target signedness in E2 types",
+      5
+    ],
+    [
+      "inst:12: source select has no direct native E2 opcode; OP_ld_eval is not equivalent; inst:7: source select has no direct native E2 opcode; OP_ld_eval is not equivalent",
+      5
+    ],
+    [
+      "inst:13: cast mode must be represented by source/target signedness in E2 types; inst:4: cast mode must be represented by source/target signedness in E2 types",
+      5
+    ],
+    [
+      "inst:1: cast mode must be represented by source/target signedness in E2 types; inst:2: cast mode must be represented by source/target signedness in E2 types; inst:3: cast mode must be represented by source/target signedness in E2 types; inst:4: source select has no direct native E2 opcode; OP_ld_eval is not equivalent; inst:5: cast mode must be represented by source/target signedness in E2 types",
+      5
+    ]
+  ],
+  "safe_definition": "native E2 mapping has no known mismatch and SMT proves the after graph is defined and equal for every input where the before graph is defined",
+  "unproven_definition": "conversion or semantic proof is incomplete; not eligible for activation",
+  "unsafe_definition": "a bit-vector counterexample proves the before/after outputs differ",
+  "output": "C:\\GitHub\\neuro-compiler\\optimization_training\\ssa_unified\\r13_e2_safety.jsonl"
+}

@@ -42,6 +42,7 @@ const E2I*pow, FrontendInput*i, CompilationCapacity*c, PlannedSourceCompilation*
         }
         x->source_cap = prod_max(4096, (E2I) total*8);
         if (x->source_cap>4000000) x->source_cap = 4000000;
+        if (getenv("NCC_LIBRARY_TRACE_DIR")) fprintf(stderr, "trace preprocessing start: source=%zu headers=%d capacity=%lld\n", bytes, x->headers, (long long) x->source_cap);
         rc = catalog(x, src, bytes, win, pp);
         free(src);
         src = NULL;
@@ -55,14 +56,23 @@ const E2I*pow, FrontendInput*i, CompilationCapacity*c, PlannedSourceCompilation*
             status, (long long) N);
             if (status&0x02000000u) {
                 unsigned id = (status>>16)&255u, off = status&65535u;
-                if (id<(unsigned) x->headers) fprintf(stderr, "  macro validation location: %s +%u\n", x->header_name[id],
+                if (!id) fprintf(stderr, "  macro validation location: source +%u\n", off);
+                else if (id-1<(unsigned) x->headers) fprintf(stderr, "  macro validation location: %s +%u\n", x->header_name[id-1],
                 off);
-                else fprintf(stderr, "  macro validation location: source +%u\n", off);
+                else fprintf(stderr, "  macro validation location: unknown header %u +%u\n", id, off);
+            }
+            if (status&0x04000000u) {
+                unsigned id = (status>>16)&255u, off = status&65535u;
+                if (!id) fprintf(stderr, "  conditional directive location: source +%u\n", off);
+                else if (id-1<(unsigned) x->headers) fprintf(stderr, "  conditional directive location: %s +%u\n", x->header_name[id-1],
+                off);
+                else fprintf(stderr, "  conditional directive location: unknown header %u +%u\n", id, off);
             }
             return 1;
         }
         dsrc = pp->source;
         dl = pp->length;
+        if (getenv("NCC_LIBRARY_TRACE_DIR")) fprintf(stderr, "trace preprocessing complete: bytes=%lld\n", (long long) N);
     } else {
         dsrc = upload(x, src, bytes);
         dl = upload(x, &N, 8);
@@ -76,6 +86,7 @@ const E2I*pow, FrontendInput*i, CompilationCapacity*c, PlannedSourceCompilation*
   * pass is just a sizing pass, using byte length as a safe token upper bound. */
     LexedTokens sizing = {0} ;
     E2I T = 0;
+    if (getenv("NCC_LIBRARY_TRACE_DIR")) fprintf(stderr, "trace lexer sizing start: bytes=%lld\n", (long long) N);
     rc = lex_source(x->rt, 1, N, N, ASSET_K, ASSET_Q, dl, dsrc, lex, &sizing);
     if (rc) {
         fprintf(stderr, "GPU lexer sizing failed: %d\n", rc);
@@ -87,6 +98,7 @@ const E2I*pow, FrontendInput*i, CompilationCapacity*c, PlannedSourceCompilation*
         fprintf(stderr, "lexer rejected input or current token bound exceeded (%lld)\n", (long long) T);
         return 1;
     }
+    if (getenv("NCC_LIBRARY_TRACE_DIR")) fprintf(stderr, "trace lexer sizing complete: tokens=%lld\n", (long long) T);
     unsigned char*zero = calloc((size_t) T, 1);
     if (!zero) return 1;
     void*di = upload(x, zero, (size_t) T);
@@ -123,6 +135,8 @@ const E2I*pow, FrontendInput*i, CompilationCapacity*c, PlannedSourceCompilation*
         }
         E2I part = 0;
         if (prod_read_scalar(x, &part, prepared->front.partition.status, 8)) return 1;
+        if (part != 1 && getenv("NCC_LIBRARY_TRACE_DIR"))
+            fprintf(stderr, "parser retry: window=%lld rows=%lld status=%lld\n", (long long) W, (long long) rows, (long long) part);
         if (part == 1) break;
         if (W >= maxW && rows >= maxRows) {
             /* Failure-only diagnostic: retain the device partition report so a

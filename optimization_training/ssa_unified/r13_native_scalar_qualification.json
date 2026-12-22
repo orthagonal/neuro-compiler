@@ -1,0 +1,705 @@
+{
+  "schema": "r13-native-scalar-qualification-v1",
+  "candidate_count": 63,
+  "status_counts": {
+    "ready": 63
+  },
+  "results": [
+    {
+      "transformation_id": "ssa:G4B19R13:005",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:008",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:019",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:099",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:105",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:106",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:107",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:108",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:129",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:131",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:138",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:139",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:140",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:225",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:233",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:280",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:281",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:283",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:291",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:292",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:293",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:295",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:296",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:297",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:298",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:299",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:303",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:304",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:305",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:306",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:307",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:309",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:313",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:315",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:316",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:317",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:318",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:324",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:325",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:327",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:330",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:331",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:337",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:410",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:416",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:417",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:418",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:419",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:435",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:437",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:441",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:513",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:520",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:564",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:565",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:577",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:582",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:587",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:588",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:590",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:681",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:684",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    },
+    {
+      "transformation_id": "ssa:G4B19R13:732",
+      "status": "ready",
+      "safe_for_activation": true,
+      "issues": [],
+      "proof": {
+        "claim": "for every input where the before graph is defined, the after graph is defined and outputs are equal",
+        "method": "z3 QF_BV",
+        "status": "proved"
+      }
+    }
+  ],
+  "qualification_scope": "SMT equivalence proof plus exact native-pattern serialization cross-check",
+  "not_claimed": "This does not benchmark compiler output or validate whole-function runtime integration.",
+  "output": "C:\\GitHub\\neuro-compiler\\optimization_training\\ssa_unified\\r13_native_scalar_qualification.json"
+}

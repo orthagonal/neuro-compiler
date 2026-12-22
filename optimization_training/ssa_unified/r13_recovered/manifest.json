@@ -1,0 +1,21 @@
+{
+  "schema": "r13-recovered-teacher-tensors-v1",
+  "source_asset_sha256": "7da53848cb21db058b5737655e630af4375edaa1d3a01c85bf8f8b2a6d2b65ba",
+  "transformation_table_sha256": "531b0c4dd0d23f0876f219aad87efbead2420a812f8e5879282b6f26e67d4240",
+  "tensor_file": "teacher_tensors.npz",
+  "labels_file": "slot_labels.jsonl",
+  "feature_shape": [
+    4,
+    256
+  ],
+  "feature_contract": "legacy R13 selector input (256 float features; 750 slot outputs)",
+  "verified_query_labels": 4,
+  "selected_slots": [
+    136,
+    155,
+    528,
+    729
+  ],
+  "unlabeled_slots": 746,
+  "limitation": "These are four frozen teacher queries, not labels for all 750 bank slots. The original per-slot training corpus is absent from the available files."
+}

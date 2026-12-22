@@ -125,6 +125,7 @@ endif()
 # scalar inlining bindings. Normal Windows CLI uses it without an opt-in flag.
 # Separate candidate tree only until end-to-end correctness and size/time pass.
 option(NCC_R20_INLINE "Build R20 live SSA inlining candidate" ON)
+option(NCC_R13_CFG_MATCHER "Compile the inactive R13 CFG/phi matcher probe" OFF)
 if(NCC_R20_INLINE AND WIN32)
   enable_language(CXX CUDA)
   find_package(CUDAToolkit REQUIRED)
@@ -132,10 +133,33 @@ if(NCC_R20_INLINE AND WIN32)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
   set(UNIFIED_SSA_RULE_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/unified_ssa_rules.h")
   set(UNIFIED_ISEL_RULE_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/unified_isel_rules.h")
+  set(R13_NATIVE_SCALAR_CANDIDATES "${CMAKE_CURRENT_BINARY_DIR}/generated/r13_native_scalar_candidates.json")
+  set(R13_NATIVE_CFG_CANDIDATES "${CMAKE_CURRENT_BINARY_DIR}/generated/r13_cfg_native_candidates.json")
+  set(R13_NATIVE_QUALIFICATION "${ROOT}/../optimization_training/ssa_unified/r13_native_scalar_qualification.json")
+  add_custom_command(OUTPUT "${R13_NATIVE_SCALAR_CANDIDATES}"
+    COMMAND "${Python3_EXECUTABLE}" "${ROOT}/../optimization_training/ssa_unified/convert_r13_scalar_native.py"
+      --bank "${ROOT}/../optimization_training/ssa_unified/r13_rewrite_ir.json"
+      --out "${R13_NATIVE_SCALAR_CANDIDATES}"
+      --activate-qualified --qualification "${R13_NATIVE_QUALIFICATION}"
+    DEPENDS "${ROOT}/../optimization_training/ssa_unified/convert_r13_scalar_native.py"
+      "${ROOT}/../optimization_training/ssa_unified/r13_rewrite_ir.json"
+      "${ROOT}/../optimization_training/ssa_unified/r13_native_scalar_qualification.json"
+    VERBATIM)
+  add_custom_command(OUTPUT "${R13_NATIVE_CFG_CANDIDATES}"
+    COMMAND "${Python3_EXECUTABLE}" "${ROOT}/../optimization_training/ssa_unified/convert_r13_cfg_native.py"
+      --bank "${ROOT}/../optimization_training/ssa_unified/r13_rewrite_ir.json"
+      --out "${R13_NATIVE_CFG_CANDIDATES}"
+    DEPENDS "${ROOT}/../optimization_training/ssa_unified/convert_r13_cfg_native.py"
+      "${ROOT}/../optimization_training/ssa_unified/r13_rewrite_ir.json"
+    VERBATIM)
   add_custom_command(OUTPUT "${UNIFIED_SSA_RULE_HEADER}"
     COMMAND "${Python3_EXECUTABLE}" "${ROOT}/tools/ptx_emitter/generate_unified_ssa_rules.py"
       --root "${ROOT}/.." --output "${UNIFIED_SSA_RULE_HEADER}"
+      --r13-candidates "${R13_NATIVE_SCALAR_CANDIDATES}"
+      --r13-cfg-candidates "${R13_NATIVE_CFG_CANDIDATES}"
     DEPENDS "${ROOT}/tools/ptx_emitter/generate_unified_ssa_rules.py"
+      "${R13_NATIVE_SCALAR_CANDIDATES}"
+      "${R13_NATIVE_CFG_CANDIDATES}"
       "${ROOT}/../optimization_training/ssa_unified/deterministic_selector.py"
       "${ROOT}/../optimization_training/ssa_unified/common_packet.py"
       "${ROOT}/../optimization_training/ssa_unified/transformation_table.json"
@@ -267,6 +291,9 @@ if(NCC_R20_INLINE AND WIN32)
     target_sources(ncc_runtime PRIVATE ${BATCH_INPUTS})
   endif()
   target_compile_definitions(ncc_runtime PRIVATE NCC_R20_INLINE=1)
+  if(NCC_R13_CFG_MATCHER)
+    target_compile_definitions(ncc_runtime PRIVATE NCC_ENABLE_R13_CFG_TABLE=1)
+  endif()
   set_target_properties(ncc_runtime PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
   if(MSVC AND CMAKE_CUDA_COMPILER_ID STREQUAL "NVIDIA")
     target_compile_options(ncc_runtime PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/Zc:preprocessor>)

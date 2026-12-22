@@ -1,0 +1,15 @@
+{
+  "records_seen": 47,
+  "adapted_and_reverified": 47,
+  "adapter_failures": 0,
+  "verified_conditional_records": 47,
+  "semantic_set_count_unchanged": 43,
+  "semantic_set_count_reduced": 4,
+  "native_bank_eligible": 0,
+  "encoding": "gcc-rtl-regalloc-graph-v1",
+  "scope": "Lossless offline teacher-RTL graph adapter plus independent replay of equivalence and source-domain SMT queries under the captured ABI signature. Not a production GPU executor or a general target-independent rewrite.",
+  "outputs": {
+    "rules": "adapted_rules.jsonl",
+    "failures": "blocked.jsonl"
+  }
+}

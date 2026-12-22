@@ -1,0 +1,42 @@
+{
+  "schema": "ssa-g4b19r13-import-v1",
+  "source_files": {
+    "bank.json": "42098022f5cfb2059a14e9adfa68f558b02beec5726995726e72cad3307209de",
+    "parameter_bank.json": "5884324f5e0f4e93c2d81a20e87e402c587285c6ac2507909b5c374289151ed3",
+    "cross_bank.json": "4bd2e254609ade5e737984ca3897606e188cec7bbfaa0c3ca9af043586a154f7",
+    "all_labels.json": "c5f55837211b3d454491bad65cddd32d2a00bfe8d6fc8ddf92c61c3552a6106e"
+  },
+  "dataset": "corpus.jsonl",
+  "records": 332,
+  "unique_rule_ids": 750,
+  "label_pairs": 776,
+  "multi_label_records": 290,
+  "records_by_split": {
+    "train": 286,
+    "heldout": 31,
+    "validation": 15
+  },
+  "records_by_library": {
+    "lua": 65,
+    "lz4": 73,
+    "xxhash": 3,
+    "zlib": 5,
+    "zstd": 186
+  },
+  "rule_ids": {
+    "exact": [
+      0,
+      331
+    ],
+    "parameterized": [
+      332,
+      592
+    ],
+    "cross_teacher": [
+      593,
+      749
+    ]
+  },
+  "qualification": "training_only; normalized-contract evidence is not a production adapter qualification",
+  "opcode_select": 83
+}

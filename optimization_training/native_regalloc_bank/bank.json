@@ -8627,6 +8627,56 @@
     "59": 7,
     "60": 8,
     "63": 11,
-    "66": 14
+    "66": 14,
+    "12": 15,
+    "13": 15,
+    "15": 15,
+    "17": 15,
+    "21": 15,
+    "22": 15,
+    "24": 15,
+    "26": 15
+  },
+  "bswap_bindings": {
+    "12": {
+      "native_opcode": 97,
+      "width": 32,
+      "executor": "tied_dead_input_coalesce"
+    },
+    "13": {
+      "native_opcode": 97,
+      "width": 32,
+      "executor": "tied_dead_input_coalesce"
+    },
+    "15": {
+      "native_opcode": 97,
+      "width": 32,
+      "executor": "tied_dead_input_coalesce"
+    },
+    "17": {
+      "native_opcode": 97,
+      "width": 32,
+      "executor": "tied_dead_input_coalesce"
+    },
+    "21": {
+      "native_opcode": 97,
+      "width": 64,
+      "executor": "tied_dead_input_coalesce"
+    },
+    "22": {
+      "native_opcode": 97,
+      "width": 64,
+      "executor": "tied_dead_input_coalesce"
+    },
+    "24": {
+      "native_opcode": 97,
+      "width": 64,
+      "executor": "tied_dead_input_coalesce"
+    },
+    "26": {
+      "native_opcode": 97,
+      "width": 64,
+      "executor": "tied_dead_input_coalesce"
+    }
   }
 }

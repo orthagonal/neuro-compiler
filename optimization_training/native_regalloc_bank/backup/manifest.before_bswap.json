@@ -1,0 +1,6 @@
+{
+  "schema": "native-regalloc-r17",
+  "sha256": "320038e8be2befd66bb1a513174b2a56359514d07d92de969e622847cf1d844c",
+  "scope": "Win64 tied register coalescing only",
+  "qualification": "synthetic legal/illegal fixtures and captured positive feature replay"
+}

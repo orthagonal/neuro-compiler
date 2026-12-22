@@ -18,6 +18,24 @@ static int unified_r13_exact_apply(const E2Runtime *rt,E2FinalSSA *f)
         &s->producer,&meta};
     rc=rt->launch(rt->user,"ncc_bw_r13_discover",(unsigned)F,1,discover);
     if(!rc)rc=ncc_unified_ssa_r13_flags_run(F,meta,accepted);
+    if(!rc&&getenv("NCC_SSA_UNIFIED_DIAGNOSTICS")&&rt->read_bytes){
+        E2I *host_meta=malloc((size_t)F*16*sizeof(E2I));
+        E2I *host_accepted=malloc((size_t)F*sizeof(E2I));
+        if(host_meta&&host_accepted&&
+           !rt->read_bytes(rt->user,host_meta,meta,(size_t)F*16*sizeof(E2I))&&
+           !rt->read_bytes(rt->user,host_accepted,accepted,(size_t)F*sizeof(E2I))){
+            E2I patterns[4]={0},matched=0,certified=0;
+            for(E2I fidx=0;fidx<F;fidx++){
+                E2I p=host_meta[16*fidx];
+                if(p>=0&&p<4){patterns[p]++;matched++;}
+                if(host_accepted[fidx])certified++;
+            }
+            fprintf(stderr,"R13 exact-source matches=%lld [136=%lld 155=%lld 241=%lld 323/729=%lld] accepted=%lld\n",
+                (long long)matched,(long long)patterns[0],(long long)patterns[1],
+                (long long)patterns[2],(long long)patterns[3],(long long)certified);
+        }
+        free(host_meta);free(host_accepted);
+    }
     E2I *counts=(E2I*)s->counts,*rows_ptr=(E2I*)s->rows,*blocks=(E2I*)s->blocks;
     E2I *edges=(E2I*)s->edges,*phi=(E2I*)s->phi,*args=(E2I*)s->args,*mem=(E2I*)s->mem;
     unsigned char *live=(unsigned char*)s->live;
@@ -70,6 +88,9 @@ static int run_unified_ssa_bank(const E2Runtime *rt,E2FinalSSA *f,
     const BackendOptimizationAssets *assets,const ControlFlowRewriteAssets *cfg,
     E2I *history)
 {
+    /* Matched benchmark control: preserve the same compiler and inputs while
+     * bypassing only this unified SSA rewrite bank. */
+    if(getenv("NCC_DISABLE_UNIFIED_SSA"))return 0;
     if(!rt||!f||!assets||!assets->ssa_program)return 1;
     int diagnostic=getenv("NCC_SSA_UNIFIED_DIAGNOSTICS")!=NULL;
     const char *trace_dir=getenv("NCC_SSA_UNIFIED_TRACE_DIR");

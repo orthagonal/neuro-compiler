@@ -349,8 +349,13 @@ static int function_fragments(const float *w,const unsigned char *g,const int64_
    mi[i]=ids[q];ml[i]=lex[q];ms[i]=spell[q];memcpy(mf+8*i,feat+8*q,64);bt[i]=types[q];it[i]=imports[q];memcpy(fl+13*i,flags+13*q,13);
   }
   z=-1;
-  if(len>=220&&getenv("NCC_NESTED_FRAGMENTS"))z=nested_search(w,g,mi,ml,mf,ms,fl,bt,it,len,unsafe,frag,12*(MAXTOK+1)+64,act,0);
+  /* Large functions are valid parser input, not an opt-in mode. The flat
+   * search becomes expensive for very large fragments, so decompose those
+   * first; for moderate fragments, keep the cheaper flat search first. */
+  z=-1;
+  if(len>=1024)z=nested_search(w,g,mi,ml,mf,ms,fl,bt,it,len,unsafe,frag,12*(MAXTOK+1)+64,act,0);
   if(z<1)z=search(w,g,mi,ml,mf,ms,fl,bt,it,len,unsafe,frag,12*(MAXTOK+1)+64,NULL,0,act,1);
+  if(z<1&&len>=220&&len<1024)z=nested_search(w,g,mi,ml,mf,ms,fl,bt,it,len,unsafe,frag,12*(MAXTOK+1)+64,act,0);
   if(z<1&&last>j){last--;goto retry_fragment;}
   if(z<1){if(getenv("NCC_PARTITION_TRACE"))fprintf(stderr,"function fragment rejected %d..%d\n",start,stop);goto done;}
   int fb=-1,fn=-1,children=0;

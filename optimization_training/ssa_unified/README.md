@@ -193,3 +193,87 @@ one learned invocation. Across 105 composed training packets, 78 matched all
 four labels exactly (74.3%); this is still below the required quality bar. See
 the “Four-family simultaneous-opportunity replay update” in the report for the
 checkpoint hash, dataset manifest and reproduction commands.
+
+## G4B19R13 corpus expansion
+
+The recovered normalized SSA corpus is imported at
+[`r13_expanded/corpus.jsonl`](r13_expanded/corpus.jsonl). It contains 332
+source graphs, all 750 rule IDs, and 776 allowed source/ID pairs. The source
+graphs and exact, parameterized, or cross-teacher targets are retained in each
+record's `source_payload`; ambiguous labels remain multi-target sets.
+
+Rebuild and retrain the unified graph model:
+
+```powershell
+python optimization_training/ssa_unified/import_g4b19r13.py
+python optimization_training/ssa_unified/train_g4b19r13_expanded.py --epochs 80
+python optimization_training/ssa_unified/train_g4b19r13_expanded.py --epochs 20 --fit-split all --initial runs/ssa_unified_g4b19r13_expanded/final.pt --out runs/ssa_unified_g4b19r13_refit_all
+```
+
+The 80-epoch run is the source-family split evaluation. Most validation and
+held-out rule IDs occur only in those splits, so the split cannot measure
+generalization to unseen rule classes. The final 20-epoch checkpoint is then
+refit on all 676 existing and recovered records; its split metrics are
+in-sample. It has 864 learned IDs plus abstain and remains a research
+checkpoint: G4B19R13's normalized contract does not qualify native rewrite
+adapters or production application.
+
+To materialize the 750 before/after records as explicit normalized function
+graphs with CFG and phi-input edges, run:
+
+```powershell
+python optimization_training/ssa_unified/normalize_r13_function_graphs.py
+```
+
+The output is `r13_function_graphs.jsonl`. It preserves the source instruction
+rows and is an intermediate graph form; the compiler still needs E2-native
+matching, edit translation, and rule qualification for these records.
+## R13 E2 conversion and safety qualification
+
+`qualify_r13_e2.py` converts every R13 before/after function into an
+`e2-semantic-graph-v1` record in `r13_e2_safety.jsonl`. The records carry the
+normalized graph, native E2 opcode numbers where a direct mapping exists, and
+symbolic E2 type descriptions. The converter also writes
+`r13_e2_safety_summary.json`.
+
+The qualification run covers all 750 rules:
+
+- 386 have complete direct opcode mappings; 364 have at least one missing or
+  ambiguous mapping. A source `select` has no direct E2 opcode, and a cast
+  needs signedness and width encoded precisely before it can be qualified.
+- 70 are marked `safe`: the native opcode mapping is complete and Z3 proves
+  equal output for every input where the before graph is defined, within the
+  pure, single-block bit-vector subset.
+- 680 are marked `unproven`: their mapping is incomplete, or the current proof
+  subset does not cover the rule. Their `safe_for_activation` field is false;
+  they must stay inactive.
+- 0 are marked `unsafe`: this run found no counterexample. `unsafe` is reserved
+  for a proved difference, not for missing implementation or proof support.
+
+These are E2 semantic graphs, not executable E2 row edits. The proof for the
+full 750-rule bank excludes memory effects, pointers, multi-block control flow,
+phi semantics, and unsupported arithmetic. The 63 one-block native scalar
+candidates separately pass the scalar bit-vector proof and exact native-pattern
+serialization checks; `r13_native_scalar_qualification.json` records them.
+All 63 are now enabled in the compiler's unified scalar rule table. The CMake
+generation step enables only candidates that pass this qualification report.
+
+The xxHash candidate benchmark is in
+`runs/xxhash_r13_candidates_20261221/report.json`. All 63 candidates were
+enabled, but none matched this XXH32/XXH64 workload. Active and candidate-off
+outputs were byte-identical, so the timing showed no R13 effect. The switch
+`NCC_DISABLE_R13_SCALAR_CANDIDATES=1` disables only these candidates for a
+matched comparison.
+
+Regenerate the report with:
+
+```powershell
+python optimization_training/ssa_unified/qualify_r13_e2.py
+```
+
+Check the 63 native candidate encodings against the proved graphs with:
+
+```powershell
+python optimization_training/ssa_unified/qualify_r13_native_candidates.py
+```
+

@@ -10,9 +10,10 @@ static void run_isel_phase_bank(const E2Runtime *rt,const E2SSA *s,E2Result *r,
     const BackendOptimizationAssets *asset,int win64,const LiveSchedulingAssets *schedule,
     const I *headers,const I *operands,const I *total,I capacity)
 {
-    (void)asset;
     const I *guard=schedule?schedule->region_guard:NULL;
-    int enabled=win64||(schedule&&schedule->region_guard&&schedule->identity_guard);
+    int enabled=(win64||(schedule&&schedule->region_guard&&schedule->identity_guard))
+        &&!getenv("NCC_DISABLE_UNIFIED_ISEL");
+    (void)asset;
     if(enabled&&!r->error&&r->O>0){
         int *phase_masks=NULL;
         E2I *templates=NULL;

@@ -1,5 +1,23 @@
 #define NCC_CUDA_BRIDGE
 #include "../selfhost/compiler/shared/device_abi/device.h"
+// NVCC on Windows lacks the C frontend's checked arithmetic builtins.
+// Compute low bits unsigned to avoid signed overflow in the bridge itself.
+__device__ bool pp_add(I a,I b,I*out){
+    *out=(I)((unsigned long long)a+(unsigned long long)b);
+    return ((a^*out)&(b^*out))<0;
+}
+__device__ bool pp_sub(I a,I b,I*out){
+    *out=(I)((unsigned long long)a-(unsigned long long)b);
+    return ((a^b)&(a^*out))<0;
+}
+__device__ bool pp_mul(I a,I b,I*out){
+    *out=(I)((unsigned long long)a*(unsigned long long)b);
+    return __mul64hi(a,b)!=(*out<0?-1LL:0LL);
+}
+#define __builtin_add_overflow pp_add
+#define __builtin_sub_overflow pp_sub
+#define __builtin_mul_overflow pp_mul
+#define _Static_assert static_assert
 #define ncc_ptx_ctaid_x() ((unsigned)blockIdx.x)
 #define ncc_ptx_ctaid_y() ((unsigned)blockIdx.y)
 #define ncc_ptx_ntid_x() ((unsigned)blockDim.x)

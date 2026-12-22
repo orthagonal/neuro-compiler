@@ -19,6 +19,17 @@ static int run_ssa_phase_bank(const E2Runtime *rt,E2Compilation *c,
     rc=optimize_final_ssa(rt,c,a,cfg,history,stage);
     if(rc)return rc;
 
+    /* The K5 live graph rewrite is part of the SSA pipeline. Run it before
+     * fixed-loop qualification and the unified SSA bank so those stages see
+     * the edited rows and can rebuild their derived metadata. */
+    if(source&&a->recovery&&a->recovery->k5&&a->recovery->k5_live_stats){
+        *stage="K5 live graph rewrite";
+        if((rc=report_stage_start(rt,*stage)))return rc;
+        rc=rewrite_live_graphs(rt,&c->final,a->recovery->k5,
+            a->recovery->k5_live_stats);
+        if(rc)return rc;
+    }
+
     /* Preserve the fixed-loop witness boundary before unified-bank edits. */
     if(a->recovery&&a->recovery->fixed&&original){
         bank->fixed_assets=*a;

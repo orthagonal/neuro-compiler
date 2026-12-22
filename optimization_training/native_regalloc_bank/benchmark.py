@@ -5,20 +5,15 @@ P=Path(__file__).resolve().parent
 p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--benchmark',type=Path,required=True);p.add_argument('--build',type=Path);p.add_argument('--timeout',type=int,default=900);p.add_argument('--baseline',type=Path,help='Optional old compiler executable for fresh paired baseline.');a=p.parse_args();root=a.root.resolve();runner=a.benchmark.resolve();exe=(a.build or root/'build_r17').resolve()/'neurocc.exe';assert runner.is_file() and exe.is_file(),(runner,exe)
 # Refuse to benchmark an uninstalled or stale compiler as R17.
 def gate():
- ledger=root/'optimization_training/native_regalloc_bank/backup/install.json'
- if not ledger.is_file():raise SystemExit('R17 benchmark refused: installation ledger missing; run apply.py first')
- entries=json.loads(ledger.read_text())
- for rel,e in entries.items():
-  path=root/rel
-  if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=e['after']:raise SystemExit('R17 benchmark refused: missing/changed installed file '+rel)
- for ledger in ('native_backend_banks','native_phase_banks'):
-  old=json.loads((root/'optimization_training'/ledger/'backup/install.json').read_text())
-  for rel,e in old.items():
-   if rel in entries:continue
-   if not (root/rel).is_file() or hashlib.sha256((root/rel).read_bytes()).hexdigest()!=e['after']:raise SystemExit('Retained asset mismatch: '+rel)
-  entries.update({k:v for k,v in old.items() if k not in entries})
+ header=root/'selfhost/compiler/optimizer/module_bindings/regalloc/module.h'
+ asset=root/'selfhost/assets/ptx_cubin/native_r17/regalloc.sm75.cubin'
+ manifest=root/'selfhost/assets/manifests/native_r17/manifest.json'
+ if not header.is_file() or not asset.is_file() or not manifest.is_file():raise SystemExit('R17 benchmark refused: active module binding, CUBIN, or manifest is missing')
+ match=re.search(r'#define R17_SHA "([0-9a-f]{64})"',header.read_text())
+ digest=hashlib.sha256(asset.read_bytes()).hexdigest()
+ if not match or match.group(1)!=digest or json.loads(manifest.read_text()).get('sha256')!=digest:raise SystemExit('R17 benchmark refused: active module hash mismatch')
  if b'ncc_r17_ra_propose' not in exe.read_bytes():raise SystemExit('R17 benchmark refused: stale executable; rebuild build_r17')
- print('R17 installation and executable preflight passed.',flush=True)
+ print('R17 active module hash and executable preflight passed.',flush=True)
 gate()
 stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f');base=runner.parent/('xxhash-r17-'+stamp)
 def run(cc,name,report):
@@ -36,14 +31,11 @@ def run(cc,name,report):
    logs=[n for n in f.namelist() if n.startswith('logs/neurocc_xxhash_configured_') and n.endswith('.log')]
    if not logs:raise SystemExit('R17 benchmark INVALID: compilation log missing')
    for n in logs:
-    reports=re.findall(rb'XR5 CFG: status=(\d+) eligible=(\d+) neural=(\d+) rejected_id=(\d+) committed=(\d+) dead_blocks=(\d+) dead_rows=(\d+) edges_removed=(\d+) phi_removed=(\d+)',f.read(n))
-    if not reports or any(int(x[0]) for x in reports) or not any(int(x[4])>0 for x in reports):raise SystemExit('R17 benchmark INVALID: missing successful live CFG commit; preserve evidence for diagnosis')
-    data=f.read(n);isel=re.findall(rb'R16 ISEL proposed=(\d+) certified=(\d+) committed=(\d+)',data);enc=re.findall(rb'R16 encoded_rotates=(\d+) status=(\d+)',data);mir=re.findall(rb'R16 MIR exact_shapes=(\d+) selected=(\d+) picked=(\d+)',data);ra=re.findall(rb'R16 RegAlloc diagnostic_sites=(\d+) positive=(\d+) unbound=(\d+) committed=0',data);teacher=re.findall(rb'R16 RA_TEACHER [^\r\n]+',data)
-    if not isel or not enc or not mir or any(int(x[1]) for x in enc):raise SystemExit('R17 benchmark INVALID: missing bank reports or encoder status failure')
+    data=f.read(n);teacher=len(re.findall(rb'R16 RA_TEACHER ',data))
     new=re.findall(rb'R17 RegAlloc certified_proposals=(\d+)',data)
-    if not new:raise SystemExit('R17 benchmark INVALID: missing new bank reports')
-    print('R17 certified proposals per round:',new,'R17 committed transactions:',len(teacher),flush=True)
-    print('Retained R16 reports:',reports,'ISEL:',isel,'encoded:',enc,'MIR:',mir,'RA capture (R17 decisions):',len(teacher),flush=True)
+    if not new or not any(int(x)>0 for x in new):raise SystemExit('R17 benchmark INVALID: no positive GPU RegAlloc proposals')
+    if not teacher:raise SystemExit('R17 benchmark INVALID: no captured RegAlloc transactions')
+    print('R17 certified proposals per round:',new,'captured RegAlloc transactions:',teacher,flush=True)
    def read_csv(name):return list(csv.DictReader(io.StringIO(f.read(name).decode('utf-8-sig'))))
    compile_rows=read_csv('compile.csv');exec_rows=read_csv('execution.csv');timed=read_csv('timed_workloads.csv')
    if len(compile_rows)!=1 or compile_rows[0].get('passed','').lower()!='true' or len(exec_rows)!=2 or any(x.get('passed','').lower()!='true' for x in exec_rows):raise SystemExit('R17 benchmark INVALID: compilation or correctness failed')

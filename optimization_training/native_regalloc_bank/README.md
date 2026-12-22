@@ -12,6 +12,8 @@ The 43 captured R16 transactions (15 functions) are positive R6 decisions, not n
 
 The benchmark prints `R17 RegAlloc certified_proposals` for each round and counts actual selected transaction records from the retained `R16 RA_TEACHER` capture kernel (which now captures R17 decisions). That capture is enabled for qualification only; the R17 optimizer is enabled by default on the existing Win64 path. If no transactions are selected, the report shows zero, not a claimed performance improvement. Compare against R16's 43 original commits, all six reference checksums, and 12,295-byte .text size. No performance result has been predicted.
 
+The xxhash BSWAP adapter binds archived selector IDs 12, 13, 15, 17 to 32-bit byte swaps and 21, 22, 24, 26 to 64-bit byte swaps. Both widths use the same native tied-input coalescing executor and retain its liveness, interference, home, and positive-gain guards. Its local opcode token is 97; width 32 or 64 distinguishes BSWAP from the existing 8-bit immediate operation with numeric code 97. The selector was updated with these eight labels while preserving its 172 prior replay decisions. GPU qualification includes eight positive BSWAP cases and 56 guard-rejection fixtures. The compiler's current R17 call site remains Win64-gated.
+
 Offline retraining (PyTorch and NumPy required; original R13 bank input):
 
 ```powershell

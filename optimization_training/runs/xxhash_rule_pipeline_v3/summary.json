@@ -1,0 +1,16 @@
+{
+  "input_conditional_records": 66,
+  "unique_rule_proposals": 66,
+  "deduplicated_observations": 0,
+  "eligible_for_bank": 0,
+  "blocked_proposals": 66,
+  "proposals_by_stage": {
+    "rtl": 47,
+    "llvm_ir": 19
+  },
+  "promotion_policy": "fail closed: a proposal needs native graph conversion, reusable guards, native proof, registered GPU executor, and qualification before receiving a bank ID",
+  "outputs": {
+    "proposals": "rule_proposals.jsonl",
+    "blocked": "blocked.jsonl"
+  }
+}
