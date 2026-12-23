@@ -8,6 +8,9 @@ Goals:
 - allow neural networks to learn optimizations from other compilers like LLVM and GCC and apply those transformations
 - parallelize compile processes for SIMD/SIMT processing
 
+
+## ** UNDER CONSTRUCTION **
+
 Structure:
 
 - `selfhost/compiler`: canonical C17 frontend, middleend, optimizer, backend and CLI sources.
