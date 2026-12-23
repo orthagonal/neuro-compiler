@@ -1,14 +1,14 @@
-this is the single command to make an opt library from code
-python optimization_training/learn_from_source.py `
-    path/to/source.c `
-    --project mylibrary `
-    --out optimization_training/runs/mylibrary_v6 `
-    --opt O2 `
-    --jobs 4 `
-    --cache optimization_training/runs/teacher_proofs.sqlite
-# Clean NeuroCompiler workspace
+# Neuro-Compiler
 
-Exported from the local source tree, not reconstructed from old overlays.
+An experimental GPU-based C17/CUDA compiler. Extracts optimization patterns from the other major compilers
+and learns to apply them from experience rather than hard-coded algorithms.
+
+Goals:
+- allow LLMs to emit executable code directly, instead of source code that has to be passed to a compiler or interpreter
+- allow neural networks to learn optimizations from other compilers like LLVM and GCC and apply those transformations
+- parallelize compile processes for SIMD/SIMT processing
+
+Structure:
 
 - `selfhost/compiler`: canonical C17 frontend, middleend, optimizer, backend and CLI sources.
 - `selfhost/runtime`: host/GPU runtime support.
